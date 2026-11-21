@@ -15,7 +15,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "processed" / "training"
 MODELS = {"unsloth/Qwen3.5-0.8B": "23c69c53358a07516b5827588b3fdb12ae78fd65",   # pinned Hub revisions
-          "unsloth/Qwen3.5-4B": "3764fa359b9082ea5a1e4a5e3ac3aaf6e9671636"}
+          "unsloth/Qwen3.5-4B": "3764fa359b9082ea5a1e4a5e3ac3aaf6e9671636",
+          "unsloth/Qwen3.5-9B": "005429cee5cb648998cf2b70eebdd83175989c9a"}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--run", required=True, help="directory name under runs/")

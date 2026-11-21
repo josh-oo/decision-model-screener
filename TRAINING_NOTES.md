@@ -173,3 +173,22 @@ Assessment from the experiments (see the discussion in FINDINGS.md, entry 8 and 
 4. Manual check of a sample of top false positives and missed includes: could criteria + record
    abstract have allowed the right decision? Gives the information ceiling.
 5. Outcomes as a separate "not reported"-aware target vs dropped.
+
+## Tracking
+
+Training runs log to a self-hosted [Trackio](https://github.com/gradio-app/trackio) server on the GPU
+machine (project `decision-model-screener`). The files under `runs/<run>/` stay the record that
+results are computed from; Trackio is for watching runs.
+
+- Server: `scripts/trackio_server.sh`, run as the systemd user service `trackio`
+  (`~/.config/systemd/user/trackio.service`). Data in `runs/trackio/`. Bound to `127.0.0.1:7860`.
+  `systemctl --user status|restart trackio`, logs with `journalctl --user -u trackio`.
+- Dashboard: `ssh -L 7860:127.0.0.1:7860 <gpu host>`, then open http://localhost:7860
+  (VS Code Remote forwards the port on its own).
+- Clients: `.env` holds `TRACKIO_SERVER_URL` and `TRACKIO_WRITE_TOKEN` (the server reads the same token,
+  so it survives restarts). `scripts/tracking.py` is a no-op without `TRACKIO_SERVER_URL`.
+- `train_decision_model.py` (Trainer losses via `report_to="trackio"`), `train_slot.py` and
+  `train_onejev.py` log `train/*` and `val/*` under the run directory name. `--no-track` turns it off.
+- If the server is down, a run keeps going; Trackio saves the logs locally and resends them on the
+  next `trackio.init`.
+- Never `trackio sync` or set `TRACKIO_SPACE_ID`: that uploads to a Hugging Face Space.

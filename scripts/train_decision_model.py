@@ -13,7 +13,8 @@ effective batch 64, seed, metric code and checks are the same.
 
 Writes runs/<model>__<requests>__steps<max>[__sched<schedule>][__warmup<n>][__seed<seed>]/ (seed only if not 3407): run_config.json, pip_freeze.txt, val_metrics.jsonl,
 val_scores/step-NNNNNN.jsonl (P(include) per val record, both CLEF TAR label levels).
-Uses physical GPU 1 only.
+Uses one physical GPU (--gpu, default 1). --state-order review-first puts the review before the record in the
+state (for prefix caching); the default renders sorted keys, i.e. record first.
 """
 import argparse, json, os, subprocess, sys
 from pathlib import Path
@@ -21,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "processed" / "training"
 MODELS = {"unsloth/Qwen3.5-0.8B": "23c69c53358a07516b5827588b3fdb12ae78fd65",   # pinned Hub revisions
-          "unsloth/Qwen3.5-4B": "3764fa359b9082ea5a1e4a5e3ac3aaf6e9671636"}
+          "unsloth/Qwen3.5-4B": "3764fa359b9082ea5a1e4a5e3ac3aaf6e9671636",
+          "unsloth/Qwen3.5-9B": "005429cee5cb648998cf2b70eebdd83175989c9a"}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--requests", required=True, help="directory name under data/processed/training/requests/")
@@ -38,6 +40,11 @@ ap.add_argument("--soft-targets", help="distillation: comma-separated teacher sc
                                        "covering every train request, e.g. runs/<teacher>/train_scores/<...>.jsonl")
 ap.add_argument("--soft-weight", type=float, default=0.5, help="target = (1 - w) * label + w * teacher p")
 ap.add_argument("--soft-name", help="short name of the teacher, used in the run directory name")
+ap.add_argument("--state-order", choices=["sorted", "review-first"], default="sorted",
+                help="top-level order of the state: sorted keys (record first, as so far) or review first; "
+                     "inner keys stay sorted; applies to train and val")
+ap.add_argument("--gpu", default="1", help="physical GPU index")
+ap.add_argument("--no-track", action="store_true", help="do not log to the Trackio server")
 args = ap.parse_args()
 EVAL_STEPS = sorted({int(s) for s in args.eval_steps.split(",")})
 SCHEDULE = args.schedule_steps or args.max_steps
@@ -46,7 +53,7 @@ assert (args.soft_targets is None) == (args.soft_name is None), "--soft-targets 
 assert 0 < args.soft_weight <= 1
 
 os.environ["CUDA_DEVICE_ORDER"] = "PCI_BUS_ID"   # number GPUs as nvidia-smi does
-os.environ["CUDA_VISIBLE_DEVICES"] = "1"         # physical GPU 1; GPU 0 is never used
+os.environ["CUDA_VISIBLE_DEVICES"] = args.gpu    # one physical GPU (default 1)
 import unsloth  # noqa: E402,F401  (patches transformers, so it is imported first)
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -59,7 +66,17 @@ sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "scripts"))
 from build_requests import paper_keys, norm_title  # noqa: E402
 from screening import metrics  # noqa: E402
 
-assert torch.cuda.is_available() and torch.cuda.device_count() == 1, "expected exactly one visible GPU (physical GPU 1)"
+assert torch.cuda.is_available() and torch.cuda.device_count() == 1, "expected exactly one visible GPU"
+
+if args.state_order == "review-first":   # Unsloth renders the state with sorted keys; put the review first instead
+    import unsloth._vendor.clef.joint_schema_model as jsm
+    _render = jsm.render
+
+    def _review_first(value):
+        if isinstance(value, dict) and set(value) == {"review", "record"}:
+            return '{"review":' + _render(value["review"]) + ',"record":' + _render(value["record"]) + "}"
+        return _render(value)
+    jsm.render = _review_first
 
 # Qwen3.5's linear-attention layers must use the fast kernels, not the slow PyTorch reference
 for name in ("causal_conv1d_fn", "causal_conv1d_update", "torch_chunk_gated_delta_rule", "torch_recurrent_gated_delta_rule"):
@@ -72,10 +89,14 @@ RUN = ROOT / "runs" / (f"{args.model.split('/')[-1]}__{args.requests}__steps{arg
                        + (f"__sched{SCHEDULE}" if SCHEDULE != args.max_steps else "")
                        + (f"__warmup{args.warmup_steps}" if args.warmup_steps else "")
                        + (f"__kd-{args.soft_name}-w{args.soft_weight:g}" if args.soft_targets else "")
+                       + ("__review-first" if args.state_order == "review-first" else "")
                        + (f"__seed{args.seed}" if args.seed != 3407 else ""))
 assert not (RUN / "val_metrics.jsonl").exists(), f"{RUN} already has results: move them away first"
 RUN.mkdir(parents=True, exist_ok=True)
 print("run:", RUN)
+sys.path.insert(0, str(ROOT / "scripts"))
+import tracking  # noqa: E402
+TRACK = tracking.init(RUN.name, vars(args), enabled=not args.no_track)
 
 
 def read_jsonl(path):
@@ -160,6 +181,11 @@ YES = 0 if getattr(model, "is_clef", False) else 1   # position of the "yes" opt
 
 train_items, train_report = FastDecisionModel.build_dataset([to_unsloth(r, t) for r, t in zip(train_rows, soft)], tokenizer, model)
 val_items, val_report = FastDecisionModel.build_dataset([to_unsloth(r) for r in val_rows], tokenizer, model)
+for name, its in (("train", train_items), ("val", val_items)):   # check the state order actually used
+    text = tokenizer.decode(its[0]["input_ids"][:600])
+    first = "review" if text.find('{"review":') != -1 and (text.find('{"record":') == -1 or text.find('{"review":') < text.find('{"record":')) else "record"
+    print(f"{name} state starts with: {first}")
+    assert first == ("review" if args.state_order == "review-first" else "record"), f"{name}: state order is not {args.state_order}"
 print("train:", train_report, "\nval:  ", val_report)
 assert train_report["skipped"] == 0 and val_report["skipped"] == 0, "records were skipped"
 assert [it["row"] for it in val_items] == list(range(len(val_rows))), "val order changed"
@@ -194,6 +220,7 @@ def compute_metrics(pred):
     with open(RUN / "val_metrics.jsonl", "a") as f:
         f.write(json.dumps({"step": step, "epoch": epoch, **out}) + "\n")
     print(f"step {step} (epoch {epoch}):", out, flush=True)
+    tracking.log({f"val/{k}": v for k, v in out.items()}, step=step)
     return out
 
 
@@ -211,7 +238,7 @@ targs = TrainingArguments(output_dir=str(RUN / "checkpoints"), per_device_train_
                           gradient_accumulation_steps=64 // args.batch, per_device_eval_batch_size=args.eval_batch,
                           max_steps=SCHEDULE, learning_rate=2e-4, lr_scheduler_type="cosine", warmup_steps=args.warmup_steps, weight_decay=0.01,
                           bf16=True, logging_steps=10, eval_strategy="no", save_strategy="no", save_total_limit=None, seed=args.seed,
-                          report_to="none")
+                          report_to="trackio" if TRACK else "none", project=tracking.PROJECT, run_name=RUN.name)
 trainer = DecisionTrainer(model=model, tokenizer=tokenizer, args=targs, train_dataset=train_items,
                           eval_dataset=val_items, compute_metrics=compute_metrics, head_learning_rate=1e-4,
                           callbacks=[EvalAtSteps()])
@@ -220,7 +247,7 @@ trainer = DecisionTrainer(model=model, tokenizer=tokenizer, args=targs, train_da
     "model": args.model, "revision": MODELS[args.model], "requests": args.requests, "build_config": build_config,
     "max_seq_length": 8192, "lora_r": 16, "lora_alpha": 16, "lr": 2e-4, "head_lr": 1e-4, "schedule": f"cosine over {SCHEDULE} steps, warmup {args.warmup_steps} steps",
     "save_checkpoints": args.save_checkpoints, "distillation": soft_info,
-    "max_steps": args.max_steps, "schedule_steps": SCHEDULE, "eval_steps": EVAL_STEPS, "batch": args.batch, "accum": 64 // args.batch,
+    "state_order": args.state_order, "max_steps": args.max_steps, "schedule_steps": SCHEDULE, "eval_steps": EVAL_STEPS, "batch": args.batch, "accum": 64 // args.batch,
     "train_requests": len(train_items), "epochs_at_max_steps": round(args.max_steps * 64 / len(train_items), 2),
     "seed": args.seed, "gpu": "physical GPU 1", "train_report": train_report, "val_report": val_report},
     indent=2, default=str))

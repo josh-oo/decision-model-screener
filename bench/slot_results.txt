@@ -1,0 +1,20 @@
+# RESULT lines of the slot-model throughput runs (FINDINGS entry 21, INFERENCE.md); GPU 0 alone, 2026-11-21
+slot_rf: RESULT {"engine": "vllm-generate", "tag": "rf", "n": 4555, "prefix_caching": false, "max_batched": 8192, "seconds": 29.92, "rec_per_s": 152.2, "tok_per_s": 165422, "prefix_cache": {}}
+slot_rf-pc: RESULT {"engine": "vllm-generate", "tag": "rf-pc", "n": 4555, "prefix_caching": true, "max_batched": 8192, "seconds": 23.53, "rec_per_s": 193.6, "tok_per_s": 210369, "prefix_cache": {}}
+slot_recf: RESULT {"engine": "vllm-generate", "tag": "recf", "n": 4555, "prefix_caching": false, "max_batched": 8192, "seconds": 30.17, "rec_per_s": 151.0, "tok_per_s": 164083, "prefix_cache": {}}
+slot_recf-pc: RESULT {"engine": "vllm-generate", "tag": "recf-pc", "n": 4555, "prefix_caching": true, "max_batched": 8192, "seconds": 30.8, "rec_per_s": 147.9, "tok_per_s": 160717, "prefix_cache": {}}
+slot_rf-pc-blocksize64: RESULT {"engine": "vllm-generate", "tag": "rf-pc-blocksize64", "n": 4555, "prefix_caching": true, "max_batched": 8192, "extra": "{\"block_size\": 64}", "seconds": 23.25, "rec_per_s": 195.9, "tok_per_s": 212925, "prefix_cache": {}}
+slot_rf-pc-mambassmcachedtypebf: RESULT {"engine": "vllm-generate", "tag": "rf-pc-mambassmcachedtypebf", "n": 4555, "prefix_caching": true, "max_batched": 8192, "extra": "{\"mamba_ssm_cache_dtype\": \"bfloat16\"}", "seconds": 18.5, "rec_per_s": 246.3, "tok_per_s": 267609, "prefix_cache": {}}
+slotdecision_offline: RESULT {"engine": "vllm-main SlotDecision offline", "articles": 4555, "reviews": 17, "seconds": 22.87, "articles_per_s": 199.2, "tok_per_s": 216040, "extra": "{\"mamba_ssm_cache_dtype\": \"bfloat16\"}"}
+multiq_k1: RESULT {"tag": "k1", "requests": 4555, "articles": 4555, "seconds": 35.94, "articles_per_s": 126.7, "tok_per_s": 139377}
+multiq_k4: RESULT {"tag": "k4", "requests": 1146, "articles": 4555, "seconds": 20.59, "articles_per_s": 221.2, "tok_per_s": 145808}
+multiq_k8: RESULT {"tag": "k8", "requests": 576, "articles": 4555, "seconds": 19.15, "articles_per_s": 237.9, "tok_per_s": 139290}
+multiq_k16: RESULT {"tag": "k16", "requests": 292, "articles": 4555, "seconds": 19.39, "articles_per_s": 234.9, "tok_per_s": 129091}
+trained-abs: RESULT {"engine": "vllm-generate", "tag": "trained-abs", "n": 4555, "prefix_caching": false, "max_batched": 8192, "extra": "{}", "seconds": 29.92, "rec_per_s": 152.3, "tok_per_s": 165155, "prefix_cache": {}}
+trained-abs-pc: RESULT {"engine": "vllm-generate", "tag": "trained-abs-pc", "n": 4555, "prefix_caching": true, "max_batched": 8192, "extra": "{\"mamba_ssm_cache_dtype\":\"bfloat16\"}", "seconds": 17.81, "rec_per_s": 255.7, "tok_per_s": 277364, "prefix_cache": {}}
+trained-title: RESULT {"engine": "vllm-generate", "tag": "trained-title", "n": 5000, "prefix_caching": false, "max_batched": 8192, "extra": "{}", "seconds": 20.96, "rec_per_s": 238.6, "tok_per_s": 165673, "prefix_cache": {}}
+trained-title-pc: RESULT {"engine": "vllm-generate", "tag": "trained-title-pc", "n": 5000, "prefix_caching": true, "max_batched": 8192, "extra": "{\"mamba_ssm_cache_dtype\":\"bfloat16\"}", "seconds": 7.25, "rec_per_s": 689.6, "tok_per_s": 478828, "prefix_cache": {}}
+# Server runs (console output, no log file):
+slotdecision_server default (16,384-token steps, fp32 state): k1 133.9, k4 156.7, k16 172.9, k64 167.0 articles/s (bench_slot_server.py)
+slotdecision_server tuned (65,536-token steps, bf16 state, 512 in flight): k1 79.6, k16 197.1, k64 194.6 articles/s
+causal_server (vLLM 0.34, prefix cache, bf16 state): 244.7 articles/s at 256 in flight, 104.3 at 512 (bench_causal_server.py)

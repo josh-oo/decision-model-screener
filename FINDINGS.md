@@ -54,6 +54,22 @@ Main points:
     vs PubMed similar articles) lifts the 0.8B model by +7.1 MAP abs, +12.2 MAP content and +5.1 WSS@95 content over
     labels only; at step 844 it is within 2–3.5 MAP of the 4B model and level on content-level WSS@95%. Only
     abstract-level WSS@95% gets worse (−3.3), likely because Cochrane labels are decisions after full text.
+14. **With Cochrane, 1 epoch and a decaying learning rate, the 0.8B model reaches the 4B model (entry 18)** on MAP
+    (last checkpoint: 58.6 abs, 61.4 content; 4B 58.8 / 57.5) and beats it on content-level WSS@95% (84.6 vs 82.7).
+    Abstract-level WSS@95% stays about 10 points behind (67.3 vs 76.8).
+15. **That remaining gap is the Cochrane labels (entry 19):** the model learns final decisions and pushes records that
+    were included at the abstract stage but excluded after full text far down (median P 0.51 vs 0.80 for 4B); real
+    includes are unaffected. Four of 17 val reviews cause the gap.
+16. **The order of review and record in the state (entry 20):** a trained model must be served in its training order
+    (review-first scoring of a record-first model halves MAP), but trained review-first it is about as good (final
+    MAP 55.3 / 58.8 vs 56.6 / 59.2, within noise). vLLM 0.34 gives no prefix-caching speedup for these hybrid pooling
+    models, so there is no throughput reason to change the order now.
+17. **Switching to a slot-readout model halves the PubMed time and screens as well (entry 21).** OneJev-0.8B trained
+    like entry 20c (review as state, article as question, answer read from the A/B letter logits, causal) reaches
+    MAP 58.4 / 59.2 (Clef, same order: 55.3 / 58.8); abstract-level WSS@95% 2.8 lower. In vLLM 0.34 with the prefix
+    cache it scores 256 records/s with abstract and 690 title only (Clef: 133 / 191): one review over all of PubMed in
+    about 37 h on one GPU instead of 79 h, with vLLM reproducing the training-time scores (Spearman 0.9993). One seed;
+    the current best candidate for production.
 
 ## Common setup
 
@@ -874,12 +890,336 @@ Mean of the 3 seeds per eval step:
 - **Abstract-level WSS@95% is worse** (−3.3) and jumps between steps (single checkpoints down to 48.1 and 57.6; step
   300 mean 58.1). Likely cause: Cochrane labels are final decisions, so the model learns to rank records that pass
   abstract screening but fail on full text low; at the abstract level these count as includes and become the
-  hardest ones at the end of the ranking. Not tested yet.
+  hardest ones at the end of the ranking. Confirmed in entry 19.
 - **Caveats:** 0.36 epochs with a learning rate still at about 92% of the peak (the old schedule); content-level labels
   match Cochrane's final-decision labels better, which may favour the content level.
 
-Follow-up running: the same data for 1 epoch (2,344 steps) with the learning rate decaying to 0 (`runs/cochrane-1ep.sh`,
-eval at 200, 422, 844, 1266, 1758, 2344; about 4 h per seed).
+## 18. Cochrane for 1 epoch with the learning rate decaying to 0 (2026-11-21)
+
+Runs via `runs/cochrane-1ep.sh`; outputs
+`runs/Qwen3.5-0.8B__…__train-neg1__plus-cochrane-train_neg1__steps2344__warmup60__seed<1-3>/`.
+
+**Only the schedule and length change** against entry 17: 2,344 steps (1 epoch of the 149,998 requests at batch 64)
+instead of 844, and the cosine schedule runs over exactly these steps (`--schedule-steps 2344`), so the learning rate
+reaches 0 at the end (recipe point 4). Same data, warmup 60, micro-batch 16 × 4, seeds 1–3. Val after steps 200, 422,
+844, 1266, 1758, 2344. One seed takes about 2 h 45 min.
+
+The eval steps differ from entry 17, so the mean over all steps is not comparable between the two. Compared below:
+the last checkpoint of the new run (the one to report under the recipe, no step chosen on val) against the late steps
+of the old one.
+
+| Run set (0.8B unless noted; mean over 3 seeds) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| **Cochrane, 1 epoch, decay to 0: last step (2344)** | **58.6** | **61.4** | 67.3 | **84.6** |
+| Cochrane, 1 epoch, decay to 0: all 6 steps | 55.4 | 58.0 | 67.2 | 82.4 |
+| Cochrane, old schedule: steps 633/844 (entry 17) | 57.7 | 58.4 | 72.7 | 83.5 |
+| Labels only: all 6 steps (entry 13) | 46.6 | 42.7 | 71.2 | 75.6 |
+| Qwen3.5-4B: steps 422/844/1266 (one run; entry 10) | 58.8 | 57.5 | **76.8** | 82.7 |
+
+Mean of the 3 seeds per eval step:
+
+| Step (epoch) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| 200 (0.09) | 49.9 | 51.5 | 65.0 | 79.7 |
+| 422 (0.18) | 55.1 | 56.8 | 69.9 | 80.5 |
+| 844 (0.36) | 54.2 | 56.8 | 69.3 | 82.6 |
+| 1266 (0.54) | 57.2 | 61.5 | 64.3 | 82.6 |
+| 1758 (0.75) | 57.4 | 60.1 | 67.5 | 84.3 |
+| 2344 (1.00) | 58.6 | 61.4 | 67.3 | 84.6 |
+
+Specificity at 95% recall (`tnr95`), last step: 75.3 abs, 92.2 content (4B, steps 422/844/1266: 85.8 / 90.4).
+
+- **MAP at the 4B level:** the last checkpoint reaches 58.6 abs (4B 58.8) and 61.4 content (4B 57.5, zero-shot Jev
+  59.5). The seeds agree (MAP abs at step 2344: 56.6 / 59.9 / 59.2).
+- **The decaying learning rate works as intended:** MAP rises to the end and the run ends at its best, so the last
+  checkpoint can be reported. Up to step 844 the two schedules are the same within noise (MAP abs 53.1 vs 54.4 at the
+  shared steps 200/422/844); the gain comes from the second half.
+- **Content level better than 4B:** WSS@95% 84.6 (4B 82.7), specificity at 95% recall 92.2 (4B 90.4).
+- **Abstract-level WSS@95% does not improve with more training:** about 67, below the old schedule's late steps
+  (72.7), labels only (71.2) and 4B (76.8). Longer training on Cochrane improves everything at the content level but
+  not this; entry 19 shows why.
+
+## 19. Why abstract-level WSS@95% drops with Cochrane: the missed includes (2026-11-21)
+
+Analysis of the saved val scores only (no new runs), via
+[scripts/missed_includes.py](scripts/missed_includes.py). Compared: entry 18 at step 2344 (3 seeds), 4B at step 844,
+labels only at step 844 (3 seeds).
+
+Of the 416 abstract-level includes in the val reviews, 147 (35%) were excluded after full text.
+
+| Median P(include) | Abstract include, final exclude | Final include | Exclude |
+|---|---|---|---|
+| Qwen3.5-4B | 0.80 | 0.90 | 0.084 |
+| 0.8B, Cochrane 1 epoch (entry 18) | **0.51** | 0.90 | 0.019 |
+| 0.8B, labels only | 0.84 | 0.90 | 0.095 |
+
+- **Real includes are unaffected** (0.90 for all three).
+- **Records included at the abstract stage but excluded after full text are pushed down:** 16% get P < 0.1 from the
+  Cochrane model, 5% from 4B. The model has learned Cochrane's final-decision labels and screens like a full-text
+  reviewer; this is why the content level improves and the abstract level does not.
+
+The gap comes from 4 of the 17 val reviews. Share of records to screen to reach 95% abstract-level recall (lower is
+better):
+
+| Review | Includes (of which final excludes) | 4B | Cochrane | Labels only |
+|---|---|---|---|---|
+| CD011380 (infant seborrhoeic dermatitis) | 8 (4) | 21% | **78%** | 59% |
+| CD012120 (exercise in spinal muscular atrophy) | 7 (7) | 20% | **65%** | 41% |
+| CD011436 (ultrasound-guided blocks in children) | 25 (6) | 19% | **52%** | 25% |
+| CD010526 (liners under posterior composites) | 21 (13) | 7% | **28%** | 15% |
+
+In three reviews the Cochrane model needs clearly less than 4B: CD005139 (33% vs 50%), CD008170 (16% vs 30%),
+CD008018 (25% vs 35%).
+
+In all four, the lowest-ranked includes are final excludes, and many break a criterion visible in the abstract:
+- CD011380 (children up to 24 months): a dandruff shampoo trial in adults; Cochrane model P 0.01 (rank position 78%),
+  4B 0.12.
+- CD012120 (randomised trials): a case report on aquatic therapy (P 0.03 vs 0.13 for 4B); a whole-body vibration
+  study (0.02 vs 0.57). All 7 abstract-level includes of this review are final excludes.
+- CD011436: a paravertebral block vs spinal anaesthesia trial for hernia repair; P 0.01.
+
+So the Cochrane model is often right by the review's criteria. The human screeners were generous at the abstract
+stage ("when in doubt, include"), and abstract-level WSS@95% rewards that. For title/abstract screening the
+abstract-level recall is what matters, so the generous behaviour should come back without losing the gains.
+
+- **Caveats:** 17 val reviews and 4 of them cause the effect; CD012120 alone has only final-excluded abstract
+  includes.
+- **Next:** Cochrane + distillation (open question 17). The 4B model gives these borderline records about 0.8, so its
+  scores in the target may pull them back up. A cheaper but untargeted alternative: a lower target for Cochrane
+  includes (for example 0.9).
+
+## 20. Order of review and record in the state: quality and throughput (2026-11-21)
+
+Unsloth renders the state with sorted keys, so every model so far was trained and evaluated with the **record first**
+(`{"record": …, "review": …}`). Two production scenarios would want different orders for vLLM prefix caching: screening
+one review (the review is shared by all records, so review first) and matching incoming articles against many reviews
+(the article is shared, so record first). Three checks, all with the 0.8B model and the best setup of entry 18
+(SYNERGY+ and Cochrane, 1 epoch, learning rate decaying to 0), on the same val records.
+
+### a. Trained record-first, scored review-first (no retraining)
+
+Via [scripts/score_val_order.py](scripts/score_val_order.py) (`runs/order-test.sh`), seed 1, step 2344. Only the
+top-level order changes; inner keys stay sorted. Scoring in the training order reproduces the saved val scores
+(MAP 56.61 / 59.22 vs 56.63 / 59.18; bf16 rounding), so the script scores as training does.
+
+| State order at scoring | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| Record first (as trained) | 56.6 | 59.2 | 69.1 | 83.4 |
+| Review first | 31.7 | 30.7 | 58.4 | 64.0 |
+
+- **The trained model depends on the order it was trained with.** Rank correlation between the two orders 0.11 overall
+  (per review −0.42 to 0.62); median P(include) of excludes rises from 0.015 to 0.22. It still separates includes
+  from excludes somewhat (random order: MAP 6.5, entry 12), but a model can only be served in its training order.
+
+### b. vLLM throughput with prefix caching
+
+Via `bench/bench_vllm.py` (`runs/bench-order.sh`), GPU 0, vLLM 0.34, merged 0.8B model, the 4,555 val records with an
+abstract of the benchmark sample (about 1,100 tokens each). With the review first, 52% of all tokens are a review
+prefix shared with other records (per review 342–1,370 tokens). Speed does not depend on the trained weights.
+
+| State order | Prefix caching | Records/s |
+|---|---|---|
+| Record first | off | 132.0 |
+| Record first | on | 126.9 |
+| Review first | off | 129.9 |
+| Review first | on | 126.0 |
+
+- **No speedup:** prefix caching does not work for these models in vLLM 0.34. `ModelConfig.is_prefix_caching_supported`
+  is False for pooling models with hybrid attention (Qwen3.5 mixes attention and linear-attention layers); enabling it
+  by hand only logs a warning ("may cause the engine to crash or produce incorrect outputs") and saves nothing. vLLM
+  supports prefix caching for hybrid models only when they generate text. Expected with a working cache: roughly
+  1.6–2× for review-first (52% of tokens cached).
+
+### c. Trained review-first
+
+Via `--state-order review-first` in [scripts/train_decision_model.py](scripts/train_decision_model.py)
+(`runs/review-first.sh`; GPU 0); outputs `runs/Qwen3.5-0.8B__…__plus-cochrane-train_neg1__steps2344__warmup60__review-first__seed1/`.
+**Only the state order changes** (train and val); everything else as entry 18, seed 1. The script checks the order of
+the first train and val input. The same 4 train requests are cut at 8,192 tokens as before (now the end of the
+record instead of the end of the criteria).
+
+| Run (seed 1) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| Record first, last step 2344 (entry 18) | **56.6** | **59.2** | **69.2** | **83.5** |
+| Review first, last step 2344 | 55.3 | 58.8 | 67.1 | 81.3 |
+| Record first, all 6 steps | **54.4** | **57.7** | 66.4 | 81.2 |
+| Review first, all 6 steps | 52.8 | 54.8 | **67.8** | 81.2 |
+| *Record first, seeds 1–3 at step 2344 (range)* | *56.6–59.9* | *59.2–63.1* | *65.4–69.2* | *83.5–85.8* |
+
+Per step (review first / record first), MAP abs: 48.5 / 46.6, 51.1 / 55.4, 55.6 / 58.2, 51.4 / 53.8, 54.7 / 56.0,
+55.3 / 56.6; WSS@95 abs: 66.8 / 64.6, 70.1 / 67.9, 71.1 / 66.8, 62.0 / 61.2, 69.9 / 69.0, 67.1 / 69.2.
+
+- **The order makes little difference when the model is trained with it.** At the last step all differences are
+  within single-seed noise (−0.4 to −2.2); the three record-first seeds alone differ by 3.3 MAP abs at step 2344.
+- **Slight tendency against review-first:** lower on all four final metrics and 1.6 / 2.9 lower in MAP averaged over
+  the steps; its final MAP abs (55.3) is just below the record-first seed range. Its WSS@95 abs advantage at steps
+  200–1758 is gone at the end. More seeds would be needed to tell a 1–2 point effect from noise.
+- **One seed per order.**
+
+### Conclusion
+
+- A model must be served in the order it was trained with (a); either order trains about equally well (c). So
+  mixed-order training (random order per example) for both production scenarios is plausible, but untested.
+- With vLLM 0.34 there is no throughput reason to change the order (b). Getting prefix caching to work for hybrid
+  pooling models would need changes in vLLM; the score only uses the last tokens (question and options), which are
+  never in the shared prefix, so it is possible in principle.
+- Later runs keep the record first (default) unless both scenarios are served.
+
+## 21. Slot-readout model for faster serving: architecture choice and a causal OneJev run (2026-11-21)
+
+**Why:** entry 20b showed that the Clef joint-schema models cannot use vLLM's prefix cache, so the review is
+re-encoded for every record. Goal: a model whose review prefix is computed once and shared by all articles of a
+review, without articles influencing each other's scores.
+
+### Why the Clef head blocks prefix caching
+
+`ClefFlashForJointSchema` (what vLLM detects from `joint_head_config.json`, written by Unsloth's decision training)
+pools all tokens (`tok_pooling_type="ALL"`): its head cross-attends over the final hidden state of every prompt token
+and averages them over the question and option spans. A prefix-cache hit skips the prefix and never produces those
+hidden states, and vLLM refuses prefix caching for hybrid pooling models. A next-token ("slot") readout only needs
+the last token's logits, which the cache supports.
+
+### Throughput (0.8B, GPU 0, the 4,555 val records with an abstract of `data/processed/bench/sample5000.jsonl`)
+
+Reference: 246 articles/s. Untrained weights; speed does not depend on them.
+
+| Setup | Articles see each other | Articles/s | vs 246/s |
+|---|---|---|---|
+| **Causal slot model (OneJev-0.8B) as plain generative Qwen3.5, vLLM 0.34 offline, review first, prefix cache, bf16 GDN state** | no | **246** | **1.00×** |
+| Same model behind a vLLM 0.34 server (256 requests in flight; 512: 104/s) | no | 245 | 1.00× |
+| Same, offline, prefix cache with fp32 GDN state (cache block 576 tokens instead of 320) | no | 194 | 0.79× |
+| Same, offline, no prefix cache | no | 152 | 0.62× |
+| `Qwen3_5ForSlotDecision` (block-bidirectional), vLLM main `c2fb5c5`, offline, bf16 state | no | 199 | 0.81× |
+| `Qwen3_5ForSlotDecision`, its `/v1/systemone` server, 16 articles per request (1 per request: 80/s) | no | 197 | 0.80× |
+| Clef model, k articles as k questions of one request (k = 4 / 8 / 16) | **yes** | 221 / 238 / 235 | 0.90–0.97× |
+| Clef model (current Unsloth models), 1 article per request | no | 127–133 | 0.52–0.54× |
+
+Scripts: `bench/bench_vllm_slot.py`, `bench/bench_slotdecision_offline.py`, `bench/bench_slot_server.py`,
+`bench/bench_causal_server.py`, `bench/bench_vllm_multiq.py`; samples from `bench/make_slot_samples.py` and
+`bench/make_multiq_samples.py`.
+
+- **All gain comes from not re-encoding the review** (about 54% of all tokens; ceiling about 2.2×). Several
+  articles per request computes nothing less than separate requests that share a cached prefix.
+- **bf16 Gated DeltaNet state** (`mamba_ssm_cache_dtype="bfloat16"`) shrinks vLLM's cache block from 576 to 320
+  tokens, so more of each review is reusable; scores unchanged (Spearman 0.996 against HF, as with fp32).
+- **`Qwen3_5ForSlotDecision` costs about 20%** offline and via its server alike: forced Triton attention with block
+  masks, no chunked prefill, and an extra prefill of the prefix per request.
+- **vLLM main here is fragile:** the only build of current main targets CUDA 13.2, the driver supports 13.0; it runs
+  only with `--limit-mm-per-prompt '{"image": 0, "video": 0}'` (the vision encoder's kernels do not load).
+
+Agreement checks: causal slot model in vLLM 0.34 vs HF Spearman 0.996 (mean |Δp| 0.004); `Qwen3_5ForSlotDecision`
+vs our packed HF forward (`scripts/slot_packed.py`) Spearman 0.998.
+
+### Architectures compared
+
+| | Clef (current) | Causal slot | `Qwen3_5ForSlotDecision` |
+|---|---|---|---|
+| Speed vs 246/s | 0.53× | **1.00×** | 0.81× |
+| Screening quality | **measured** (MAP 55–59, entries 18/20c) | this entry | untested |
+| vLLM | 0.34 | 0.34 (any engine that serves Qwen3.5) | main only |
+| Mask | causal + all-token head | causal | prefix and question as bidirectional blocks (full-attention layers) |
+| Training code | Unsloth | OneJev (Apache-2.0), unchanged | none public (Base Labs unreleased); ours |
+
+Base Labs report +3.8 Decision Index points for block-bidirectional over causal at fixed data (not tested here).
+
+### Training: one article per row vs packed
+
+Packed training (`scripts/slot_packed.py`, `scripts/train_slot.py`: review once, each article continuing from a copy
+of its state) computes the same model as one article per row (fp32: logits within 0.006, gradients 0.2% median
+difference), but 30-step smoke tests on the same slot-layout data showed it is slower and much larger:
+
+| Training (30 steps, GPU 0 alone) | s/step | Articles/s | Peak memory |
+|---|---|---|---|
+| **OneJev `train.sft`, one article per row** | **3.1** | **~22** | **37 GB** |
+| Packed, 16 articles per forward | 4.1 | ~17 | 91 GB, then out of memory |
+
+OneJev's own packed mode (`--share-prefix`) cannot be used for Qwen3.5: it crashes (4D mask passed to the GDN layers),
+and with that patched, articles after the first see earlier ones through the GDN state (Δlogit 0.06–0.26).
+
+Training one article per row does not limit serving: with the causal mask an article sees the review and itself in
+both cases, so the model can later be served with many articles sharing one cached review.
+
+### Decision and run
+
+**Causal slot model, OneJev training code unchanged, one article per row** (`runs/onejev-slot.sh`; outputs
+`runs/OneJev-0.8B__plus-cochrane-train_neg1__slot-causal__lora16__seed1/`): fastest serving (246/s), runs on the
+installed vLLM, tested training code, about the same training time as Unsloth (about 1.8 h + scoring).
+
+- Init OmniJev/OneJev-0.8B (revision `c02e305`, Apache-2.0); code OneJev commit `9bacd38` in `external/` (not committed).
+- Data and schedule as entries 18/20c: same request set (SYNERGY+ and Cochrane, 149,998 train rows; 4 over 8,192
+  tokens dropped), same 27,870 val records and metrics, 1 epoch, warmup 60 steps, cosine to 0, seed 1.
+- Slot layout (`scripts/slot_format.py`, `scripts/to_onejev.py --layout slot`): state = the review, question = the
+  include instruction + the record. Prompt = vLLM main's slot prompt byte for byte. Readout = softmax over the `A`/`B`
+  logits at the last token.
+- LoRA r16 / α16 / dropout 0 on all 186 linear projections; lr 2e-4; AdamW (0.9, 0.95), weight decay 0.01, clip 1.0;
+  OneJev loss (cross-entropy + Brier) and augmentation (option order, state JSON compact or indented).
+- Steps hold ≥ 64 rows (mean ~70): 2,114 steps. Scored at step 0 and every 423 steps; report the last.
+
+**Differs from entry 20c in more than one factor** (initial weights, readout, loss, augmentation, layout), so this
+compares model lines. A run from base Qwen3.5-0.8B would separate the effect of OneJev's pretraining.
+
+Step 0 (no training), for orientation:
+
+| Val, step 0 | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| BM25 (entry 9) | 16.4 | 16.8 | 41.3 | 50.1 |
+| OneJev-0.8B, record in the state, causal | 14.5 | 12.2 | 36.9 | 38.8 |
+| OneJev-0.8B, slot layout, block-bidirectional | 17.7 | 16.7 | 52.9 | 56.3 |
+| OneJev-0.8B, slot layout, causal (this run) | 20.5 | 20.3 | 52.8 | 56.2 |
+
+### Result (seed 1)
+
+Val was scored inside the training process (`scripts/train_onejev.py`, restarted that way at 18:57) at steps 0, 423,
+846, 1269, 1692 and 2114; run files converted to the Unsloth layout by `scripts/onejev_run_files.py`. Training took
+2 h 36 min including the 6 val scorings (about 7.8 min each).
+
+| Run (seed 1) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| Clef, review first (entry 20c), last step 2344 | 55.3 | 58.8 | **67.1** | 81.3 |
+| **Causal slot, OneJev (this entry), last step 2114** | **58.4** | **59.2** | 64.3 | **81.4** |
+| Clef, review first (entry 20c), mean of 6 steps | 52.8 | 54.8 | **67.8** | **81.2** |
+| Causal slot, OneJev (this entry), mean of 5 steps | **55.4** | **56.9** | 66.7 | 80.9 |
+| *Clef, record first (entry 18), last step, mean of 3 seeds* | *58.6* | *61.4* | *67.3* | *84.6* |
+
+Eval steps differ: Clef 200, 422, 844, 1266, 1758, 2344; slot 423, 846, 1269, 1692, 2114 (both end at 1.0 epoch).
+Per step, MAP abs / WSS@95 abs: 52.4 / 74.1, 50.4 / 63.9, 57.2 / 64.6, 58.5 / 66.4, 58.4 / 64.3.
+
+- **MAP better than the Clef model with the same order:** +3.1 abs and +0.5 content at the last step, +2.6 / +2.1 over
+  the steps; at the level of the record-first Clef seeds (entry 18, MAP abs 56.6–59.9).
+- **Abstract-level WSS@95% somewhat lower** (−2.8 last step, −1.1 over the steps); content level the same. It peaked
+  early (74.1 at step 423) and then fell, like the Cochrane runs of entries 17–19 (final-decision labels).
+- **So the faster model (1.9× the Clef models in vLLM, entry 21 throughput) costs no quality on this seed.**
+- **Caveats:** one seed (single checkpoints vary by about 4 MAP, entry 13); several factors changed at once (initial
+  weights, readout, loss, augmentation, layout).
+
+### Trained model in vLLM and the PubMed estimate
+
+Final adapter merged with `scripts/export_onejev_merged.py`; the 5,000-record throughput sample of INFERENCE.md in
+the training layout (`bench/make_slot_layout_samples.py`); vLLM 0.34 offline (`bench/bench_vllm_slot.py`), GPU 0
+alone. Details in [INFERENCE.md](INFERENCE.md), section "Slot-readout model".
+
+| Model (0.8B, 1 GPU) | rec/s, with abstract | rec/s, title only | Full PubMed, 1 review |
+|---|---|---|---|
+| Clef (INFERENCE.md, 2026-11-20) | 133 | 191 | 79 h |
+| Slot model, no prefix cache | 152 | 239 | 68 h |
+| **Slot model, prefix cache + bf16 GDN state** | **256** | **690** | **37 h** |
+
+PubMed: 29.77M records with abstract, 11.70M title only (NCBI, 2026-11-20). Title-only records gain most because 89%
+of their prompt is the shared review (57% with abstract).
+
+On the 4,555 sample records with abstract, vLLM matches the training-time scores (Spearman 0.9993, mean |Δp| 0.0017;
+MAP abs 67.0 in both), with and without the cache. The same records scored title only: MAP abs 51.9 / content 43.7
+(with abstract 67.0 / 70.1), so PubMed's 11.7M records without abstract will be ranked noticeably worse.
+
+### Conclusion
+
+The switch was worth it on this evidence: about **2× the throughput** (PubMed 37 h instead of 79 h per review),
+**equal or slightly better MAP**, a simpler serving path (plain generative Qwen3.5 in the released vLLM, no custom
+head), and about the same training time (2 h 36 min). Costs: abstract-level WSS@95% 2.8 lower, Unsloth no longer
+used (OneJev + `scripts/`), and only one seed so far.
+
+Next (open questions 23–26): seeds 2–3 of this run to confirm the MAP lead; the same run from base Qwen3.5-0.8B to
+separate OneJev's pretraining; then the block-bidirectional variant if more quality is needed.
 
 ## Recipe for later decision-model runs (decided 2026-11-20)
 
@@ -893,11 +1233,15 @@ These are fixed for all later runs unless a run tests one of them:
    chosen on val (entry 15). Not yet run: the first run with this schedule also checks that it does not cost MAP.
 5. **Compare run sets by the mean over seeds (3) and eval steps**, never by one best checkpoint (entry 13). Save
    checkpoints.
-
-Update 2026-11-21: adding the Cochrane training data (entry 17) helps more than any of the above; whether it becomes
-part of the recipe, and the right number of steps with it, depends on the 1-epoch run with decaying learning rate.
-Steps in point 4 refer to the 92 reviews alone; with Cochrane one epoch is 2,344 steps.
 6. Keep the val records, request set and metrics fixed so runs stay comparable.
+
+Update 2026-11-21:
+- **Cochrane training data** (entries 17–18) helps more than any of the above and is the current best 0.8B setup:
+  SYNERGY+ and Cochrane, 1 epoch (2,344 steps), learning rate decaying to 0, report the last checkpoint. Not yet decided
+  whether it becomes part of the recipe, because of its weaker abstract-level WSS@95% (entry 19).
+- **Point 4 confirmed** with Cochrane: the decaying schedule ends at the best checkpoint and costs no MAP (entry 18).
+  The step counts in point 4 refer to the 92 reviews alone; with Cochrane one epoch is 2,344 steps.
+- **Point 3 is not yet combined with Cochrane** (open question 17).
 
 ## Open questions / next runs
 
@@ -932,10 +1276,22 @@ Steps in point 4 refer to the 92 reviews alone; with Cochrane one epoch is 2,344
     the score-averaging gain of entry 13 without running several models.
 15. **Full text for the final-label reviews:** give the full text in the input where the label is the final decision,
     so label and input match (entry 14). Needs open-access full texts; first check their coverage.
-16. **Cochrane for longer, learning rate decaying to 0:** 1 epoch (2,344 steps), 3 seeds. Running
-    (`runs/cochrane-1ep.sh`, started 2026-11-21 02:19).
-17. **Cochrane + distillation:** the 4B scores the Cochrane records too, and the student trains on the soft targets.
-    The abstract-level 4B scores may also fix the weaker abstract-level WSS@95% of entry 17.
-18. **Why abstract-level WSS@95% drops with Cochrane:** check which val includes end up at the bottom of the ranking,
-    and whether they are abstract-level includes that are final excludes.
+16. ~~Cochrane for longer, learning rate decaying to 0~~: done, MAP at the 4B level (entry 18).
+17. **Cochrane + distillation (next):** the 4B model scores the 123k Cochrane records (about 2 h), then 3 seeds as in
+    entry 18 with target 0.5 × label + 0.5 × 4B score (about 2 h 45 min each). Aims at the weaker abstract-level
+    WSS@95% (entry 19).
+18. ~~Why abstract-level WSS@95% drops with Cochrane~~: done, the final-decision labels (entry 19).
 19. **4B with Cochrane:** if the 0.8B gain holds, the 4B model (and the teacher) may gain as well.
+20. **9B ceiling run:** Qwen3.5-9B (revision `005429ce…`) with the best setup of entry 18; prepared in
+    `runs/qwen9b-cochrane.sh`, not started (about 25–30 h per seed).
+21. **Mixed-order training** (random state order per example) for serving both scenarios of entry 20; evaluate in both
+    orders against the single-order runs.
+22. ~~Prefix caching for hybrid pooling models in vLLM~~: sidestepped with a slot-readout model that caches in
+    vLLM 0.34 (entry 21, 1.9× the Clef models).
+23. **Block-bidirectional slot model** (`Qwen3_5ForSlotDecision`) with the same setup as entry 21, if the causal one
+    holds up: needs a block mask in training (OneJev patch or `scripts/train_slot.py`) and vLLM main.
+24. **Causal slot model from base Qwen3.5-0.8B**: separates OneJev's pretraining from the readout change in entry 21.
+25. **Seeds 2 and 3 of entry 21** (`runs/onejev-slot.sh` with `--seed 2/3`, about 2.6 h each): the MAP lead over
+    Clef (+3.1 abs) is within single-checkpoint noise until then.
+26. **Title-only records** (11.7M in PubMed): the slot model loses 15 MAP abs without the abstract (entry 21). Training
+    with some title-only copies of the train records may help.

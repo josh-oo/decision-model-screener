@@ -15,3 +15,9 @@ runs/
 
 # compiled kernels written by Unsloth when the training notebook runs
 unsloth_compiled_cache/
+
+# third-party code checked out at a pinned commit (OneJev training code)
+external/
+
+# raw vLLM benchmark logs (results are kept in bench/*.txt)
+bench/*.log

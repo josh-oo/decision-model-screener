@@ -45,6 +45,43 @@ parallel), not measured.
 
 Raw numbers: `bench/sweep_08b.txt`, `bench/sweep2.txt`, `bench/final.txt`.
 
+## Slot-readout model (FINDINGS entry 21), 2026-11-21
+
+The causal slot model of entry 21 (OneJev-0.8B + LoRA, review = state, record = question, answer = A/B letter
+logits) is served as a plain generative Qwen3.5, so vLLM's prefix cache computes each review once.
+
+- **Export:** `.venv/bin/python scripts/export_onejev_merged.py --run <run>` → `runs/<run>/merged/adapter/`
+  (`Qwen3_5ForCausalLM`, bf16).
+- **Inputs:** `bench/make_slot_layout_samples.py`, the same 5,000 val records in the training layout, tokenized by
+  OneJev's renderer as in training: 4,555 with abstract (1,085 tokens, 57% shared review prefix) and 5,000 title only
+  (694 tokens, 89% shared).
+- **Run:** `bench/bench_vllm_slot.py` (vLLM 0.34 offline, `max_tokens=1`, only `A`/`B` allowed,
+  `max_num_seqs=256`, `max_num_batched_tokens=8192`), physical GPU 0 alone.
+
+| Config (0.8B, 1 GPU) | rec/s, with abstract | rec/s, title only | Full PubMed, 1 GPU | 2 GPUs |
+|---|---|---|---|---|
+| Clef model (table above) | 133 | 191 | 79 h (3.3 days) | ~40 h |
+| Slot model, no prefix cache | 152 | 239 | 68 h (2.8 days) | ~34 h |
+| **Slot model, prefix cache + `mamba_ssm_cache_dtype="bfloat16"`** | **256** | **690** | **37 h (1.5 days)** | **~18.5 h** |
+
+Same PubMed counts and formula as above (29.77M with abstract, 11.70M title only, one review). The 2-GPU column
+assumes two independent engines, not measured. In the sample each review has about 270 records; scoring all of
+PubMed for one review shares one prefix across all records, so the cache can only help more.
+
+Agreement and quality on the sample (val scores of step 2114 = training-time HF scores; MAP / WSS@95% macro over the
+reviews with an include: 15 at abstract level, 13 at content level):
+
+| Scores (4,555 records with abstract) | Spearman vs HF | mean abs. diff in p | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|---|---|
+| HF (training-time) | – | – | 67.0 | 70.1 | 82.6 | 87.3 |
+| vLLM, no cache | 0.9993 | 0.0017 | 67.0 | 70.1 | 82.4 | 87.2 |
+| vLLM, prefix cache + bf16 state | 0.9993 | 0.0017 | 67.0 | 70.0 | 82.5 | 87.2 |
+| *vLLM, same records title only (cache)* | – | – | *51.9* | *43.7* | *75.0* | *81.2* |
+
+- vLLM reproduces the training-time scores (max |Δp| 0.047); the cache and the bf16 state change nothing measurable.
+- Title-only scoring is much weaker (MAP abs −15, content −26): relevant for PubMed's 11.7M records without abstract.
+- The vLLM main server path (`Qwen3_5ForSlotDecision`) would be about 20% slower (FINDINGS entry 21) and is not needed.
+
 ## Agreement with training-time scores
 
 Same 5,000 records, compared with `runs/<run>/val_scores/step-<step>.jsonl` (`bench/agree.py`, `bench/metrics.py`;
