@@ -23,10 +23,18 @@ ap.add_argument("--val-every", type=int, required=True, help="score val every th
 ap.add_argument("--val-batch-tokens", type=int, default=32768)
 ap.add_argument("--val-limit", type=int, default=0, help="smoke tests only: score the first N val rows")
 ap.add_argument("--no-track", action="store_true", help="do not log to the Trackio server")
+ap.add_argument("--no-eval-at-start", action="store_true",
+                help="skip the step-0 val scoring (when the start model's scores already exist)")
+ap.add_argument("--reserve-gb", type=float, default=0,
+                help="allocate this many GB on the training GPU at the start (default 0)")
 args, sft_argv = ap.parse_known_args()
 if sft_argv and sft_argv[0] == "--":
     sft_argv = sft_argv[1:]
 sft_args = sft.parse_args(sft_argv)
+if args.reserve_gb:
+    import torch
+    _reserve = torch.ones(int(args.reserve_gb * 2**30), dtype=torch.uint8, device=sft_args.device)  # written, so mapped
+    print(f"reserved {args.reserve_gb:g} GB placeholder on {sft_args.device}", flush=True)
 run = Path(sft_args.runs_dir).resolve()
 assert run == (ROOT / "runs").resolve(), "--runs-dir must be runs/ (score_onejev writes there)"
 
@@ -78,6 +86,7 @@ sft.run_evals = run_evals
 # train.sft only calls run_evals when it has an eval set; a placeholder path is never read by the replacement above,
 # but load_eval_rows is, so point it at an empty list.
 sft.load_eval_rows = lambda path, limit=0: []
-code = sft.main(sft_argv + ["--eval", "val=unused", "--eval-every", str(args.val_every), "--eval-at-start"])
+code = sft.main(sft_argv + ["--eval", "val=unused", "--eval-every", str(args.val_every)]
+                 + ([] if args.no_eval_at_start else ["--eval-at-start"]))
 tracking.finish()
 sys.exit(code)

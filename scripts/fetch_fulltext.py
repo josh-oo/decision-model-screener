@@ -97,7 +97,7 @@ def load_jsonl(path):
         return {d["key"]: d for d in map(json.loads, f)}
 
 
-def get(url, timeout=60, **kw):
+def get(url, timeout=60, retry_on=(429, 500, 502, 503, 504), **kw):
     for attempt in range(4):
         try:
             r = requests.get(url, headers=UA, timeout=timeout, **kw)
@@ -106,7 +106,7 @@ def get(url, timeout=60, **kw):
                 raise
             time.sleep(2 ** attempt)
             continue
-        if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+        if r.status_code in retry_on and attempt < 3:
             time.sleep(2 ** (attempt + 1))
             continue
         return r
@@ -190,7 +190,9 @@ def try_s3(pmcid, path):
 
 
 def try_europepmc(pmcid, path):
-    r = get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML")
+    # Europe PMC answered HTTP 500 for about half the papers on 2026-11-22; retrying each cost ~14 s for nothing.
+    # 500 is recorded and those papers are retried later with --retry-europepmc.
+    r = get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML", retry_on=(429, 502, 503, 504))
     if r.status_code == 200 and b"<body" in r.content:
         path.write_bytes(r.content)
         return "ok"
@@ -238,7 +240,7 @@ def try_pdf(url, path):
             else:
                 path.write_bytes(head + r.raw.read(MAX_PDF, decode_content=True))
                 outcome = "ok"
-        except requests.RequestException as e:
+        except Exception as e:  # any per-paper failure (e.g. a non-UTF-8 redirect) is an outcome, not a crash
             outcome = "error_" + type(e).__name__
     h["ok" if outcome == "ok" else "fail"] += 1
     return outcome
@@ -252,7 +254,7 @@ def fetch_one(p, res):
         for name, fn in (("s3", try_s3), ("europepmc", try_europepmc), ("efetch", try_efetch)):
             try:
                 outcome = fn(res["pmcid"], xml)
-            except requests.RequestException as e:
+            except Exception as e:
                 outcome = "error_" + type(e).__name__
             attempts.append([name, outcome])
             if outcome == "ok":
@@ -276,11 +278,16 @@ def fetch_one(p, res):
             "source": source, "file": file, "attempts": attempts}
 
 
-def fetch(papers, resolved, workers=8):
+def fetch(papers, resolved, workers=8, retry_europepmc=False):
     (RAW / "xml").mkdir(parents=True, exist_ok=True)
     (RAW / "pdf").mkdir(parents=True, exist_ok=True)
     path = RAW / "fetch.jsonl"
     done = load_jsonl(path)
+    if retry_europepmc:  # papers without a full text whose Europe PMC attempt failed with HTTP 500: fetch again
+        again = [k for k, d in done.items() if not d["source"] and ["europepmc", "http_500"] in d["attempts"]]
+        for k in again:
+            del done[k]
+        print(f"retry: {len(again)} papers whose Europe PMC request gave HTTP 500", flush=True)
     # papers that resolve could not look up yet are left for the next run
     todo = [p for p in papers if p["key"] not in done and (p["key"] in resolved or p["key"].startswith("noid_"))]
     print(f"fetch: {len(papers) - len(todo)} cached or unresolved, {len(todo)} to do", flush=True)
@@ -330,6 +337,8 @@ def summarize(papers, done, subset):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--subset", choices=["pilot", "core"], required=True)
+    ap.add_argument("--retry-europepmc", action="store_true",
+                    help="fetch again the papers without a full text whose Europe PMC request gave HTTP 500")
     args = ap.parse_args()
     papers = build_targets()
     print(f"targets: {len(papers)} papers -> {OUT / 'targets.jsonl'}")
@@ -339,7 +348,7 @@ def main():
     print(f"subset {args.subset}: {len(papers)} papers")
     RAW.mkdir(parents=True, exist_ok=True)
     resolved = resolve(papers)
-    done = fetch(papers, resolved)
+    done = fetch(papers, resolved, retry_europepmc=args.retry_europepmc)
     summarize(papers, done, args.subset)
 
 

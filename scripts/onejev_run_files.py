@@ -9,7 +9,7 @@ Writes into runs/<run>/ (OneJev's own args.json and log.jsonl stay):
 and rewrites val_metrics.jsonl to exactly {"step", "epoch", metrics...} per line, sorted by step (older lines written
 by scripts/score_onejev.py carried extra keys; those move to score_info.jsonl).
 """
-import argparse, json, subprocess, sys
+import argparse, json, os, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,15 +51,16 @@ model_cfg = Path(args.model).resolve()
 done = [r for r in log if r.get("event") == "done"]
 total = done[-1]["steps"] if done else steps[-1]["step"]
 (R / "run_config.json").write_text(json.dumps({
-    "model": "OmniJev/OneJev-0.8B", "revision": model_cfg.name, "requests": cfg_src["requests"], "build_config": build,
+    "model": model_cfg.parent.parent.name.removeprefix("models--").replace("--", "/"), "revision": model_cfg.name, "requests": cfg_src["requests"], "build_config": build,
     "layout": cfg_src.get("layout"), "trainer": "OneJev train.sft @ 9bacd38 (external/OneJev)",
     "max_seq_length": a["max_len"], "lora_r": a["lora_r"], "lora_alpha": a["lora_alpha"], "lora_dropout": a["lora_dropout"],
     "lr": a["lr"], "head_lr": None, "loss": f"cross-entropy + {a['brier_weight']} x Brier over the A/B slots",
     "schedule": f"cosine over {total} steps, warmup {a['warmup_frac']} of the steps",
-    "save_checkpoints": True, "distillation": None, "state_order": "review first (review = state, record = question)",
+    "save_checkpoints": True, "distillation": ({"target": cfg_src["target"], "teacher_scores": cfg_src["teacher_scores"]}
+                                                if "teacher_scores" in cfg_src else None), "state_order": "review first (review = state, record = question)",
     "max_steps": total, "schedule_steps": total, "eval_steps": sorted(vm), "batch": f"<= {a['batch_tokens']} tokens / "
     f"{a['max_rows']} rows per micro-batch", "accum": f"steps of >= {a['accum_rows']} rows",
-    "train_requests": n_train, "epochs_at_max_steps": epoch_at(total), "seed": a["seed"], "gpu": "physical GPU 0",
+    "train_requests": n_train, "epochs_at_max_steps": epoch_at(total), "seed": a["seed"], "gpu": f"physical GPU {os.environ.get('CUDA_VISIBLE_DEVICES', '0')}",
     "augment": a["augment"], "weight_decay": a["weight_decay"]}, indent=2))
 (R / "pip_freeze.txt").write_text(subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True,
                                                    text=True).stdout)

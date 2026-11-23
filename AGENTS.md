@@ -1,37 +1,64 @@
 # AGENTS.md
 
-Research code for the study described in [README.md](README.md). Read that first.
+Research code for an ACL paper on decision models (typed question in, probability out) for title/abstract
+screening in systematic reviews. Read [README.md](README.md) first, then [paper/NOTES.md](paper/NOTES.md)
+(framing, plan, decision log, baselines) and the summary at the top of [FINDINGS.md](FINDINGS.md).
 
 ## Scope
 
-- Interventional reviews only.
-- Current focus is which input information helps screening. Keep the model fixed
-  (`typesafe/jev-1.14`); do not start model comparisons unless asked.
-- Title/abstract before full text.
+- Title/abstract screening before full text.
+- Interventional reviews are the primary scope: every development decision is made on interventional val
+  reviews. Other review types are at most a held-out test (open; see paper/NOTES.md "Scope").
+- Main models: our fine-tuned Qwen3.5 decision models (0.8B for PubMed-scale screening, 4B for quality and as
+  teacher), served with vLLM. `typesafe/jev-1.14` (OpenRouter API) is a zero-shot reference system.
+- The Jev input analysis (FINDINGS entries 1–8) was groundwork for the fine-tuning, not a result on its own.
+
+## Where things go
+
+- Experiment results: a new numbered entry at the bottom of FINDINGS.md (what was run, on which data, result,
+  meaning), and update its summary.
+- Paper framing, decisions (dated), related-work numbers, baseline status, plan: paper/NOTES.md.
+- Throughput and serving: INFERENCE.md. Training implications: TRAINING_NOTES.md.
+- Run scripts in `runs/*.sh`; outputs in `runs/<name>/` (not committed).
 
 ## Setup
 
-- Plain `.venv` and `requirements.txt`. No other tooling.
+- Base: `.venv` with `requirements.txt`; training adds `requirements-train.txt`. vLLM lives in a separate venv
+  (`~/.venvs/vllm`, see INFERENCE.md); do not install it into `.venv`. OneJev training code is in `external/`
+  (not committed).
 - No tests needed for experiment code. Keep scripts simple.
-- `OPENROUTER_API_KEY` is read from `.env`. Never commit, print or log it.
+- GPUs: training runs on GPU 1. Use GPU 0 only with the user's permission. Never kill or disturb processes you
+  did not start; if a GPU is busy, wait or ask.
+- `OPENROUTER_API_KEY` (and other keys) are read from `.env`. Never commit, print or log them.
 
 ## Rules that keep results valid
 
-- Zero-shot: labels of a review never influence how that review is screened.
-- Never drop records. Missing abstract: score on the title. Failed call: lowest score, and report
-  the count.
-- Change one input factor at a time and use the same records for every configuration.
-- State which labels a metric uses (CLEF TAR abstract-level or content-level, SYNERGY
-  post-full-text).
-- Pin the model version; never use a `latest` alias for a reported result.
-- Cache every raw response on disk and compute metrics from the cache.
-- Calls cost money: try one small review first and ask before a full-benchmark run.
+- **Test reviews are touched only by frozen models.** Develop and choose on the 17 CLEF TAR 2019 Intervention
+  val reviews; score the 20 test reviews once per frozen configuration and say so. Entries 1–8 broke this
+  (inputs chosen on test); they must be redone on val before the paper.
+- Zero-shot per review: labels of a val/test review never influence how that review is screened or trained on.
+  Keep the leakage guard (no shared reviews or papers between train and val/test) and extend it to every new
+  test set.
+- Never drop records. Missing abstract: score on the title. Failed call: lowest score, and report the count.
+- Change one factor at a time and use the same records for every configuration. If a run changes more than one
+  factor, say so.
+- Single checkpoints of the 0.8B model vary by about 4 MAP: compare run sets by the mean over 3 seeds; report the
+  last checkpoint, never one chosen on val unless stated. Follow "Recipe for later decision-model runs" in
+  FINDINGS.md.
+- A trained model must be served in the input order it was trained with (FINDINGS entry 20).
+- State which labels a metric uses (CLEF TAR abstract-level or content-level, SYNERGY post-full-text).
+- Compare against other systems on the same records with per-review scores; numbers copied from papers go only
+  in the related-work table.
+- Pin model versions and revisions; never use a `latest` alias for a reported result.
+- Cache every raw API response and every score file on disk and compute metrics from them.
+- Calls and GPU time cost money: try one small review or a short pilot first, and ask before a full-benchmark
+  API run or a multi-day GPU job (e.g. a full PubMed pass).
 
 ## Data
 
-- Do not commit downloaded datasets, abstracts or full texts (`data/raw/`, `data/processed/`).
+- Do not commit downloaded datasets, abstracts, full texts or model weights (`data/raw/`, `data/processed/`,
+  `runs/`).
 - Do not edit the LGAR `info.json` files; put derived versions in separate files.
-- Criteria quirks: one string with `- ` bullets; `exclusion_criteria` is `"/"` when absent; the Guo
-  file has no `objectives` or `link`.
-- The API details in the README are from documentation, not from a live call. Check against a real
-  response before relying on them.
+- Criteria quirks: one string with `- ` bullets; `exclusion_criteria` is `"/"` when absent; the Guo file has no
+  `objectives` or `link`.
+- Check API details against a real response before relying on documentation.

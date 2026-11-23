@@ -48,6 +48,7 @@ entry 8 has four notebooks, `08a`–`08d`). Their cached API responses are in `r
 
 Results and conclusions so far: [FINDINGS.md](FINDINGS.md).
 What this implies for training a new model later: [TRAINING_NOTES.md](TRAINING_NOTES.md).
+Notes for the paper (framing, decisions, related-work results, baseline plan): [paper/NOTES.md](paper/NOTES.md).
 
 Shared code (data, BM25, API calls with on-disk cache, metrics) is in [src/screening.py](src/screening.py);
 each notebook only defines its `build_body`.

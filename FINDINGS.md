@@ -3,7 +3,7 @@
 Running record of the experiments: what was run, on which data, what came out, and what it means.
 Newest entry at the bottom. Numbers are computed from the response caches in `results/`.
 
-## Summary so far (2026-11-21)
+## Summary so far (2026-11-23)
 
 MAP, macro over reviews. "All 20" = full benchmark; "subset" = the 10 reviews with under 1,000
 records (3,637 records), used for cheap first tests. Abstract-level / content-level labels.
@@ -70,6 +70,24 @@ Main points:
     cache it scores 256 records/s with abstract and 690 title only (Clef: 133 / 191): one review over all of PubMed in
     about 37 h on one GPU instead of 79 h, with vLLM reproducing the training-time scores (Spearman 0.9993). One seed;
     the current best candidate for production.
+18. **Without a Boolean query, LitSense seeds plus one hop of PubMed similar articles reach 68% of the abstract-level
+    includes (entry 24, no model).** LitSense alone finds 16% (about 130 date-valid seeds per review); the top 50
+    similar articles of each seed bring about 3,400 unscreened candidates per review (2× the Boolean set). A second
+    hop reaches **87%** (9 of 17 reviews at 100%) with about 44k candidates per review (27× the Boolean set; about
+    3 min of 0.8B screening). Fails on CD012521 (0 of 2 even after 2 hops); CD008170 68%.
+19. **OneJev-9B is the strongest model on val, but drifts like the 0.8B (entry 22).** Last checkpoint MAP 63.7 / 68.1,
+    WSS@95% content 86.6 (0.8B: 58.4 / 59.2, 81.4); abstract-level WSS@95% falls from 74.9 (step 423) to 59.0 as it
+    learns Cochrane's final decisions, faster than the 0.8B. Step 423 is the best 9B checkpoint (65.1 / 66.1, WSS@95%
+    74.9 / 87.5). bf16 logits leave only about 300 distinct scores, so ties move MAP by up to 3.4 (fp32 readout needed).
+20. **A short stage 2 on abstract-level CLEF labels undoes the abstract-level drop (entries 23, 25).** 32–120 steps lift
+    the 0.8B by about +9 WSS@95% abs and +3 content (64 → 73.5; 81 → 84–85), robust over seeds; MAP does not rise
+    reliably. Three-level targets (borderline = 0.5) add nothing.
+21. **Stage 2 does not need the val reviews (entry 25):** 36 Cochrane DTA reviews from CLEF TAR 2018 (training topics)
+    work as well as cross-fitting on val for the 0.8B (59.6 / 57.4, WSS@95% 73.5 / 85.2 vs 59.9 / 57.1, 73.6 / 84.3)
+    and **clearly better for the 9B**: step 423 + DTA stage 2 reaches **MAP 68.7 / 70.2, WSS@95% 80.2 / 88.1, TNR@95
+    89.2 / 95.9**, the best model so far (val cross-fit: 66.9 / 67.0, 76.7 / 87.6; start checkpoint chosen on val).
+    DTA is now stage 2 and val stays clean (paper/NOTES.md). This 9B is the teacher for the queued 0.8B and 4B
+    students (open question 32).
 
 ## Common setup
 
@@ -1221,6 +1239,281 @@ used (OneJev + `scripts/`), and only one seed so far.
 Next (open questions 23–26): seeds 2–3 of this run to confirm the MAP lead; the same run from base Qwen3.5-0.8B to
 separate OneJev's pretraining; then the block-bidirectional variant if more quality is needed.
 
+## 22. OneJev-9B, causal slot model (2026-11-22)
+
+Run via `runs/onejev9b-slot.sh`; output `runs/OneJev-9B__plus-cochrane-train_neg1__slot-causal__lora16__seed1/`
+(adapters at steps 423, 846, 1269, 1692 and the end). Open question 20, in the slot format of entry 21.
+
+**Only the initial weights change** against entry 21: OmniJev/OneJev-9B (`da3299f`) instead of OneJev-0.8B. Same data
+(SYNERGY+ and Cochrane, 149,998 rows), 1 epoch (2,114 steps of ≥ 64 rows), warmup, cosine to 0, LoRA r16/alpha16 on all
+linear projections, lr 2e-4, OneJev loss (CE + Brier), seed 1. Gradient checkpointing on (off does not fit in 96 GB).
+Training took **20.9 h** on GPU 0 (2.0 examples/s, about 27 s/step) plus 6 val scorings of about 47 min each.
+
+| Step (epoch) | MAP abs | MAP content | WSS@95 abs | WSS@95 content | TNR@95 abs | TNR@95 content |
+|---|---|---|---|---|---|---|
+| 0 (base OneJev-9B) | 54.80 | 58.32 | 75.11 | 84.49 | 83.87 | 92.18 |
+| 423 (0.2) | 65.09 | 66.11 | **74.88** | **87.50** | **83.38** | **95.30** |
+| 846 (0.4) | 62.33 | 65.21 | 66.42 | 87.22 | 74.82 | 95.01 |
+| 1269 (0.6) | **65.57** | **68.65** | 67.52 | 86.69 | 76.06 | 94.47 |
+| 1692 (0.8) | 64.78 | 68.41 | 62.73 | 86.74 | 70.93 | 94.53 |
+| 2114 (1.0) | 63.73 | 68.09 | 58.97 | 86.62 | 66.98 | 94.41 |
+| *0.8B, entry 21, step 2114* | *58.41* | *59.24* | *64.34* | *81.36* | *72.21* | *88.93* |
+
+"Content" here is the final (post-full-text) label of the val records, as in entries 9–21.
+
+- **The 9B is the best model so far on the content level:** last step MAP content 68.1 (0.8B 59.2), WSS@95 content
+  86.6 (0.8B 81.4). MAP abs +5.3 over the 0.8B.
+- **Abstract-level WSS@95% falls steadily from step 423 on** (74.9 → 59.0), to below the untrained model (75.1), while
+  MAP rises. Not instability but drift, with the mechanism of entry 19, faster at 9B. Median P(include) and share
+  with P < 0.1 by group:
+
+| Step | Abstract include, final exclude (147 records) | Final include | Exclude |
+|---|---|---|---|
+| 0 | 0.27 (2%) | 0.52 (0%) | 0.12 (37%) |
+| 423 | 0.36 (22%) | 0.96 (2%) | 0.013 (88%) |
+| 2114 | 0.26 (27%) | 0.93 (5%) | 0.012 (83%) |
+
+  The 0.8B run of entry 21 shows the same pattern, weaker (abstract include, final exclude: 17% below 0.1 at the end).
+- **Fixed cutoff p ≥ 0.5, last step** (mean over reviews): content level sensitivity 95.4, specificity 96.2, 93.5% of
+  records skipped, but the weakest review keeps only 61.8% of its final includes (37 of 269 missed in total). Abstract
+  level sensitivity 76.7 (base model 47.7). p ≥ 0.5 is not a safe stop rule.
+- **Averaging the scores of checkpoints** (saved val scores, no new runs):
+
+| Scores (9B, seed 1) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| last step (2114) | 63.73 | 68.09 | 58.97 | 86.62 |
+| step 423 | 65.09 | 66.11 | **74.88** | **87.50** |
+| mean of steps 423–2114 | **67.16** | **69.43** | 68.26 | 87.36 |
+| mean of steps 0 and 2114 | 63.05 | 66.49 | 74.56 | 87.53 |
+
+  Averaging gives the best MAP of any 9B score set but recovers only half of the abstract-level WSS@95%.
+- **Tied scores.** P(include) comes from bf16 logits, so the 27,870 val records get only about 300 distinct values
+  (step 423: 297). The official tie-break (record id) is arbitrary. Breaking ties in favour of / against the includes
+  moves MAP abs by up to 3.4 points (step 423: 64.9–68.3) and WSS@95% by under 1. Part of the step-to-step MAP noise is
+  this measurement artefact; the WSS@95% drift is not. Fix: compute the two slot logits in fp32 before the softmax.
+- **Why CD008170 (hypertension, 12,320 records, 88 includes) has AP 8.4** (0.8B, entry 21): every include is in the
+  top 21% of the ranking (half in the top 6%), but more than 1,100 records score ≥ 0.5. The top false positives are
+  companion papers of the big hypertension trials (secondary analyses, design papers, observational follow-ups), with
+  the review's drugs and population; the criteria that decide (double-blind, ≥ 6 months, first-line) are rarely in an
+  abstract. A ranking problem among on-topic papers, not a topic problem.
+- **Caveats:** one seed; the step-423 lead is chosen on val (by the recipe the last checkpoint is the one to report).
+
+Two 0.8B runs against the drift were started and stopped after a few minutes for the CLEF adaptation of entry 23
+(`runs/onejev-cochrane-fix.sh`: Cochrane negatives with target 0.2; Cochrane rows of a random third of the reviews;
+data sets by [scripts/derive_onejev_set.py](scripts/derive_onejev_set.py)). No results.
+
+## 23. Stage 2: adaptation on CLEF TAR val reviews, cross-fitted (2026-11-22)
+
+Folds and data by [scripts/clef_crossfit.py](scripts/clef_crossfit.py) (`build`, `combine`); runs via
+[runs/clef-crossfit.sh](runs/clef-crossfit.sh); outputs `runs/OneJev-0.8B-cochrane-slot__clef-cf3-f<k>[__tl0.5]__lr1e-4-ep2__seed<s>/`.
+
+No training data so far comes from CLEF TAR (entry 17 removes every CLEF review and val/test paper from the Cochrane
+set; SYNERGY+ has no Cochrane reviews). CLEF has what neither train source has: Cochrane-style criteria together with
+title/abstract labels and real search results as negatives. The only interventional CLEF reviews are val (17 with
+includes) and test (20), so the adaptation uses the val reviews, **cross-fitted** to stay zero-shot: the 17 val
+reviews are split into 3 folds by review (balanced by includes: 139/138/139); fold k is adapted on the other two folds
+and scores only its own reviews. Together the held-out scores cover all 27,870 val records once; no review's labels
+influence its own scores. Test is not touched.
+
+- **Start model:** the 0.8B slot model of entry 21 (final adapter, merged; scores 58.47 MAP abs vs 58.41 unmerged).
+- **Adaptation rows per fold:** all abstract-level includes of the training folds plus 3 sampled negatives per include
+  and review (about 1,110 rows, 277 includes; sampling seed 0, the same rows for every variant and seed).
+- **Training:** new LoRA r16 on the merged model, lr 1e-4, 2 epochs (32 steps of 64 rows), warmup 10%, cosine to 0.
+  About 2 min training per fold; scoring before (step 0) and after.
+- **Variants:** binary abstract-level targets; and **three-level** (`__tl0.5`): final include 1, abstract include
+  but final exclude 0.5, abstract exclude 0 (95 of the 1,108 rows of fold 0 change).
+
+| Run (0.8B, 17 val reviews, held-out scores) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| before adaptation (entry 21) | 58.47 | **59.10** | 64.22 | 81.39 |
+| **binary, mean of seeds 1–2** | **59.90** | 57.09 | **73.61** | **84.27** |
+| binary, seed 1 / seed 2 | 61.34 / 58.45 | 58.41 / 55.76 | 73.47 / 73.74 | 84.41 / 84.13 |
+| three-level, seed 1 | 60.45 | 59.02 | 72.24 | 84.02 |
+
+TNR@95 (binary, mean of 2 seeds): 81.9 abs (before 72.1), 91.9 content (before 89.0).
+
+Per fold (before → binary seed 1 / seed 2):
+
+| Fold | MAP abs | WSS@95 abs | WSS@95 content |
+|---|---|---|---|
+| 0 (5 reviews) | 77.2 → 77.8 / 69.4 | 61.0 → 70.9 / 72.8 | 82.2 → 83.6 / 83.3 |
+| 1 (5 reviews, incl. CD008170) | 42.6 → 43.6 / 43.1 | 65.3 → 70.0 / 70.5 | 85.1 → 87.5 / 87.9 |
+| 2 (7 reviews) | 56.5 → 62.3 / 61.6 | 65.8 → 77.9 / 76.8 | 77.6 → 82.5 / 81.7 |
+
+- **The workload saving comes back, robustly:** WSS@95% abs +9.4 (64 → 73.6), back at the level before Cochrane
+  (labels only 71.2, 4B 76.8); content level +2.9. Every fold and both seeds improve; the two seeds differ by 0.3.
+- **MAP does not move reliably:** seed 1 +2.9 abs, seed 2 ±0; content −2.0 on average. Seed 2 loses 8 MAP abs in fold
+  0 alone (5 reviews, one with a single include). Stage 2 mainly lifts the lowest-ranked includes rather than
+  reordering the top.
+- **Three-level targets: no measurable difference** from binary with one seed (all within 1.3). Seed 2 was stopped
+  after fold 0; seed 3 of both variants was not run.
+- **Cheap:** about 2 min of training per fold for the 0.8B.
+- **Caveats:** two seeds (binary), one (three-level). Fold models learn from 11–12 reviews; a final model adapted on
+  all 17 should do somewhat better, but then has no val left, so the final number must come from test (once).
+  Choosing settings on these folds uses up some of val's independence.
+
+**9B** (`runs/clef-crossfit-9b.sh`; start model: entry 22 at **step 423**, merged — the best 9B checkpoint on
+WSS@95% and TNR@95, chosen on val; the final-checkpoint attempt was stopped after a few minutes, `runs/_aborted/`). Same
+folds, rows and recipe (binary, seed 1); gradient checkpointing on; only the held-out reviews scored after training,
+"before" = entry 22's step-423 scores. GPU 1 was shared with another user's jobs (fold 1 took 83 min).
+
+| Run (17 val reviews, held-out scores) | MAP abs | MAP content | WSS@95 abs | WSS@95 content | TNR@95 abs | TNR@95 content |
+|---|---|---|---|---|---|---|
+| 9B step 423, before | 65.09 | 66.11 | 74.88 | 87.50 | 83.38 | 95.30 |
+| **9B step 423 + stage 2, seed 1** | **66.91** | **66.97** | **76.67** | **87.58** | **85.34** | **95.38** |
+| Δ | +1.82 | +0.86 | +1.79 | +0.08 | +1.96 | +0.08 |
+| 0.8B + stage 2, mean of 2 seeds | 59.90 | 57.09 | 73.61 | 84.27 | 81.9 | 91.9 |
+
+Per fold, MAP abs / WSS@95 abs before → after: fold 0 69.3 / 72.0 → 69.8 / 75.8; fold 1 53.2 / 67.6 → 57.6 / 68.8;
+fold 2 70.6 / 82.2 → 71.5 / 82.9.
+
+- **The 9B gains less (+1.8 WSS@95% abs vs +9.4 for the 0.8B)** because step 423 has not yet drifted (entry 22):
+  there is little abstract-level recall to recover. MAP rises a little at both levels, unlike the 0.8B.
+- **The 9B after stage 2 is the best model so far** on every metric: +7 MAP abs, +10 MAP content, +3 WSS@95% abs,
+  +3.3 content over the 0.8B after stage 2.
+- **Caveats:** one seed; the start checkpoint was chosen on val, which flatters the 9B rows.
+
+**Conclusion:** stage 2 on CLEF is the first fix for the abstract-level WSS@95% drop of the Cochrane runs (entries 17–22)
+that works, at almost no cost. It does not raise MAP; for that, distillation from the 9B remains open (open question 17).
+
+**9B (open question 30), 2026-11-23.** Same folds, rows and recipe (binary, seed 1, gradient checkpointing), starting
+from the **step-423 checkpoint of entry 22** (best on WSS@95% and TNR@95, chosen on val), merged. Only scored after
+training; "before" = entry 22's step-423 scores. Runs via [runs/clef-crossfit-9b.sh](runs/clef-crossfit-9b.sh); outputs
+`runs/OneJev-9B-step423-cochrane-slot__clef-cf3-f<k>__lr1e-4-ep2__seed1/`. GPU 1 was shared with another user's jobs, so
+folds took 35–83 min.
+
+| Run (17 val reviews, held-out scores) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| 9B step 423, before stage 2 (entry 22) | 65.09 | 66.11 | 74.88 | 87.50 |
+| **9B step 423 + stage 2 on val, seed 1** | **66.91** | **66.97** | **76.67** | **87.58** |
+| 0.8B + stage 2 on val, mean of 2 seeds | 59.90 | 57.09 | 73.61 | 84.27 |
+
+TNR@95: 85.3 abs, 95.4 content (before 83.4 / 95.3).
+
+- **Smaller gains at 9B** (+1.8 MAP abs, +0.9 content, +1.8 WSS@95% abs): step 423 is already generous at the
+  abstract level, so there is less to recover. Per fold: WSS@95% abs +3.9 / +1.2 / +0.8, MAP abs +0.5 / +4.4 / +0.9.
+- **The 9B stays ahead of the 0.8B after stage 2 on every metric** (+7.0 MAP abs, +9.9 content, +3.1 WSS@95% abs,
+  +3.3 content). On fold 0 alone the 0.8B looked better on MAP; that came from a single include in CD010019 (rank 1 vs 2).
+- Caveat: two factors differ from the 0.8B comparison (size and a checkpoint chosen on val); one seed.
+
+## 24. Search without a Boolean query: LitSense seeds and PubMed similar articles, no model (2026-11-22)
+
+Script: [scripts/expansion_val.py](scripts/expansion_val.py) (`seeds`, `reach`); outputs
+`results/expansion_val/seeds.jsonl`, `reach.jsonl`; raw LitSense responses in `data/raw/expansion_val/` (not committed).
+**API only, no model scores.** Design: paper/NOTES.md, "Experiment: search without a Boolean query".
+
+**Setup:** the 17 val reviews. Seeds = PMIDs of the LitSense 2.0 passages API (top 100 passages per query, rerank on;
+queried 2026-11-22) for four queries per review: review title, *Objectives*, *Types of participants*, *Types of
+interventions* (CLEF Task 1 criteria XML, cut at 1,000 characters). Every candidate must have a PubMed Entrez date in
+the entry-date range of the review's CLEF Boolean query (`ED=start-end`). 1 hop = the top 50 PubMed similar articles
+(`elink pubmed_pubmed`) of every date-valid seed, date-limited, plus the seeds. Recall against the CLEF val qrels,
+which only cover the Boolean candidate set.
+
+| | Candidates per review (mean) | In Boolean set (total) | Recall abs, macro (pooled) | Recall content, macro |
+|---|---|---|---|---|
+| Boolean candidate set (CLEF) | 1,639 | 27,870 | 100 (100) | 100 |
+| LitSense seeds, date-valid | 133 | 353 | 16.5 (41 of 416) | 22.8 |
+| Seeds + 1 hop of similar articles | 3,401 | 4,769 | **67.9** (244 of 416) | **70.9** |
+
+- **LitSense alone finds few includes.** 59% of the 5,486 raw hits are outside the date range (mostly newer); of the
+  rest, 16% of the abstract-level includes. Title and objectives queries do best (9.5 and 9.8% macro recall each),
+  participants almost nothing (0.1%).
+- **One hop of similar articles multiplies recall by four:** 68% macro abstract-level recall from about 3,400 unscreened
+  candidates per review (about 2× the Boolean set; summed 57,819 vs 27,870). 7 of 17 reviews reach ≥ 86%, four reach
+  100%.
+- **Failures:** CD008170 (5%; 12,320 Boolean records, 88 includes; also hard for every model, entry 9) and CD012521
+  (0 of 2 includes); CD007868 40%, CD012347 50%.
+- Most 1-hop candidates are outside the Boolean set (4,769 of 57,819 inside); they are unjudged, not negatives.
+- **Not yet measured:** model-guided expansion and its stopping rule, includes outside the Boolean set (Cochrane
+  included studies).
+
+**2 hops, unguided (2026-11-23; `reach2`, outputs `results/expansion_val/reach2.jsonl`, `reach2.log`).** The top 50
+similar articles of every 1-hop candidate (57,819 expanded, all cached), date-limited as above (765,759 raw 2-hop
+articles dated by esummary).
+
+| | Candidates per review (mean) | Total | Recall abs, macro | Recall content, macro |
+|---|---|---|---|---|
+| Boolean candidate set (CLEF) | 1,639 | 27,870 | 100 | 100 |
+| Seeds + 1 hop | 3,401 | 57,819 | 67.9 | 70.9 |
+| **Seeds + 2 hops** | **44,417** | **755,086** | **87.4** | **88.8** |
+
+- **The second hop brings recall to 87% at 27× the Boolean set.** 9 of 17 reviews reach 100% abstract-level recall
+  (CD007868, CD012223, CD012347 new), CD005139 97% (112 includes), CD011436 and CD012930 96%.
+- **Still weak:** CD008170 68% (from 5%), CD006715 77%, CD010355 78%, CD012521 0 of 2: its includes are in no
+  seed's 2-hop neighbourhood, so the seeds are the problem, not the expansion.
+- **The date filter costs one include:** CD006715 (range from 2012) has an include with Entrez date 2011-08; without
+  the filter its recall is 85% (macro 87.8 abs, 89.5 content).
+- 2-hop candidates per review range from 13k (CD006715) to 85k (CD010355); at the measured 256 records/s
+  (entry 21) about 3 min of screening per review on one GPU, against about 37 h for all of PubMed.
+- **3 hops** (`reach3`) running: 684,252 2-hop articles to expand.
+
+## 25. Stage 2 on CLEF TAR 2018 DTA training topics instead of the val reviews (2026-11-23)
+
+Data by [scripts/build_clef_dta_adapt.py](scripts/build_clef_dta_adapt.py) from a sparse clone of
+github.com/CLEF-TAR/tar (`data/raw/clef_tar_repo/`, not committed); run via [runs/clef-dta-adapt.sh](runs/clef-dta-adapt.sh)
+(GPU 0 with the user's permission, `gemma4` vLLM container stopped 00:40–00:57 and restarted); output
+`runs/OneJev-0.8B-cochrane-slot__clefdta2018train__lr1e-4-ep1__seed1/`.
+
+Entry 23 adapts on the val reviews themselves and needs cross-fitting. Earlier CLEF years offer the same kind of data
+outside val: CLEF TAR 2017/2018 are **Cochrane DTA reviews** (diagnostic test accuracy) with abstract- and
+content-level qrels and the Boolean search results as candidates. **Adaptation set:** the 42 topics of 2018 Task 2
+*Training* (= the reliable 2017 topics); the 36 with Cochrane criteria in `data/processed/cochrane_criteria.jsonl` (6
+without are left out). Criteria rendered "<section>: <text>" like the val criteria (DTA sections: types of studies,
+participants, index tests, target conditions, reference standards). Rows: every abstract-level include plus 3 sampled
+excludes per include and review; sampled records without abstract left out (932) → **8,420 rows, 2,195 includes**.
+**Leakage guard:** no topic is a 2019 val/test review or in the Cochrane train set (asserted); 1,131 candidate papers
+that are records of 2019 val/test reviews are removed. **The 30 topics of 2018 Task 2 *Testing* are not read** and
+stay a held-out test (now new reviews of a type seen in stage 2; only 2019 qualitative and prognosis stay unseen types).
+
+**Run:** start model and recipe as entry 23 (0.8B slot model of entry 21, merged; new LoRA r16, lr 1e-4, warmup 10%,
+cosine to 0, binary targets), but **1 epoch of 8,420 rows (120 steps) instead of 2 epochs of ~1,110 rows (32 steps)**:
+data and length change together. All 17 val reviews scored once at the end; no cross-fitting needed.
+
+| Run (0.8B, 17 val reviews) | MAP abs | MAP content | WSS@95 abs | WSS@95 content |
+|---|---|---|---|---|
+| before stage 2 (entry 21) | 58.47 | **59.10** | 64.22 | 81.39 |
+| stage 2 on val, cross-fitted, mean of 2 seeds (entry 23) | **59.90** | 57.09 | **73.61** | 84.27 |
+| **stage 2 on CLEF 2018 DTA train topics, seed 1** | 59.61 | 57.44 | 73.45 | **85.17** |
+
+TNR@95: 81.7 abs, 92.9 content (entry 23: 81.9 / 91.9; before 72.1 / 89.0).
+
+Median P(include) per val group (share with P < 0.1):
+
+| | Abstract include, final exclude | Final include | Exclude |
+|---|---|---|---|
+| before (entry 21) | 0.50 (17%) | 0.87 (2%) | 0.023 (79%) |
+| stage 2, DTA | 0.67 (11%) | 0.89 (2%) | 0.008 (81%) |
+| stage 2, val cross-fit (seed 1) | 0.68 (12%) | 0.89 (2%) | 0.008 (79%) |
+
+- **The DTA reviews work as well as the val reviews themselves:** +9.2 WSS@95% abs, +3.8 content; the same effect
+  on the borderline records (pushed up) and the excludes (pushed down), real includes unchanged.
+- **The review type matters little.** What transfers is the generous abstract-stage standard and real search
+  results as negatives, not the diagnostic topic.
+- **Better for the method:** val is never trained on, so it stays clean for every later decision, and the final
+  model adapts once (no fold models).
+- MAP content −1.7, as in entry 23.
+- **Caveats:** one seed; data and number of steps changed together.
+
+**Decision (2026-11-23, user):** stage 2 uses the CLEF 2018 DTA training topics (paper/NOTES.md, Decisions). Queued
+(`runs/kd-9bdta-queue.sh`, GPU 1, seed 1): the same stage 2 for the 9B (step 423), then the adapted 9B as teacher for
+an 0.8B and then a 4B student (open question 32).
+
+**9B** (step 1 of that queue; output `runs/OneJev-9B-step423__clefdta2018train__lr1e-4-ep1__seed1/`, 01:28–05:45 on a
+GPU 1 shared with another user's jobs, 77 s/step): entry 22 step 423 (merged; chosen on val) + the same DTA stage 2
+(120 steps, gradient checkpointing), all 17 val reviews scored at the end.
+
+| Run (17 val reviews) | MAP abs | MAP content | WSS@95 abs | WSS@95 content | TNR@95 abs | TNR@95 content |
+|---|---|---|---|---|---|---|
+| 9B step 423, before | 65.09 | 66.11 | 74.88 | 87.50 | 83.38 | 95.30 |
+| 9B + stage 2 on val, cross-fitted (entry 23) | 66.91 | 66.97 | 76.67 | 87.58 | 85.34 | 95.38 |
+| **9B + stage 2 on DTA, seed 1** | **68.72** | **70.20** | **80.20** | **88.06** | **89.23** | **95.87** |
+| 0.8B + stage 2 on DTA (above) | 59.61 | 57.44 | 73.45 | 85.17 | 81.74 | 92.86 |
+
+- **For the 9B the DTA stage 2 is clearly better than the val cross-fit:** +3.6 MAP abs, +4.1 MAP content, +5.3
+  WSS@95% abs over the step-423 start, against +1.8 / +0.9 / +1.8. The best model so far on every metric. Likely the
+  4× more data (36 reviews vs 11–12 per fold) and 120 vs 32 steps; one seed, so not separated.
+- This model is the teacher of open question 32.
+
 ## Recipe for later decision-model runs (decided 2026-11-20)
 
 These are fixed for all later runs unless a run tests one of them:
@@ -1242,6 +1535,15 @@ Update 2026-11-21:
 - **Point 4 confirmed** with Cochrane: the decaying schedule ends at the best checkpoint and costs no MAP (entry 18).
   The step counts in point 4 refer to the 92 reviews alone; with Cochrane one epoch is 2,344 steps.
 - **Point 3 is not yet combined with Cochrane** (open question 17).
+
+Update 2026-11-22:
+- **Stage 2 on CLEF val reviews, cross-fitted** (entry 23): +9 WSS@95% abs, +3 content for about 2 min of training.
+  Candidate for the recipe once the 9B check (open question 30) is in. Binary targets (three-level gave no gain).
+
+Update 2026-11-23:
+- **Stage 2 = 1 epoch on the CLEF TAR 2018 DTA training topics** (entry 25): as good as the val cross-fit, and val
+  stays clean. Recipe: new LoRA r16 on the merged stage-1 model, lr 1e-4, warmup 10%, cosine to 0, binary
+  abstract-level targets, all includes + 3 negatives per include.
 
 ## Open questions / next runs
 
@@ -1282,8 +1584,8 @@ Update 2026-11-21:
     WSS@95% (entry 19).
 18. ~~Why abstract-level WSS@95% drops with Cochrane~~: done, the final-decision labels (entry 19).
 19. **4B with Cochrane:** if the 0.8B gain holds, the 4B model (and the teacher) may gain as well.
-20. **9B ceiling run:** Qwen3.5-9B (revision `005429ce…`) with the best setup of entry 18; prepared in
-    `runs/qwen9b-cochrane.sh`, not started (about 25–30 h per seed).
+20. ~~9B ceiling run~~: done with OneJev-9B in the slot format (entry 22). The Qwen3.5-9B variant in
+    `runs/qwen9b-cochrane.sh` was not run.
 21. **Mixed-order training** (random state order per example) for serving both scenarios of entry 20; evaluate in both
     orders against the single-order runs.
 22. ~~Prefix caching for hybrid pooling models in vLLM~~: sidestepped with a slot-readout model that caches in
@@ -1295,3 +1597,18 @@ Update 2026-11-21:
     Clef (+3.1 abs) is within single-checkpoint noise until then.
 26. **Title-only records** (11.7M in PubMed): the slot model loses 15 MAP abs without the abstract (entry 21). Training
     with some title-only copies of the train records may help.
+27. **fp32 slot logits for scoring** (entry 22): bf16 logits leave about 300 distinct scores on 27,870 records; ties
+    move MAP by up to 3.4. Rescore saved adapters before comparing small differences.
+28. **9B as teacher** (open question 17 with a better teacher): step 423 of entry 22 is the best 9B checkpoint on
+    every metric and has seen only 20% of the train rows. Score the 150k train rows with it, then distil the 0.8B.
+29. **How many of the 147 abstract-include / final-exclude val records are excludable from the abstract?** Annotate
+    (manual or LLM, checked on a sample). Decides whether content-level labels should be the main target.
+30. **Stage 2 for the 9B** (entry 23 on the 9B of entry 22, binary targets): started 2026-11-22 from the step-423
+    checkpoint (best of entry 22 on WSS@95% and TNR@95 at both levels; chosen on val), `runs/clef-crossfit-9b.sh`.
+31. **Full texts:** `scripts/fetch_fulltext.py --subset core` restarted 2026-11-22 after a crash (non-UTF-8 redirect);
+    Europe PMC answers HTTP 500 for about half the papers, retried later with `--retry-europepmc`. Unused key:
+    `WILEY_TDM_TOKEN` (Wiley TDM API for subscribed papers).
+32. **9B teacher after DTA stage 2, then distillation** (queued 2026-11-23, `runs/kd-9bdta-queue.sh`, GPU 1, seed 1):
+    9B step 423 + stage 2 on the DTA topics (entry 25) → scores all 149,998 train rows (it saw no val/test labels, so
+    the students stay zero-shot) → targets 0.5 × label + 0.5 × teacher → OneJev-0.8B student, then OneJev-4B student,
+    both with the entry-21 recipe. Stage 2 for the students is not queued yet.
