@@ -1,0 +1,6 @@
+model,threshold,sens_pooled_abs,spec_pooled_abs_clef,flagged_pubmed_upper_from_clef_spec,offtopic_spec_4b,flagged_pubmed_from_offtopic_spec
+Laya multilingual fine-tuned (entry 9),0.08,95.2,43.2,23554000,,
+"Qwen3.5-0.8B fine-tuned, labels only (entry 13, seed 1, step 844)",0.15,95.2,67.12,13635000,,
+"Qwen3.5-0.8B distilled from 4B (entry 15, seed 1, step 844)",0.28,95.2,71.38,11868000,,
+"Qwen3.5-4B fine-tuned (entry 10, step 844)",0.22,95.2,70.27,12328000,99.595,168000.0
+Jev zero-shot (typesafe/jev-1.14),0.06,95.2,69.15,12793000,,

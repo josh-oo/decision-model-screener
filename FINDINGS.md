@@ -74,7 +74,8 @@ Main points:
     includes (entry 24, no model).** LitSense alone finds 16% (about 130 date-valid seeds per review); the top 50
     similar articles of each seed bring about 3,400 unscreened candidates per review (2× the Boolean set). A second
     hop reaches **87%** (9 of 17 reviews at 100%) with about 44k candidates per review (27× the Boolean set; about
-    3 min of 0.8B screening). Fails on CD012521 (0 of 2 even after 2 hops); CD008170 68%.
+    3 min of 0.8B screening); a third hop reaches **96%** (13 of 17 at 100%) with about 448k per review (about 29 min
+    of 0.8B screening, against about 37 h for all of PubMed). CD012521 stays at 1 of 2. A ceiling, not system recall.
 19. **OneJev-9B is the strongest model on val, but drifts like the 0.8B (entry 22).** Last checkpoint MAP 63.7 / 68.1,
     WSS@95% content 86.6 (0.8B: 58.4 / 59.2, 81.4); abstract-level WSS@95% falls from 74.9 (step 423) to 59.0 as it
     learns Cochrane's final decisions, faster than the 0.8B. Step 423 is the best 9B checkpoint (65.1 / 66.1, WSS@95%
@@ -1445,7 +1446,27 @@ articles dated by esummary).
   the filter its recall is 85% (macro 87.8 abs, 89.5 content).
 - 2-hop candidates per review range from 13k (CD006715) to 85k (CD010355); at the measured 256 records/s
   (entry 21) about 3 min of screening per review on one GPU, against about 37 h for all of PubMed.
-- **3 hops** (`reach3`) running: 684,252 2-hop articles to expand.
+
+**3 hops, unguided (2026-11-23; `reach3`, outputs `results/expansion_val/reach3.jsonl`, `reach3.log`).** The top 50
+similar articles of all 684,252 2-hop articles. Recall is exact; the date-valid candidate count is estimated from a
+random sample of 2,000 new articles per review (esummary). The script does not date-filter the recall set, so it counts
+the one CD006715 include outside the date range (above); the table removes it.
+
+| | Candidates per review (mean) | × Boolean | Recall abs, macro | Recall content, macro |
+|---|---|---|---|---|
+| Boolean candidate set (CLEF) | 1,639 | 1 | 100 | 100 |
+| Seeds + 1 hop | 3,401 | 2 | 67.9 | 70.9 |
+| Seeds + 2 hops | 44,417 | 27 | 87.4 | 88.8 |
+| **Seeds + 3 hops** | **~448,000** (est.) | **274** | **95.9** | **92.9** |
+
+- **The third hop closes most of the gap:** 13 of 17 reviews at 100% abstract-level recall; CD008170 68 → 98%,
+  CD010355 78 → 100%, CD011380 88 → 100%, CD012120 86 → 100%. Left: CD005139 99%, CD006715 85% (date filter),
+  CD012521 1 of 2.
+- **At 10× the 2-hop cost:** about 448k date-valid candidates per review (87k–905k), about 29 min of 0.8B screening
+  per review at 256 records/s, against about 37 h for all of PubMed. Unguided expansion reaches the 95% recall
+  target only at 3 hops; a model-guided third hop (expand only high-scoring articles) is the obvious next step.
+- Reachability is a ceiling, not system recall: end-to-end recall = reachability × the model's recall at its
+  threshold, on labels that only cover the Boolean set.
 
 ## 25. Stage 2 on CLEF TAR 2018 DTA training topics instead of the val reviews (2026-11-23)
 

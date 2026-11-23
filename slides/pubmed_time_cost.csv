@@ -1,0 +1,5 @@
+model,hardware,rec_per_s_with_abstract,rec_per_s_title_only,hours_one_pass,days_one_pass,usd_one_pass,usd_one_pass_low,usd_one_pass_high,electricity_eur_own_gpu,note
+Jev zero-shot (OpenRouter API),"API, 16 parallel requests",57,57,203,8.5,2013,2013,2013,,"$54 / $35 per 1M records (with abstract / title only), 1281 / 837 input tokens; $0.042 per 1M input tokens; rate observed on val with 16 workers, API rate limits not tested"
+Qwen3.5-0.8B decision model (vLLM bf16),1x RTX PRO 6000 Blackwell 96 GB,133,191,79,3.3,166,87,356,14.0,"cloud $2.1/GPU-h median (range 1.1-4.5); own GPU: 0.6 kW x EUR 0.3/kWh, hardware not counted; time halves with 2 GPUs"
+Qwen3.5-4B decision model (vLLM bf16),1x RTX PRO 6000 Blackwell 96 GB,26,39,401,16.7,843,441,1806,72.0,"cloud $2.1/GPU-h median (range 1.1-4.5); own GPU: 0.6 kW x EUR 0.3/kWh, hardware not counted; time halves with 2 GPUs"
+"Qwen3.5-4B decision model (vLLM FP8, not validated)",1x RTX PRO 6000 Blackwell 96 GB,40,61,260,10.8,546,286,1170,47.0,"FP8 kept MAP on a 5k sample only; cloud $2.1/GPU-h median (range 1.1-4.5); own GPU: 0.6 kW x EUR 0.3/kWh, hardware not counted; time halves with 2 GPUs"

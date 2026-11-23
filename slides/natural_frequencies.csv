@@ -1,0 +1,8 @@
+dataset,model,prevalence_abs_pct,includes_per_10k,includes_found,includes_missed,irrelevant_per_10k,irrelevant_excluded,irrelevant_still_to_read,total_to_read,final_includes_per_10k,final_includes_found,final_includes_missed
+val,BM25,1.49,149,141,8,9851,2522,7329,7470,96.5,92.6,4.0
+val,Qwen3.5-0.8B distilled,1.49,149,140,9,9851,7132,2719,2859,96.5,92.6,4.0
+val,Qwen3.5-4B fine-tuned,1.49,149,140,9,9851,6699,3152,3293,96.5,92.9,3.6
+val,Jev zero-shot,1.49,149,137,12,9851,6442,3408,3546,96.5,94.0,2.5
+test,BM25,2.23,223,208,15,9777,460,9317,9525,121.4,115.5,6.0
+test,Jev zero-shot (LGAR input),2.23,223,214,9,9777,5935,3842,4056,121.4,115.5,6.0
+test,Jev zero-shot (review abstract input - best),2.23,223,210,13,9777,8037,1740,1951,121.4,119.3,2.2

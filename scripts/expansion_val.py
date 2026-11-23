@@ -226,8 +226,8 @@ def hop_sets(rv, sd):
 
 
 def cmd_reach3(args, sample=2000):
-    """Unguided 3rd hop: similar articles of every date-valid 2-hop article. Recall is exact (CLEF includes are inside
-    the Boolean query's date range by construction, so the date filter cannot remove them); the number of date-valid
+    """Unguided 3rd hop: similar articles of every date-valid 2-hop article. Recall is exact but not date-filtered (one val
+    include, CD006715 PMID 21835638, has an Entrez date before the search range and is counted; FINDINGS entry 24); the number of date-valid
     3-hop candidates is estimated from a random sample of `sample` new articles per review (esummary)."""
     import random
     rv = reviews()

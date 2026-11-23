@@ -1,0 +1,29 @@
+dataset,model,target_sens_abs,threshold,sens_abs,sens_content,spec_abs,spec_content,flagged_pct
+val,BM25,90,8.14,90.14,91.08,33.83,33.71,66.53
+val,BM25,95,6.31,95.19,96.65,25.53,25.44,74.78
+val,BM25,97,5.78,97.12,98.14,23.05,22.95,77.26
+val,BM25,99,0.82,99.04,99.63,3.86,3.85,96.18
+val,Qwen3.5-0.8B distilled,90,0.43,90.14,92.56,81.14,80.78,19.92
+val,Qwen3.5-0.8B distilled,95,0.28,95.19,96.28,71.39,71.04,29.61
+val,Qwen3.5-0.8B distilled,97,0.2,97.12,97.77,63.55,63.24,37.35
+val,Qwen3.5-0.8B distilled,99,0.09,99.04,99.63,46.34,46.1,54.34
+val,Qwen3.5-4B fine-tuned,90,0.39,90.14,92.19,82.15,81.78,18.93
+val,Qwen3.5-4B fine-tuned,95,0.22,95.19,98.14,70.27,69.95,30.7
+val,Qwen3.5-4B fine-tuned,97,0.12,97.12,99.63,58.14,57.87,42.68
+val,Qwen3.5-4B fine-tuned,99,0.08,99.04,100.0,49.03,48.78,51.69
+val,Jev zero-shot,90,0.08,92.07,98.14,78.82,78.5,22.24
+val,Jev zero-shot,95,0.06,95.19,99.26,69.15,68.84,31.81
+val,Jev zero-shot,97,0.04,99.04,100.0,48.88,48.63,51.84
+val,Jev zero-shot,99,0.04,99.04,100.0,48.88,48.63,51.84
+test,BM25,90,4.16,90.08,90.98,8.65,8.67,91.32
+test,BM25,95,2.86,95.09,96.08,4.47,4.49,95.52
+test,BM25,97,2.29,97.01,97.45,3.18,3.18,96.83
+test,BM25,99,1.3,99.04,99.22,2.01,2.0,98.01
+test,Jev zero-shot (LGAR input),90,0.04,94.02,94.71,71.32,70.65,30.14
+test,Jev zero-shot (LGAR input),95,0.03,98.4,98.43,60.03,59.43,41.28
+test,Jev zero-shot (LGAR input),97,0.03,98.4,98.43,60.03,59.43,41.28
+test,Jev zero-shot (LGAR input),99,0.02,99.89,100.0,32.38,32.05,68.33
+test,Jev zero-shot (review abstract input - best),90,0.12,90.5,96.67,89.24,88.49,12.54
+test,Jev zero-shot (review abstract input - best),95,0.08,95.2,98.04,82.75,81.99,18.98
+test,Jev zero-shot (review abstract input - best),97,0.06,97.97,98.82,74.03,73.3,27.57
+test,Jev zero-shot (review abstract input - best),99,0.05,99.15,99.8,65.75,65.09,35.7

@@ -84,6 +84,79 @@ Outputs are in `data/processed/training/` (`reviews.jsonl`, `records.jsonl`, `su
   `Kerschbaumer_2024a`, `Parodis_2023a`, `Webers_2022`). Every other train record that is the same paper
   (PMID, DOI or title) as a val/test record is removed (about 8k records).
 
+## Where data and models are stored
+
+| What | Where | Not here |
+|---|---|---|
+| Code, docs, small result files (`results/`, `bench/*.txt`, `slides/`), run scripts (`runs/*.sh`) | This git repo | Data, abstracts, full texts, weights |
+| LoRA adapters of the models we report (with `args.json`, `run_config.json`, `val_metrics.jsonl`) | Private HF model repo [`josh-oo/decision-model-screener-adapters`](https://huggingface.co/josh-oo/decision-model-screener-adapters), one folder per run, same names as `runs/` | Merged models, old superseded runs |
+| Everything else in the working tree: `data/`, `synergy_cache.sqlite`, `external/`, `runs/` without weights (scores, logs, configs) | LRZ Sync+Share (50 GB quota): `dms-2026-11-23.tar.zst.part-00..02` + `SHA256SUMS`, 11.7 GB | Never on a public service: Cochrane HTML, full texts and abstracts may not be redistributed |
+| Base models (`OmniJev/OneJev-*`, `unsloth/Qwen3.5-*`) | Hugging Face Hub, pinned revisions (see the run scripts) | — |
+| `.env` (API keys) | Copied by hand only | Never in git, HF or LRZ |
+
+Rebuildable, so never uploaded: `.venv`, `~/.venvs/vllm` (see INFERENCE.md), `runs/*/merged`
+(`scripts/export_onejev_merged.py`), `unsloth_compiled_cache/`. Weights of superseded runs (Laya, Qwen3.5 entries
+9–17) were not kept; their scores and metrics are in the bundle.
+
+### Setting up a new machine
+
+The bundle is a tar of the whole working tree (`decision-model-screener/...`, including `.git`) made on
+2026-11-23 17:19, before the commit that added this section. Clone first, then unpack the bundle around the clone
+without touching tracked files:
+
+```bash
+cd ~ && git clone git@github.com:josh-oo/decision-model-screener.git
+# download the 4 files from LRZ Sync+Share (browser) into ~/dms-transfer, then
+cd ~/dms-transfer && sha256sum -c SHA256SUMS
+cd ~ && cat ~/dms-transfer/dms-2026-11-23.tar.zst.part-* | zstd -d \
+  | tar xf - --skip-old-files --exclude='decision-model-screener/.git'
+cd decision-model-screener && git status          # should be clean
+python -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-train.txt
+# copy .env by hand; then the adapters:
+set -a; . ./.env; set +a; .venv/bin/hf download josh-oo/decision-model-screener-adapters --local-dir runs/
+# 9B stage-2 runs load a merged base model: rebuild it (needs OmniJev/OneJev-9B)
+.venv/bin/python scripts/export_onejev_merged.py --run OneJev-9B__plus-cochrane-train_neg1__slot-causal__lora16__seed1 --adapter adapter-step423
+```
+
+Paths: run scripts and some symlinks in `data/` contain `/home/joshua/decision-model-screener` and
+`/home/joshua/.cache/huggingface`. With another home path, fix them with
+`grep -rl /home/joshua runs/*.sh` and `find data -type l -lname '/home/joshua/*'`. GPU numbers in the run scripts
+(`CUDA_VISIBLE_DEVICES=1`) are for the old server.
+
+### State at the move (2026-11-23)
+
+- Running when the bundle was made: `runs/kd-9bdta-queue.sh` (KD from the DTA-adapted 9B teacher). Steps 1–3
+  (teacher, teacher scores, soft targets) are done and in the bundle; step 4 (0.8B student) had just started,
+  step 5 (4B student) had not. Continue with `GPU=<n> bash runs/kd-9bdta-resume.sh` (both students) or with
+  `... resume.sh 4B` if the 0.8B student was finished on the old server.
+- Claude's memory notes from the old server are not in the repo; the rules that matter are in AGENTS.md.
+
+### Updating the storage
+
+When a new model is reported in FINDINGS, upload its adapter folder to the HF repo (same `runs/` path):
+
+```bash
+set -a; . ./.env; set +a
+.venv/bin/hf upload josh-oo/decision-model-screener-adapters runs/<run> <run> --include "adapter*/*" \
+  --include args.json --include run_config.json --include val_metrics.jsonl
+```
+
+A new LRZ bundle (only when data changed; delete the old one first, the quota is 50 GB):
+
+```bash
+cd ~ && tar cf - --exclude='decision-model-screener/.venv' --exclude='decision-model-screener/.env' \
+  --exclude='__pycache__' --exclude='*/unsloth_compiled_cache' \
+  --exclude='decision-model-screener/runs/*/merged' --exclude='decision-model-screener/runs/_aborted' \
+  --exclude='decision-model-screener/runs/*.safetensors' --exclude='decision-model-screener/runs/*.bin' \
+  --exclude='decision-model-screener/runs/*.pt' decision-model-screener \
+  | zstd -3 -T8 | split -b 4G -d - ~/dms-transfer/dms-$(date +%F).tar.zst.part-
+cd ~/dms-transfer && sha256sum dms-*.part-* > SHA256SUMS
+```
+
+Upload through a Sync+Share upload link (put it in `.env` as `LRZ_UPLOAD_URL`): the link page has a hidden
+`fileLinkId`; each file is a multipart POST (`file=@<part>`, `ajax=1`) to `https://syncandshare.lrz.de/ul/<fileLinkId>`
+after a GET of the link page for the session cookie. The answer is `{"message":"File Uploaded"}`.
+
 ## Training
 
 [notebooks/training/train_decision_model.ipynb](notebooks/training/train_decision_model.ipynb) fine-tunes a

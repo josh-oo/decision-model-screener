@@ -20,6 +20,10 @@ screening in systematic reviews. Read [README.md](README.md) first, then [paper/
 - Paper framing, decisions (dated), related-work numbers, baseline status, plan: paper/NOTES.md.
 - Throughput and serving: INFERENCE.md. Training implications: TRAINING_NOTES.md.
 - Run scripts in `runs/*.sh`; outputs in `runs/<name>/` (not committed).
+- Off-machine storage (README "Where data and models are stored"): adapters of reported models go to the private HF
+  repo `josh-oo/decision-model-screener-adapters`; data and run outputs go to LRZ Sync+Share as a tar bundle.
+  Upload a new adapter there when its result goes into FINDINGS. On a fresh machine (data missing), follow README
+  "Setting up a new machine" and "State at the move" first.
 
 ## Setup
 

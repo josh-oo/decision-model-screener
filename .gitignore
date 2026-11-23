@@ -11,7 +11,8 @@ data/
 synergy_cache.sqlite
 
 # training runs: checkpoints, adapters, validation scores
-runs/
+runs/*
+!runs/*.sh
 
 # compiled kernels written by Unsloth when the training notebook runs
 unsloth_compiled_cache/

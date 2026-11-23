@@ -156,8 +156,10 @@ about 2× the Boolean set. 59% of LitSense hits are after the search date; the p
 **Unguided 2 hops (2026-11-23):** 87.4% abstract-level (88.8% content), 9 of 17 reviews at 100%, with ~44k
 candidates per review (27× the Boolean set, ~3 min of 0.8B screening per review). So the cheap model can afford
 to screen the whole 2-hop neighbourhood, and expansion need not be guided to stay affordable. Reachability ceiling
-is a seed problem: CD012521 0/2 even after 2 hops. 3 hops running. Next: includes outside the Boolean set, better
-seeds, a stopping rule.
+is a seed problem: CD012521 0/2 even after 2 hops. **Unguided 3 hops:** 95.9% abstract-level (92.9% content),
+13 of 17 at 100%, ~448k candidates per review (274× Boolean, ~29 min of 0.8B screening vs ~37 h for all of
+PubMed). Next: model-guided third hop, end-to-end recall with the model, MedCPT dense retrieval at the same budget,
+includes outside the Boolean set, a stopping rule.
 
 **Larger evaluation: held-out Cochrane reviews.** Reserve a few hundred of the Cochrane reviews from training
 (**decide before the final training run**, phase 2). For each, run the pipeline over date-limited PubMed and

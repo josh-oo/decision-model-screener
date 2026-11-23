@@ -1,0 +1,6 @@
+# Track only the skill (instructions + PDF builder) and the dated final reports.
+*
+!.gitignore
+!SKILL.md
+!md2pdf.py
+!REPORT_*.pdf
