@@ -1,0 +1,54 @@
+\section{Related Work}
+\label{sec:related}
+
+% Every citation is in references.bib, block "Cited in the paper: VERIFIED 2026-11-25". Claims were checked
+% against each paper's abstract on that date.
+
+\paragraph{Datasets.}
+Shared benchmarks for screening come mostly from medicine. The CLEF eHealth TAR tasks provide reviews with the
+records of their Boolean searches and labels at two levels, the abstract screening decision and final
+inclusion~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition adds intervention,
+prognosis and qualitative reviews to diagnostic test accuracy reviews. \citet{scells2017collection} derive 94
+topics from Cochrane reviews over about 26 million MEDLINE records, and \citet{wang2022seed} add the seed studies
+used to build the queries. Collections for classification-style screening include the drug-class reviews of
+\citet{cohen2006reducing} and SYNERGY~\citep{debruin2023synergy}. CSMeD consolidates nine collections into 325
+reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}; the
+largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic
+areas~\citep{chan2025comprehensive}. We follow \citet{scells2017collection} in taking labels from the inclusion
+lists of Cochrane reviews, but use them as training data (3,436 reviews) rather than as an evaluation set, and
+evaluate on CLEF TAR 2019, which has abstract-level labels for intervention reviews and published results of
+recent LLM systems.
+
+\paragraph{LLMs for screening.}
+Most LLM screening studies prompt large, closed generative models for an include/exclude decision on a few
+reviews~\citep{guo2024automated,tran2024sensitivity,cao2025prompt}, sometimes as an
+ensemble~\citep{sanghera2025ensembles}; a scoping review finds them ``not yet ready for
+use''~\citep{lieberum2025scoping}. Results depend on how the criteria are worded, and some models fail to
+classify every record~\citep{delgado2025transforming}. Compact models of 8--9B parameters reach high sensitivity
+but low precision and take up to four hours per review on local hardware~\citep{sciurti2026compact}. On CLEF TAR,
+zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering
+framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural
+ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system.
+
+\paragraph{Decision models.}
+Typed decision models return a probability over caller-defined options without generating
+text~\citep{almeida2026jev,tang2026typed}; OneJev provides open models of this kind~\citep{onejev2026}. For
+screening, the proprietary model Jev matched generative LLMs on two reviews at a fraction of their
+cost~\citep{matsui2026jev}, ranked records of 128 reviews within 0.011 AUC of a frontier LLM at about 1/700 of its
+cost~\citep{jo2026labelfree}, and has been combined with embedding-ordered screening and a stopping
+rule~\citep{suntoyo2026stopping}. The evidence on the readout is mixed: an early survey finds no independent
+accuracy advantage over label-probability readouts, only gains in latency and cost~\citep{tang2026typed}, and on
+general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning for backbones up to
+9B~\citep{dinzinger2026systemone}. We therefore do not claim a better readout; we ask whether small, open decision
+models adapted to the screening domain keep the quality of large ones at a cost that allows screening at PubMed
+scale. Architecturally, they are pointwise scorers that read a score from one position of a pretrained model, as
+in monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}; because all records of a review share
+the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap.
+
+\paragraph{Search without a Boolean query.}
+All of the systems above rank the records an expert Boolean query returns. Generating that query
+automatically~\citep{scells2020automatic} or with ChatGPT~\citep{wang2023chatgpt} gains precision at the cost of
+recall. Screening a whole database instead has so far been done for one fixed question, whether a record reports
+a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}. A model cheap enough to score all of PubMed for
+any review question, combined with dense biomedical retrieval~\citep{jin2023medcpt}, removes the dependence on the
+query.

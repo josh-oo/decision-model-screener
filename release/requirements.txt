@@ -1,0 +1,20 @@
+# Python 3.12, CUDA 13.0. Versions of the runs reported in the paper.
+torch==2.14.1
+transformers==5.17.0
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface_hub==1.33.0
+flash-linear-attention==0.6.0   # fast Qwen3.5 linear-attention kernels; without them training is much slower
+# causal-conv1d==1.7.0 is needed too and must be built against torch's CUDA, after the packages above:
+#   pip install --no-build-isolation causal-conv1d==1.7.0
+pillow
+jinja2
+pydantic
+pyyaml
+numpy==2.5.5
+pandas==3.1.1
+requests==2.34.2
+tqdm
+ipykernel
+papermill==2.7.0

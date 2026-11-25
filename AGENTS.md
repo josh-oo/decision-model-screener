@@ -9,8 +9,9 @@ screening in systematic reviews. Read [README.md](README.md) first, then [paper/
 - Title/abstract screening before full text.
 - Interventional reviews are the primary scope: every development decision is made on interventional val
   reviews. Other review types are at most a held-out test (open; see paper/NOTES.md "Scope").
-- Main models: our fine-tuned Qwen3.5 decision models (0.8B for PubMed-scale screening, 4B for quality and as
-  teacher), served with vLLM. `typesafe/jev-1.14` (OpenRouter API) is a zero-shot reference system.
+- Main models: our fine-tuned Qwen3.5 decision models in three sizes (0.8B for PubMed-scale screening, 4B in
+  between, 9B as the quality ceiling; decision 2026-11-25 in paper/NOTES.md), served with vLLM. Distillation is
+  probably not part of the paper (2026-11-25). `typesafe/jev-1.14` (OpenRouter API) is a zero-shot reference system.
 - The Jev input analysis (FINDINGS entries 1–8) was groundwork for the fine-tuning, not a result on its own.
 
 ## Where things go
@@ -31,8 +32,13 @@ screening in systematic reviews. Read [README.md](README.md) first, then [paper/
   (`~/.venvs/vllm`, see INFERENCE.md); do not install it into `.venv`. OneJev training code is in `external/`
   (not committed).
 - No tests needed for experiment code. Keep scripts simple.
-- GPUs: training runs on GPU 1. Use GPU 0 only with the user's permission. Never kill or disturb processes you
-  did not start; if a GPU is busy, wait or ask.
+- GPUs: both GPUs (0 and 1) may be used for training and inference (since the move to the new server,
+  2026-11-23; the GPU-1-only rule was for the old server). Never kill or disturb processes you did not start; if a
+  GPU is busy, wait or ask.
+- Large downloads (model weights, datasets, bundles) only between 23:00 and 05:00 server time: the institute's
+  internet connection is fragile and shared. Schedule them (e.g. `at 23:00`) instead of starting them by day.
+  During the day, always ask before downloading a large file; if the user agrees, cap the rate (README "Large
+  downloads").
 - `OPENROUTER_API_KEY` (and other keys) are read from `.env`. Never commit, print or log them.
 
 ## Rules that keep results valid
