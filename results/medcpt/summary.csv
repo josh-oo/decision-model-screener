@@ -1,0 +1,17 @@
+,split,system,MAP,R@1%,R@5%,R@10%,R@20%,R@50%,WSS@95%,TNR@95%,WSS@100%,reviews
+label_abs,val,MedCPT cross-encoder (title),25.7,18.4,39.2,54.5,67.7,91.7,52.9,60.7,54.2,17.0
+label_content,val,MedCPT cross-encoder (title),25.0,18.3,46.9,63.9,74.9,94.6,65.5,72.7,68.5,16.0
+label_abs,val,MedCPT bi-encoder (title),30.4,20.8,39.2,55.3,71.2,92.4,57.8,65.5,57.4,17.0
+label_content,val,MedCPT bi-encoder (title),25.8,20.8,43.0,58.0,75.7,94.6,64.2,71.3,66.5,16.0
+label_abs,val,"MedCPT article encoder, both sides (criteria only)",20.3,7.0,35.0,51.1,67.7,89.8,55.6,63.1,57.0,17.0
+label_content,val,"MedCPT article encoder, both sides (criteria only)",17.6,9.3,36.5,54.6,69.2,88.2,56.7,63.2,59.5,16.0
+label_abs,val,BM25 (title),16.4,11.4,27.3,36.0,54.0,82.1,41.3,47.6,41.7,17.0
+label_content,val,BM25 (title),16.8,14.3,36.5,44.0,52.9,84.4,50.1,56.4,53.8,16.0
+label_abs,test,MedCPT cross-encoder (title),31.5,21.1,46.5,61.5,75.7,92.8,57.2,64.9,55.1,20.0
+label_content,test,MedCPT cross-encoder (title),23.5,20.8,52.9,71.4,83.6,96.0,66.1,72.6,68.3,18.0
+label_abs,test,MedCPT bi-encoder (title),33.3,17.9,46.8,60.6,75.3,92.7,55.3,62.7,54.2,20.0
+label_content,test,MedCPT bi-encoder (title),23.2,21.5,50.0,67.9,84.9,95.8,66.1,72.8,68.0,18.0
+label_abs,test,"MedCPT article encoder, both sides (criteria only)",23.5,11.4,35.7,52.4,69.9,91.2,47.3,54.6,43.2,20.0
+label_content,test,"MedCPT article encoder, both sides (criteria only)",15.9,9.0,38.6,62.5,78.3,93.1,56.6,63.1,56.1,18.0
+label_abs,test,BM25 (title),22.3,12.2,34.4,46.2,60.7,82.6,33.3,39.5,28.7,20.0
+label_content,test,BM25 (title),17.0,12.0,30.2,47.0,65.2,86.7,43.6,49.5,44.6,18.0
