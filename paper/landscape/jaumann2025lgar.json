@@ -1,0 +1,47 @@
+{
+  "key": "jaumann2025lgar",
+  "title": "LGAR: Zero-Shot LLM-Guided Neural Ranking for Abstract Screening in Systematic Literature Reviews",
+  "year": 2025,
+  "venue": "Findings of ACL 2025",
+  "access": "full text",
+  "approach": "prompted LLM",
+  "models": "Llama3.3-70B-Instruct (main), Llama3.1-8B-Instruct, Qwen2.5-32B/72B-Instruct, Mistral-Large-Instruct-2411 (123B), all open-weights, prompted for graded relevance; combined with zero-shot dense re-ranker monoT5 3B; fine-tuned BioBERT baseline",
+  "zero_shot_per_review": true,
+  "datasets": [
+    {
+      "name": "SYNERGY (extended with criteria and research questions)",
+      "n_reviews": 26,
+      "domain": "mostly medicine (21); also psychology, computer science, chemistry, biology, mathematics",
+      "label_level": "final inclusion (labels correspond to full-text stage, per Limitations)",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2019 test (DTA 8, Intervention 20, Qualitative 2, Prognosis 1)",
+      "n_reviews": 31,
+      "domain": "medicine",
+      "label_level": "final inclusion (labels correspond to full-text stage, per Limitations)",
+      "public_benchmark": "yes"
+    }
+  ],
+  "framing": "ranking",
+  "metrics": [
+    {
+      "as_named": "mean average precision (MAP)",
+      "normalised": "MAP"
+    },
+    {
+      "as_named": "recall at k% of top-ranked abstracts (R@k%, k=1,5,10,20,50)",
+      "normalised": "recall@k%"
+    },
+    {
+      "as_named": "work saved over sampling WSS@r% (r=95,100)",
+      "normalised": "WSS@95, WSS@100"
+    },
+    {
+      "as_named": "normalized WSS / True Negative Rate TNR@95% (nWSS)",
+      "normalised": "TNR@95"
+    }
+  ],
+  "per_review_results": false,
+  "notes": "Recall macro-averaged over SLRs. Prompts developed on Guo et al. 2023 reviews and one unpublished SLR, not on test. Appendix A.2 reports TAR2019 per subset (4 splits); Figure 6 shows boxplots of per-SLR MAP; no per-SLR table found in the paper. Fine-tuned BioBERT baseline uses TAR2019 train split (Intervention, DTA)."
+}

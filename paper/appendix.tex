@@ -1,0 +1,60 @@
+\appendix
+
+\section{Cochrane pretraining reviews}
+\label{app:cochrane}
+
+Table~\ref{tab:cochrane-funnel} shows how the 4{,}980 pretraining reviews are selected. In February 2026 we queried
+PubMed for all records of the \emph{Cochrane Database of Systematic Reviews} with free full text, kept records whose
+DOI carries a version suffix (\texttt{.pub2}, \texttt{.pub3}, \dots), dropped withdrawn reviews, and kept the latest
+version of each review. For each of the remaining 7{,}550 reviews we downloaded its Cochrane Library page and took the
+section \emph{Criteria for considering studies for this review}; when the page shows only the abstract, only the
+abstract's short \emph{Selection criteria} paragraph is available. Each review is counted at the first step it fails.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Step & Removed & Left \\
+    \midrule
+    Free full-text Cochrane reviews, latest version & & 7{,}550 \\
+    Methodology review & 42 & 7{,}508 \\
+    CLEF TAR 2019 validation or test review & 49 & 7{,}459 \\
+    Review of the main training & 60 & 7{,}399 \\
+    Criteria only from the abstract & 1{,}019 & 6{,}380 \\
+    No included study with a PubMed ID & 1{,}172 & 5{,}208 \\
+    No negative left after filtering$^{b}$ & 169 & 5{,}039 \\
+    No included study with an abstract & 59 & 4{,}980 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Selection of the Cochrane pretraining reviews. Methodology reviews study research methods, not health
+  questions. Evaluation reviews and the reviews of the main training are seen only where we use them. A page that
+  shows only the abstract has a one-sentence summary of the criteria instead of the criteria section. The last three
+  steps follow from the need for positives and negatives (Section~\ref{sec:method-data}). $^{b}$92 of
+  them: no plausible date of the last search found on the page, so no similar article can be checked against it.}
+  \label{tab:cochrane-funnel}
+\end{table}
+
+The pretraining reviews are of every type, by the headings of their criteria sections: 4{,}876 intervention, 74
+diagnostic test accuracy, 14 prognosis, 1 qualitative and 15 other reviews (for example of research methods).
+
+% Sources (2026-11-26): data/processed/cochrane_v2/summary.json ("selection"; scripts/prepare_cochrane_data.py --v2
+% quality_v2(), checked in this order, each review counted once; --min-included 1) and train_neg1/summary.json
+% ("reviews_left_out"; scripts/build_cochrane_train.py --release-guard; it checks "no negative" before "no
+% positive"); 92 = search_date_source "no plausible date" in negatives_summary.json. Types: heuristic on the section
+% headings (phenomen -> qualitative, index test/target condition/reference standard -> DTA, prognos/predict ->
+% prognosis, intervention -> intervention), computed 2026-11-26. Rules: decision 2026-11-26 (user), paper/NOTES.md. The first version (3,436 reviews, all
+% models before 2026-11-26) also required the four standard intervention sections, a core section of at least 20
+% characters, 300-8,000 characters, no notes on post-hoc changes and at least 3 included studies with a PubMed ID.
+% The pool: notebooks/data/CochraneDatasetParser.ipynb (PubMed query '"Cochrane Database Syst Rev"[jour] AND "free
+% full text"[filter]', DOIs matching \.pub\d+, titles starting "WITHDRAWN" dropped, highest version per review);
+% query date February 2026 (user, 2026-11-26; the reference pages in data/raw/cochrane_html/html are dated
+% 2026-03-24/25, so the query was before that); the notebook did not save its output, so the exact day and the
+% number of PubMed hits are not recorded.
+% The ".pubN" filter removes protocols (no suffix) but also reviews whose first version has no suffix (e.g. CD011548):
+% describe exactly as done, do not call it "all reviews".
+% "CLEF TAR 2019 validation or test review": all 49 by ID (incl. CD008201 and the 11 other-type test reviews);
+% "review of the main training": the 60 of the 71 stage-2 topics that are in the pool (CD011686, also a test review,
+% is counted in the row above).
+% "Methodology": the 42 non-CD IDs are all MR (checked 2026-11-26). An empty criteria section: 0 reviews (not shown).
+% Paper-level guard (PMID, DOI, title against all 49 reviews) is in the main text ("No leakage").

@@ -1,0 +1,20 @@
+# debruin2023synergy
+
+Source: De Bruin et al. 2023, DataverseNL record, description (DOI 10.34894/HE6NAQ). Retrieved 2026-11-25.
+
+## Supports (our text)
+
+- method.tex: "an extension of SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}"
+- related_work.tex: "Collections for classification-style screening include the drug-class reviews of \citet{cohen2006reducing} and SYNERGY~\citep{debruin2023synergy}."
+- method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}, does not match our task."
+
+
+## Excerpts (verbatim)
+
+Description:
+
+> SYNERGY is a free and open dataset on study selection in systematic reviews, comprising 169,288 academic works from 26 systematic reviews. Only 2,834 (1.67%) of the academic works in the binary classified dataset are included in the systematic reviews. This makes the SYNERGY dataset a unique dataset for the development of information retrieval algorithms, especially for sparse labels.
+
+Description (DataverseNL record, version 1.0, re-checked 2026-11-25), continued after the excerpt above:
+
+> Due to the many available variables available per record (i.e. titles, abstracts, authors, references, topics), this dataset is useful for researchers in NLP, machine learning, network analysis, and more. In total, the dataset contains 82,668,134 trainable data points.

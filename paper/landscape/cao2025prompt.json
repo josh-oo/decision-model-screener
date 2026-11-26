@@ -1,0 +1,48 @@
+{
+ "key": "cao2025prompt",
+ "title": "Development of Prompt Templates for Large Language Model-Driven Screening in Systematic Reviews",
+ "year": 2025,
+ "venue": "Annals of Internal Medicine",
+ "access": "abstract only",
+ "approach": "prompted LLM",
+ "models": "GPT4-0125-preview (prompt development), GPT3.5-Turbo-0125, GPT4-Turbo-0409, GPT4o-0513, Gemini Pro, Mixtral-8x22-0424 (open), Mistral-Large-0224 (preprint); Claude-3.5 also named in the published abstract; mostly closed",
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "BenchSR: 10 SRs collected from systematic review investigators at the University of Calgary and the University of Toronto (incl. SeroTracker); 48 425 citations tested for abstract screening (published abstract); preprint tests up to 400-article samples per review (all included + sampled excluded)",
+   "n_reviews": 10,
+   "domain": "medicine",
+   "label_level": "final inclusion after full-text screening (excluded = excluded at full text + excluded at abstract)",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "accuracy",
+   "normalised": "accuracy"
+  },
+  {
+   "as_named": "sensitivity",
+   "normalised": "sensitivity/recall"
+  },
+  {
+   "as_named": "specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "weighted sensitivity/specificity (published)",
+   "normalised": "sensitivity/specificity (weighted across reviews)"
+  },
+  {
+   "as_named": "AUROC over self-consistency vote thresholds (preprint)",
+   "normalised": "AUC"
+  },
+  {
+   "as_named": "screening cost and time",
+   "normalised": "time/cost"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Access: published full text paywalled; published abstract plus medRxiv preprint v1 ('Prompting is all you need') used; preprint numbers differ from the published version. Prompts developed on train/validation splits of the SeroTracker review (one of the 10); the other 9 reviews and the ST test split were held out from prompt engineering. Also full-text screening (12 690 PMC articles, published). Unparseable responses discarded (preprint). Datasets promised publicly 'upon publication' (preprint); not verified. Per-review results: ranges across 10 SRs (published), Fig. 2c / Supplementary Table 8 (preprint)."
+}

@@ -1,0 +1,61 @@
+{
+  "key": "wang2022neural",
+  "title": "Neural Rankers for Effective Screening Prioritisation in Medical Systematic Review Literature Search",
+  "year": 2022,
+  "venue": "ADCS 2022",
+  "access": "full text",
+  "approach": "neural ranker",
+  "models": "BERT, BERT-M (MS MARCO), BioBERT, PubMedBERT, BlueBERT zero-shot; BERT, BERT-M, BioBERT fine-tuned on CLEF TAR training topics (cross-topic); QLM and BM25 baselines",
+  "zero_shot_per_review": true,
+  "datasets": [
+    {
+      "name": "CLEF TAR 2017 (test portion)",
+      "n_reviews": 30,
+      "domain": "medicine (DTA)",
+      "label_level": "abstract-level",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2018 (test portion)",
+      "n_reviews": 30,
+      "domain": "medicine (DTA)",
+      "label_level": "abstract-level",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2019 DTA (test portion)",
+      "n_reviews": 8,
+      "domain": "medicine (DTA)",
+      "label_level": "abstract-level",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2019 Intervention (test portion)",
+      "n_reviews": 20,
+      "domain": "medicine (intervention)",
+      "label_level": "abstract-level",
+      "public_benchmark": "yes"
+    }
+  ],
+  "framing": "ranking",
+  "metrics": [
+    {
+      "as_named": "rank position of the last relevant document (Last_Rel)",
+      "normalised": "last relevant"
+    },
+    {
+      "as_named": "AP",
+      "normalised": "MAP"
+    },
+    {
+      "as_named": "Recall@p% (p=1,5,10,20)",
+      "normalised": "recall@k%"
+    },
+    {
+      "as_named": "Work Saved Over Sampling WSS@k% (k=95%,100%)",
+      "normalised": "WSS@95, WSS@100"
+    }
+  ],
+  "per_review_results": true,
+  "notes": "Query = review title. Fine-tuned models trained on the training portion and applied to the test portion (other topics); last checkpoint after 100 epochs reported. Per-topic results only as a gain-loss plot (Figure 2: fine-tuned BioBERT vs best iterative CLEF runs, 2017 and 2018), no per-topic table. Test-topic counts from the train/test split sizes stated in Section 4.1."
+}

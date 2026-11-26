@@ -1,0 +1,347 @@
+{
+ "key": "madeyski2026llm4screenlit",
+ "title": "LLM4SCREENLIT: Recommendations on assessing the performance of large language models for screening literature in systematic reviews",
+ "year": 2026,
+ "venue": "Information and Software Technology 198, 108204 (arXiv 2511.12635v3)",
+ "access": "full text",
+ "approach": "review of evaluations",
+ "models": [
+  "no new model; reanalyses of published confusion matrices: DC+ (18 LLMs), Felizardo et al. (ChatGPT-4), Syriani et al. (GPT-3.5-turbo-0613 vs LR/RF/CNB/SVC), SESR-Eval (9 LLMs)"
+ ],
+ "zero_shot_per_review": "n/a",
+ "datasets": [
+  {
+   "name": "Delgado-Chaves et al. 2025 (DC+) SR-I, SR-II, SR-III (physiotherapy, neurology, digital health)",
+   "n_reviews": 3,
+   "domain": "medicine",
+   "label_level": "not stated",
+   "public_benchmark": "not stated"
+  },
+  {
+   "name": "Felizardo et al. 2024 SLR1, SLR2",
+   "n_reviews": 2,
+   "domain": "software engineering",
+   "label_level": "not stated",
+   "public_benchmark": "not stated"
+  },
+  {
+   "name": "Syriani et al. 2024 datasets (RL4SE, DSMLCompo, UpdateCollabMDE, MobileMDE, MPM4CPS)",
+   "n_reviews": 5,
+   "domain": "software engineering",
+   "label_level": "not stated",
+   "public_benchmark": "not stated"
+  },
+  {
+   "name": "SESR-Eval (Huotala et al. 2025), 34,528 primary studies",
+   "n_reviews": 24,
+   "domain": "software engineering",
+   "label_level": "not stated",
+   "public_benchmark": "not stated"
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "Lost Evidence (1-Recall) / Evidence Lost",
+   "normalised": "1 - recall"
+  },
+  {
+   "as_named": "Recall",
+   "normalised": "recall"
+  },
+  {
+   "as_named": "MCC",
+   "normalised": "MCC"
+  },
+  {
+   "as_named": "Weighted MCC (WMCC, w=10)",
+   "normalised": "cost-weighted MCC"
+  },
+  {
+   "as_named": "Accuracy",
+   "normalised": "accuracy"
+  },
+  {
+   "as_named": "Precision",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "Specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "F1",
+   "normalised": "F1"
+  },
+  {
+   "as_named": "Cost (10:1 FN:FP)",
+   "normalised": "weighted error cost"
+  },
+  {
+   "as_named": "full confusion matrix (TP, FP, FN, TN)",
+   "normalised": "confusion matrix"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Reviews metric reporting in 29 LLM-screening papers (DC+ plus 28). Recommends Lost Evidence, MCC, WMCC and full confusion matrices; notes most LLM studies use binary prompts giving single operating points, and suggests Lost Evidence-workload curves when scores are available. Per-dataset results in Tables 3-5.",
+ "reviewed_papers_metrics": {
+  "n_papers": 29,
+  "summary": {
+   "MCC": "3 papers (10%): DC+, Syriani-2023, Syriani-2024 (Syriani rescaled MCC to [0,1])",
+   "full_confusion_matrix": "7 papers (24%); 4 more allow reconstruction",
+   "recall_sensitivity": "22 papers standard Recall/Sensitivity; 3 more a recall-related variant (RecAT%, RecInc/RecExc, Weighted Recall)",
+   "accuracy": "17 papers",
+   "balanced_accuracy": "4 papers (14%)",
+   "kappa_variants": "7 papers",
+   "work_saved": "5 papers claimed workload savings; none incorporated FN cost",
+   "uncertainty": "7 papers reported CIs, SEs or SDs",
+   "null_outcomes": "3 papers",
+   "consistency": "2 papers",
+   "prospective": "9 studies",
+   "fn_fp_cost_considered": "10 papers",
+   "contamination_addressed": "only Tran-2023 used data published after the LLM's release"
+  },
+  "table2": [
+   [
+    "Akinseloyin-2024",
+    "L-Rel; MAP; RecAT%; WS",
+    "No",
+    "Sandner",
+    "J",
+    "No"
+   ],
+   [
+    "Attri-2024",
+    "Acc; %Pos; Rec; Spec",
+    "No",
+    "Kim",
+    "A",
+    "No"
+   ],
+   [
+    "Cai-2023",
+    "F1; Prec; Rec; WS",
+    "No",
+    "Both",
+    "J",
+    "No"
+   ],
+   [
+    "Cao-2024",
+    "Acc; Rec; Spec",
+    "No",
+    "Sandner; A",
+    "GL",
+    "No"
+   ],
+   [
+    "Castillo-2023",
+    "Acc; F1; NegPred; Nulls; Prec; Rec; Spec",
+    "Yes",
+    "A",
+    "C",
+    "No"
+   ],
+   [
+    "Datta-2024",
+    "Acc; F1; Prec; Rec",
+    "No",
+    "Kim",
+    "A",
+    "No"
+   ],
+   [
+    "DC+",
+    "Corr; F1; MCC; PABAK; Prec; Rec; Spec",
+    "Yes",
+    "A",
+    "A",
+    "Yes"
+   ],
+   [
+    "Dennstadt-2024",
+    "Acc; F1; Prec; Sens; Spec",
+    "Yes",
+    "Kim",
+    "J",
+    "Yes"
+   ],
+   [
+    "Du-2024",
+    "Acc; F1; Prec; Rec",
+    "No",
+    "Kim",
+    "J",
+    "Yes"
+   ],
+   [
+    "Felizado-2024",
+    "Acc",
+    "Yes",
+    "A",
+    "J",
+    "No"
+   ],
+   [
+    "Gargari-2024",
+    "Acc; F1; Rec; Spec",
+    "No",
+    "Sandner",
+    "L",
+    "No"
+   ],
+   [
+    "Guo-2024",
+    "Acc; F1; Kappa; PABAK; RecExc; RecInc",
+    "Yes",
+    "Both;A",
+    "J",
+    "No"
+   ],
+   [
+    "Huotala-2024",
+    "%Exc; %Inc; Prec; Rec",
+    "No",
+    "Kim; A",
+    "J",
+    "No"
+   ],
+   [
+    "Huotala-2025",
+    "Acc; F1; Prec; Rec",
+    "Yes",
+    "A",
+    "C",
+    "No"
+   ],
+   [
+    "Issaiy-2024",
+    "BalAcc; Jaccard; Kappa; NegPred; Pos&Neg Likelihood; Prec; PropMissed; Rec; Spec; WS",
+    "No",
+    "Both",
+    "J",
+    "No"
+   ],
+   [
+    "Kaur-2024",
+    "Acc; Rec; Spec",
+    "No",
+    "Kim",
+    "A",
+    "No"
+   ],
+   [
+    "Khraisha-2024",
+    "Acc; Kappa; PABAK; Rec; Spec; Weighted Kappa",
+    "No",
+    "Both;A",
+    "J",
+    "No"
+   ],
+   [
+    "Li-2024",
+    "Acc; Rec; Spec",
+    "No",
+    "Sandner",
+    "J",
+    "No"
+   ],
+   [
+    "Lin-2023",
+    "Acc; F1; Prec; Rec; ROC; Spec",
+    "No",
+    "Kim",
+    "J",
+    "Yes"
+   ],
+   [
+    "Rai-2024",
+    "Acc; Prec",
+    "No",
+    "Kim",
+    "A",
+    "Yes"
+   ],
+   [
+    "Robinson-2024",
+    "Acc; Prec; Rec",
+    "No",
+    "A",
+    "GL",
+    "Yes"
+   ],
+   [
+    "Royer-2023",
+    "Rec; Spec",
+    "No",
+    "Kim",
+    "A",
+    "Yes"
+   ],
+   [
+    "Spillias-2024",
+    "Kappa",
+    "Yes",
+    "Sandner",
+    "J",
+    "No"
+   ],
+   [
+    "Syriani-2023",
+    "BalAcc; F2; Fleiss' Kappa; MCC; NegPred; Prec; Rec; Spec",
+    "No",
+    "A",
+    "GL",
+    "Yes"
+   ],
+   [
+    "Syriani-2024",
+    "BalAcc; MCC; NegPred; Prec; Rec; Spec",
+    "No",
+    "A",
+    "J",
+    "Yes"
+   ],
+   [
+    "Thode-2025",
+    "Prec; Rec",
+    "No",
+    "A",
+    "J",
+    "No"
+   ],
+   [
+    "Tran-2023",
+    "Rec; Spec; WS",
+    "No",
+    "Sandner",
+    "GL",
+    "No"
+   ],
+   [
+    "Wang-2024",
+    "BalAcc; F3; Prec; Rec; Success Rate; WS",
+    "No",
+    "Both;A",
+    "C",
+    "No"
+   ],
+   [
+    "Wilkins-2023",
+    "Acc; Kappa; Weighted Kappa; Weighted Rec; Weighted Spec",
+    "No",
+    "A",
+    "GL",
+    "No"
+   ]
+  ],
+  "table2_columns": [
+   "ID",
+   "Performance metrics",
+   "CM",
+   "Origin",
+   "Type",
+   "Other baselines"
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+# vanderkuil2026synergyplus
+
+Source: van der Kuil et al. 2026, Zenodo preprint, abstract (DataCite, DOI 10.5281/zenodo.23687208); synergy-dataset README.md. Retrieved 2026-11-25.
+
+## Supports (our text)
+
+- method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy}"
+- method.tex: "for more than half of its 119 datasets, SYNERGY+ records only which studies were included after full-text reading, and its reviews span four research domains." (the "more than half" count is our own, from the dataset's label fields: 54 of 119 datasets have title/abstract labels; see the repository README "Labels")
+- method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}, does not match our task."
+
+
+## Excerpts (verbatim)
+
+Abstract:
+
+> Here we present SYNERGY+, a curated collection of 119 SLR datasets comprising 494,201 screened records across four research domains (Health Sciences, Social Sciences, Physical Sciences, and Life Sciences), in which every record was evaluated by at least one human domain expert.
+
+Abstract:
+
+> SYNERGY+ represents, to our knowledge, the largest and most methodologically rigorous benchmark for AI-assisted title and abstract screening to date, supporting applications spanning technology assisted SLRs, large language model evaluation, and evidence synthesis research.
+
+README.md:
+
+> SYNERGY+ is the new version of the [SYNERGY](https://github.com/asreview/synergy-dataset) dataset.

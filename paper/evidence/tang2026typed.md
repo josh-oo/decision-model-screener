@@ -1,0 +1,49 @@
+# tang2026typed
+
+Source: Tang & Zheng, arXiv:2609.32160v1 (26 Sep 2026), abstract (arXiv API) and full text PDF: Sections 2.1 and 5 (Findings 1 and 3). Retrieved 2026-11-25.
+
+## Supports (our text)
+
+- introduction.tex: "Decision models offer a different trade-off: instead of generating text, they return a probability over caller-defined answer options from one forward pass~\citep{almeida2026jev,tang2026typed}."
+  - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
+- related_work.tex: "\paragraph{Decision models.} Typed decision models return a probability over caller-defined options without generating text~\citep{almeida2026jev,tang2026typed};"
+- related_work.tex: "The evidence on the readout is mixed: an early survey finds no independent accuracy advantage over label-probability readouts, only gains in latency and cost~\citep{tang2026typed}, and on general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning for backbones up to 9B~\citep{dinzinger2026systemone}."
+  - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text below.
+  - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: the survey says the typed readout "has not shown" an independent accuracy advantage in this early literature (absence of evidence, mostly because 21 of 27 papers lack a label-probability baseline) and that Jev's "clearest" gains are in latency and cost; it does not say the gains are "only" in latency and cost, and these are gains of the hosted Jev, not of the readout.)
+- introduction.tex: "Decision models offer a different trade-off: instead of generating text, they return a probability over caller-defined answer options from a single call~\citep{almeida2026jev}, in one forward pass~\citep{tang2026typed}."
+- related_work.tex: "The evidence on the readout is mixed: an early survey finds that the typed readout has not yet shown an independent accuracy advantage over label-probability readouts, and that Jev's clearest gains are in latency and cost~\citep{tang2026typed}, and on general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning for backbones up to 9B~\citep{dinzinger2026systemone}."
+
+
+## Excerpts (verbatim)
+
+Abstract:
+
+> Typed decision models (TDMs) return probability distributions over caller-defined options without generating text.
+
+Abstract:
+
+> We review 28 papers posted between 19 and 24 September and relate their findings to earlier work on label-probability classification, constrained decoding, reranking, calibration, and model cascades. In this early literature, the typed readout itself has not shown an independent accuracy advantage over comparable label-probability readouts. Jev's clearest gains are in latency and cost, while accuracy gaps remain on harder tasks.
+
+Abstract:
+
+> Because the evidence covers only the first nine days after the release of one hosted model, the review should be read as an early evidence map rather than a settled assessment of the model class.
+
+Section 2.1, What we mean by a typed decision model (p. 2):
+
+> A typed decision model takes a state s, which may be free text or a serialized data structure, and a set of questions Q = q1, ..., qK. Each question carries an instruction and a finite option set declared by the caller at request time, optionally with a rubric that defines what each option means. For every question, the model returns a probability distribution over the declared options and may also expose a scalar confidence. It returns no free-form text.
+
+Section 2.1 (p. 2):
+
+> Second, the interface is designed to answer multiple isolated questions about the same state in one forward execution, with each question evaluated without seeing the answers to the others [12, 66].
+
+Section 5, What the Evidence Shows, Finding 1 (p. 8):
+
+> Finding 1: the typed readout has not yet shown an independent accuracy advantage.
+
+Section 5, What the Evidence Shows, end of Finding 1 (p. 8):
+
+> These results do not establish that all readouts are equivalent, but they show why accuracy gains cannot be attributed to the typed interface without a matched label-probability baseline.
+
+Section 5, What the Evidence Shows, Finding 3 (p. 11):
+
+> Finding 3: latency and cost gains are substantial but context-dependent.

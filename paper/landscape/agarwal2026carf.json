@@ -1,0 +1,57 @@
+{
+ "key": "agarwal2026carf",
+ "title": "CARF: Context-Aware Reasoning Supervision for Scientific Evidence Screening",
+ "year": 2026,
+ "venue": "arXiv 2610.38041",
+ "access": "full text",
+ "approach": "fine-tuned LLM",
+ "models": [
+  "CARF: DeepSeek-R1-Distill-Qwen-14B student, LoRA on expert-corrected reasoning of DeepSeek-R1-Distill-Qwen-32B teacher (open weights)",
+  "label-only and teacher-distilled LoRA baselines (same 14B model)",
+  "PubMedBERT fine-tuned classifier",
+  "zero-shot DeepSeek-V3.2, Grok-4.3, Claude Sonnet-5 (hosted, sizes not disclosed)"
+ ],
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "Authors' own verbal autopsy / cause-of-death ascertainment review (DistillerSR export, 5,263 records; 5,161 with abstracts; split 3,861 train / 300 val / 1,000 test articles)",
+   "n_reviews": 1,
+   "domain": "medicine / global public health",
+   "label_level": "title/abstract screening decisions (post-adjudication)",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "Rec. (Include-class recall/sensitivity) with Clopper-Pearson 95% CI",
+   "normalised": "recall"
+  },
+  {
+   "as_named": "Spec.",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "Prec.",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "F1",
+   "normalised": "F1"
+  },
+  {
+   "as_named": "FP",
+   "normalised": "false-positive count"
+  },
+  {
+   "as_named": "Missed (x/166)",
+   "normalised": "false-negative count (Appendix F)"
+  },
+  {
+   "as_named": "blinded expert rating of false positives (ambiguous vs clearly ineligible)",
+   "normalised": "error analysis"
+  }
+ ],
+ "per_review_results": false,
+ "notes": "Single review; fine-tuned models trained on 3,861 labelled articles of the same review and tested on 1,000 held-out articles of it (within-review split). Checkpoint by lowest validation loss; single training run; zero-shot models single pass. Accuracy deliberately not reported."
+}

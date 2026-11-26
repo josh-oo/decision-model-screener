@@ -1,0 +1,37 @@
+# cumpston2026reporting
+
+Source: Cochrane Handbook for Systematic Reviews of Interventions, version 6.5, Chapter III "Reporting the review"
+(Cumpston, Lasserson, Flemyng, Page; page says "last updated July 2026"),
+https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-iii (redirect from
+training.cochrane.org/handbook/current/chapter-iii), Sections III.2, III.3.4.2, III.3.5.1. Retrieved 2026-11-26.
+Excerpts were capped at 125 characters by the fetch tool; each is verbatim but may be cut at the end of a sentence.
+
+## Supports (our text)
+
+- method.tex: "Cochrane reviews follow a common reporting structure: each declares all criteria used to decide which studies are
+  included, in a section \emph{Criteria for considering studies for this review}, and describes its included studies
+  in a table of their characteristics~\citep{cumpston2026reporting}, so criteria and labels can be taken from
+  thousands of reviews in the same way."
+  - Note (not a verdict): the four subsections we use (types of studies, participants, interventions, outcome
+    measures) are not quoted here; they are our observation on the review pages (3,436 reviews "whose criteria have
+    the four standard sections"), not claimed from this source.
+
+## Excerpts (verbatim)
+
+Section III.2 (list of review sections):
+
+> Criteria for considering studies for this review;
+
+Section III.3.4.2, heading:
+
+> Criteria for considering studies for this review
+
+Section III.3.4.2:
+
+> Review authors should declare all criteria used to decide which studies are included in the review.
+
+> Review authors should describe eligibility criteria for participants, including any restrictions based on age
+
+Section III.3.5.1, Description of studies (included studies):
+
+> should be presented in the 'Characteristics of included studies' supplementary material

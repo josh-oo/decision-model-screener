@@ -1,0 +1,70 @@
+{
+ "key": "thomas2021rct",
+ "title": "Machine learning reduced workload with minimal risk of missing studies: development and evaluation of a randomized controlled trial classifier for Cochrane Reviews",
+ "year": 2021,
+ "venue": "Journal of Clinical Epidemiology 133",
+ "access": "full text",
+ "approach": "classical ML/active learning",
+ "models": "ensemble of two SVMs (bag-of-words uni/bi/tri-grams; unigram with oversampling), Platt-scaled with logistic regression",
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "Cochrane Crowd Embase records (training)",
+   "n_reviews": "n/a (280,620 records)",
+   "domain": "medicine",
+   "label_level": "title-abstract record reports an RCT (Crowd label)",
+   "public_benchmark": false
+  },
+  {
+   "name": "Clinical Hedges (calibration)",
+   "n_reviews": "n/a (49,025 records)",
+   "domain": "medicine",
+   "label_level": "RCT or not, assessed on full-text reports",
+   "public_benchmark": false
+  },
+  {
+   "name": "Cochrane Included Studies (validation)",
+   "n_reviews": 4296,
+   "domain": "medicine",
+   "label_level": "studies included in Cochrane Reviews (final inclusion); positives only",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "recall (sensitivity)",
+   "normalised": "recall"
+  },
+  {
+   "as_named": "precision (positive predictive value)",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "Validation specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "C statistic",
+   "normalised": "ROC AUC"
+  },
+  {
+   "as_named": "Brier score",
+   "normalised": "Brier score"
+  },
+  {
+   "as_named": "calibration plot",
+   "normalised": "calibration"
+  },
+  {
+   "as_named": "% of records automatically discarded",
+   "normalised": "work saved"
+  },
+  {
+   "as_named": "studies lost to Cochrane Reviews",
+   "normalised": "missed included studies (count)"
+  }
+ ],
+ "per_review_results": false,
+ "notes": "Task is RCT vs non-RCT study-design classification, not review-specific eligibility; one classifier for all reviews, no labels of the evaluated reviews used. Threshold set for 99% recall on Clinical Hedges. Validation reports recall only (99.5% of 44,007 studies; 93.8% of all 58,283); 224 lost studies affect 178 reviews."
+}

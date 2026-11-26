@@ -50,13 +50,60 @@ Status 2026-11-22. Phases run in order; each ends with a fixed artefact so later
       Cochrane → + DTA stage 2 → + review-first slot readout → + chosen input (distillation step dropped 2026-11-25). (Ladder before
       2026-11-24 started from SYNERGY+ only.)
 - [ ] Slot model from base Qwen3.5-0.8B (separates OneJev pretraining from the readout change).
+- [ ] OneJev 1.6 vs OneJev 1.0 as start weights (0.8B, release recipe, 3 seeds + zero-shot; `runs/onejev16-check.sh`,
+      started 2026-11-25). Drop-in (identical config, tokenizer, template, tensor shapes). Decision Index public
+      0.8B: 22.0 (1.0) → 48.8 (1.6), but 1.6 adds unreleased "training splits of public decision datasets" (1.0's
+      data is public), so contamination with CLEF/Cochrane cannot be audited. **Decided 2026-11-25 (user): stay on
+      OneJev 1.0 whatever the check shows**; the check is information only (e.g. a footnote or future work).
+- [x] Stage-2 ratio 1:1 vs 1:3 (FINDINGS entry 33, 3 seeds): no ranking gain, worse calibration level. Keep 1:3.
+- [ ] Stage 2 at the natural include share (148k rows; `runs/dta-natural.sh`, started 2026-11-25), scored at step
+      120 and at the end; compare ranking and calibration with 1:3 and with a prior-corrected 1:3.
+- [ ] **Leakage gap in the release stage-2 rows (found 2026-11-25):** `data/release/rows/dta` was built on 24 Nov,
+      before `test_other` (the other 11 CLEF 2019 test reviews) joined the leakage guard on 25 Nov. It holds 92 rows
+      (35 includes) that are papers of those 11 reviews (90 of 92 listed in
+      `results/leakage_clef2019_other/shared_papers.tsv`). Intervention val/test are not affected. Every current
+      Cochrane → DTA model (0.8B seeds 1–3, 4B, 9B) has seen them: rebuild the DTA rows and retrain stage 2 before
+      scoring the 11-review generalisation table.
+      **Stage 1 too (checked 2026-11-26):** `data/release/rows/cochrane/train.jsonl` (24 Nov 18:14) predates the
+      guarded `release/labels/cochrane_records.tsv` (25 Nov 14:01) and still holds the 478 shared rows (213 label 1);
+      every release stage-1 run started after it was built (25 Nov 02:20 onwards) from these rows. A clean
+      11-review table needs stage 1 and stage 2 retrained. The stage-2 overlap alone would match the CLEF setup
+      (official training topics, papers recur across related DTA topics); the stage-1 overlap is our own Cochrane
+      data and has no such argument.
 - [ ] 4B and 9B with the same final recipe (9B = quality ceiling; decision 2026-11-25).
 - [ ] Untuned OneJev asked zero-shot at each size, as the base line for the fine-tuning (Dinzinger et al.: up to 9B,
-      decision fine-tuning added nothing over the untuned model on TREC DL/BEIR).
+      decision fine-tuning added nothing over the untuned model on TREC DL/BEIR). Exists on val as step 0 of the
+      training runs: 0.8B 20.5 MAP abs (entry 21; fine-tuned 58.4), 9B 54.8 (entry 22; fine-tuned 63.7). Missing:
+      4B; rescore at step 0 if the final input or prompt differs from entries 21/22; test once frozen. Note 9B
+      WSS@95 abs untuned 75.1 > fine-tuned 59.0 (old recipe, no stage 2): recheck with the final recipe.
 - [ ] Freeze: final 0.8B and 4B configuration and checkpoints, written here with date and run names.
 
 **Phase 3: Baselines** (see "Baselines"; can run in parallel with phase 2)
 - [ ] Must-have baselines on val and test with per-review scores.
+- [ ] **Why a decision model and not a reranker (added 2026-11-25; open, not in method.tex yet).** Reviewers will
+      cite Dinzinger et al. `[dinzinger2026systemone]`; its abstract (checked 2026-11-25): reranker fine-tuning beats
+      decision fine-tuning by 5–29 nDCG@10 at 0.6B–9B; "up to 9B, decision fine-tuning adds nothing over simply asking
+      the untuned model"; the calibration advantage depends on the question, and at a fixed threshold the reranker
+      fine-tune still keeps the better passages. So "decision models are pretrained, hence better" is not supported.
+      Our evidence so far (val, MAP abs): new head on Qwen3.5-4B untrained 7.1 (entry 10), OneJev untuned 0.8B 20.5 /
+      9B 54.8 (entries 21, 22), MedCPT cross-encoder zero-shot 25.7 (entry 27). Controls, in this order:
+      1. Qwen3-Reranker 0.6B / 4B zero-shot on val (Baselines "must"; weights = large download, schedule at night).
+      2. Qwen3-Reranker 0.6B fine-tuned with our recipe (Cochrane → CLEF 2018), 3 seeds (~3 × 2.6 GPU-h): the
+         equal-size, equal-data control that answers Dinzinger on our task.
+      3. Our recipe from base Qwen3.5-0.8B (phase 2 item): separates OneJev's decision pretraining.
+      Then write a short "Why a decision model" paragraph in method.tex §Decision model. Defensible without the
+      controls: we are architecturally a pointwise cross-encoder (yes/no readout like monoT5); the difference is the
+      start weights, loss (CE + Brier) and input format; the criteria (median ~2,400 characters on val) suit a decision
+      question more than a short query, and BERT-size rerankers truncate them (MedCPT cuts 14 of 20 test reviews at
+      512 tokens); the choice follows the research question (do small open decision models screen?), not a claim of
+      superiority; calibration is measured, not assumed. Draft (rewrite once the controls are in; the last sentence
+      holds only if control 2 is run): "Architecturally, our model is a pointwise cross-encoder like monoT5: it reads
+      the criteria and the record together and returns one score. What differs is the starting point. Rerankers are
+      trained to score a passage against a short query; screening asks whether a record meets several sections of
+      eligibility criteria, which is closer to the typed questions decision models are trained on. We do not claim
+      this makes a better ranker: on general retrieval, reranker fine-tuning beats decision fine-tuning up to 9B, and
+      decision pretraining adds little over the untuned model. We therefore compare with zero-shot and fine-tuned
+      rerankers on the same records and measure, rather than assume, how well the probabilities are calibrated."
 
 **Phase 4: Test, once**
 - [ ] Frozen models on the 20 test reviews, both label levels; thresholds set leave-one-review-out.
@@ -71,11 +118,26 @@ Status 2026-11-22. Phases run in order; each ends with a fixed artefact so later
 - [ ] Pilot retrieval + expansion on one val review, then the 20 test reviews and the held-out reviews.
 
 **Phase 6: Write.** Efficiency table, error analysis (missed includes), limitations.
+- [ ] Overview of medical topics per split (added 2026-11-25): Cochrane pretraining (3,436), CLEF TAR 2018 training
+      topics (36), val (17), test (20 Intervention + 11 other types). Shows what the models were trained on and
+      whether the test topics are covered by the training topics (or new), which supports the generalisation and
+      leakage discussion. Source: the Cochrane review group named on each review's page (e.g. "Cochrane Pregnancy
+      and Childbirth Group" in `data/raw/cochrane_html/html/`); CLEF 2019 val/test pages still to fetch if not cached.
+      Alternative grouping: Chan et al.'s 51 topic areas `[chan2025comprehensive]` or the Cochrane Library topic
+      tree, if review groups are too fine (about 50) or too coarse. Form: a table or bar chart in the appendix, one
+      sentence in the data section. No GPU; check whether every review has a group before deciding the grouping.
 
 ## Decisions
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-26 | **Stage-1 warmup = 3% of the steps (user).** warmup_frac 0.03 instead of 0.0346 (which was 60 of 1,764 steps); stage 2 unchanged (10%) | The QLoRA code default (warmup_ratio 0.03), together with its lr 2e-4: a literature default, no tuning to defend |
+| 2026-11-26 | **Distillation is not part of the paper; removed from the release (user).** release/notebooks/3_distill.ipynb, data.soft_targets, the kd runs of reproduce.sh and the README recipe row removed; notebooks renumbered (3_evaluate, 4_serve_vllm). FINDINGS entries on distillation stay as history | Not reported, so not shipped |
+| 2026-11-26 | **Stage-1 review rules v2 (user).** Keep every review type; drop the four-section rule, the 20-character core-section rule, the 300-8,000 character limits and the post-hoc-notes filter; at least 1 (not 3) included study with a PubMed ID; exclude by ID all 49 val/test reviews and the stage-2 topics. Kept: free full text latest version, no methodology reviews, full criteria section (not abstract-only), >= 1 positive with abstract and >= 1 negative. Each section keeps its own heading. 7,550 -> 5,208 reviews before the record steps (prepare_cochrane_data.py --v2, data/processed/cochrane_v2). PubMed data from the local 2026 baseline (option B); NCBI only for similar-article links (110.6 MB at 0.24 MB/s) and records newer than the baseline | Every remaining rule has a reason we can state (appendix); the dropped ones removed valid reviews (e.g. "RCTs." as types of studies; documented post-hoc changes, ~10% of reviews, which match the included studies); DTA is a main aspect now. Not ablated: fewer and more principled rules, checked in the final retrain |
+| 2026-11-26 | **No title-only training rows (user).** Records without an abstract stay out of training in both stages (as now); at evaluation they are still scored on the title (never drop records) | Considered: a title-only view of training rows (same share per class) for the 5–10% title-only eval records and 28% of PubMed; not done. Adding the dropped title-only positives alone would teach a 'no abstract' shortcut (val include rate 0.41% title-only vs 1.61% with abstract) |
+| 2026-11-26 | **Scope: not intervention reviews only (user).** DTA is a main aspect too (stage 2 is DTA; 8 DTA test reviews); the line "Interventional reviews are the primary scope" is removed from AGENTS.md. Open: DTA validation (all 71 DTA dev topics are stage-2 training) and the stage-1 review filters (four-section rule etc.) | Stage 2 trains on DTA, so restricting the paper's scope or the pretraining to intervention reviews no longer fits |
+| 2026-11-26 | **Stage 2 = the 71 cleaned DTA topics of the CLEF TAR 2019 development set at 1:1 (user).** 7,119 includes, 14,238 rows, nested sampling, tables removed, strict guard (FINDINGS 37) | Balanced classes (the common default); 1:3 gave the same ranking on val (1:1 − 1:3 MAP abs −0.2 [−1.1, +0.7], content +0.6 [−0.3, +1.6]) at twice the steps; calibrated after the prior-shift correction (O/E abs 1.09). The final retrain (0.8B ×3, 4B, 9B) uses 1:1. The check whether Cochrane pretraining still helps ran on the 1:3 rows only (runs/dta71-nopretrain.sh; FINDINGS 38: without it −15.0 MAP abs [−21.9, −7.9], −16.7 MAP content); by decision it is not repeated at 1:1, since the two ratios rank the same. Report it as run at 1:3 |
+| 2026-11-26 | **Two leakage rules (user).** (1) Stage 1 (Cochrane pretraining) must always avoid leakage: no shared review or paper with any val/test review, as in D10. (2) Stage 2 should be as similar as possible to the official CLEF TAR 2019 Task 2 training data (72 DTA topics = 2017/2018 + 20 Intervention topics). Details of rule 2 still open (which topics, paper overlaps, the Intervention training topics that are our val): see "Data" | Stage 1 is our own data, so the strictest guard costs little; stage 2 is the benchmark's own training data, so following its setup keeps us comparable with the 2019 participants |
 | 2026-11-25 | **Three model sizes: 0.8B (PubMed scale), 4B, 9B (quality ceiling); distillation probably dropped from the paper (user).** All three are trained on the same final recipe (Cochrane → DTA, criteria input) with hard labels; the 9B is a reported model, no longer only a teacher. Supersedes the 2026-11-22 two-size decision and the 2026-11-23 teacher decision (D8, D9) | The 9B is the best model on val (entry 22), so it gives the ceiling the 0.8B is measured against: if the 0.8B comes close, small is enough; if not, the paper shows what speed costs. It also answers Dinzinger et al. (reranker fine-tuning beats decision fine-tuning up to 9B) at the largest size we can train. The 4B shows how quality grows with size. Costs: the recipe check at 9B (open question 33), 9B seed noise unknown (one seed per 9B run: claim only "no large change"), 9B throughput as a slot model still to measure. Without distillation the 0.8B loses the +6.0 MAP abs of entry 28 (1 seed); the ablation ladder drops that step |
 | 2026-11-25 | **Report all 31 CLEF TAR 2019 Task 2 test reviews.** Main results stay on the 20 Intervention reviews (all development there). Secondary generalisation table: the other 11 (DTA 8, Qualitative 2, Prognosis 1) per type next to LGAR Table 7, plus the macro over all 31 next to LGAR Table 3. Frozen models only, no tuning, scored once, same label levels as Intervention. Decided before any of the 11 was scored. CLEF 2017/2018 DTA test sets are not added. Leakage check: `scripts/leakage_clef2019_other.py` | Comparability: LGAR, the closest comparison, reports all 31; reporting only the Intervention slice would invite "why not the rest". Cheap (11 reviews, frozen models). Fixing the set before scoring rules out picking the types that look good. Caveats to state: DTA is a type seen in stage 2 (CLEF 2018 DTA training topics), so only Qualitative and Prognosis are unseen types; those 3 reviews are anecdotal (no claims). 2017/2018 DTA would add more of a seen type and no comparability |
 | 2026-11-25 | **Register linking (Meerkat reports → PubMed): keep the rule-based linking as the method; Splink as an independent check, not a replacement.** Rules (`scripts/gepa_pubmed_search.py` `cmd_registry`): stored PMID (confirmed by title or bibliographic data), DOI, exact title, bibliographic data, near-identical title, near-identical abstract. Check (`scripts/splink_register_check.py`, results in `results/gepa_pubmed/splink/`): Splink 5.0.0 (Fellegi–Sunter; m/u estimated without labels by EM on all 14,121 kept records × 31,054 Meerkat reports; DOI, title, first author, year, volume, first page, ISSN). In the paper: cite Fellegi & Sunter 1969 and Linacre et al. 2022 (IJPDS; check both references before citing), report the agreement and that the disagreements were hand-checked | On the kept records (P ≥ 0.5), Splink at P(match) ≥ 0.5 agrees with the rules on 7,734 of 7,856 linked records (7,732 to the same report); rules only 83 (30 identical titles, 50 near-identical titles, 2 stored PMIDs, 1 abstract), Splink only 39 (first ones checked are false: same author and page, different paper). Splink models "same record"; a title match with a different year or journal (conference abstract vs article of the same study) counts against it, but we need "belongs to a Meerkat study". Switching would need a full-PubMed rerun and change the reported numbers for a method that misses known-true links. Splink found no link for any of the 30 records listed in the register-check report (all P(match) < 0.03); 2 of them look like further reports of Meerkat studies (PMID 39743973 ↔ study 34231, PMID 19996727 ↔ study 9995), which no record-linkage tool can decide. Still open: hand-check of the 83 + 39 disagreements to give a precision per method |
@@ -318,13 +380,15 @@ analyses once all three models are frozen. E5 only as title-only vs full unless 
   9B +5; entry 25); Cochrane helps 0.8B and 4B (entries 17–18). Needed: 9B Cochrane → DTA vs the existing 9B with
   SYNERGY+ (open question 33). 9B seed noise is unknown; one 9B seed can only show "no large change", so say so.
 
-## Data (final models, status 2026-11-25)
+## Data (final models, status 2026-11-26)
 
-Source of truth: `release/labels/` and `release/notebooks/1_data.ipynb`. Counts below are of the cleaned release
-data (after the 2026-11-25 leakage guard); models trained before that date used the uncleaned sets (122,994 /
-8,420 rows).
+Source of truth: `release/labels/` and `release/notebooks/1_data.ipynb`. **Final data (2026-11-26):** stage 1 = v2
+rules, 4,980 Cochrane reviews of every type, 166,609 rows (83,694 positives, 82,915 negatives; decision 2026-11-26
+"Stage-1 review rules v2"); stage 2 = 71 DTA topics of the CLEF TAR 2019 development set, 1:1, 14,238 rows (7,119
+includes). The table below is the first version (3,436 / 36 topics), kept as history: every model trained before
+2026-11-26 used it (before 2026-11-25 the uncleaned sets, 122,994 / 8,420 rows).
 
-**Training**
+**Training (first version, superseded)**
 
 | Stage | Source | Reviews | Rows | Labels |
 |---|---|---|---|---|
@@ -339,6 +403,46 @@ data (after the 2026-11-25 leakage guard); models trained before that date used 
   CD012019). The 30 2018 test topics are never read; one of them, CD011686, is also a 2019 DTA test review (CLEF
   lists it in both the 2019 DTA training and test split).
 - SYNERGY+ is not trained on (since 2026-11-24; D11).
+- **Official 2019 development set (checked 2026-11-26 against github.com/CLEF-TAR/tar):** the overview calls the
+  92 non-test reviews a *development set*: "72 DTA systematic reviews used in the 2017 and 2018 versions of the lab
+  [...], as well as 20 different Intervention reviews were also collected and made available to the participants as
+  a development set" ([evidence/kanoulas2019clef.md](evidence/kanoulas2019clef.md)). The 2019 DTA qrels
+  (`full.train.dta.{abs,content}.2019.qrels`) are the union of 2017 and 2018: 80 topics = all 50 2017 topics + the
+  30 2018 test topics, labels and candidate sets identical topic by topic to the 2018 `full.*.2018.qrels` files we
+  read; nothing relabelled. 8 of the 2017 topics (CD007431, CD010771, CD010772, CD010775, CD010783, CD010860,
+  CD010896, CD011145) are in the qrels but have no topic file from 2018 on; the README counts 72. Use the 72.
+- **Our split of the development set (rule 2, decision 2026-11-26):** DTA part → stage-2 training; Intervention part →
+  val. Paper wording: "we train on the DTA part of the official development set and develop on its intervention
+  part". Val is not changed: it is the benchmark's intended development data, and every decision since November
+  was made on it.
+- **Stage 2 under rule 2, decided 2026-11-26 (user):** (a) use every DTA review of the 2019 development set (72 topic
+  files, minus CD011686, also a test review); (b) fetch the criteria of the 11 topics missing them, leave out only
+  those that cannot be found; **done 2026-11-26** (`scripts/fetch_dta_criteria.py` →
+  `data/processed/cochrane_criteria_dta_extra.jsonl`, same source and parsing as the main file): all 11 found; 8 with
+  the full methods criteria, 3 only with the abstract's "Selection criteria" (CD009925 paywalled; CD011548, CD011549
+  page access "not-found"), as for 1 of the 36 topics used so far. Current review versions, as for the others. So
+  stage 2 = 71 topics (72 − CD011686); **update:** the 5 abstract-only topics (CD008122, CD008691, CD009925, CD011548,
+  CD011549) now have the full methods criteria from their free PMC copy of the same review version (PMC6532563,
+  PMC7177243, PMC7086392, PMC6464762, PMC6464848; pages in `data/raw/cochrane_pmc/`, 3 saved by hand because PMC
+  shows a reCAPTCHA to scripts; `fetch_dta_criteria.py --pmc`, criteria_source "pmc_full", 2,300–4,300 chars, CD008691
+  13,183 incl. an embedded table). All 71 topics have full criteria. Embedded tables in criteria (stage 1: 64 of
+  3,436 reviews, 1.2% of chars; stage 2: 8 of 71, ~10%; val: 0): **decided 2026-11-26 (user): removed in both stages, CLEF format** (CLEF's
+  criteria files hold only the text of the sections, no tables; CD006715 1,982 chars in CLEF vs 46,649 on its Cochrane
+  page). Both parsers (`scripts/fulltext_criteria.py`, `release/screener/cochrane.py`) skip elements whose id contains
+  "-tbl-"/"-tblf-"; re-parsed from the cached pages: 195 of 7,550 criteria texts changed; stage 1: 64 of 3,436 reviews,
+  1.0% of the criteria text (the other 3,372 reproduce the stored sections and hashes exactly), hashes updated in
+  `release/labels/cochrane_reviews.tsv`; stage 2: 5 of the 36 old topics changed (CD008054, CD008691, CD009591,
+  CD010542, CD010632). Old files backed up in the session scratchpad. `dta_reviews.tsv` is rewritten with the 71
+  topics at the stage-2 rebuild. Paper: method.tex "Cochrane pretraining" and evaluation.tex "Benchmark" (the CLEF
+  files are the published review's criteria, not protocols); (c) strict: remove every development-set record that is a record of a val or test
+  review (D10), stricter than CLEF; the test set is never changed. Described in method.tex "Screening decisions"
+  ("we take the development set as released, with cleaning ..."); counts there are placeholders until the rebuild.
+  Original options, for the record: (a) all 72 DTA topics instead of the 36 2018-training ones: 25 of the
+  30 2018 test topics have criteria, minus CD011686 (also a 2019 test review) → 60 topics; (b) the 11 topics
+  without criteria in `data/processed/cochrane_criteria.jsonl` (CD009925, CD011548, CD011549, CD011975, CD011984,
+  CD012019; CD011431, CD012165, CD012179, CD012281, CD012599): fetch criteria or leave out; (c) paper overlaps with
+  other topics: keep them as CLEF does (needs a stage-2 exception to D10 and to the AGENTS.md rule) or remove them
+  as now. Topic duplicates of test reviews stay out in any case.
 
 **Evaluation (CLEF TAR 2019 Task 2; every record kept, title only where there is no abstract)**
 
@@ -352,6 +456,14 @@ data (after the 2026-11-25 leakage guard); models trained before that date used 
 - Related test reviews: qualitative CD011787 (parents' views on childhood vaccination) shares 862 records (40 of
   its 111 includes) with Intervention test review CD010038 (face-to-face vaccination education for parents). No
   training leak, but the two scores are not independent: mention when reporting the macro over all 31.
+- **Two Intervention test reviews are also in the official development set** (checked 2026-11-26 on the official
+  qrels): CD011571 is identical (146 records, 15 abstract-level includes in both); CD012164 has 55 records / 6
+  includes in the development set and 61 / 7 in test (all 55 also in test). The overview calls the development
+  reviews "different", so this looks like an organisers' error; not explained in the excerpts we have. We exclude both
+  from val, so our models never see them. Any 2019 participant that trained or tuned on the Intervention development
+  set saw (nearly) the test labels of these two. **When comparing with participant runs (FINDINGS entry 26), report
+  the test macro over all 20 (official) and over 18 without CD011571 and CD012164** (robustness note; per-review
+  scores are cached, so no extra scoring).
 
 **Leakage guard (D10; release version since 2026-11-25)**
 
@@ -394,7 +506,7 @@ delgado2025transforming]`; ensembles `[sanghera2025ensembles, hilkenmeier2026agr
 "not yet ready for use", 89% of studies use GPT `[lieberum2025scoping]`. Known problems: sensitivity, prompt and
 criteria wording sensitivity `[delgado2025transforming, dennstadt2024title]`, run-to-run variability even at
 temperature 0 `[hida2026variability]`, dropped records `[delgado2025transforming, forbes2026mechascreener]`.
-Reporting recommendations `[llm4screenlit2025]`.
+Reporting recommendations `[madeyski2026llm4screenlit]`.
 Score outputs instead of labels: Likert / 0–100 / ordinal scores `[dennstadt2024title, sciurti2026compact,
 forbes2026mechascreener]`, token probabilities `[mitchell2026tokenprob]`, none calibrated. Small or fine-tuned
 models are rare: compact 8–9B prompted models, up to ~4 h per review locally `[sciurti2026compact]`; instruction-
@@ -457,7 +569,7 @@ our negatives come from PubMed related articles `[lin2007pmra]`.
 - **Framing for practice:** prioritisation / second screener under human oversight; the Cochrane Handbook does not
   yet recommend automatic exclusion `[lefebvre2025handbook, flemyng2025position, page2021prisma]`.
 - **Contamination statement:** CLEF 2019 reviews and Cochrane reviews may be in Qwen3.5 / OneJev pretraining
-  `[forbes2026mechascreener, llm4screenlit2025]`; state it alongside our leakage guard.
+  `[forbes2026mechascreener, madeyski2026llm4screenlit]`; state it alongside our leakage guard.
 - **To check:** Bio-SIEVE training data (Cochrane?); Liu et al. arXiv:2512.11261 (possibly CLEF reviews);
   Mitchell et al. content (only the record was seen).
 
@@ -577,6 +689,9 @@ related-work table.
 **Reference list: [references.bib](references.bib)** (started 2026-11-24). Rules:
 - Every paper cited in these notes, FINDINGS or the paper gets a BibTeX entry there; cite by key here, e.g.
   `[jaumann2025lgar]`.
+- **Evidence for every citation (2026-11-25):** each cited work has `paper/evidence/<bibkey>.md` with the sentence(s)
+  of ours that cite it and verbatim excerpts from the original source (no summary, no paraphrase) that support each
+  claim. Write it in the same edit as the citation. Format and the list of missing files: `paper/evidence/README.md`.
 - Bibliographic details must come from the paper itself (ACL Anthology, publisher, arXiv). Entries not yet checked
   carry `note = {UNVERIFIED: ...}`; check and remove the note before the paper is submitted.
 - Prefer the published version over arXiv; keep the DOI or Anthology URL.

@@ -1,0 +1,60 @@
+{
+ "key": "sanghera2025ensembles",
+ "title": "High-performance automated abstract screening with large language model ensembles",
+ "year": 2025,
+ "venue": "Journal of the American Medical Informatics Association",
+ "access": "full text",
+ "approach": "prompted LLM",
+ "models": "gpt-3.5-turbo-0125, gpt-4-0125-preview, gpt-4o-2024-05-13, Llama 3 70B (open), Claude Sonnet 3.5 (claude-3-5-sonnet@20240620), Gemini 1.5 Pro (gemini-1.5-pro-001); prompts with graded inclusion bias; LLM-LLM and LLM-human ensembles",
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "23 Cochrane reviews (CDSR 2023 Issue 8) with replicated searches: comprehensive dataset 119 695 records; balanced development dataset 800 records",
+   "n_reviews": 23,
+   "domain": "medicine",
+   "label_level": "final inclusion lists of the reviews (included studies)",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "sensitivity (recall)",
+   "normalised": "sensitivity/recall"
+  },
+  {
+   "as_named": "specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "accuracy",
+   "normalised": "accuracy"
+  },
+  {
+   "as_named": "balanced accuracy",
+   "normalised": "balanced accuracy"
+  },
+  {
+   "as_named": "precision (PPV)",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "NPV",
+   "normalised": "NPV"
+  },
+  {
+   "as_named": "F1-score",
+   "normalised": "F1"
+  },
+  {
+   "as_named": "Kappa (repeat trials, between humans)",
+   "normalised": "Cohen's kappa (consistency)"
+  },
+  {
+   "as_named": "workload reduction",
+   "normalised": "work saved"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Framed by the authors as zero-shot binary classification, but the prompt per model was chosen by balanced accuracy on a development set built from the included articles plus 23 sampled exclusions of each of the same 23 reviews (labels of evaluated reviews used for prompt selection). 8604 records (6.71%) with missing abstracts were excluded. Searches replicated by the authors, so record sets differ from the original reviews. Per-review results only in Supplementary Material S2 (not read)."
+}

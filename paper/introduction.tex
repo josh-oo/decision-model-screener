@@ -4,44 +4,44 @@
 % Every citation is in references.bib, block "Cited in the paper: VERIFIED 2026-11-25".
 % Sentences marked PHASE5 depend on the search without a Boolean query; drop them if it does not hold.
 
-Systematic reviews are the basis of evidence-based medicine, and screening is one of their most laborious steps:
-reviewers read the titles and abstracts of thousands of records returned by a Boolean query to find the few that
-meet the eligibility criteria. The step is also error-prone; a single reviewer misses about 13\% of relevant
-studies~\citep{gartlehner2020single}. Automating it has been studied for two decades, as citation
-classification~\citep{cohen2006reducing}, active learning~\citep{cormack2014evaluation,vandeschoot2021asreview}
+Systematic reviews are the basis of evidence-based medicine, and screening is one of their most laborious steps.
+It runs in two stages: reviewers first read the titles and abstracts of the thousands of records a Boolean query
+returns, and then the full texts of the few that pass. We focus on the first stage, title and abstract screening,
+because it is where most records have to be read. It is also error-prone; a single reviewer misses about 13\% of
+relevant studies~\citep{gartlehner2020single}. Automating it has been studied for two decades, as citation
+classification~\citep{cohen2006reducing}, active learning, first evaluated for legal
+e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview},
 and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}.
 
 Generative LLMs now screen records from the review's criteria alone, without labels from the review at
-hand~\citep{guo2024automated,tran2024sensitivity,cao2025prompt}, and LLM-based pipelines lead the CLEF TAR
-benchmark~\citep{wang2024zeroshot,jaumann2025lgar}. They have three drawbacks. They are \emph{costly}: most
-studies use large closed models, pipelines on open models need tens of billions of parameters and thousands of
-GPU hours~\citep{jaumann2025lgar}, and compact models still take hours per review~\citep{sciurti2026compact}.
-They are \emph{sensitive} to how prompts and criteria are worded~\citep{delgado2025transforming}. And they output
+hand~\citep{guo2024automated,cao2025prompt}, and LLM-based rankers are the strongest methods on CLEF TAR that use
+no labels of the review~\citep{jaumann2025lgar}. They have three drawbacks. They are \emph{costly}: most
+studies use large closed models, the strongest open-model pipeline uses a 70B LLM and its experiments took about
+11{,}000 GPU hours~\citep{jaumann2025lgar}, and compact 8--9B models run locally took up to four hours for a review
+of 21{,}000 records~\citep{sciurti2026compact}. They are \emph{sensitive} to how
+criteria~\citep{delgado2025transforming} and prompts~\citep{cao2025prompt,tran2024sensitivity} are worded. And they output
 a label or a verbalised score rather than a probability. Their cost also ties them to the few thousand records a
-Boolean query returns, although writing that query takes expert time and generating it automatically trades
-recall for precision~\citep{scells2020automatic,wang2023chatgpt}.
+Boolean query returns, and writing that query takes expert time.
 
 Decision models offer a different trade-off: instead of generating text, they return a probability over
-caller-defined answer options from one forward pass~\citep{almeida2026jev,tang2026typed}. First studies show that
-the proprietary decision model Jev screens as well as generative LLMs at a fraction of their
-cost~\citep{matsui2026jev,jo2026labelfree}. Three questions remain open: whether \emph{small, open} decision
+caller-defined answer options from a single call~\citep{almeida2026jev}, in one forward
+pass~\citep{tang2026typed}. First studies show that the proprietary decision model Jev screens comparably with
+generative LLMs at a fraction of their cost~\citep{matsui2026jev,jo2026labelfree}. Three questions remain open: whether \emph{small, open} decision
 models keep this quality, how they compare on a shared ranking benchmark, and what becomes possible when
 screening is cheap enough to drop the Boolean query.
 
-We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters without any labels of the target
-review: by distant supervision from the inclusion lists of 3{,}436 Cochrane reviews, with PubMed related
-articles~\citep{lin2007pmra} as hard negatives, followed by a short adaptation on abstract-level screening
-decisions. The model reads the review description once and scores each record from the cached prefix; the 0.8B
-model scores 256 records per second on one GPU, enough to screen all of PubMed for a review in about 37 hours.
-% TODO re-measure throughput on the new server.
-We evaluate on the intervention reviews of CLEF TAR 2019~\citep{kanoulas2019clef}, with all development
-decisions made on separate validation reviews, at two label levels, and with decision thresholds fixed in
-advance.
+We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters for title and abstract
+screening without any labels of the target review. Because labelled screening decisions are scarce, we first
+pretrain the models on the inclusion lists of 4{,}980 Cochrane reviews as distant supervision and then train them on
+the abstract-level decisions of other reviews. We evaluate them on the intervention reviews of CLEF TAR
+2019~\citep{kanoulas2019clef}.
+% Results (MAP vs LGAR, 37 h for PubMed) are in the abstract and the results section, not here (2026-11-25).
+% Method details (similar-article negatives, prefix caching, val protocol): Method / Experimental setup.
 
 Our contributions are:
 \begin{itemize}
   \item Small, open decision models (0.8B to 9B) for title and abstract screening, trained without labels of the target
-        review by distant supervision from Cochrane reviews, which we release.
+        review and pretrained by distant supervision from Cochrane reviews, which we release.
   \item A comparison with classical rankers, LLM pipelines and a proprietary decision model on the same records,
         with per-review scores at both label levels and thresholds fixed in advance.
   \item Ablations, each over three seeds, of what makes small decision models work: the review information they

@@ -1,0 +1,201 @@
+\section{Method}
+\label{sec:method}
+
+% Draft 2026-11-25. Describes the final recipe (paper/NOTES.md decisions 2026-11-24/25; release/README.md "Recipe").
+% Evidence for each choice is in a comment next to it; the ablations themselves go in the results.
+% Evaluation data, leakage guard, metrics and baselines: Experimental Setup (not here).
+
+Screening one review means ranking the records of a search by how likely each is to meet the review's
+eligibility criteria. We cast it as one typed question per record: given the review's selection criteria $c$ and a
+record $r$ (title and abstract), a decision model returns $p(\text{include} \mid c, r)$, and the records of a review
+are ranked by this probability. No label of the review being screened is used, either to train the model or to
+build its input; the model is trained on other reviews only (\S\ref{sec:method-data}).
+
+\subsection{Decision model and readout}
+\label{sec:method-model}
+
+We start from OneJev~\citep{onejev2026}, open decision models built on Qwen3.5~\citep{qwen35} in 0.8B, 4B
+and 9B parameters. OneJev renders a \emph{state} and a \emph{question} with answer options into a fixed prompt and
+reads the answer from the logits of the option letters at the last token, without generating text. We put the
+review into the state and the record into the question:
+\begin{itemize}
+  \item \textbf{State:} the review's selection criteria, as four sections (types of studies, participants,
+        interventions, outcome measures).
+  \item \textbf{Question:} \emph{``The record should be included in the systematic review: it meets all inclusion
+        criteria and none of the exclusion criteria.''}, followed by the record's title and abstract (title only
+        if the record has no abstract), with the options yes (\texttt{A}) and no (\texttt{B}).
+\end{itemize}
+The score is the softmax over the two letter logits, $p(\text{include}) = \sigma(z_A - z_B)$.
+
+The order of the input is chosen for serving cost. The review comes first and is the same for every record of a
+review, and the model attends causally, so the review's hidden states do not depend on the record. A serving engine
+with prefix caching~\citep{kwon2023vllm} therefore computes the review once and continues from its cached state for
+each record, and records cannot influence each other's scores. The review makes up about half of all input tokens.
+% Evidence: FINDINGS entry 21 (review ~54% of tokens; slot readout 256 vs 133 rec/s for the all-token decision head,
+% which cannot use the prefix cache). Review-first vs record-first: entry 20c, 1 seed (D6, still to confirm).
+Training processes one record per row; with a causal mask this computes the same model as packing all records of a
+review behind one shared prefix.
+% Evidence: entry 21 ("Training: one article per row vs packed": logits within 0.006).
+
+\subsection{Training data}
+\label{sec:method-data}
+
+Labelled screening decisions at the title and abstract level, the task we model, are scarce: public collections of
+them are few, and many are small~\citep{kusa2023csmed}. Final decisions, made after reading the full text, are
+plentiful: every Cochrane review publishes the studies it included and those it excluded at the full-text
+stage~\citep{kusa2023csmed}. We use both, in two stages (Table~\ref{tab:train-data}). To overcome the scarcity of
+title and abstract labels, we first pretrain on final decisions from thousands of Cochrane reviews; the main training
+then uses the title and abstract decisions that are available.
+% Framing: user, 2026-11-26. Evidence: kusa2023csmed.md (abstract "too small"; Section 4.2 "Cochrane reports a list
+% of included and excluded publications at the full text screening stage"). Chan et al. 2025 also derive their labels
+% from these Cochrane lists and say the sets "only approximate" the screening stages (chan2025comprehensive.md).
+
+\paragraph{Screening decisions.}
+CLEF TAR provides title and abstract decisions for its benchmark reviews: besides its test
+reviews, CLEF TAR 2019 Task~2 gives participants a development set of 72 diagnostic test accuracy reviews from the
+2017 and 2018 editions and 20 intervention reviews~\citep{kanoulas2019clef}. We train on the diagnostic test accuracy
+part and use the intervention part as our validation set (Section~\ref{sec:setup}). The records of each review are
+the results of its Boolean search, labelled at the abstract level by the review's screening decisions. We keep all
+7{,}119 abstract-level includes that have an abstract and sample one exclude per include from the same search,
+giving 14{,}238 rows from 71 reviews.
+
+We take the development set as released, with cleaning so that no part of it gives an unfair advantage on the test
+reviews. First, a review that CLEF lists in both the development and the test set is not used for development: one
+diagnostic test accuracy review is left out of training, and two intervention reviews are left out of validation.
+Second, a record of the development set that is also a record of any validation or test review (same PubMed ID, DOI
+or title) is removed from training, so the model never sees a paper it is later evaluated on, not even with a label
+from another review. The test set is never changed: every test review is scored on all of its records with the
+official labels.
+
+The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of
+SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool
+ASReview~\citep{vandeschoot2021asreview}, does not match our task. We rank records at the title and abstract stage
+for medical reviews; for more than half of its 119 datasets, SYNERGY+ records only which studies were included after
+full-text reading, and its reviews span four research domains.
+% Stage-2 choice (vs none, vs cross-fit on val): entries 23, 25, 29 (D12). Ratio 1:1 (decision 2026-11-26, user;
+% FINDINGS 37: 1:3 ranks the same, MAP abs -0.2 [-1.1, +0.7], at twice the steps; see also entries 33, 35, 36).
+% Counts 7,119 / 14,238 / 71 from data/dev/dta71/build.json (scripts/build_dta71.py); re-check after the release
+% rebuild (release/screener/data.py).
+% Rule 2 (NOTES Decisions 2026-11-26): stage 2 = the official 2019 development set as released, cleaned (user).
+% Development set = 72 DTA topic files (2017 + 2018 topics; the 2019 qrels also hold 8 2017 topics without a topic
+% file, not used) + 20 Intervention. Duplicates of test reviews (checked on the official qrels 2026-11-26): DTA
+% CD011686; Intervention CD011571 (identical qrels) and CD012164 (55 of its 61 test records). CD008201 has no
+% criteria and is not in val. 71 = 72 - CD011686; all 71 have full criteria (66 Cochrane pages, 5 PMC copies of the
+% same version; release/labels/dta_reviews.tsv). Record-level cleaning = leakage guard D10 (PMID, DOI, normalized
+% title >= 30 chars) against all 49 val/test reviews. Release data.dta_rows = scripts/build_dta71.py, rows
+% byte-identical (checked 2026-11-26).
+% SYNERGY+: 54 of 119 datasets have title/abstract labels (README "Labels"); four domains from the SYNERGY+ preprint
+% abstract (DataCite, checked 2026-11-25). Neither SYNERGY record says it was built for active learning: we only say
+% where it comes from.
+% For the training-data ablation in the results (not here): adding the 92 SYNERGY+ training reviews to Cochrane
+% pretraining did not improve the models (entry 29, 3 seeds, paired CI of MAP abs -2.0 to +1.5; D11).
+
+\paragraph{Cochrane pretraining.}
+The title and abstract decisions above come from 71 reviews of one review type. Training first on a larger, related labelled task and then on the
+target task improves pretrained models, and most when the target data are small~\citep{phang2018stilts,
+pruksachatkun2020intermediate}; for screening, data from other reviews have been used to rank the records of a new
+one since \citet{cohen2009crosstopic}. We take these data from Cochrane reviews, for three reasons. The CLEF TAR
+reviews are themselves Cochrane reviews~\citep{kanoulas2019clef}, so the pretraining reviews match the screened ones
+in domain and in how their criteria are written. Cochrane reviews follow a common reporting structure: each declares
+all criteria used to decide which studies are included, in a section \emph{Criteria for considering studies for this
+review}, and describes its included studies in a table of their
+characteristics~\citep{cumpston2026reporting}, so criteria and labels can be taken from thousands of reviews in the
+same way. And Cochrane reviews are a common source of training data for screening: Bio-SIEVE
+instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}, and
+\citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane
+reviews. We use Cochrane data in the same way but only as pretraining, and we need nothing from a review except its
+criteria and the list of studies it included. These lists are distant
+supervision~\citep{mintz2009distant}, in the way \citet{dehghani2017weak} train rankers on labels that no human
+assigned for the task. We start from the 7{,}550 Cochrane reviews that PubMed marks as free full text (latest
+version of each) and keep 4{,}980 of every review type (Table~\ref{tab:cochrane-funnel} in
+Appendix~\ref{app:cochrane}). We leave out methodology reviews, which study research methods rather than health
+questions; every CLEF TAR 2019 evaluation review and every review of the main training, so that these are seen only
+where we use them; and reviews whose page shows only the abstract, whose one-sentence summary of the criteria is not
+the criteria section the model reads at evaluation. A review needs at least one included study with a PubMed
+abstract and at least one negative after the filters below. We keep the criteria in the format in which CLEF TAR provides them for its reviews
+(Section~\ref{sec:setup}): the text of the section without its tables, such as quality checklists or descriptions
+of the index tests; a sentence that refers to a table is kept. Each section keeps its heading, so that an
+intervention review has its four standard sections and a diagnostic test accuracy review its index tests, target
+conditions and reference standards. Notes on changes made after the protocol stay in: they are part of the criteria
+the included studies were selected by. The same holds for the reviews of the main training.
+Positives are the review's included studies that have a PubMed abstract. Negatives are PubMed
+similar articles~\citep{lin2007pmra} of the included studies: records on the same topic that the review did not
+include, a stand-in for the exclusions of a real search. From the ten most similar articles of each included study,
+we drop every candidate that might be eligible or was already decided by the review: records in any of the review's
+reference lists (included, excluded, awaiting classification, ongoing, other versions), records with a
+near-identical title or at least two shared authors with a listed report (often further reports of the same study),
+records that mention one of the review's trial registration numbers, records that entered PubMed after the review's
+last search, commentaries and errata, and records without an abstract. We then sample about one negative per
+positive, giving 166{,}609 rows (83{,}694 positives, 82{,}915 negatives).
+% Filters: scripts/cochrane_negatives.py; sampling 1:1 from the 3-per-positive sample: scripts/build_cochrane_train.py.
+% Review rules: decision 2026-11-26 (user; NOTES): scripts/prepare_cochrane_data.py --v2, data/processed/cochrane_v2.
+% Dropped rules of the first version (3,436 reviews, all models before 2026-11-26): four standard sections only,
+% a core section under 20 characters, criteria under 300 or over 8,000 characters, post-hoc notes, fewer than 3
+% included studies with a PubMed ID. Counts: data/processed/cochrane_v2/train_neg1/summary.json (= release/labels).
+% Tables (decision 2026-11-26, user): CLEF's criteria files hold only the running text of the four sections; e.g.
+% CD006715 has 5 tables on its Cochrane page (46,649 chars) and 1,982 chars in CLEF. The parsers skip every element
+% whose id contains "-tbl-" (caption, cells, footnotes; release/screener/cochrane.py TextLines). Affected: [64] of
+% 3,436 pretraining reviews, [8] of 71 main-training reviews (recount after the re-parse; FINDINGS entry).
+% Counts after the 2026-11-25 leakage guard (NOTES "Data"). Models trained before that date used 122,994 rows.
+% Gain from pretraining: DTA only 41.7 vs Cochrane -> DTA 59.7 MAP abs (entry 29, 36 topics); with the final 71-topic
+% stage 2 (1:3 rows): 46.2 vs 61.2 MAP abs, 39.7 vs 56.4 content (entry 38, 3 seeds, all CIs exclude 0).
+% Literature (checked 2026-11-25 against abstracts / README): STILTs gains "particularly pronounced in data-constrained
+% regimes"; Bio-SIEVE = Instruct Cochrane, labels are final decisions after full text (their README), arXiv only;
+% Chan et al.: "a small language model trained on this dataset ... recall above 95% and specificity over 70%".
+% A reviewer may ask why we did not use Chan et al.'s data (it has title/abstract-level labels; D4 "Missing").
+
+These labels differ from screening decisions in two ways, which is why we use them only before the main training.
+They are final decisions after full-text reading, so a record that passes title and abstract screening but fails on
+the full text is never a positive; the excluded studies a review lists are left out entirely. And the negatives were
+never screened: a few may be eligible studies the review's search missed.
+% Excluded studies are left out because they passed title/abstract screening (build_cochrane_train.py).
+% Effect of final-decision labels on abstract-level WSS@95: entry 19.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrl}
+    \toprule
+    Stage & Reviews & Rows & Labels \\
+    \midrule
+    Cochrane pretraining & 4{,}980 & 166{,}609 & final \\
+    CLEF TAR 2019 development & 71 & 14{,}238 & abstract \\
+    \bottomrule
+  \end{tabular}
+  \caption{Training data, in training order. Cochrane pretraining: included studies (positive) and filtered PubMed
+  similar articles (negative) of Cochrane reviews of every type; labels are final inclusion decisions after full-text
+  reading. CLEF TAR 2019 development, the main training: abstract-level includes and sampled excludes of the
+  diagnostic test accuracy reviews of the Task~2 development set, cleaned against the validation and test reviews.}
+  \label{tab:train-data}
+\end{table}
+
+\subsection{Training}
+\label{sec:method-training}
+
+Each stage trains a LoRA adapter~\citep{hu2022lora} (rank 16, $\alpha = 16$, no dropout) on all linear projections
+for one epoch, with AdamW~\citep{loshchilov2019adamw} (weight decay 0.01), steps of at least 64 rows, a linear warmup and a
+cosine decay to zero. Cochrane pretraining uses a learning rate of $2 \cdot 10^{-4}$ and a warmup over 3\% of
+the steps, the defaults of the QLoRA code release~\citep{dettmers2023qlora}; the main training on the CLEF
+TAR 2019 development set trains a new adapter on the merged pretrained model with a learning rate of $10^{-4}$ and 10\% warmup. The loss
+is OneJev's cross-entropy plus a Brier term over the two options, and OneJev's augmentation randomises the option
+order and the layout of the state. Rows longer than 8{,}192 tokens are left out of training (\textbf{[k]} in pretraining).
+% Hyperparameters: literature defaults, not tuned (decision 2026-11-24): lr 2e-4 and warmup_ratio 0.03 in the QLoRA
+% code (github.com/artidoro/qlora; the code, not the paper, which uses no warmup and a constant schedule); warmup needed against early collapse (entries 11, 13). The "4 rows"
+% count was 4 in entry 21 (old data); recount on the v2 rows (no criteria length limit any more). Warmup: release
+% warmup_frac=0.03 since 2026-11-26 (user; = warmup_ratio of the QLoRA code). Models before: 0.0346 (60 of 1,764 steps).
+All three sizes use the same recipe and hyperparameters, which were not tuned on validation reviews. We report the
+last checkpoint of each run, never one chosen on validation reviews, and train three seeds per configuration.
+% 9B: one seed per run so far (decision 2026-11-25); say so in the results if it stays that way.
+
+\subsection{Screening at scale}
+\label{sec:method-serving}
+
+For scoring, we merge the adapters into the model and serve it with vLLM~\citep{kwon2023vllm} with prefix caching,
+so the criteria are encoded once per review. Because only the last token's two letter logits are needed, each record
+costs one forward pass over its own tokens. We compute the output layer in 32-bit precision: in bfloat16 the two
+logits are rounded so coarsely that the scores of a review take only a few hundred distinct values, and the resulting
+ties change ranking metrics by several points. Throughput is reported in \S\ref{sec:results}.
+% fp32 readout: FINDINGS open question 27 / entry 22 (ties move MAP by up to 3.4). Merged vs unmerged adapter:
+% release/screener/model.py notes P(include) changes up to ~0.09 when merged into bf16 -- check which one the test
+% scores use and state it (training-time val scoring keeps the adapter separate).
+% bf16 Gated DeltaNet state in vLLM (smaller cache blocks): appendix with the serving details (INFERENCE.md).

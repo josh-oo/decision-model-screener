@@ -1,0 +1,56 @@
+{
+ "key": "sciurti2026compact",
+ "title": "Compact large language models for title and abstract screening in systematic reviews: An assessment of feasibility, accuracy, and workload reduction",
+ "year": 2025,
+ "venue": "Research Synthesis Methods",
+ "access": "full text",
+ "approach": "prompted LLM",
+ "models": "GPT-4o mini (ver. 2024-07-18, closed, OpenAI API), Llama 3.1 8B and Gemma 2 9B (open, local via Ollama); 0-100 inclusion rating; majority-vote ensemble of the three",
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "3 previously published SRs: VL (vaccine literacy, 1,757 records), AB (antibiotic exposure and resistant Acinetobacter baumannii, 21,116), COVID-19 (vitamin supplements, 7,693)",
+   "n_reviews": 3,
+   "domain": "medicine/public health",
+   "label_level": "title/abstract decision (primary reference) and full-text inclusion (sensitivity analysis)",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "both",
+ "metrics": [
+  {
+   "as_named": "balanced accuracy (bAcc)",
+   "normalised": "balanced accuracy"
+  },
+  {
+   "as_named": "sensitivity (Sens)",
+   "normalised": "sensitivity/recall"
+  },
+  {
+   "as_named": "specificity (Spec)",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "positive predictive value (PPV)",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "negative predictive value (NPV)",
+   "normalised": "NPV"
+  },
+  {
+   "as_named": "workload saving (WS)",
+   "normalised": "work saved (correctly excluded / screened)"
+  },
+  {
+   "as_named": "ROC AUC",
+   "normalised": "AUC"
+  },
+  {
+   "as_named": "invalid responses, responses per minute, overall time to responses, overall costs",
+   "normalised": "time/cost"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Metrics at predefined 25/50/75 rating thresholds (zero-shot); supplementary 'optimal' thresholds chosen by ROC Closest Top-Left on the same review's labels. Prompts (context, instructions) tailored per review; no examples. Missing abstracts scored on title; invalid responses set to 0. Datasets and code on OSF (https://osf.io/kjnwt), but these are not a shared benchmark. Per-review results in Tables 2-4."
+}

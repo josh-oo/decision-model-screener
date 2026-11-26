@@ -1,0 +1,44 @@
+{
+ "key": "cohen2006reducing",
+ "title": "Reducing Workload in Systematic Review Preparation Using Automated Citation Classification",
+ "year": 2006,
+ "venue": "JAMIA 13(2)",
+ "access": "full text",
+ "approach": "classical ML/active learning",
+ "models": "modified voting perceptron (asymmetric false-negative learning rate), binary features from title/abstract words, MeSH, publication type; chi2 feature selection",
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "15 drug class reviews of the Oregon EPC (DERP), MEDLINE records restricted to TREC 2004 Genomics corpus",
+   "n_reviews": 15,
+   "domain": "medicine (drug effectiveness reviews)",
+   "label_level": "final inclusion after full text (articles included at abstract and full-text level vs all excluded)",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "P",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "R",
+   "normalised": "recall"
+  },
+  {
+   "as_named": "F (F-measure)",
+   "normalised": "F1"
+  },
+  {
+   "as_named": "WSS",
+   "normalised": "WSS at the operating point"
+  },
+  {
+   "as_named": "WSS@95%",
+   "normalised": "WSS@95"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "5x2 cross-validation within each review (trained on the review's own labels). WSS@95% interpolated between the w values bracketing recall 0.95; P/R/F/WSS reported per review at eight w values (Table 6). Collection built by the authors from EPC EndNote files, on the TREC 2004 Genomics MEDLINE subset for replicability."
+}

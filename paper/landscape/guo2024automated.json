@@ -1,0 +1,52 @@
+{
+ "key": "guo2024automated",
+ "title": "Automated Paper Screening for Clinical Reviews Using Large Language Models: Data Analysis Study",
+ "year": 2024,
+ "venue": "Journal of Medical Internet Research",
+ "access": "full text",
+ "approach": "prompted LLM",
+ "models": "OpenAI Chat GPT (ChatGPT) and GPT-4 APIs, chosen per input token length; closed; versions/sizes not stated; one fixed include/exclude prompt",
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "6 title/abstract screening data sets from reviews previously published by the authors (IVM, SSRI, LPVR, RAYNAUDS, NOA, LLM); 24,307 records, 538 included",
+   "n_reviews": 6,
+   "domain": "medicine",
+   "label_level": "title/abstract decision of 2 independent reviewers, conflicts resolved by consensus",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "accuracy",
+   "normalised": "accuracy"
+  },
+  {
+   "as_named": "macro F1-score",
+   "normalised": "macro F1"
+  },
+  {
+   "as_named": "sensitivity (included)",
+   "normalised": "sensitivity/recall"
+  },
+  {
+   "as_named": "sensitivity (excluded)",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "κ (screen)",
+   "normalised": "Cohen's kappa"
+  },
+  {
+   "as_named": "PABAK",
+   "normalised": "prevalence- and bias-adjusted kappa"
+  },
+  {
+   "as_named": "run time and approximate cost (NOA data set)",
+   "normalised": "time/cost"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Data sets made publicly available (Mendeley) by the authors, but they are the authors' own reviews, not a shared benchmark. 5 systematic reviews with meta-analyses (RCTs and non-randomized trials) + 1 scoping review. No prompt tuning on labels is described; the Methods wording 'to train our model' is not explained further. Per-review results in Table 3."
+}

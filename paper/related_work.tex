@@ -9,8 +9,8 @@ Shared benchmarks for screening come mostly from medicine. The CLEF eHealth TAR 
 records of their Boolean searches and labels at two levels, the abstract screening decision and final
 inclusion~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition adds intervention,
 prognosis and qualitative reviews to diagnostic test accuracy reviews. \citet{scells2017collection} derive 94
-topics from Cochrane reviews over about 26 million MEDLINE records, and \citet{wang2022seed} add the seed studies
-used to build the queries. Collections for classification-style screening include the drug-class reviews of
+topics from Cochrane reviews over about 26 million MEDLINE records, and \citet{wang2022seed} release a 40-topic
+collection that includes the seed studies used to build each query. Collections for classification-style screening include the drug-class reviews of
 \citet{cohen2006reducing} and SYNERGY~\citep{debruin2023synergy}. CSMeD consolidates nine collections into 325
 reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}; the
 largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic
@@ -22,33 +22,59 @@ recent LLM systems.
 \paragraph{LLMs for screening.}
 Most LLM screening studies prompt large, closed generative models for an include/exclude decision on a few
 reviews~\citep{guo2024automated,tran2024sensitivity,cao2025prompt}, sometimes as an
-ensemble~\citep{sanghera2025ensembles}; a scoping review finds them ``not yet ready for
-use''~\citep{lieberum2025scoping}. Results depend on how the criteria are worded, and some models fail to
+ensemble~\citep{sanghera2025ensembles}; a scoping review of LLMs across systematic-review tasks finds few
+validated applications and calls them ``not yet ready for use''~\citep{lieberum2025scoping}. Besides depending on how the criteria are worded, some models fail to
 classify every record~\citep{delgado2025transforming}. Compact models of 8--9B parameters reach high sensitivity
-but low precision and take up to four hours per review on local hardware~\citep{sciurti2026compact}. On CLEF TAR,
+but low precision~\citep{sciurti2026compact}. Few studies train models for screening: Bio-SIEVE instruction-tunes
+7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}, and CARF adapts language
+models with expert feedback on their reasoning~\citep{agarwal2026carf}. Because Bio-SIEVE was trained on most CLEF
+TAR topics, it can be compared on that benchmark only on the remaining ones~\citep{wang2024zeroshot}; its training
+reviews include 14 of the 20 test reviews we evaluate on. On CLEF TAR,
 zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering
 framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural
-ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system.
+ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system on CLEF TAR 2019 by MAP. Recommendations for evaluating LLM
+screening ask for designs that guard against leakage and include non-LLM baselines~\citep{madeyski2026llm4screenlit}.
+% Own check (2026-11-25): Bio-SIEVE's published train_dois.txt contains 14 of our 20 CLEF TAR 2019 Intervention test
+% reviews and 12 of 18 val reviews (matched by CD number). Scratch check, not yet a script: add one before submission.
 
 \paragraph{Decision models.}
 Typed decision models return a probability over caller-defined options without generating
 text~\citep{almeida2026jev,tang2026typed}; OneJev provides open models of this kind~\citep{onejev2026}. For
 screening, the proprietary model Jev matched generative LLMs on two reviews at a fraction of their
-cost~\citep{matsui2026jev}, ranked records of 128 reviews within 0.011 AUC of a frontier LLM at about 1/700 of its
-cost~\citep{jo2026labelfree}, and has been combined with embedding-ordered screening and a stopping
-rule~\citep{suntoyo2026stopping}. The evidence on the readout is mixed: an early survey finds no independent
-accuracy advantage over label-probability readouts, only gains in latency and cost~\citep{tang2026typed}, and on
+cost~\citep{matsui2026jev}, and scored records of 128 reviews and, on 1{,}999 held-out records, came within 0.011
+AUC of a frontier LLM at about 1/700 of its list-price cost~\citep{jo2026labelfree}; a proprietary System One decision
+endpoint has also been combined with embedding-ordered screening and a stopping
+rule~\citep{suntoyo2026stopping}.
+% suntoyo2026stopping: abstract only (JMIR Preprints); it does not name Jev. Confirm in the full text, then say "Jev".
+The evidence on the readout is mixed: an early survey finds that the typed readout has not yet
+shown an independent accuracy advantage over label-probability readouts, and that Jev's clearest gains are in
+latency and cost~\citep{tang2026typed}, and on
 general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning for backbones up to
-9B~\citep{dinzinger2026systemone}. We therefore do not claim a better readout; we ask whether small, open decision
-models adapted to the screening domain keep the quality of large ones at a cost that allows screening at PubMed
-scale. Architecturally, they are pointwise scorers that read a score from one position of a pretrained model, as
+9B~\citep{dinzinger2026systemone}. We therefore do not claim a better readout; our case rests on cost and
+adaptation to the screening domain. Architecturally, they are pointwise scorers that read a score from one position of a pretrained model, as
 in monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}; because all records of a review share
 the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap.
 
+\paragraph{Evaluation practice.}
+Results across these studies are hard to compare (Table~\ref{tab:landscape}). Of the 22 screening studies we cite,
+12 evaluate only on reviews chosen by their authors, most of them at a single operating point, and the 22 report 21
+different combinations of metrics. Seven use labels of the evaluated review to train a model, tune it or design
+its prompt, and four do not state whether their labels come from abstract or full-text screening. A review of 29
+LLM screening studies finds that only 10\% report the Matthews correlation coefficient and only 24\% a full
+confusion matrix~\citep{madeyski2026llm4screenlit}.
+% Counts: scripts/landscape_table.py -> paper/landscape/landscape.md (22 studies = the 24 papers in paper/landscape
+% minus madeyski2026llm4screenlit (review of evaluations) and cormack2014evaluation (legal eDiscovery)). "most of them
+% at a single operating point": 9 of the 12 classification only. Table: paper/landscape/landscape_table.tex (appendix).
+% The 22 are the studies we cite, not a systematic sample: keep "we cite".
+
 \paragraph{Search without a Boolean query.}
-All of the systems above rank the records an expert Boolean query returns. Generating that query
-automatically~\citep{scells2020automatic} or with ChatGPT~\citep{wang2023chatgpt} gains precision at the cost of
-recall. Screening a whole database instead has so far been done for one fixed question, whether a record reports
-a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}. A model cheap enough to score all of PubMed for
+All of the systems above rank the records an expert Boolean query returns. The query can be formulated
+automatically from the review protocol~\citep{scells2020automatic} or written by ChatGPT, which gains precision at
+the cost of recall~\citep{wang2023chatgpt}. Screening beyond a single review's search results has so far been done
+for one fixed question, whether a record reports a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}.
+% scells2020automatic: only the abstract was readable (ACM 403); it supports "formulated automatically", nothing about
+% effectiveness. Read the full text before saying more.
+% PHASE5: the next sentence depends on the search without a Boolean query.
+A model cheap enough to score all of PubMed for
 any review question, combined with dense biomedical retrieval~\citep{jin2023medcpt}, removes the dependence on the
 query.

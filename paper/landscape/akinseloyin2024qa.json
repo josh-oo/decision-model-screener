@@ -1,0 +1,40 @@
+{
+  "key": "akinseloyin2024qa",
+  "title": "A question-answering framework for automated abstract screening using large language models",
+  "year": 2024,
+  "venue": "JAMIA 31(9)",
+  "access": "full text",
+  "approach": "prompted LLM",
+  "models": "gpt-3.5-turbo-16K (main, closed); on DTA also llama-2-70b-chat-hf (open), gemini-pro and claude-3-haiku-20240307 (closed); text-embedding-ada-002 / Gemini text-embedding-004 for re-ranking",
+  "zero_shot_per_review": true,
+  "datasets": [
+    {
+      "name": "CLEF TAR 2019 test (Intervention 20, DTA 8, Qualitative 2, Prognosis 1)",
+      "n_reviews": 31,
+      "domain": "medicine",
+      "label_level": "not stated",
+      "public_benchmark": "yes"
+    }
+  ],
+  "framing": "ranking",
+  "metrics": [
+    {
+      "as_named": "rank position of the last relevant document (L_Rel)",
+      "normalised": "last relevant"
+    },
+    {
+      "as_named": "Mean Average Precision (MAP)",
+      "normalised": "MAP"
+    },
+    {
+      "as_named": "Recall at k% (R@k%, k=5,10,20,30; tables also R@50%)",
+      "normalised": "recall@k%"
+    },
+    {
+      "as_named": "Work Saved Over Sampling WSS@r% (r=95,100)",
+      "normalised": "WSS@95, WSS@100"
+    }
+  ],
+  "per_review_results": true,
+  "notes": "TAR2019 training set not used. Metrics computed per SR and averaged per category. Per-SR results in online supplementary Appendix C (not in main text; supplement not checked). Selection criteria from TAR2019 used as input."
+}

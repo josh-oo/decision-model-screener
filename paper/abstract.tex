@@ -6,9 +6,10 @@ language models can screen without labels from the review at hand, but they are 
 wording, and output labels rather than probabilities. Decision models, which answer a typed question with a
 probability from a single forward pass, were recently shown to screen as well as generative LLMs at a fraction of
 the cost, but only with a proprietary model. We ask whether small, open decision models can do the same. We
-fine-tune decision models of 0.8B, 4B and 9B parameters without labels of the target review, by distant supervision from the
-inclusion lists of 3,436 Cochrane reviews and a short adaptation on abstract-level screening decisions. On the 20
-intervention reviews of CLEF TAR 2019, the 0.8B model reaches \textbf{[X]} MAP (9B: \textbf{[X9]}), compared with \textbf{[Y]} for
+fine-tune decision models of 0.8B, 4B and 9B parameters on abstract-level screening decisions of other reviews,
+without labels of the target review; because such decisions are scarce, we first pretrain the models on the
+inclusion lists of 4,980 Cochrane reviews as distant supervision. On the 20
+intervention reviews of the CLEF TAR 2019 screening benchmark, the 0.8B model reaches \textbf{[X]} MAP (9B: \textbf{[X9]}), compared with \textbf{[Y]} for
 the best zero-shot LLM pipeline and \textbf{[Z]} for the proprietary decision model Jev, and at a threshold fixed
 in advance it keeps \textbf{[R]}\% recall while removing \textbf{[W]}\% of the screening workload. It scores 256
 records per second on one GPU, enough to screen all of PubMed for a review in about 37 hours.

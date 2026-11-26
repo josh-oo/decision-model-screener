@@ -1,0 +1,103 @@
+# kanoulas2019clef
+
+Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2019 TAR overview, CEUR-WS Vol-2380 paper_250 (PDF, https://ceur-ws.org/Vol-2380/paper_250.pdf): abstract, Sections 2.2, 2.3, 3.2, 4, 5, 6, Tables 2, 6, 9-12, Figs. 1-12. Retrieved 2026-11-25.
+
+## Supports (our text)
+
+- evaluation.tex: "We evaluate on the intervention reviews of CLEF TAR 2019 Task~2~\citep{kanoulas2019clef}."
+- evaluation.tex: "the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}"
+- evaluation.tex (Labels paragraph, no citation): abstract level vs content level; see the excerpt on Included/Excluded references
+- (planned) evaluation-landscape table in the paper
+- introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning~\citep{cormack2014evaluation,vandeschoot2021asreview} and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
+  - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
+- introduction.tex: "We evaluate them on the intervention reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
+- related_work.tex: "The CLEF eHealth TAR tasks provide reviews with the records of their Boolean searches and labels at two levels, the abstract screening decision and final inclusion~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition adds intervention, prognosis and qualitative reviews to diagnostic test accuracy reviews."
+- evaluation.tex: "\section{Experimental Setup} \label{sec:setup} \paragraph{Benchmark.} We evaluate on the intervention reviews of CLEF TAR 2019 Task~2~\citep{kanoulas2019clef}."
+- evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
+- introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
+
+- method.tex: "CLEF TAR provides them for its benchmark reviews: besides its test reviews, CLEF TAR 2019 Task~2 gives participants a development set of 72 diagnostic test accuracy reviews from the 2017 and 2018 editions and 20 intervention reviews~\citep{kanoulas2019clef}." (excerpt: Section 2.2, Topics)
+
+## Evaluation datasets and metrics (verbatim)
+
+Abstract (p. 1):
+
+> Task 1 focused on retrieving relevant studies from PubMed without the use of a Boolean query, while Task 2 focused on the efficient and effective ranking of studies during the abstract and title screening phase of conducting a systematic review. In the 2019 lab we also expanded upon the type of systematics reviews considered. Hence, beyond Diagnostic Test Accuracy reviews, we also included Intervention, Prognosis, and Qualitative systematic reviews. We constructed a benchmark collection of 31 reviews published by Cochrane, and the corresponding relevant and irrelevant articles found by the original Boolean query.
+
+Section 2.2, Topics (pp. 3-4):
+
+> To construct the benchmark collection, the organizers of the task used 8 Diagnostic Test Accuracy, 20 Intervention, 1 Prognosis, and 2 Qualitative systematic reviews already conducted by Cochrane researchers. These reviews can be found in the Cochrane Library. 72 DTA systematic reviews used in the 2017 and 2018 versions of the lab [?,?,?,?], as well as 20 different Intervention reviews were also collected and made available to the participants as a development set. The 123 systematic review in both the development and test can be found in Tables 1, 2, 3, and 4.
+
+(Footnote marker 4 after "Cochrane Library" omitted; the footnote text and a page break fall between "Intervention" and "reviews were" in the PDF.)
+
+Section 2.3, Relevance Labels (p. 6):
+
+> The union of Included and Excluded references are the studies that were screened at a Title and Abstract level and were considered for further examination at a full content level. These constituted the relevant documents at the abstract level, while the Included references constituted the relevant documents at the full content level.
+
+Section 2.3 (p. 7):
+
+> Studies that were returned by the Boolean query but were not relevant based on the above process, were considered irrelevant. Those are studies that were excluded at the abstract and title screening phase.
+
+> The average percentage of relevant abstract in the training set is 6.5% of the total number of PMID’s released, and in the test set 8.9%, while at the content level the average percentage is 2.6% in the training set, and 3.9% in the test set.
+
+Section 3.2, Subtask 2: Title and Abstract Screening (p. 8):
+
+> Given the results of the Boolean Search from the first stage of the systematic review process as the starting point, participants are asked to rank the set of abstracts. The task has two goals: (i) to produce an the efficient ordering of the documents, such that all of the relevant abstracts are retrieved as early as possible, and (ii) to identify a subset which contains all or as many of the relevant abstracts for the least effort (i.e. total number of abstracts to be assessed).
+
+> As in subtask 1 participants are asked to submit: (a) a ranked linked of the PubMed articles in the given set, and (b) a threshold over this ranked list.
+
+Section 4, Evaluation (p. 9):
+
+> For the purposes of the 2018 lab, we consider the problem as a ranking problem - that is, to rank the set of documents associated with the topic in decreasing order of relevance.
+
+> For the evaluation of the two runs we employ a number of standard IR measures, along with measures that have been developed for the particular task of technology assisted reviews [?,?]. A list of the used measures can be seen below:
+
+> – Subtask 2
+> 1. Average Precision
+> 2. Recall @ k % of top ranked abstracts, with k in [5, 10, 20, 30]
+> 3. Work Saved over Sampling at recall r, WSS @r = (TN + FN )/N(1 −r) [?]
+> 4. Reliability = loss_r + loss_e [?], with loss_r = (1−r)^2, where r is the recall at the threshold, and loss_e = (n/(R + 100)∗100/N)^2, where n is the number of returned documents by the system up to the threshold, N is the size of the collection, and R the number of relevant documents.
+> 5. Recall @ threshold
+
+(Extraction note: sub/superscripts in item 4 were flattened by the PDF extractor and are written here as loss_r, loss_e, ^2.)
+
+Section 5, Results (p. 10):
+
+> For Subtask 1, we received no runs. For Subtask 2, we received 36 runs from the three teams. The three teams used a variety of ranking methods including traditional BM25, interactive BM25, continuous active learning, relevance feedback, as well as a variety of stopping criteria to provide a threshold on the ranking.
+
+> The results on a selected subset of metrics on DTA, Intervention, Prognosis, and Qualitative studies, on abstract-level relevance, are shown in Tables 9, 7, 11, 12, respectively. Figures 1, 2, 3, and 4 shows the box plots for Average Precision against the abstract level labels for each one of the participants’ runs in Subtask 2, with the Mean Average Precision denoted by a blue dashed line in the box plot.
+
+Tables 6 and 10 (captions and headers, pp. 15-17):
+
+> Table 6. Statistics of topics in the test set of the Intervention studies.
+> Topic # total PMIDs # abs rel # doc rel % abs rel % doc rel
+
+> Table 10. Intervention studies with abstract-level QRELs
+> Run L_Rel MAP R@5% R@10% R@20% R@30% WSS95 WSS100 Rely R@k k
+
+Section 6, Conclusions (p. 10):
+
+> The CLEF e-Health TAR has now constructed a benchmark collection of 80 Diagnostic Test Accuracy, 40 Intervention, 1 Prognosis, and 2 Qualitative systematic reviews
+
+> (e) In our effort to allow iterative algorithms, e.g. active learning algorithms, to be submitted, we handed the test sets’ relevant judgments directly to the participants, which is rather unusual for this type of evaluation exercises.
+
+- method.tex: "The CLEF TAR reviews are themselves Cochrane reviews~\citep{kanoulas2019clef}, so the pretraining reviews match the screened ones in domain and in how their criteria are written."
+  - Supported by Section 2.2 ("reviews already conducted by Cochrane researchers. These reviews can be found in the Cochrane Library") and the abstract ("31 reviews published by Cochrane"). The second half of our sentence is our inference, not from the source.
+
+## Excerpts (verbatim)
+
+Abstract (p. 1) (shared benchmark, ranking task, review types added in 2019, Boolean query records):
+
+> The CLEF 2019 e-Health TAR Lab accommodated two tasks. Task 1 focused on retrieving relevant studies from PubMed without the use of a Boolean query, while Task 2 focused on the efficient and effective ranking of studies during the abstract and title screening phase of conducting a systematic review. In the 2019 lab we also expanded upon the type of systematics reviews considered. Hence, beyond Diagnostic Test Accuracy reviews, we also included Intervention, Prognosis, and Qualitative systematic reviews. We constructed a benchmark collection of 31 reviews published by Cochrane, and the corresponding relevant and irrelevant articles found by the original Boolean query.
+
+Section 2.2, Topics (pp. 3-4) (intervention reviews):
+
+> To construct the benchmark collection, the organizers of the task used 8 Diagnostic Test Accuracy, 20 Intervention, 1 Prognosis, and 2 Qualitative systematic reviews already conducted by Cochrane researchers.
+
+Section 2.3, Relevance Labels (p. 6) (two label levels):
+
+> The union of Included and Excluded references are the studies that were screened at a Title and Abstract level and were considered for further examination at a full content level. These constituted the relevant documents at the abstract level, while the Included references constituted the relevant documents at the full content level.
+
+Section 3.2, Subtask 2: Title and Abstract Screening (p. 8) (ranking):
+
+> Given the results of the Boolean Search from the first stage of the systematic review process as the starting point, participants are asked to rank the set of abstracts.

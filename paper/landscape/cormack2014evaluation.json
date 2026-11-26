@@ -1,0 +1,43 @@
+{
+ "key": "cormack2014evaluation",
+ "title": "Evaluation of Machine-Learning Protocols for Technology-Assisted Review in Electronic Discovery",
+ "year": 2014,
+ "venue": "SIGIR 2014",
+ "access": "full text",
+ "approach": "classical ML/active learning",
+ "models": "Sofia-ML Pegasos SVM on 4-byte shingles; protocols CAL, SAL, SPL (plus seed variants); simulated reviewer from a training standard",
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "TREC 2009 Legal Track Interactive Task, Topics 201, 202, 203, 207 (Matters 201-207)",
+   "n_reviews": 4,
+   "domain": "legal (e-discovery)",
+   "label_level": "gold standard: stratified random sample assessed by TREC with two-stage adjudication",
+   "public_benchmark": true
+  },
+  {
+   "name": "Matters A-D (actual legal proceedings)",
+   "n_reviews": 4,
+   "domain": "legal (e-discovery)",
+   "label_level": "gold standard: documents produced to the requesting party after second-pass review and QA",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "ranking",
+ "metrics": [
+  {
+   "as_named": "gain curves (recall as a function of documents reviewed)",
+   "normalised": "recall vs effort curve"
+  },
+  {
+   "as_named": "75% recall-effort (75% RE)",
+   "normalised": "effort to reach 75% recall (documents reviewed)"
+  },
+  {
+   "as_named": "sign test (P<0.01)",
+   "normalised": "significance test"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "eDiscovery, not systematic reviews. Active learning uses the labels (training standard) of the evaluated matter. Tables 3-4 also report recall/precision of the seed queries and of the training standard (descriptive). Per-matter 75% RE in Tables 5-6."
+}

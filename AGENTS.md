@@ -7,8 +7,6 @@ screening in systematic reviews. Read [README.md](README.md) first, then [paper/
 ## Scope
 
 - Title/abstract screening before full text.
-- Interventional reviews are the primary scope: every development decision is made on interventional val
-  reviews. Other review types are at most a held-out test (open; see paper/NOTES.md "Scope").
 - Main models: our fine-tuned Qwen3.5 decision models in three sizes (0.8B for PubMed-scale screening, 4B in
   between, 9B as the quality ceiling; decision 2026-11-25 in paper/NOTES.md), served with vLLM. Distillation is
   probably not part of the paper (2026-11-25). `typesafe/jev-1.14` (OpenRouter API) is a zero-shot reference system.
@@ -19,6 +17,8 @@ screening in systematic reviews. Read [README.md](README.md) first, then [paper/
 - Experiment results: a new numbered entry at the bottom of FINDINGS.md (what was run, on which data, result,
   meaning), and update its summary.
 - Paper framing, decisions (dated), related-work numbers, baseline status, plan: paper/NOTES.md.
+- Every citation in the paper: the evidence for the claim, as a verbatim excerpt from the original source (no
+  summary), in `paper/evidence/<bibkey>.md`, written together with the citation (format: paper/evidence/README.md).
 - Throughput and serving: INFERENCE.md. Training implications: TRAINING_NOTES.md.
 - Run scripts in `runs/*.sh`; outputs in `runs/<name>/` (not committed).
 - Off-machine storage (README "Where data and models are stored"): adapters of reported models go to the private HF

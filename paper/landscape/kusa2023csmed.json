@@ -1,0 +1,66 @@
+{
+  "key": "kusa2023csmed",
+  "title": "CSMeD: Bridging the Dataset Gap in Automated Citation Screening for Systematic Literature Reviews",
+  "year": 2023,
+  "venue": "NeurIPS 2023 Datasets and Benchmarks",
+  "access": "full text",
+  "approach": "benchmark/dataset",
+  "models": "Title/abstract baselines: BM25 and all-MiniLM-L6-v2 (zero-shot rankers). Full-text baselines: fine-tuned Longformer, BigBird, Clinical-BigBird, Clinical-Longformer; zero-shot GPT-3.5-turbo-0301, GPT-4-8k, GPT-3.5-turbo-16k",
+  "zero_shot_per_review": true,
+  "datasets": [
+    {
+      "name": "CSMeD meta-dataset (sources: Cohen 2006 [15 Drug], Wallace 2010 [3 Clinical], Howard/SWIFT-Review 2016 [5 Mixed], Hannousse & Yahiouche 2022 [7 CS], Scells 2017 [93/176 Clinical], CLEF TAR 2017 [50 DTA], CLEF TAR 2018 [30 DTA], CLEF TAR 2019 [49 Mixed], Alharbi & Stevenson 2019 updates [25 Clinical])",
+      "n_reviews": 325,
+      "domain": "medicine and computer science",
+      "label_level": "title/abstract stage per Table 1; Cochrane expansion from full-text-stage include/exclude lists, treated as approximate title/abstract labels",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CSMeD-DEV-COCHRANE (title/abstract baselines evaluated here)",
+      "n_reviews": 100,
+      "domain": "medicine",
+      "label_level": "final inclusion from Cochrane lists (approximation of title/abstract stage)",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CSMeD-FT-TEST / CSMeD-FT-TEST-SMALL (full-text screening)",
+      "n_reviews": "29 / 16",
+      "domain": "medicine",
+      "label_level": "full-text decision",
+      "public_benchmark": "yes"
+    }
+  ],
+  "framing": "both",
+  "metrics": [
+    {
+      "as_named": "nDCG@10",
+      "normalised": "nDCG@10"
+    },
+    {
+      "as_named": "MAP",
+      "normalised": "MAP"
+    },
+    {
+      "as_named": "Recall at rank k (R@k, k=10,50,100)",
+      "normalised": "recall@k (absolute rank)"
+    },
+    {
+      "as_named": "True Negative Rate at 95% Recall (TNR@95%)",
+      "normalised": "TNR@95"
+    },
+    {
+      "as_named": "normalised Precision at 95% Recall (nP@95%)",
+      "normalised": "normalised precision@95 recall"
+    },
+    {
+      "as_named": "Last Rel (position of last relevant, % of dataset size)",
+      "normalised": "last relevant"
+    },
+    {
+      "as_named": "macro-averaged Precision, Recall, F1-score (full text)",
+      "normalised": "precision, recall, F1 (macro)"
+    }
+  ],
+  "per_review_results": false,
+  "notes": "Title/abstract baselines are ranking (CSMeD-DEV-COCHRANE, 100 reviews, queries from protocol title, abstract or criteria). Full-text task (CSMeD-FT) is classification, results averaged over documents; out of scope for title/abstract screening. No test split designated for CSMeD itself. Table 1 counts sum to 360 before de-duplication."
+}

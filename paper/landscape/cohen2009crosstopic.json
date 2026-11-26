@@ -1,0 +1,36 @@
+{
+ "key": "cohen2009crosstopic",
+ "title": "Cross-Topic Learning for Work Prioritization in Systematic Review Creation and Update",
+ "year": 2009,
+ "venue": "JAMIA 16(5)",
+ "access": "full text",
+ "approach": "classical ML/active learning",
+ "models": "linear SVM (SVMLight), title/abstract uni- and bigrams + MeSH; hybrid (topic-specific + other-topic data), baseline (topic-specific only), nontopic (other 23 topics only)",
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "24 DERP drug class reviews (Oregon EPC)",
+   "n_reviews": 24,
+   "domain": "medicine (drug effectiveness reviews)",
+   "label_level": "final inclusion after full text",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "ranking",
+ "metrics": [
+  {
+   "as_named": "mean area under the receiver-operating curve (AUC)",
+   "normalised": "ROC AUC"
+  },
+  {
+   "as_named": "Delta / %Gain (AUC, hybrid vs baseline)",
+   "normalised": "relative AUC gain"
+  },
+  {
+   "as_named": "paired Wilcoxon test p values",
+   "normalised": "significance test"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Reversed cross-validation with 1/2 to 1/128 of the topic's labels for training. Main (hybrid) and baseline systems use labels of the evaluated review; the nontopic system uses only other topics (cross-review, zero-shot w.r.t. the evaluated review). Per-topic AUC in Tables 3 and 4."
+}

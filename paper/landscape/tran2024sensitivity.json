@@ -1,0 +1,44 @@
+{
+ "key": "tran2024sensitivity",
+ "title": "Sensitivity and Specificity of Using GPT-3.5 Turbo Models for Title and Abstract Screening in Systematic Reviews and Meta-analyses",
+ "year": 2024,
+ "venue": "Annals of Internal Medicine",
+ "access": "abstract only",
+ "approach": "prompted LLM",
+ "models": "GPT-3.5 Turbo (OpenAI), closed; prompts based on the PICOS elements of the review protocol, temperature 0 (preprint)",
+ "zero_shot_per_review": false,
+ "datasets": [
+  {
+   "name": "5 systematic reviews from Cochrane Austria, Germany and France (COVID-19 outpatient treatment, Omicron outpatient treatment, methodological review of non-randomized studies, dairy intake, Cochrane psoriasis review); 22 665 citations (published) / 22,666 (preprint)",
+   "n_reviews": 5,
+   "domain": "medicine",
+   "label_level": "authors' title/abstract decisions (reference standard 1) and a reappraisal of discrepancies (reference standard 2); misses also counted at full-text level",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "sensitivity",
+   "normalised": "sensitivity/recall"
+  },
+  {
+   "as_named": "specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "pooled sensitivity/specificity (bivariate model), SROC",
+   "normalised": "pooled sensitivity/specificity"
+  },
+  {
+   "as_named": "avoidable workload (person-hours)",
+   "normalised": "work saved"
+  },
+  {
+   "as_named": "number of citations to screen / missed citations at full-text level (published abstract)",
+   "normalised": "work saved / missed relevant"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Access: published full text paywalled; published abstract plus full medRxiv preprint v1 used. Preprint: prompts and program developed on 10-20% of each review's citations against the authors' decisions (labels of the evaluated reviews), with a sensitivity analysis on the remaining 80-90%; published abstract lists 'Time needed to fine-tune prompt' as a limitation. Published version reports a balanced and a sensitive rule. Per-review sensitivity/specificity ranges in Table 2 (preprint) and abstract ranges (published)."
+}

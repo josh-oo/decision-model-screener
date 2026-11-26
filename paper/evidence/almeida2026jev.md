@@ -1,0 +1,44 @@
+# almeida2026jev
+
+Source: Almeida, "Introducing System One Models & Jev", TypeSafe AI Blog, 15 September 2026, https://typesafe.ai/blog/introducing-system-one-models-and-jev (page text as served on the retrieval date; the FAQ answers are collapsed and not quoted): opening section, table "Frontiers, Old and New", sections "Side-by-side demonstration" and "What's next". Retrieved 2026-11-25.
+
+## Supports (our text)
+
+- introduction.tex: "Decision models offer a different trade-off: instead of generating text, they return a probability over caller-defined answer options from one forward pass~\citep{almeida2026jev,tang2026typed}."
+  - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
+  - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: the blog says Jev's outputs are "defined in advance", come with probabilities and are generated "in a single query" / "in parallel instead of autoregressively", but it never says "one forward pass" (Jev's architecture is not disclosed); that part rests on tang2026typed ("one forward execution").)
+- related_work.tex: "\paragraph{Decision models.} Typed decision models return a probability over caller-defined options without generating text~\citep{almeida2026jev,tang2026typed};"
+- evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
+  - Note: the version string jev-1.14-20261014 comes from our own API responses, not from the blog; the blog is cited only for what Jev is.
+- introduction.tex: "Decision models offer a different trade-off: instead of generating text, they return a probability over caller-defined answer options from a single call~\citep{almeida2026jev}, in one forward pass~\citep{tang2026typed}."
+
+
+## Excerpts (verbatim)
+
+Blog post, opening section:
+
+> Our first public model is Jev, available today in early access. Jev achieves similar levels of intelligence on System One tasks compared to existing LLMs, while being two orders of magnitude faster and more efficient. While Jev gives up string generation, it’s optimized for structured outputs and can’t hallucinate.
+
+Blog post, opening section:
+
+> Think of Jev as a frontier-intelligence function call: unstructured state in, typed probabilistic decisions out.
+
+Blog post, table "Frontiers, Old and New", row Outputs, column System One + Jev:
+
+> Type-safe structured values. Possible outputs and structure are defined in advance. The model never makes type errors. All answers are accompanied with calibrated probabilities and confidence scores.
+
+Blog post, table "Frontiers, Old and New", row Sampling, column System One + Jev:
+
+> Parallel. Generates all outputs in a single query. Incredibly efficient and hardware-aware.
+
+Blog post, table "Frontiers, Old and New", row Cost, column System One + Jev:
+
+> Input tokens: $0.042 / MTok ($42 per billion tokens). Output tokens: FREE (too cheap to meter).
+
+Blog post, section "Side-by-side demonstration":
+
+> Our side-by-side demo shows a key difference between our models and LLMs: Jev outputs all probabilities in parallel instead of autoregressively generating by token.
+
+Blog post, section "What's next":
+
+> Today, we are opening early access and bringing developers off the waitlist as quickly as we can.

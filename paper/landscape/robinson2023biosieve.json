@@ -1,0 +1,61 @@
+{
+  "key": "robinson2023biosieve",
+  "title": "Bio-SIEVE: Exploring Instruction Tuning Large Language Models for Systematic Review Automation",
+  "year": 2023,
+  "venue": "arXiv preprint",
+  "access": "full text",
+  "approach": "fine-tuned LLM",
+  "models": "Bio-SIEVE: LLaMA 7B and Guanaco 7B QLoRA instruction-tuned (single-task and multi-task), open; zero-shot baselines ChatGPT, Guanaco7B, Guanaco13B; per-review logistic regression baseline",
+  "zero_shot_per_review": true,
+  "datasets": [
+    {
+      "name": "Instruct Cochrane Test (truncated subset of the 367-review evaluation split; 1,001 samples)",
+      "n_reviews": "not stated",
+      "domain": "medicine (Cochrane)",
+      "label_level": "final inclusion (Cochrane included/excluded; may reflect full-text screening)",
+      "public_benchmark": "own dataset (Cochrane DOIs released)"
+    },
+    {
+      "name": "Review Subset (13 evaluation reviews with >100 abstracts; 1,711 samples)",
+      "n_reviews": 13,
+      "domain": "medicine (Cochrane)",
+      "label_level": "final inclusion (Cochrane included/excluded)",
+      "public_benchmark": "own dataset"
+    },
+    {
+      "name": "Safety-First test set (108 samples, manual annotation)",
+      "n_reviews": "not stated",
+      "domain": "medicine (Cochrane)",
+      "label_level": "title/abstract (manually annotated include/exclude from abstract)",
+      "public_benchmark": "own dataset"
+    },
+    {
+      "name": "Irrelevancy test set (13 reviews x random abstracts from other reviews; 780 samples)",
+      "n_reviews": 13,
+      "domain": "medicine (Cochrane)",
+      "label_level": "synthetic exclude",
+      "public_benchmark": "own dataset"
+    }
+  ],
+  "framing": "classification",
+  "metrics": [
+    {
+      "as_named": "precision for the inclusion class (Pre.)",
+      "normalised": "precision"
+    },
+    {
+      "as_named": "recall for the inclusion class (Rec.)",
+      "normalised": "recall/sensitivity"
+    },
+    {
+      "as_named": "accuracy (Acc.)",
+      "normalised": "accuracy"
+    },
+    {
+      "as_named": "5-star ranking of exclusion reasons (human rating)",
+      "normalised": "human rating of generated exclusion reasons"
+    }
+  ],
+  "per_review_results": false,
+  "notes": "Train and evaluation splits are disjoint reviews; per-review logistic regression baseline uses 5-fold CV within each Subset review. Best of 8 epochs chosen on the Safety-First set, which is also an evaluation set. No CLEF TAR or other shared benchmark evaluated in this paper."
+}

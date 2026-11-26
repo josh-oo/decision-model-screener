@@ -1,0 +1,78 @@
+{
+ "key": "chan2025comprehensive",
+ "title": "A comprehensive systematic review dataset is a rich resource for training and evaluation of AI systems for title and abstract screening",
+ "year": 2025,
+ "venue": "Research Synthesis Methods 16(2) 308-322",
+ "access": "full text",
+ "approach": "neural ranker",
+ "models": [
+  "BioBERT Siamese network, fine-tuned (classification model with 3-way softmax; relevance model with regression head); small encoder, open"
+ ],
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "Cochrane dataset (8608 reviews, 544157 abstracts): random test split",
+   "n_reviews": 426,
+   "domain": "medicine (51 topic areas)",
+   "label_level": "three levels: excluded at title/abstract (approximated by 'additional studies'), excluded after full text, included; metrics vs final inclusion",
+   "public_benchmark": true
+  },
+  {
+   "name": "Cochrane dataset: held-out topic test set 'heart'",
+   "n_reviews": 205,
+   "domain": "medicine",
+   "label_level": "as above",
+   "public_benchmark": true
+  },
+  {
+   "name": "Cochrane dataset: held-out topic test set 'HIV'",
+   "n_reviews": 100,
+   "domain": "medicine",
+   "label_level": "as above",
+   "public_benchmark": true
+  },
+  {
+   "name": "Cochrane dataset: validation set",
+   "n_reviews": 419,
+   "domain": "medicine",
+   "label_level": "as above",
+   "public_benchmark": true
+  },
+  {
+   "name": "Simulated-search dataset (22 Cochrane reviews published 15 Dec 2023-15 May 2024, searches re-run in Medline, Embase, Cochrane Central; 142504 records)",
+   "n_reviews": 22,
+   "domain": "medicine",
+   "label_level": "final inclusion (eventually included vs excluded)",
+   "public_benchmark": true
+  }
+ ],
+ "framing": "both",
+ "metrics": [
+  {
+   "as_named": "false-negative rate",
+   "normalised": "1 - recall"
+  },
+  {
+   "as_named": "false-positive rate",
+   "normalised": "1 - specificity"
+  },
+  {
+   "as_named": "sensitivity and specificity (test of proportion)",
+   "normalised": "recall, specificity"
+  },
+  {
+   "as_named": "Precision@1, Precision@3, Precision@5",
+   "normalised": "precision@k"
+  },
+  {
+   "as_named": "proportion of reviews that achieve total recall and 95% recall",
+   "normalised": "share of reviews reaching recall 1.0 / 0.95"
+  },
+  {
+   "as_named": "ROC curve / area under the curve (supplementary figures)",
+   "normalised": "ROC AUC"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Fine-tuned BioBERT Siamese encoder (non-generative), used both as 3-way classifier and as relevance scorer. Trained on 7458 Cochrane reviews, evaluated on disjoint reviews (no labels of test reviews used; zero-shot per review in that sense). Relevance cutoff chosen on the validation set to match the classification model's false-negative rate. Per-review FN/FP rates for the 22 simulated-search reviews in Figures 2-3; review-level means/SD in Table 3. Dataset public on Mendeley Data (DOI 10.17632/7sgmg89zb6.1). FP rate on Cochrane splits stated to be inflated."
+}

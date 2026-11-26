@@ -1,0 +1,47 @@
+{
+ "key": "suntoyo2026stopping",
+ "title": "Similarity-Ordered Consecutive-Exclude Stopping for Title and Abstract Screening in Medical Systematic Reviews Using Typed Probabilistic Large Language Models: Development and Benchmarking Study",
+ "year": 2026,
+ "venue": "JMIR Preprints",
+ "access": "abstract only",
+ "approach": "decision model",
+ "models": [
+  "'non-autoregressive typed prospective propositions (System-One Nouls)' from a 'proprietary decision endpoint' (model name/version not given in abstract)",
+  "cosine-similarity ranking over a pre-indexed embedding corpus (pgvector/Parquet)"
+ ],
+ "zero_shot_per_review": "n/a",
+ "datasets": [
+  {
+   "name": "'a 66-review medical benchmark' (name not given in abstract)",
+   "n_reviews": 66,
+   "domain": "medicine",
+   "label_level": "not stated in abstract",
+   "public_benchmark": "not stated in abstract"
+  }
+ ],
+ "framing": "both",
+ "metrics": [
+  {
+   "as_named": "sensitivity / macro- and micro-average recall",
+   "normalised": "recall"
+  },
+  {
+   "as_named": "precision",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "inference call savings / reduction in total inference calls",
+   "normalised": "compute (model calls) saved"
+  },
+  {
+   "as_named": "workload reduction",
+   "normalised": "workload reduction"
+  },
+  {
+   "as_named": "early termination triggered (66 of 66 reviews)",
+   "normalised": "stopping triggered"
+  }
+ ],
+ "per_review_results": false,
+ "notes": "Abstract only; per-review reporting, dataset identity, label level and whether n was tuned on the same reviews cannot be verified. Ranking by cosine similarity, decision model P>=.50 per record, stop after n consecutive rejections; sweep n in {5,10,20,30,50,100}, 'optimal' n=100 reported."
+}

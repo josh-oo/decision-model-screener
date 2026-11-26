@@ -1,0 +1,76 @@
+{
+  "key": "wang2024zeroshot",
+  "title": "Zero-Shot Generative Large Language Models for Systematic Review Screening Automation",
+  "year": 2024,
+  "venue": "ECIR 2024",
+  "access": "full text",
+  "approach": "prompted LLM",
+  "models": "8 open LLMs, prompted zero-shot via token likelihoods: LlaMa-7b, Alpaca-7b-ins, Guanaco-7b-ins, LlaMa2-7b, LlaMa2-13b, Falcon-7b-ins, LlaMa2-7b-ins, LlaMa2-13b-ins (7B-13B, open); BioBERT classifier baseline; Bio-SIEVE comparison; ensemble",
+  "zero_shot_per_review": true,
+  "datasets": [
+    {
+      "name": "CLEF TAR 2017",
+      "n_reviews": 50,
+      "domain": "medicine (DTA)",
+      "label_level": "not stated",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2018 (added topics)",
+      "n_reviews": 30,
+      "domain": "medicine (DTA)",
+      "label_level": "not stated",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2019 DTA",
+      "n_reviews": 8,
+      "domain": "medicine (DTA)",
+      "label_level": "not stated",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "CLEF TAR 2019 Intervention",
+      "n_reviews": 40,
+      "domain": "medicine (intervention)",
+      "label_level": "not stated",
+      "public_benchmark": "yes"
+    },
+    {
+      "name": "Seed Collection",
+      "n_reviews": 39,
+      "domain": "medicine",
+      "label_level": "not stated (topic 18 removed)",
+      "public_benchmark": "yes"
+    }
+  ],
+  "framing": "classification",
+  "metrics": [
+    {
+      "as_named": "precision (P)",
+      "normalised": "precision"
+    },
+    {
+      "as_named": "recall (R)",
+      "normalised": "recall/sensitivity"
+    },
+    {
+      "as_named": "balanced accuracy (B-AC)",
+      "normalised": "balanced accuracy"
+    },
+    {
+      "as_named": "F-3 (F3)",
+      "normalised": "F-beta (beta=3)"
+    },
+    {
+      "as_named": "success rate (Suc), fraction of topics reaching target recall 0.95",
+      "normalised": "success rate at recall 0.95"
+    },
+    {
+      "as_named": "Work Saved by Sampling (WSS), r=1",
+      "normalised": "WSS@100"
+    }
+  ],
+  "per_review_results": false,
+  "notes": "Tests on all CLEF TAR topics (train and test splits), not on the standard test split. Input is the review title. Calibrated setting sets the threshold either by leave-one-out over the other topics' labels (LLM stays zero-shot) or by seed studies. Bio-SIEVE comparison only on the 27 CLEF TAR topics not used to fine-tune Bio-SIEVE. Results averaged per collection; no per-topic table in the paper."
+}

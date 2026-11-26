@@ -1,0 +1,67 @@
+{
+ "key": "matsui2026jev",
+ "title": "Title and Abstract Screening for Systematic Reviews with Jev, a Decision Model: Comparison with Generative Large Language Models",
+ "year": 2026,
+ "venue": "Information 17(11) 1160 (MDPI)",
+ "access": "full text",
+ "approach": "decision model",
+ "models": [
+  "Jev (TypeSafe AI, jev-1.13.0, closed API, size not stated; Noul and Choice question types)",
+  "GPT-5 mini (gpt-5-mini-2025-08-07; minimal and default reasoning)",
+  "GPT-6 Astra (gpt-6-astra; default reasoning)"
+ ],
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "Bright light therapy for bipolar disorder (authors' earlier JMIR 2024 dataset)",
+   "n_reviews": 1,
+   "domain": "medicine (psychiatry)",
+   "label_level": "title/abstract (human retention for full-text assessment); final inclusion also checked",
+   "public_benchmark": false
+  },
+  {
+   "name": "Adjunctive pharmacotherapy for bipolar depression (authors' earlier JMIR 2024 dataset)",
+   "n_reviews": 1,
+   "domain": "medicine (psychiatry)",
+   "label_level": "title/abstract (human retention for full-text assessment); final inclusion also checked",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "sensitivity",
+   "normalised": "recall"
+  },
+  {
+   "as_named": "specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "percentage reduction in records requiring human assessment",
+   "normalised": "workload reduction (records excluded at cutoff)"
+  },
+  {
+   "as_named": "highest cutoff retaining every human-retained record",
+   "normalised": "threshold at 100% recall (chosen on test data)"
+  },
+  {
+   "as_named": "percentage human-retained per probability interval",
+   "normalised": "calibration (reliability table)"
+  },
+  {
+   "as_named": "run-to-run variation in retain-or-exclude decisions",
+   "normalised": "decision stability across runs"
+  },
+  {
+   "as_named": "request latency / run processing time",
+   "normalised": "latency/time"
+  },
+  {
+   "as_named": "cost (US$ per run; journal abstract: per 1000 records)",
+   "normalised": "API cost"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "2 reviews, 4527 records (1381 + 3146); results reported per review. Journal full text (MDPI) blocked for automated access; full text read from the medRxiv preprint 10.64898/2026.09.25.26364021 v1, journal abstract from Crossref. Prespecified 50% cutoff plus cutoffs in 5-point steps; 'highest cutoffs ... identified from the evaluation data and are therefore optimistic'. Jev 10 runs, LLMs 3 runs."
+}

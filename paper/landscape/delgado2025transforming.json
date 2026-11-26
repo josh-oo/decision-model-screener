@@ -1,0 +1,60 @@
+{
+ "key": "delgado2025transforming",
+ "title": "Transforming literature screening: The emerging role of large language models in systematic reviews",
+ "year": 2025,
+ "venue": "PNAS",
+ "access": "full text",
+ "approach": "prompted LLM",
+ "models": "18 LLMs (Table 5): gpt-3.5-turbo-0125, gpt-4o-mini-2024-07-18, gpt-4o-2024-05-13 (closed) and open-source models such as Gemma, Llama and Mistral (some 4-bit Q4_0), deployed locally via Ollama; per-criterion True/False judgments, include only if all criteria are true",
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "3 SRs provided by the original review authors: I Physio (economic evaluations of musculoskeletal physiotherapy, 4,662 records), II Neuro (hereditary peripheral neuropathy treatments, 1,741), III DigiHealth (cost-effectiveness of AI in healthcare, 66)",
+   "n_reviews": 3,
+   "domain": "medicine/health economics",
+   "label_level": "title/abstract decision (screening 1); screening 2 (full text) available but not used",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "classification",
+ "metrics": [
+  {
+   "as_named": "correctly classified records (%)",
+   "normalised": "accuracy"
+  },
+  {
+   "as_named": "precision",
+   "normalised": "precision"
+  },
+  {
+   "as_named": "recall",
+   "normalised": "sensitivity/recall"
+  },
+  {
+   "as_named": "specificity",
+   "normalised": "specificity"
+  },
+  {
+   "as_named": "F1 score",
+   "normalised": "F1"
+  },
+  {
+   "as_named": "Matthews correlation coefficient (MCC)",
+   "normalised": "MCC"
+  },
+  {
+   "as_named": "Cohen's kappa",
+   "normalised": "Cohen's kappa"
+  },
+  {
+   "as_named": "PABAK",
+   "normalised": "prevalence- and bias-adjusted kappa"
+  },
+  {
+   "as_named": "workload reduction for one reviewer",
+   "normalised": "work saved"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "Main analysis: include only if all LLM-judged criteria are true (no labels used). Supplementary analysis trains random forests on the LLM criterion outputs with the review's own screening-1 labels (cross-validated), i.e. not zero-shot. Records with empty abstracts, duplicates and non-English records removed; some records not classified by some models. Review III was screened at title/abstract by one researcher. Results per review in Fig. 1."
+}

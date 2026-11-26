@@ -1,0 +1,90 @@
+{
+ "key": "jo2026labelfree",
+ "title": "Label-free, low-cost AI ranking for systematic review screening",
+ "year": 2026,
+ "venue": "medRxiv preprint",
+ "access": "full text",
+ "approach": "decision model",
+ "models": [
+  "Jev (TypeSafe AI, closed API, no version string, size undisclosed; zero-shot)",
+  "GPT-4o-mini, DeepSeek-V3.1, Claude Opus 5.5 (zero-shot generative LLMs, on 1999 held-out records)",
+  "free rankers: TF-IDF, BM25, all-MiniLM-L6-v2, bge-base-en-v1.5 (+ MedCPT cross-encoder post hoc)",
+  "ASReview default model elas_u4 active learning (+ elas_h3 post hoc); hybrid Jev+ASReview"
+ ],
+ "zero_shot_per_review": true,
+ "datasets": [
+  {
+   "name": "SYNERGY+ v3.0 (synergy-dataset 2.2 export, open-access records with abstract), development split",
+   "n_reviews": 73,
+   "domain": "medicine, psychology, computer science",
+   "label_level": "final inclusion",
+   "public_benchmark": true
+  },
+  {
+   "name": "SYNERGY+ v3.0 held-out split",
+   "n_reviews": 23,
+   "domain": "medicine, psychology, computer science",
+   "label_level": "final inclusion (primary); title/abstract decisions for 12 reviews (post hoc)",
+   "public_benchmark": true
+  },
+  {
+   "name": "CLEF 2019 TAR task 2 test set (Cochrane reviews; 8 DTA, 20 intervention, 1 prognosis, 2 qualitative)",
+   "n_reviews": 31,
+   "domain": "medicine",
+   "label_level": "CLEF content (full-text) level; title/abstract labels also used (3 reviews only with these)",
+   "public_benchmark": true
+  },
+  {
+   "name": "Pilot review (authors' own, Alzheimer's disease genetics)",
+   "n_reviews": 1,
+   "domain": "medicine",
+   "label_level": "title/abstract and final inclusion",
+   "public_benchmark": false
+  }
+ ],
+ "framing": "both",
+ "metrics": [
+  {
+   "as_named": "AUC",
+   "normalised": "ROC AUC"
+  },
+  {
+   "as_named": "WSS@95",
+   "normalised": "work saved over sampling at 95% recall"
+  },
+  {
+   "as_named": "WSS@100",
+   "normalised": "work saved over sampling at 100% recall"
+  },
+  {
+   "as_named": "reliability (proportion of reviews with recall of at least 95%)",
+   "normalised": "stopping reliability"
+  },
+  {
+   "as_named": "workload (proportion of records read)",
+   "normalised": "records read at stopping point"
+  },
+  {
+   "as_named": "average time to discovery",
+   "normalised": "average time to discovery"
+  },
+  {
+   "as_named": "mean average precision (supplement only)",
+   "normalised": "MAP"
+  },
+  {
+   "as_named": "true negative rate at 95% recall (supplement only)",
+   "normalised": "TNR@95"
+  },
+  {
+   "as_named": "observed-to-expected ratio, recalibration slope",
+   "normalised": "calibration"
+  },
+  {
+   "as_named": "cost per 1000 records",
+   "normalised": "API cost"
+  }
+ ],
+ "per_review_results": true,
+ "notes": "169,982 records from 128 reviews. Metrics computed within each review then averaged; per-review AUC and WSS@95 shown in Fig. 2a/3c, per-review records read in Fig. 4. Threshold tau=0.07 chosen on 73 development reviews; held-out evaluated once; CLEF 2019 post hoc. No screening label sent to any model."
+}

@@ -1,0 +1,105 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+% Draft 2026-11-25. Facts from paper/NOTES.md "Data" and "Evaluation notes", FINDINGS "Common setup" and entries
+% 26-27, release/screener/{data,metrics}.py. Placeholders in \textbf{[...]}: not yet decided or not yet run.
+% Evidence files for the citations below: kanoulas2019clef and cohen2006reducing are being written (2026-11-25);
+% add this file's sentences to their "Supports" lists when they exist.
+
+\paragraph{Benchmark.}
+We evaluate on the intervention reviews of CLEF TAR 2019 Task~2~\citep{kanoulas2019clef}. Each review comes with
+the records its Boolean search returned and its selection criteria, which we take from the files CLEF TAR provides
+for each review: the text of the review's criteria section, in the same four sections as in training.
+% CLEF's folder is named "protocols", but the files hold the published review's criteria (past tense, "We included
+% ..."), as four text fields plus objectives, without tables (checked 2026-11-26 on the 40 Intervention reviews: same
+% text as the Cochrane page, median 2,858 vs 3,441 chars incl. our headings; CD006715 1,982 vs 46,649 with 5 tables). Titles and abstracts come from PubMed. We keep every
+record; a record without an abstract is scored on its title alone. All development decisions are made on 17 of the
+benchmark's training reviews (validation, 27{,}870 records); the 20 test reviews (41{,}996 records) are scored once
+per frozen model (Table~\ref{tab:eval-data}). The remaining 11 test reviews of other types (diagnostic test
+accuracy, qualitative, prognosis) are scored with the same frozen models, without any tuning, as a test of
+generalisation. Diagnostic test accuracy is the review type of the main training; qualitative and prognosis
+reviews appear only in pretraining, 1 and 14 of its 4{,}980 reviews
+(\S\ref{sec:method-data}).
+% Val = the 20 Intervention training reviews minus CD011571 and CD012164 (also test reviews) and CD008201 (no criteria
+% file). 2,183 test pairs have no abstract. Report on all 31 test reviews: decision 2026-11-25 (NOTES), made before
+% any of the 11 was scored. CD011787 (qualitative) shares 862 records with CD010038: mention with the macro over 31.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Set & Reviews & Records & Includes (abs./cont.) \\
+    \midrule
+    Validation & 17 & 27{,}870 & 416 / 269 \\
+    Test & 20 & 41{,}996 & 937 / 510 \\
+    Test, other types & 11 & 40{,}425 & 745 / 372 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Evaluation data: intervention reviews of CLEF TAR 2019 Task~2. Other types: 8 diagnostic test accuracy,
+  2 qualitative, 1 prognosis review. Includes at the abstract level (passed title and abstract screening) and the
+  content level (included after full text).}
+  \label{tab:eval-data}
+\end{table}
+% Other types: records 30,521 + 6,537 + 3,367 = 40,425; abstract includes 440 + 113 + 192 = 745; content 372 in all
+% (NOTES "Data"). Check these sums against the release notebook before submission.
+
+\paragraph{Labels.}
+CLEF TAR labels each record at two levels: \emph{abstract level}, whether it passed title and abstract screening,
+and \emph{content level}, whether the study was finally included. Title and abstract screening is judged by the
+first, but missing a finally included study is what changes a review's conclusions, so we report both and name the
+level in every table. Reviews without content-level includes are left out at that level (2 test reviews, 1
+validation review).
+% Test: CD011140 and CD012342 have no content-level includes (FINDINGS "Common setup"); val: 16 of 17 with content
+% includes (entry 27). Cite kusa2023outcome / norman2019impact for "changes conclusions" once verified (both
+% UNVERIFIED in references.bib, not cited yet).
+
+\paragraph{No leakage.}
+No label of an evaluation review is used to train a model or to build its input. No training review is an
+evaluation review, and no paper of any evaluation review, whatever its label, appears in the training data: we
+remove every training review with the identifier of an evaluation review and every training record that matches a
+record of any of the 49 CLEF TAR 2019 reviews by PMID, DOI or normalised title.
+% NOTES "Data" > "Leakage guard" (release version since 2026-11-25); asserted in release/notebooks/1_data.ipynb.
+% 49 = 18 val (incl. CD008201) + 20 test + 11 other types.
+
+\paragraph{Metrics.}
+Each review's records are ranked by $p(\text{include})$, ties broken by record identifier. Per review we compute
+mean average precision (MAP), the recall after reading the top 10\% of records (R@10\%), work saved over sampling at
+95\% recall (WSS@95\%)~\citep{cohen2006reducing}, and the true negative rate at 95\% recall (TNR@95\%), and we
+macro-average over reviews. These follow the CLEF TAR evaluation and LGAR~\citep{jaumann2025lgar}, the strongest
+published zero-shot system on this benchmark by MAP, so numbers are comparable with theirs.
+% Implementation: release/screener/metrics.py (MAP, WSS@95%, TNR@95%, R@10%). WSS@95% = (N - read)/N - 0.05 at the
+% first rank reaching ceil(0.95 * includes). Cite kusa2023wss for TNR@95% once verified (UNVERIFIED in the bib).
+% Check that LGAR reports exactly these four (evidence file for jaumann2025lgar is being written).
+
+\paragraph{Thresholds fixed in advance.}
+Ranking metrics assume that a reviewer reads down the ranking and knows when to stop. A screener without labels of
+the review needs a cutoff fixed before screening. We set one global threshold on $p(\text{include})$ on the
+validation reviews, as the value that reaches \textbf{[95\%]} abstract-level sensitivity, and apply it unchanged to
+every test review. We report per review the sensitivity, the share of records left to read, and the number of
+reviews that fall below 95\% sensitivity. On the validation reviews themselves, each review's threshold is set on the
+other 16 (leave-one-review-out).
+% NOTES E6. TODO decide the exact rule before scoring test: pooled sensitivity over all val includes, or the median of
+% per-review thresholds? Write it into NOTES "Decisions" with a date.
+
+\paragraph{Seeds and statistics.}
+Trained models are run with three seeds, and we report the mean over seeds of the last checkpoint. Systems are
+compared on the same records with per-review scores: for a difference between two systems we give the mean
+difference over reviews with a 95\% bootstrap confidence interval (10{,}000 resamples of the reviews).
+% release/screener/metrics.py paired(); scripts/compare_run_sets.py. 9B: one seed so far (decision 2026-11-25).
+% NOTES "Validity issues": correct for multiple comparisons -- decide how (e.g. Holm) before scoring test.
+
+\paragraph{Baselines.}
+We run every baseline ourselves on the same records and score it with the same code:
+BM25 with the review title as query;
+the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot;
+monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code;
+the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the
+same criteria;
+the untuned OneJev models~\citep{onejev2026};
+and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during
+screening are reported separately. \textbf{[Planned: Qwen3-Reranker zero-shot and fine-tuned, Qwen3.5 prompted for a
+yes/no probability, one frontier LLM.]}
+% Status: NOTES "Baselines" (done: BM25, MedCPT, LGAR re-run (Llama-3.3-70B via OpenRouter), monoT5-3B, Jev, CLEF
+% runs; untuned OneJev on val only so far). Jev's reported model id: FINDINGS "Common setup". LGAR re-run reproduces
+% the published 56.8 MAP abs. Active learning = different setting, separate group (decision 2026-11-24).
