@@ -3,7 +3,7 @@
 # step 0 at once, each adapter-stepN as soon as it is saved, the final adapter when training is done. GPU 0, next to
 # the training. Log: runs/onejev-slot.log
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 M=$HOME/.cache/huggingface/hub/models--OmniJev--OneJev-0.8B/snapshots/c02e305b430b56c1e82f9675ba8c293a22646891
 DN=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__slot
 RUNN=OneJev-0.8B__plus-cochrane-train_neg1__slot-causal__lora16__seed1

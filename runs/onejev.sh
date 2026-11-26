@@ -6,7 +6,7 @@
 # serialisation augmentation, AdamW betas (0.9, 0.95). Steps hold >= 64 rows (2,109 steps for the epoch).
 # Adapters every 422 steps and at the end; each is scored on val afterwards. GPU 0 (GPU 1 is used by another user).
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 M=$HOME/.cache/huggingface/hub/models--OmniJev--OneJev-0.8B/snapshots/c02e305b430b56c1e82f9675ba8c293a22646891
 DN=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__review-first
 D=data/processed/onejev/$DN

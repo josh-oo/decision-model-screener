@@ -2,7 +2,7 @@
 # Speed/memory variants for the OneJev-9B slot run: micro-batch size (--batch-tokens) and gradient checkpointing.
 # Effective batch unchanged (>= 64 rows per optimizer step). Each: OneJev --worst-case auto (30 worst micro-batches). GPU 0.
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 M=$HOME/.cache/huggingface/hub/models--OmniJev--OneJev-9B/snapshots/da3299f5c93868150ef4aecaf278098f0c3bd448
 DN=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__slot
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True

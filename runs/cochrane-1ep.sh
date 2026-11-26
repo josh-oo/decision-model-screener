@@ -3,7 +3,7 @@
 # 2344 steps = 149,998 requests / batch 64, --schedule-steps = --max-steps. Otherwise identical to runs/cochrane.sh,
 # so the schedule/length is the only change. Micro-batch 16 x 4 accumulation, effective batch 64.
 # Queued after runs/cochrane.sh. Log: runs/cochrane-1ep.log
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 LOG=runs/cochrane-1ep.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
 REQ=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1

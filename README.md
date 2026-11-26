@@ -120,8 +120,30 @@ set -a; . ./.env; set +a; .venv/bin/hf download josh-oo/decision-model-screener-
 
 Paths: run scripts and some symlinks in `data/` contain `/home/joshua/decision-model-screener` and
 `/home/joshua/.cache/huggingface`. With another home path, fix them with
-`grep -rl /home/joshua runs/*.sh` and `find data -type l -lname '/home/joshua/*'`. GPU numbers in the run scripts
-(`CUDA_VISIBLE_DEVICES=1`) are for the old server.
+`grep -rl /home/joshua runs/*.sh` and `find data -type l -lname '/home/joshua/*'`.
+
+GPUs: the old server allowed training only on GPU 1. On the new server (since 2026-11-23) both GPUs may be used.
+`CUDA_VISIBLE_DEVICES=1` in the run scripts and the "GPU 1 only" cells and asserts in `notebooks/training/*.ipynb`
+are left over from the old server; set the GPU per run. The GPU numbers in INFERENCE.md and FINDINGS describe where
+those measurements ran, not a rule.
+
+### Large downloads (internet traffic)
+
+The institute's connection is fragile and shared: a full-speed 11 GB download (about 10 MB/s) on 2026-11-23 came
+with DNS failures and broken transfers. Model weights, datasets and bundles therefore download at night (23:00–05:00
+server time, AGENTS.md). During the day, ask first; if one is agreed, cap its rate:
+
+```bash
+# curl: --limit-rate caps the speed, -C - resumes a partial file; retry in a loop and check the sha256 at the end
+curl -sSfL -C - --limit-rate 2M -o <file> https://huggingface.co/<repo>/resolve/<revision>/<file>
+# the LFS sha256 of each file: https://huggingface.co/api/models/<repo>/tree/<revision>
+```
+
+- 2 MB/s (16 Mbit/s) takes about 95 min for 11 GB; use `1M` if the connection still suffers.
+- `hf download` has no rate limit. Its default Xet transfer also restarted from zero after each failure here; if
+  you use it at night, `HF_HUB_DISABLE_XET=1` switches to plain HTTP, which resumes.
+- Example: [runs/lgar-monot5.sh](runs/lgar-monot5.sh) (`RATE=2M`, resumable, checksum, files in `data/models/`).
+- `at` is not installed on this server, so a night download has to be started by hand (or `at` installed first).
 
 ### State at the move (2026-11-23)
 
@@ -162,7 +184,7 @@ after a GET of the link page for the session cookie. The answer is `{"message":"
 [notebooks/training/train_decision_model.ipynb](notebooks/training/train_decision_model.ipynb) fine-tunes a
 decision model with [Unsloth](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth)
 (default: Laya multilingual; Qwen3.5 as an option) on the request files above. It trains LoRA adapters only
-(Laya's decision head stays frozen; a Qwen model must train its new head), runs on **GPU 1 only**, checks train/val for shared reviews and papers before training,
+(Laya's decision head stays frozen; a Qwen model must train its new head), runs on one GPU (pinned to GPU 1 in the notebook, an old-server rule; see "Setting up a new machine"), checks train/val for shared reviews and papers before training,
 and evaluates on val every N steps (MAP, WSS@95%, TNR@95%, R@10% at both CLEF TAR label levels). Outputs go
 to `runs/<name>/` (not committed). Set `PILOT = True` for a short test run first.
 The untrained model is evaluated first (step 0). `BALANCED = True` trains on one exclude per include

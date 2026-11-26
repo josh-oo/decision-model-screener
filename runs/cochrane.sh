@@ -3,7 +3,7 @@
 # (FINDINGS entry 13), so the training data is the only change. 844 steps = 0.36 epochs of the combined set.
 # Micro-batch 16 x 4 accumulation (Cochrane inputs are about twice as long); effective batch 64 as before.
 # Queued after runs/label-smoothing.sh. Log: runs/cochrane.log
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 LOG=runs/cochrane.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
 REQ=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1

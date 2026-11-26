@@ -9,7 +9,7 @@
 # Never touches other processes: if GPU 1 is busy, the queue waits up to 30 min and then fails.
 # Log: runs/distill-onejev9b.log
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 LOG=runs/distill-onejev9b.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
 PY=.venv/bin/python

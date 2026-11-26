@@ -6,7 +6,7 @@
 #   frac0.33 : Cochrane rows of a random 1/3 of the Cochrane reviews only (1 epoch is then ~1,040 steps)
 # Usage: runs/onejev-cochrane-fix.sh <suffix> <gpu>
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 SUF=$1; GPU=$2
 M=$HOME/.cache/huggingface/hub/models--OmniJev--OneJev-0.8B/snapshots/c02e305b430b56c1e82f9675ba8c293a22646891
 DN=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__slot__cochrane-$SUF

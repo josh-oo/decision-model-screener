@@ -3,7 +3,7 @@
 # report the last checkpoint. Same data and schedule as the 0.8B runs of runs/cochrane-1ep.sh (FINDINGS entry 18);
 # model size is the only change: micro-batch 16 x 4 accumulation (effective batch 64), eval steps and seeds as there.
 # Waits without a time limit until no process is on GPU 1; never touches other processes. Log: runs/qwen9b-cochrane.log
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 LOG=runs/qwen9b-cochrane.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
 SEEDS="${SEEDS:-1 2 3}"

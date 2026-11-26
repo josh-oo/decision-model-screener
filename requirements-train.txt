@@ -2,4 +2,8 @@
 -r requirements.txt
 unsloth==2026.11.6     # FastDecisionModel / DecisionTrainer; pulls a matching torch, transformers, peft, unsloth_zoo
 nbconvert              # run the notebook headless
-trackio==0.45.1        # run tracking on the self-hosted server (scripts/tracking.py, TRAINING_NOTES.md "Tracking")
+flash-linear-attention==0.6.0  # fast kernels for Qwen3.5/OneJev linear attention; without them transformers falls back to slow PyTorch
+# causal-conv1d==1.7.0 is also needed but must be built against torch's CUDA (13.0), after the line above:
+#   CUDA_HOME=/usr/local/cuda-13.0 PATH=/usr/local/cuda-13.0/bin:$PATH MAX_JOBS=16 \
+#   .venv/bin/pip install --no-build-isolation causal-conv1d==1.7.0     (needs python3.12-dev for Triton too)
+trackio==0.45.1       # run tracking on the self-hosted server (scripts/tracking.py, TRAINING_NOTES.md "Tracking")

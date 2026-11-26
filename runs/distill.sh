@@ -4,7 +4,7 @@
 #     these are its own training records, so its scores are closer to the labels than on unseen records
 #  2. three 0.8B students on all 92 reviews, target = 0.5 * label + 0.5 * teacher p, otherwise identical to the
 #     warmup seeds (runs/seeds-warmup.sh), so the target is the only factor that changes
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 LOG=runs/distill.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
 SRC=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1

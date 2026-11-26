@@ -11,7 +11,7 @@
 # Holds a 50 GB placeholder (--reserve-gb) so GPU 0 stays at about 80 GB for the whole run. About 22 h per seed.
 # GPU 0. Log: runs/onejev9b-slot.log
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 M=$HOME/.cache/huggingface/hub/models--OmniJev--OneJev-9B/snapshots/da3299f5c93868150ef4aecaf278098f0c3bd448
 DN=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__slot
 RUNN=OneJev-9B__plus-cochrane-train_neg1__slot-causal__lora16__seed1

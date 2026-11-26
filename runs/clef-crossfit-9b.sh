@@ -5,7 +5,7 @@
 # seed 1, gradient checkpointing on (as entry 22). Only the held-out reviews are scored, after training; the "before"
 # scores are entry 22's step 423. GPU 1. Log: runs/clef-crossfit-9b.log
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 M=runs/OneJev-9B__plus-cochrane-train_neg1__slot-causal__lora16__seed1/merged/adapter-step423
 B=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__slot
 LOG=runs/clef-crossfit-9b.log

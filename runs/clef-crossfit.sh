@@ -7,7 +7,7 @@
 # Usage: [TL=__tl0.5] [SEED=1] runs/clef-crossfit.sh [folds...]   (default 0 1 2)
 # TL=__tl0.5: three-level targets (borderline = abstract include + final exclude -> 0.5), same rows otherwise.
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 M=runs/OneJev-0.8B__plus-cochrane-train_neg1__slot-causal__lora16__seed1/merged/adapter
 B=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1__plus-cochrane-train_neg1__slot
 TL=${TL:-}; SEED=${SEED:-1}

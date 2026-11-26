@@ -3,7 +3,7 @@
 # job took 30 GB of GPU 1 while the student loaded. Waits until GPU 1 has >= NEED GB free before each student, then
 # starts it. Failed attempt kept as runs/OneJev-0.8B__...__seed1__oom-failed-20261123.
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 LOG=runs/kd-9bdta-queue.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }

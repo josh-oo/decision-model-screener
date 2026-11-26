@@ -3,7 +3,7 @@
 # Same as runs/distill.sh students, but the "teacher" score is a constant per class: the 4B teacher's mean P(include)
 # over train includes (0.8644) and excludes (0.1627). With --soft-weight 0.5 the targets are 0.932 / 0.081 for every
 # record: as soft as the distillation targets on average, but without the teacher's per-record information.
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 LOG=runs/label-smoothing.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
 SRC=review-criteria__record-title+abstract__label-abstract_else_final__train-neg1

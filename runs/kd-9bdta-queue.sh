@@ -9,7 +9,7 @@
 #  5. Student OneJev-4B, same recipe; gradient checkpointing on.
 # Log: runs/kd-9bdta-queue.log
 set -u
-cd /home/joshua/decision-model-screener
+cd /home/josh/experiments/decision-model-screener
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 LOG=runs/kd-9bdta-queue.log
 log() { echo "$(date '+%F %T') $*" >> $LOG; }
