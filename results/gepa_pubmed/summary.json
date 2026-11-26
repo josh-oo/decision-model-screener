@@ -1,0 +1,64 @@
+{
+  "studies": 20848,
+  "findable_studies": 7450,
+  "register_pmids": 10799,
+  "criteria": "psychosis_gepa-pilot_0.8b-kd_sonnet-5.5.txt",
+  "ed_max": 20250113,
+  "dense_hyde-opus": {
+    "study_recall_at_k": {
+      "1000": 4.68,
+      "5000": 13.56,
+      "10000": 19.65,
+      "20000": 27.41,
+      "50000": 38.4,
+      "100000": 47.95,
+      "200000": 58.3,
+      "500000": 70.81,
+      "1000000": 80.2
+    },
+    "n_valid": 38213667
+  },
+  "dense_query": {
+    "study_recall_at_k": {
+      "1000": 6.08,
+      "5000": 20.81,
+      "10000": 32.72,
+      "20000": 46.75,
+      "50000": 64.77,
+      "100000": 76.7,
+      "200000": 86.08,
+      "500000": 93.18,
+      "1000000": 95.68
+    },
+    "n_valid": 38213667
+  },
+  "screened": {
+    "query": "query",
+    "n": 200000,
+    "studies_in_candidates": 6413,
+    "study_recall_in_candidates": 86.08,
+    "model_order_study_recall_at_k": {
+      "1000": 10.91,
+      "5000": 43.61,
+      "10000": 66.35,
+      "20000": 77.68,
+      "50000": 83.65,
+      "100000": 85.52,
+      "200000": 86.08
+    },
+    "kept_p>=0.5": 14121,
+    "studies_kept": 5446,
+    "study_recall_kept": 73.1,
+    "register_pmids_among_kept": 7817,
+    "kept_by_link_level": {
+      "doi": 1235,
+      "title": 1872,
+      "stored": 4253,
+      "fuzzy_title": 320,
+      "abstract": 33,
+      "none": 6304,
+      "bib": 104
+    },
+    "possible_misses": 6304
+  }
+}

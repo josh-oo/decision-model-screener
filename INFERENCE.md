@@ -131,3 +131,22 @@ MAP and WSS@95 on CLEF TAR abstract-level labels, macro over the 15 reviews with
     --tok data/processed/bench/tok_abs.jsonl --max-batched 8192 --out vllm.jsonl
 .venv/bin/python bench/bench_hf.py --run <run> --step <step> --batch 32 --out hf.jsonl     # baseline
 ```
+
+## MedCPT embeddings of PubMed (dense retrieval)
+
+Run 2026-11-24 with [runs/embed-pubmed-medcpt.sh](runs/embed-pubmed-medcpt.sh)
+([scripts/embed_pubmed_medcpt.py](scripts/embed_pubmed_medcpt.py)): MedCPT Article Encoder (revision `d05a736d`),
+[title, abstract] pair, max 512 tokens, [CLS] vector, fp16 inference and storage; one process per GPU on both RTX PRO
+6000 GPUs, 6 parsing workers each.
+
+- Corpus: PubMed baseline 2026, 1,334 files, **39,994,988 records** (all PMIDs unique; 28,336,648 with abstract;
+  930,464 truncated at 512 tokens). The ~1.5M records added after the baseline (E-utilities count 41.47M on
+  2026-11-20) are not included.
+- Time: about 1.5 h on 2 GPUs, ~3,600–4,700 rec/s per GPU (GPU-bound). Output 58 GB in
+  `data/processed/pubmed_medcpt/*.npz` (emb, pmid, entrez date, pubyear, has_abstract, n_tokens).
+- Check: fp16 vs fp32 on 1,000 records: cosine ≥ 0.99999, top-10 neighbour overlap 99.5%. All vectors finite,
+  norms 7.9–10.3.
+- Pitfall: `Pool.imap` has no backpressure and multithreaded tokenizers oversubscribe the CPU; the first launch
+  grew to 172 GB RAM per process at ~10% GPU use. The script bounds prefetch and sets `TOKENIZERS_PARALLELISM=false`.
+- Search: exact dot product on the GPU (the fp16 matrix fits on one 96 GB GPU), no approximate index. Restrict each
+  review to records with an entrez date before its search date.

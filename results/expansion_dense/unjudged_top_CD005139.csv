@@ -1,0 +1,501 @@
+model_rank_all,pmid,p,dense_rank,pubyear,entrez,abstract,cochrane,title
+6,28704254,0.9707,2276,2018,20170714,True,,EFFICACY AND SAFETY OF RANIBIZUMAB FOR THE TREATMENT OF CHOROIDAL NEOVASCULARIZATION DUE TO UNCOMMON CAUSE: Twelve-Month Results of the MINERVA Study.
+27,11336929,0.8991,878,2001,20010505,True,,Verteporfin therapy of subfoveal choroidal neovascularization in age-related macular degeneration: two-year results of a randomized clinical trial including lesions with occult with no classic choroidal neovascularization--verteporfin in photodynamic therapy report 2.
+31,22298014,0.8933,1908,2012,20120203,True,,OPTIMIZING INDIVIDUALIZED THERAPY WITH BEVACIZUMAB FOR NEOVASCULAR AGE-RELATED MACULAR DEGENERATION.
+34,28654629,0.8933,1181,2018,20170628,True,,PREDICTORS OF ONE-YEAR VISUAL OUTCOMES AFTER ANTI-VASCULAR ENDOTHELIAL GROWTH FACTOR TREATMENT FOR NEOVASCULAR AGE-RELATED MACULAR DEGENERATION.
+54,28779006,0.867,517,2018,20170806,True,,Neovascular age-related macular degeneration management in the third year: final results from the TREX-AMD randomised trial.
+59,28893454,0.8597,93,2018,20170913,True,,Treat-and-Extend versus Monthly Regimen in Neovascular Age-Related Macular Degeneration: Results with Ranibizumab from the TREND Study.
+60,15824216,0.852,192,2005,20050413,True,,Verteporfin therapy of subfoveal minimally classic choroidal neovascularization in age-related macular degeneration: 2-year results of a randomized clinical trial.
+65,10532441,0.8439,290,1999,19991026,True,,Photodynamic therapy of subfoveal choroidal neovascularization in age-related macular degeneration with verteporfin: one-year results of 2 randomized clinical trials--TAP report. Treatment of age-related macular degeneration with photodynamic therapy (TAP) Study Group.
+73,28077879,0.8439,6726,2017,20170113,False,,Determinants of visual acuity outcomes in eyes with neovascular AMD treated with anti-VEGF agents: an instrumental variable analysis of the AURA study.
+66,12689884,0.8439,1432,2003,20030412,True,,Verteporfin therapy of subfoveal choroidal neovascularization in pathologic myopia: 2-year results of a randomized clinical trial--VIP report no. 3.
+74,28961671,0.8439,1787,2018,20170930,True,,LONG-TERM OUTCOMES OF RANIBIZUMAB TREATMENT OF MYOPIC CHOROIDAL NEOVASCULARIZATION IN EAST-ASIAN PATIENTS FROM THE RADIANCE STUDY.
+75,15121371,0.8355,1436,2004,20040504,True,,Effects of verteporfin therapy on central visual field function.
+79,29371007,0.8355,4429,2018,20180127,True,,Efficacy and Safety of Ranibizumab 0.5 mg for the Treatment of Macular Edema Resulting from Uncommon Causes: Twelve-Month Findings from PROMETHEUS.
+80,8751336,0.8355,27736,1995,19950101,True,,Visaline in the treatment of age-related macular degeneration: a pilot study.
+83,16538452,0.8176,137,2006,20060316,True,,Verteporfin therapy of subfoveal choroidal neovascularization in age-related macular degeneration: 5-year results of two randomized clinical trials with an open-label extension: TAP report no. 8.
+86,27099955,0.8176,5226,2016,20160422,True,,Single-Nucleotide Polymorphisms Associated With Age-Related Macular Degeneration and Lesion Phenotypes in the Comparison of Age-Related Macular Degeneration Treatments Trials.
+88,11320011,0.8081,3143,2001,20010426,True,,Photodynamic therapy of subfoveal choroidal neovascularization in pathologic myopia with verteporfin. 1-year results of a randomized clinical trial--VIP report no. 1.
+87,11176980,0.8081,782,2001,20010215,True,,Photodynamic therapy of subfoveal choroidal neovascularization in age-related macular degeneration with verteporfin: two-year results of 2 randomized clinical trials-tap report 2.
+106,25758601,0.7982,5777,2015,20150312,True,,"EVEREST study report 2: imaging and grading protocol, and baseline characteristics of a randomised controlled trial of polypoidal choroidal vasculopathy."
+104,23876867,0.7982,54,2013,20130724,True,,Comparison of the effect of ranibizumab and verteporfin for polypoidal choroidal vasculopathy: 12-month LAPTOP study results.
+110,16157822,0.7879,1192,2005,20050915,False,,Verteporfin therapy for subfoveal choroidal neovascularization in age-related macular degeneration: four-year results of an open-label extension of 2 randomized clinical trials: TAP Report No. 7.
+121,28620652,0.7773,3747,2017,20170617,True,,Visual and Morphologic Outcomes in Eyes with Hard Exudate in the Comparison of Age-Related Macular Degeneration Treatments Trials.
+120,27202119,0.7773,2348,2014,20160521,False,,Cost-Effectiveness of Ranibizumab Versus Photodynamic Therapy for the Treatment of Neovascluar Age-Related Macular Degeneration Based in China Cost Setting.
+112,11755871,0.7773,982,2002,20020105,False,,Verteporfin therapy of subfoveal choroidal neovascularization in age-related macular degeneration: two-year results of a randomized clinical trial including lesions with occult with no classic choroidal neovascularization-verteporfin in photodynamic therapy report 2.
+126,29330064,0.7663,4095,2018,20180114,True,,Antiplatelet and Anticoagulant Drugs Do Not Affect Visual Outcome in Neovascular Age-Related Macular Degeneration in the BRAMD Trial.
+128,12824829,0.7549,3698,2003,20030626,True,,Risk factors for choroidal neovascularization and vision loss in the fellow eye study of CNVPT.
+129,12967792,0.7549,492,2003,20030912,True,,"Effect of lesion size, visual acuity, and lesion composition on visual acuity change with and without verteporfin therapy for choroidal neovascularization secondary to age-related macular degeneration: TAP and VIP report no. 1."
+132,18166408,0.7549,160,2008,20080102,True,,Randomized multicenter trial of more intense and standard early verteporfin treatment of neovascular age-related macular degeneration.
+130,15513444,0.7549,1663,2001,20041030,True,,Cost of care for patients with age-related macular degeneration in Switzerland and cost-effectiveness of treatment with verteporfin therapy.
+139,28426625,0.7549,34730,2017,20170421,False,,Intraoperative Optical Coherence Tomography-Assisted Chorioretinal Biopsy in the DISCOVER Study.
+146,28433753,0.7432,24802,2017,20170424,True,,Computational image analysis for prognosis determination in DME.
+141,18036873,0.7432,888,2007,20071127,True,,Verteporfin therapy of subfoveal occult choroidal neovascularization in AMD using delayed light application: one-year results of the VALIO Study.
+151,26310670,0.7311,1482,2015,20150828,True,,Randomized Trial to Evaluate Tandospirone in Geographic Atrophy Secondary to Age-Related Macular Degeneration: The GATE Study.
+152,9230826,0.7311,3364,1997,19970701,True,,Interferon alfa-2a is ineffective for patients with choroidal neovascularization secondary to age-related macular degeneration. Results of a prospective randomized placebo-controlled clinical trial. Pharmacological Therapy for Macular Degeneration Study Group.
+158,26462812,0.7186,11172,2016,20151015,True,,Generic and disease-specific estimates of quality of life in macular degeneration: mapping the MacDQoL onto the EQ-5D-3L.
+156,18626732,0.7186,87,2008,20080716,True,,Photodynamic therapy with verteporfin in Japanese patients with subfoveal choroidal neovascularization secondary to age-related macular degeneration (AMD): results of the Japanese AMD Trial (JAT) extension.
+154,12441717,0.7186,100,2002,20021121,True,,Effects of verteporfin therapy on contrast on sensitivity: Results From the Treatment of Age-Related Macular Degeneration With Photodynamic Therapy (TAP) investigation-TAP report No 4.
+153,11483089,0.7186,33632,2001,20010814,False,,Ten-year follow-up from the CRYO-ROP study.
+164,18184903,0.7058,15157,2008,20080111,True,,Retinal vascular lesions in patients of Caucasian and Asian origin with type 2 diabetes: baseline results from the ADVANCE Retinal Measurements (AdRem) study.
+166,25315664,0.7058,2414,2015,20141016,True,,Outer retinal tubulation as a predictor of the enlargement amount of geographic atrophy in age-related macular degeneration.
+177,27893095,0.6926,7432,2016,20161129,True,,Functional Reading Independence (FRI) Index: A New Patient-Reported Outcome Measure for Patients With Geographic Atrophy.
+173,24484991,0.6926,1330,2014,20140204,False,,LAPTOP study: a 24-month trial of verteporfin versus ranibizumab for polypoidal choroidal vasculopathy.
+181,15019312,0.6792,33008,2004,20040317,False,,The One-Eye drug trial revisited.
+189,28724636,0.6792,7236,2018,20170721,True,,Predictive imaging biomarkers relevant for functional and anatomical outcomes during ranibizumab therapy of diabetic macular oedema.
+196,28126085,0.6654,2751,2017,20170128,False,,Re: Sharma et al.: Macular morphology and visual acuity in the second year of the comparison of age-related macular degeneration treatments trials (Ophthalmology 2016;123:865-875).
+206,29051325,0.6514,2660,2018,20171021,True,,Impact of baseline Diabetic Retinopathy Severity Scale scores on visual outcomes in the VIVID-DME and VISTA-DME studies.
+207,29280937,0.6514,588,2019,20171228,True,,EFFICACY AND SAFETY OF INTRAVITREAL AFLIBERCEPT AND RANIBIZUMAB IN ASIAN PATIENTS WITH NEOVASCULAR AGE-RELATED MACULAR DEGENERATION: Subgroup Analyses From the VIEW Trials.
+204,27210607,0.6514,4766,2016,20160524,False,,Re: Boyer et al.: Outcomes with as-needed ranibizumab after initial monthly therapy: long-term outcomes of the phase III RIDE and RISE trials (Ophthalmology 2015;122:2504-13).
+205,28219517,0.6514,1116,2017,20170222,False,,"Re: Comparison of Age-Related Macular Degeneration Treatments Trials (CATT) Research Group, et al.: Five-year outcomes with anti-vascular endothelial growth factor treatment of neovascular age-related macular degeneration: The Comparison of Age-Related Macular Degeneration Treatments Trials (Ophthalmology 2016;123:1751-1761)."
+197,12365909,0.6514,352,2002,20021017,True,,Verteporfin therapy for subfoveal choroidal neovascularization in age-related macular degeneration: three-year results of an open-label extension of 2 randomized clinical trials--TAP Report no. 5.
+208,15234130,0.637,3420,2004,20040706,True,,"Baseline characteristics, the 25-Item National Eye Institute Visual Functioning Questionnaire, and their associations in the Complications of Age-Related Macular Degeneration Prevention Trial (CAPT)."
+216,26685482,0.637,2650,2015,20151222,True,,[The Evidence for the Treatment of Polypoidal Choroidal Vasculopathy].
+213,25542543,0.637,668,2015,20141228,False,,Re: Oishi et al.: LAPTOP study: a 24-month trial of verteporfin versus ranibizumab for polypoidal choroidal vasculopathy (Ophthalmology 2014;121:1151-2).
+225,27202905,0.6225,4081,2014,20160521,False,,Economic Evaluation of Bevacizumab Versus Ranibizumab in Neovascular Age-Related Macular Degeneration in China.
+227,27993272,0.6225,7132,2017,20161221,False,,Re: Sadiq et al.: Effect of vitreomacular adhesion on treatment outcomes in the ranibizumab for edema of the macula in diabetes (READ-3) study (Ophthalmology 2016;123:324-329).
+233,24045343,0.6077,1839,2014,20130919,True,included: VISION 2004 {published and unpublished data},Retinal vascular abnormalities in neovascular age-related macular degeneration.
+229,14707831,0.6077,2964,2003,20040107,True,,The role of lanreotide in the treatment of choroidal neovascularization secondary to age-related macular degeneration: a pilot clinical trial.
+230,18642019,0.6077,8530,2008,20080722,True,excluded: Cohen 2008 {published data only},Cost-effectiveness sequential modeling of ranibizumab versus usual care in age-related macular degeneration.
+236,15126176,0.5927,13165,2004,20040506,True,,Is adjustment of National Eye Institute Visual Function Questionnaire scores for general health necessary in randomized trials?
+246,24811964,0.5927,15988,2014,20140510,False,,Re: Hagstrom et al.: Pharmacogenetics for genes associated with age-related macular degeneration in the comparison of AMD treatments trials (CATT) (Ophthalmology 2013;120:593-9).
+277,28198785,0.5622,7557,2018,20170216,True,,EVALUATION OF FULL-FIELD ELECTRORETINOGRAM REDUCTIONS AFTER OCRIPLASMIN TREATMENT: Results of the OASIS Trial ERG Substudy.
+274,26573391,0.5622,7652,2016,20151118,False,,Bevacizumab treatment of macular edema in CRVO and BRVO: long-term follow-up (BERVOLT study: bevacizumab for RVO long-term follow-up).
+273,26201460,0.5622,15260,2016,20150724,True,,[Delayed treatment initiation of more than 2 weeks. Relevance for possible gain of visual acuity after anti-VEGF therapy under real life conditions (interim analysis of the prospective OCEAN study)].
+278,29304260,0.5622,11386,2018,20180106,False,,"New Paradigms in Polypoidal Choroidal Vasculopathy Management: The Impact of Recent Multicenter, Randomized Clinical Trials."
+269,22973326,0.5622,10977,2011,20120914,True,,Using skew-symmetric mixed models for investigating the effect of different diabetic macular edema treatments by analyzing central macular thickness and visual acuity responses.
+260,15989306,0.5622,6365,2005,20050702,False,,"Pegaptanib was effective and safe without a dose-response relation in neovascular, age-related, macular degeneration."
+279,9709744,0.5622,1071,1998,19980826,True,,Choroidal neovascularization in the Choroidal Neovascularization Prevention Trial. The Choroidal Neovascularization Prevention Trial Research Group.
+290,28637922,0.5467,3686,2017,20170623,True,,Targeting factor D of the alternative complement pathway reduces geographic atrophy progression secondary to age-related macular degeneration.
+291,28779007,0.5467,6123,2018,20170806,True,,Short-term vision gains at 12 weeks correlate with long-term vision gains at 2 years: results from the BEVORDEX randomised clinical trial of bevacizumab versus dexamethasone implants for diabetic macular oedema.
+289,28285714,0.5467,7666,2017,20170314,False,,Outcomes With As-Needed Aflibercept and Macular Laser Following the Phase III VISTA DME Trial: ENDURANCE 12-Month Extension Study.
+298,27274190,0.5312,482,2016,20160609,True,,Ranibizumab in monotherapy and combined with photodynamic therapy for retinal angiomatous proliferation.
+300,3041942,0.5312,23978,1988,19880801,False,,The Optic Neuritis Treatment Trial.
+313,23271335,0.5156,17605,2013,20121229,False,,Tocilizumab treatment for recalcitrant uveitic macular edema.
+303,15590583,0.5156,1801,2004,20041214,True,,Visual acuity and its decrease in classic neovascular age-related macular degeneration.
+307,18672295,0.5156,4313,2008,20080802,True,,Night vision symptoms and progression of age-related macular degeneration in the Complications of Age-related Macular Degeneration Prevention Trial.
+306,18225337,0.5156,14026,2007,20080130,False,,AMD study:  a feast for the eyes.
+301,12770975,0.5156,3252,2003,20030529,True,,The effects of dorzolamide on choroidal and retinal perfusion in non-exudative age related macular degeneration.
+320,28284785,0.5156,5793,2017,20170313,True,,The Clinical Importance of Changes in Diabetic Retinopathy Severity Score.
+304,17724176,0.5156,7271,2007,20070829,True,,"Progression of diabetic macular edema: correlation with blood retinal barrier permeability, retinal thickness, and retinal vessel diameter."
+302,12963608,0.5156,1434,2003,20030910,True,,Photodynamic therapy of subfoveal choroidal neovascularization with verteporfin: fluorescein angiographic guidelines for evaluation and treatment--TAP and VIP report No. 2.
+326,19826393,0.5,5899,2009,20091015,True,,Intravitreal bevacizumab for neovascular glaucoma: a randomized controlled trial.
+336,27202113,0.5,4006,2014,20160521,False,,Ranibizumab for the Treatment of Visual Impairment Due to Myopic Choroidal Neovascularization: Cost-Effectiveness Versus Aflibercept.
+341,8013703,0.5,25814,1994,19940101,True,,The primary treatment trial: changes in the visual field analysis by computer-assisted perimetry.
+321,10366080,0.5,13147,1999,19990612,True,,"Computer-assisted, interactive fundus image processing for macular drusen quantitation."
+340,29374796,0.5,3082,2018,20180129,True,,Subfoveal choroidal thickness predicts macular atrophy in age-related macular degeneration: results from the TREX-AMD trial.
+338,28641461,0.5,25735,2017,20170624,True,,The impact of data errors on the outcome of randomized clinical trials.
+359,28328847,0.4844,2274,2017,20170323,True,,Effect of topical isopropyl unoprostone on macular atrophy progression in eyes with exudative age-related macular degeneration.
+358,28291526,0.4844,30337,2017,20170315,False,,Early and Long-term Responses to Anti-Vascular Endothelial Growth Factor Therapy in Diabetic Macular Edema: Analysis of Protocol I Data.
+347,23686001,0.4844,5536,2013,20130521,True,,Contrast sensitivity evaluation in high risk proliferative diabetic retinopathy treated with panretinal photocoagulation associated or not with intravitreal bevacizumab injections: a randomised clinical trial.
+342,17086167,0.4844,3091,2007,20061107,True,,Using contrast sensitivity to estimate the cost-effectiveness of verteporfin in patients with predominantly classic age-related macular degeneration.
+370,26697492,0.4688,29704,2015,20151224,False,,"Corrigendum to ""Strategy for the Management of Macular Edema in Retinal Vein Occlusion: The European VitreoRetinal Society Macular Edema Study""."
+371,28318636,0.4688,10749,2017,20170321,False,,Peripheral Laser for Recalcitrant Macular Edema Owing to Retinal Vein Occlusion: The WAVE Trial.
+361,19190547,0.4688,461,2009,20090205,True,,"Intravitreal ranibizumab, intravitreal ranibizumab with PDT, and intravitreal triamcinolone with PDT for the treatment of retinal angiomatous proliferation: a prospective study."
+374,8185510,0.4688,37796,1994,19940501,False,,Prepublication blackout in the Optic Neuritis Treatment Trial.
+360,18711474,0.4688,1372,2008,20080820,False,,Intravitreal bevacizumab compared with photodynamic therapy with verteporfin for group 2a parafoveal retinal telangiectasis.
+396,28161147,0.4533,4848,2017,20170206,True,,Factors Associated with Worsening Proliferative Diabetic Retinopathy in Eyes Treated with Panretinal Photocoagulation or Ranibizumab.
+378,15733988,0.4533,1803,2005,20050301,True,,Vision-related quality of life in patients suffering from age-related macular degeneration.
+380,16424516,0.4533,18763,2006,20060121,False,,Which treatment is best for which AMD patient?
+377,15596591,0.4533,29456,2004,20041215,True,,Patients' perceptions of the value of current vision: assessment of preference values among patients with subfoveal choroidal neovascularization--The Submacular Surgery Trials Vision Preference Value Scale: SST Report No. 6.
+379,16225928,0.4533,111,2005,20051018,True,,Comparison of early retreatment with the standard regimen in verteporfin therapy of neovascular age-related macular degeneration.
+398,29220114,0.4533,490,2018,20171209,True,,Treat-and-extend versus every-other-month regimens with aflibercept in age-related macular degeneration.
+395,27091854,0.4533,12882,2017,20160420,True,,Relationship between macular pigment and visual function in subjects with early age-related macular degeneration.
+397,28271612,0.4533,15044,2017,20170309,False,,Association between pseudodrusen and delayed patchy choroidal filling in the comparison of age-related macular degeneration treatments trials.
+382,18992161,0.4533,19826,2008,20081111,True,,The longitudinal link between visual acuity and health-related quality of life in patients with diabetic retinopathy.
+383,19506188,0.4533,22483,2009,20090610,True,,Visual acuity outcomes among sham vs no-treatment controls from randomized trials.
+376,12427067,0.4533,5804,2002,20021113,True,,Consistency between visual acuity scores obtained at different test distances: theory vs observations in multiple studies.
+399,9097798,0.4533,35624,1995,19951001,False,,What we have learned from the Optic Neuritis Treatment Trial.
+375,1200106,0.4533,12916,1975,19751201,False,,Letter: Controlled clinical trials in the treatment of macular disease.
+401,17320964,0.4378,1515,2007,20070227,True,,A value-based medicine comparison of interventions for subfoveal neovascular macular degeneration.
+400,1371226,0.4378,8740,1992,19920101,True,,Detection of subpigment epithelial neovascularisation in cases of retinal pigment epithelial detachments: a review of the Moorfields treatment trial.
+434,28113480,0.4225,26640,2017,20170124,True,,Accurate Joint-Alignment of Indocyanine Green and Fluorescein Angiograph Sequences for Treatment of Subretinal Lesions.
+414,15848920,0.4225,12184,2005,20050426,True,,Evaluation of the traveling vision examiner program in the submacular surgery trials pilot study.
+428,24428792,0.4225,6198,2014,20140117,False,,Bevacizumab versus diode laser in stage 3 posterior retinopathy of prematurity.
+436,28883712,0.4225,4427,2017,20170909,True,,Integrated results from the COPERNICUS and GALILEO studies.
+435,28767552,0.4225,3024,2018,20170803,True,,EFFICACY AND FREQUENCY OF INTRAVITREAL AFLIBERCEPT VERSUS BEVACIZUMAB FOR MACULAR EDEMA SECONDARY TO CENTRAL RETINAL VEIN OCCLUSION.
+432,27401724,0.4225,6110,2016,20160713,False,,Distinct Responsiveness to Intravitreal Ranibizumab Therapy in Polypoidal Choroidal Vasculopathy With Single or Multiple Polyps.
+457,28851779,0.4073,1240,2017,20170831,True,,"Protocol for a randomised, double-masked, sham-controlled phase 4 study on the efficacy, safety and tolerability of intravitreal aflibercept monotherapy compared with aflibercept with adjunctive photodynamic therapy in polypoidal choroidal vasculopathy: the ATLANTIC study."
+454,27373007,0.4073,29738,2016,20160705,False,,Injections beat laser for retinopathy.
+442,19748675,0.4073,36,2009,20090915,True,,Photodynamic therapy and intravitreal triamcinolone for neovascular age-related macular degeneration: a randomized clinical trial.
+458,29185839,0.4073,8876,2018,20171130,False,,Therapeutic Efficacy of Conbercept for Inflammatory Choroidal Neovascularization.
+447,23622873,0.4073,4264,2013,20130430,True,,Characteristics of incident geographic atrophy in the complications of age-related macular degeneration prevention trial.
+453,27285324,0.4073,3679,2016,20160611,False,,Combination of peripheral laser photocoagulation with intravitreal bevacizumab in naive eyes with macular edema secondary to CRVO: prospective randomized study.
+437,11292415,0.4073,21597,2001,20010409,False,,Randomized clinical trials in ophthalmology in 2001: twenty-fifth anniversary of the first publication from the Diabetic Retinopathy Study.
+438,14970089,0.4073,15616,2004,20040219,False,,Age-related macular degeneration: armed against ARMD.
+452,27202112,0.4073,36808,2014,20160521,False,,Cost-Effectiveness of Ranibizumab on Patients With Diffuse Diabetic Macular Edema Within the Public Mexican Health Care System.
+444,22332211,0.4073,16209,2012,20120215,True,,Evaluation of masking study participants to intravitreal injections in a randomized clinical trial.
+467,2319508,0.3923,31025,1990,19900201,False,,Whatever happened to AMD research project 247?
+477,29285149,0.3923,8262,2017,20171230,True,,The importance of pegaptanib sodium treatment for patients with vascular active vitreoretinopathy.
+459,10892875,0.3923,9551,2000,20000713,True,,Computer-assisted quantitation of choroidal neovascularization for clinical trials.
+475,29090846,0.3923,1351,2018,20171102,True,,The RELATION study: efficacy and safety of ranibizumab combined with laser photocoagulation treatment versus laser monotherapy in NPDR and PDR patients with diabetic macular oedema.
+479,6206124,0.3923,9981,1984,19840101,True,,"[Indications, technics and results of argon laser photocoagulation of macular subretinal neovascularization]."
+478,3560054,0.3923,31041,1987,19870201,False,,Whatever happened to AMD research project 247?
+476,29141079,0.3923,6831,2017,20171116,True,,Visual Function Response to Ocriplasmin for the Treatment of Vitreomacular Traction and Macular Hole: The OASIS Study.
+473,28508241,0.3923,4090,2017,20170517,True,,Resource Use and Real-World Outcomes for Ranibizumab Treat and Extend for Neovascular Age-Related Macular Degeneration in the UK: Interim Results from TERRA.
+460,1375826,0.3923,4998,1992,19920601,True,,Clinicopathologic correlation of occult choroidal neovascularization in age-related macular degeneration.
+509,29353345,0.3775,5479,2018,20180122,False,,Detailed analysis of retinal morphology in patients with diabetic macular edema (DME) randomized to ranibizumab or triamcinolone treatment.
+495,24568628,0.3775,18566,2014,20140227,True,,Mapping the 25-item National Eye Institute Visual Functioning Questionnaire (NEI VFQ-25) to EQ-5D utility scores.
+488,20974997,0.3775,39560,2010,20101027,False,,Shedding light on bioabsorbable stent struts seen by optical coherence tomography in the ABSORB trial.
+484,17923538,0.3775,1259,2007,20071010,True,,Incident choroidal neovascularization in fellow eyes of patients with unilateral subfoveal choroidal neovascularization secondary to age-related macular degeneration: SST report No. 20 from the Submacular Surgery Trials Research Group.
+499,27162727,0.3775,768,2016,20160511,True,,6-weekly bevacizumab versus 4-weekly ranibizumab for neovascular age-related macular degeneration: a 2-year outcome.
+503,27931718,0.3775,2017,2017,20161210,False,,Comparison of Time to Retreatment and Visual Function Between Ranibizumab and Aflibercept in Age-Related Macular Degeneration.
+508,28492921,0.3775,3301,2017,20170512,False,,Interim Safety Data Comparing Ranibizumab With Panretinal Photocoagulation Among Participants With Proliferative Diabetic Retinopathy.
+510,7046707,0.3775,5486,1982,19820601,True,,Argon laser photocoagulation for senile macular degeneration. Results of a randomized clinical trial.
+505,28006063,0.3775,2716,2017,20161223,True,,Intravitreal Aflibercept Injection in Eyes With Substantial Vision Loss After Laser Photocoagulation for Diabetic Macular Edema: Subanalysis of the VISTA and VIVID Randomized Clinical Trials.
+504,27993278,0.3775,4347,2017,20161221,False,,"Re: Wells et al.: Aflibercept, bevacizumab, or ranibizumab for diabetic macular edema: two-year results from a comparative effectiveness randomized clinical trial (Ophthalmology 2016;123:1351-1359)."
+486,1963130,0.3775,30408,1990,19901001,True,,Relationship between rate of patient enrollment and quality of clinical center performance in two multicenter trials in ophthalmology.
+485,19530976,0.3775,223,2009,20090618,True,,Verteporfin PDT for subfoveal occult CNV in AMD: two-year results of a randomized trial.
+480,12867383,0.3775,625,2003,20030718,True,,Changes in confocal indocyanine green angiography through two years after photodynamic therapy with verteporfin.
+492,23099917,0.3775,9464,2013,20121027,False,,Ranibizumab for the management of Sorsby fundus dystrophy.
+515,19797233,0.363,1976,2010,20091003,True,,Reliability and validity of the National Eye Institute Visual Function Questionnaire-25 in patients with age-related macular degeneration.
+529,28335948,0.363,4494,2017,20170325,False,,"Re: Wells et al.: Aflibercept, Bevacizumab, or Ranibizumab for diabetic macular edema: two year results from a comparative effectiveness randomized clinical trial (Ophthalmology. 2016;123:1351-1359)."
+526,27201850,0.363,36807,2014,20160521,False,,Application Of A Model Of Decision Based On Fuzzy Logic To Pharmacoeconomics: Ranibizumab Verse Aflibercert In AMD.
+527,27202120,0.363,11183,2014,20160521,False,,Cost-Utility Analysis of Recommended Ranibizumab Regimen for Age-Related Macular Degeneration in China.
+522,24613823,0.363,4591,2014,20140312,False,,Re: Grunwald et al.: risk of geographic atrophy in the comparison of age-related macular degeneration treatments trials (ophthalmology 2014;121:150-61).
+530,29058071,0.363,6038,2018,20171024,True,,[Volumetric analysis of vascularized pigment epithelium detachment in AMD: post hoc analysis of the RECOVER study].
+528,28219508,0.363,4349,2017,20170222,False,,"Re: Wells et al.: Aflibercept, Bevacizumab, or Ranibizumab for diabetic macular edema: Two-year results from a comparative effectiveness randomized clinical trial (Ophthalmology 2016;123:1351-1358)."
+547,23251787,0.3486,1216,2012,20121220,True,,Fixed Monthly versus Less Frequent Ranibizumab Dosing and Predictors of Visual Response in Exudative Age-Related Macular Degeneration.
+556,28570729,0.3486,11041,2017,20170602,False,,Tyrosine Kinase Inhibitors in Age-Related Macular Degeneration.
+542,22139613,0.3486,5996,2012,20111206,True,,Clinical and electrophysiologic outcome in patients with neovascular glaucoma treated with and without bevacizumab.
+557,29206755,0.3486,11383,2019,20171206,True,,THE OASIS MP-1 SUBSTUDY: Characterization of the Effect of Ocriplasmin on Microperimetry Parameters.
+544,22538214,0.3486,15436,2012,20120428,True,,Association of outer retinal layer morphology with visual acuity in patients with retinal vein occlusion: SCORE Study Report 13.
+541,22079961,0.3486,4584,2012,20111115,True,,Subthreshold diode laser micropulse photocoagulation versus intravitreal injections of bevacizumab in the treatment of central serous chorioretinopathy.
+555,28237411,0.3486,6116,2017,20170227,True,,Association of Disorganization of Retinal Inner Layers With Visual Acuity In Eyes With Uveitic Cystoid Macular Edema.
+550,24268858,0.3486,612,2014,20131126,True,,Low-fluence photodynamic therapy versus ranibizumab for chronic central serous chorioretinopathy: one-year results of a randomized trial.
+564,21301382,0.3346,3383,2011,20110209,True,,Role of intravitreal bevacizumab in Eales disease with dense vitreous hemorrhage: a prospective randomized control study.
+583,28105123,0.3346,2717,2016,20170121,True,,Effect of anti-VEGF drugs combined with photodynamic therapy in the treatment of age-related macular degeneration.
+562,19429584,0.3346,26437,2009,20090512,True,,Association of diabetes with age-related macular degeneration in the EUREYE study.
+585,3915881,0.3346,34837,1985,19851001,False,,[Controlled clinical study of Novodil in the treatment of senile macular lesions].
+584,28456139,0.3346,977,2018,20170430,False,,Visual outcomes of polypoidal choroidal vasculopathy treated with intravitreal ranibizumab with or without photodynamic therapy.
+558,14962442,0.3346,12352,2004,20040214,True,,Responsiveness of the SF-36 health survey to changes in visual acuity among patients with subfoveal choroidal neovascularization.
+609,25053511,0.3208,20615,2014,20140724,False,,Preventing vision loss from advanced age-related macular degeneration.
+587,15136325,0.3208,8392,2004,20040512,True,,Relative contributions of reduced vision and general health to NEI-VFQ scores in patients with neovascular age-related macular degeneration.
+613,27202123,0.3208,13924,2014,20160521,False,,Cost-Effectiveness of Ranibizumab Verse Aflibercept in Treatment of Treatment of Visual Impairment Due to Diabetic Macular Oedema (Dmo).
+599,20346078,0.3208,4193,2011,20100330,False,,Intravitreal bevacizumab versus the conventional protocol of photodynamic therapy for treatment of chronic central serous chorioretinopathy.
+616,29368041,0.3208,6942,2018,20180126,False,,Detailed analysis of retinal morphology in patients with diabetic macular edema (DME) randomized to ranibizumab or triamcinolone treatment - reply to the letter to the editor.
+589,15309484,0.3208,2524,2004,20040817,True,,[Three-dimensional imaging of photodynamic effects and spontaneous course in choroidal neovascularization].
+607,24788018,0.3208,24691,2014,20140503,False,,The anatomical and functional benefit of bevacizumab in the treatment of macular edema associated with Purtscher-like retinopathy.
+590,15947806,0.3208,7484,2005,20050611,True,,Drug pricing for a novel treatment for wet macular degeneration: using incremental cost-effectiveness ratios to ensure societal value.
+614,28182161,0.3208,46,2017,20170210,True,,Combination verteporfin photodynamic therapy ranibizumab-dexamethasone in choroidal neovascularization due to age-related macular degeneration: results of a phase II randomized trial.
+611,25102193,0.3208,6702,2015,20140808,True,,Progressive retinal nonperfusion in ischemic central retinal vein occlusion.
+615,28413496,0.3208,5065,2017,20170418,True,,Clinical observation of the efficacy of Bevacizumab combined with argon green laser in treating fundus macular edema.
+605,23582996,0.3208,2694,2013,20130416,False,,Photodynamic therapy with or without intravitreal bevacizumab for polypoidal choroidal vasculopathy: two years of follow-up.
+586,15076937,0.3208,985,2004,20040413,True,,Verteporfin therapy of subfoveal choroidal neovascularization in age-related macular degeneration: meta-analysis of 2-year safety results in three randomized clinical trials: Treatment Of Age-Related Macular Degeneration With Photodynamic Therapy and Verteporfin In Photodynamic Therapy Study Report no. 4.
+600,20532141,0.3208,6682,2010,20100610,True,,The effect of intravitreal bevacizumab in patients with acute central serous chorioretinopathy.
+617,12427056,0.3074,1502,2002,20021121,True,,Verteporfin therapy of subfoveal choroidal neovascularization in patients with age-related macular degeneration: additional information regarding baseline lesion composition's impact on vision outcomes-TAP report No. 3.
+635,26939556,0.3074,15757,2016,20160305,False,,Reply to 'Comment on: Long-term outcomes of neovascular glaucoma treated with and without intravitreal bevacizumab'.
+626,20606776,0.3074,17895,2009,20100708,True,,The EFFEct of HESA-A (natural drug) on visual acuity in age related macular degeneration: a randomized double blind controlled clinical trial.
+639,28764888,0.3074,4851,2018,20170803,True,,Baseline Factors Affecting Changes in Diabetic Retinopathy Severity Scale Score After Intravitreal Aflibercept or Laser for Diabetic Macular Edema: Post Hoc Analyses from VISTA and VIVID.
+627,21140364,0.3074,6474,2011,20101209,False,,Does intravitreal injection of ranibizumab increase the risk for macular hole formation?
+641,8748563,0.3074,24447,1995,19951201,False,,Optic neuritis treatment trial.
+640,8032483,0.3074,24445,1994,19940301,False,,Optic neuritis treatment trial.
+619,16199971,0.3074,8285,2005,20051004,False,,Medical treatment of choroidal neovascularization secondary to age-related macular degeneration.
+618,15488834,0.3074,18751,2004,20041019,False,,Optic neuritis treatment trial:10-year follow-up results.
+642,9097761,0.3074,14209,1995,19950901,False,,Angiogenesis inhibition in age-related macular degeneration.
+620,17337063,0.3074,17853,2007,20070306,True,,Cigarette smoking and age-related macular degeneration in the EUREYE Study.
+636,27251193,0.3074,722,2016,20160603,False,,Comparison of intravitreal aflibercept and ranibizumab injections on subfoveal and peripapillary choroidal thickness in eyes with neovascular age-related macular degeneration.
+630,23284570,0.3074,8674,2011,20130104,False,,Intravitreal Bevacizumab for posterior capsule neovascularization.
+665,8155029,0.2942,35606,1993,19931201,False,,The ischemic optic neuropathy decompression trial.
+645,17998521,0.2942,35785,2007,20071114,False,,The ischemic optic neuropathy decompression trial.
+664,7945023,0.2942,35600,1994,19941001,False,,The ischemic optic neuropathy decompression trial.
+659,27813523,0.2942,6527,2017,20161105,False,,Two-year outcomes of intravitreal bevacizumab for choroidal neovascularization associated with a dome-shaped macula in pathologic myopia.
+663,7945022,0.2942,24021,1994,19941001,False,,Optic neuritis treatment trial study.
+662,29357597,0.2942,19663,2018,20180124,False,,Pigmentary evolution with pembrolizumab use.
+661,28358951,0.2942,11948,2017,20170331,False,,Functional and Anatomic Outcomes in Patients With Serous Retinal Detachment in Diabetic Macular Edema Treated With Ranibizumab.
+657,27143846,0.2942,2653,2016,20160505,False,,"Comment on: ""Three-year follow-up of ranibizumab treatment of wet age-related macular degeneration: influence of baseline visual acuity and injection frequency on visual outcomes""."
+644,17437122,0.2942,1517,2007,20070418,True,,Long-term follow-up of polypoidal choroidal vasculopathy after photodynamic therapy with verteporfin.
+660,28333879,0.2942,4989,2018,20170324,True,,INTRAVITREAL AFLIBERCEPT INJECTION FOR CHOROIDAL NEOVASCULARIZATION DUE TO PRESUMED OCULAR HISTOPLASMOSIS SYNDROME: The HANDLE Study.
+666,12399736,0.2814,171,2002,20021026,True,,[Photodynamic therapy].
+667,15577563,0.2814,8160,2004,20041204,False,,Innovative treatments for exudative age-related macular degeneration.
+686,28096652,0.2814,2657,2017,20170119,True,,Erratum: Macular morphology and response to ranibizumab treatment in patients with wet age-related macular degeneration [Corrigendum].
+690,8602776,0.2814,2118,1996,19960401,True,,Occult choroidal neovascularization. Influence on visual outcome in patients with age-related macular degeneration. Macular Photocoagulation Study Group.
+668,15856069,0.2814,23642,2005,20050428,False,,A new vision for age-related macular degeneration.
+687,28494920,0.2814,6639,2017,20170513,True,,"Clinical efficacy of intravitreal aflibercept versus panretinal photocoagulation for best corrected visual acuity in patients with proliferative diabetic retinopathy at 52 weeks (CLARITY): a multicentre, single-blinded, randomised, controlled, phase 2b, non-inferiority trial."
+689,6191812,0.2814,10777,1982,19820101,False,,[Argon laser photocoagulation of subretinal neovascularization in senile macular degeneration. Results of a randomized study of 60 cases].
+688,29346644,0.2814,32166,2018,20180119,True,,Genome-wide analysis of disease progression in age-related macular degeneration.
+682,26247461,0.2814,36063,2015,20150807,True,,Association Between Growth of Geographic Atrophy and the Complement Factor I Locus.
+691,9639442,0.2814,7470,1998,19980625,True,,Histopathologic and ultrastructural findings of surgically excised choroidal neovascularization. Submacular Surgery Trials Research Group.
+671,17471343,0.2814,12196,2006,20070502,True,,Preliminary analysis of the final multicenter investigation of rheopheresis for age related macular degeneration (AMD) trial (MIRA-1) results.
+674,18441186,0.2814,9718,2008,20080429,False,,Treatment of peripapillary choroidal neovascularisation.
+685,27548448,0.2814,6112,2016,20160823,True,,Baseline Predictors of Vitreomacular Adhesion/Traction Resolution Following an Intravitreal Injection of Ocriplasmin.
+728,28982957,0.2689,17728,2018,20171007,True,,Macular pigment is associated with glare-affected visual function and central visual field loss in glaucoma.
+727,28653813,0.2689,8010,2017,20170628,True,,Eplerenone for chronic central serous chorioretinopathy-a randomized controlled prospective study.
+695,15324604,0.2689,36431,2004,20040825,False,,Experience of the optic neuritis treatment trial.
+722,27358559,0.2689,8232,2016,20160701,True,,Erratum: Effects of intravitreal ranibizumab on the untreated eye and systemic gene expression profile in age-related macular degeneration [Corrigendum].
+720,27093892,0.2689,8115,2016,20160421,False,,Risk of Myocardial Infarction and Stroke With Single or Repeated Doses of Intravitreal Bevacizumab in Age-Related Macular Degeneration.
+712,25058876,0.2689,15992,2014,20140725,False,,The ForeSeeHome device and the HOME study: a milestone in the self-detection of neovascular age-related macular degeneration.
+711,2445326,0.2689,6440,1987,19871101,True,,Krypton laser photocoagulation for neovascular lesions of ocular histoplasmosis. Results of a randomized clinical trial. Macular Photocoagulation Study Group.
+730,29122213,0.2689,37655,2017,20171111,False,,Renal damage associated to intravitreal administration of ranibizumab.
+731,6193772,0.2689,8892,1983,19830901,True,,Argon laser photocoagulation for idiopathic neovascularization. Results of a randomized clinical trial.
+721,27097317,0.2689,35378,2016,20160421,False,,Fluctuation Speed as a New Criterion to Evaluate the Efficiency of Intravitreal Anti-VEGF Drugs.
+699,16124079,0.2689,8638,2005,20050827,False,,New drug treats age-related macular degeneration.
+692,12750100,0.2689,2668,2003,20030517,True,,Laser treatment in fellow eyes with large drusen: updated findings from a pilot randomized clinical trial.
+726,28484833,0.2689,3134,2017,20170510,False,,Ranibizumab versus aflibercept for macular edema due to central retinal vein occlusion.
+723,27366049,0.2689,4408,2016,20160702,True,,Baseline visual acuity strongly predicts visual acuity gain in patients with diabetic macular edema following anti-vascular endothelial growth factor treatment across trials.
+733,9413699,0.2689,23588,1997,19970101,False,,Evaluation of macular therapy.
+729,29059086,0.2689,33438,2018,20171024,False,,Rituximab for Sight-Threatening Lupus-Related Retinal Vasculitis.
+696,15606458,0.2689,1030,2004,20041221,True,,Encouraging results of photodynamic therapy with Visudyne in a clinical patient material of age-related macular degeneration.
+732,7512334,0.2689,550,1994,19940401,True,,Visual outcome after laser photocoagulation for subfoveal choroidal neovascularization secondary to age-related macular degeneration. The influence of initial lesion size and initial visual acuity. Macular Photocoagulation Study Group.
+703,18356266,0.2689,331,2008,20080322,True,,A prospective randomised study on low-dose transpupillary thermotherapy versus photodynamic therapy for neovascular age-related macular degeneration.
+719,27079300,0.2689,8001,2016,20160416,False,,Risk of Myocardial Infarction and Stroke With Single or Repeated Doses of Intravitreal Bevacizumab in Age-Related Macular Degeneration.
+693,14158622,0.2689,38619,1964,19640501,False,,TREATMENT OF RETINAL DETACHMENT.
+724,28289548,0.2689,4087,2017,20170315,True,,The comparative effectiveness and cost-effectiveness of ranibizumab for neovascular macular degeneration revisited.
+717,26408507,0.2689,7649,2016,20150927,False,,Is visual acuity non-inferior in full-thickness macular holes treated with ocriplasmin?
+734,10606453,0.2568,10614,1999,19991222,True,,Sham radiation in clinical trials assessing radiotherapy for exudative age-related macular degeneration.
+739,17454621,0.2568,28928,2007,20070425,False,,Denileukin diftitox and vision loss.
+763,27014943,0.2568,21830,2017,20160326,False,,"In Response to: ""Deuter CM, Zierhut M, Igney-Oertel A, et al. Tocilizumab in Uveitic Macular Edema Refractory to Previous Immunomodulatory Treatment""."
+762,26987127,0.2568,25205,2016,20160318,False,,Medical Therapy for Macular Edema Secondary to Retinal Vein Occlusion.
+749,20854380,0.2568,28998,2010,20100922,True,,Association between alcohol consumption and diabetic retinopathy and visual acuity-the AdRem Study.
+735,15513439,0.2568,7812,2001,20041030,False,,Verteporfin therapy for choroidal neovascularization: from concept to proof of efficacy.
+758,24354307,0.2568,3065,2014,20131221,True,,Change in drusen volume as a novel clinical trial endpoint for the study of complement inhibition in age-related macular degeneration.
+753,21724044,0.2568,26943,2011,20110705,False,,Retinopathy of prematurity in the time of bevacizumab: incorporating the BEAT-ROP results into clinical practice.
+771,9930170,0.2568,21975,1999,19990204,False,,The best excitement in age-related macular degeneration.
+766,27685689,0.2568,5462,2016,20160930,True,,Bevacizumab compared with diode laser in stage 3 posterior retinopathy of prematurity: A 5 year follow up.
+765,27289398,0.2568,22241,2016,20160613,False,,Response of Pigment Epithelial Detachment to Anti-Vascular Endothelial Growth Factor Treatment in Age-Related Macular Degeneration.
+738,17244226,0.2568,9431,2007,20070125,False,,Intravitreal bevacizumab (Avastin) treatment is safe in terms of intraocular and blood pressure.
+742,18486222,0.2568,2385,2008,20080520,True,,Characteristics of choroidal neovascularization in the complications of age-related macular degeneration prevention trial.
+761,25161955,0.2568,16242,2014,20140828,False,,Effects of multiple intravitreal anti-VEGF injections on retinal nerve fiber layer and intraocular pressure: a comparative clinical study.
+736,15785924,0.2568,5495,2005,20050324,True,,Topical brimonidine reduces collateral damage caused by laser photocoagulation for choroidal neovascularization.
+768,28432581,0.2568,3461,2018,20170423,True,,Comparison of immediate versus deferred intravitreal Bevacizumab in macular oedema due to branch retinal vein occlusion: a pilot study.
+770,29153456,0.2568,16066,2018,20171121,True,,Association of Mortality with Ocular Diseases and Visual Impairment in the Age-Related Eye Disease Study 2: Age-Related Eye Disease Study 2 Report Number 13.
+740,17472802,0.2568,9710,2007,20070503,True,,Is significant relevant? Validity and patient benefit of randomized controlled clinical trials on age-related macular degeneration.
+756,22915299,0.2568,849,2012,20120824,True,,Intravitreal bevacizumab versus low-fluence photodynamic therapy for treatment of chronic central serous chorioretinopathy.
+795,28358952,0.2451,15789,2017,20170331,False,,Author Response: Functional and Anatomic Outcomes in Patients With Serous Retinal Detachment in Diabetic Macular Edema Treated With Ranibizumab.
+777,15006843,0.2451,1125,2004,20040310,True,,Natural history of minimally classic subfoveal choroidal neovascular lesions in the treatment of age-related macular degeneration with photodynamic therapy (TAP) investigation: outcomes potentially relevant to management--TAP report No. 6.
+773,11992864,0.2451,24939,2002,20020507,True,,A double-blind placebo-controlled evaluation of the acute effects of sildenafil citrate (Viagra) on visual function in subjects with early-stage age-related macular degeneration.
+797,5120814,0.2451,20769,1971,19710101,False,,Periphery of the retina. A clinical study.
+780,18753655,0.2451,17866,2008,20080830,False,,Targeting intraocular neovascularization and edema--one drop at a time.
+794,27626160,0.2451,3299,2016,20160915,False,,Comparison of intravitreal ranibizumab and bevacizumab treatment for retinopathy of prematurity.
+775,12669058,0.2451,23189,2003,20030402,False,,Meddling in macular degeneration.
+781,19681788,0.2451,11664,2010,20090818,False,,Intravitreal bevacizumab for retinal capillary haemangioma: longterm results.
+782,19797227,0.2451,5674,2011,20091003,True,,WITHDRAWN: One Year Results of the Effect of Intravitreal Ranibizumab on the Retinal Arteriolar Diameter in Patients with Neovascular Age-Related Macular Degeneration.
+798,6676197,0.2451,18089,1983,19830501,False,,Prospective therapeutic study in macular oedema.
+779,17244203,0.2451,7942,2007,20070125,False,,New treatments for neovascular age-related macular degeneration: when should we use them?
+785,22669847,0.2451,3909,2012,20120607,True,,"Intravitreal pegaptanib as adjunctive treatment for stage 3+ ROP shown to be effective in a prospective, randomized, controlled multicenter clinical trial."
+791,25473914,0.2451,5217,2014,20141205,False,,IL-18 is not therapeutic for neovascular age-related macular degeneration.
+799,7864737,0.2451,28801,1995,19950201,False,,The optic neuritis treatment trial: three-year follow-up results.
+776,13836109,0.2451,25394,1960,19600401,False,,The effect of lipotriad on macular degeneration.
+772,11982690,0.2451,15353,2002,20020502,False,,Iloprost for age-related macular degeneration: long-term efficacy evaluation.
+774,12036694,0.2451,3030,2002,20020531,False,,Verteporfin therapy of subfoveal choroidal neovascularization in age-related macular degeneration.
+827,27901006,0.2337,5861,2016,20161201,False,,Intravitreal Ranibizumab for Aggressive Posterior Retinopathy of Prematurity.
+802,17417617,0.2337,23669,2007,20070410,False,,Treatment of macula-on retinal detachments.
+806,18290970,0.2337,24561,2008,20080223,False,,Use of antivascular agents for neovascular glaucoma: benefits beyond pressure?
+832,4424788,0.2337,12925,1974,19740101,False,,Treatment of macular lesions.
+821,26493038,0.2337,7998,2015,20151024,True,,A randomized clinical trial comparing fixed vs pro-re-nata dosing of Ozurdex in refractory diabetic macular oedema (OZDRY study).
+834,8371932,0.2337,3467,1993,19930901,True,,Interferon alpha-2a for subfoveal neovascularization in age-related macular degeneration.
+830,28881152,0.2337,34752,2017,20170908,False,,Determining the relative cost effectiveness of the fluocinolone acetonide intravitreal implant.
+831,4422249,0.2337,34177,1974,19740101,False,,"Retinal breaks without detachment, treated and untreated."
+801,1376721,0.2337,3869,1992,19920601,True,,Pattern-reversal electroretinographic acuity in untreated eyes with subfoveal neovascular membranes.
+800,12617718,0.2337,21612,2003,20030306,False,,Improvement after verteporfin therapy.
+804,17621173,0.2337,18167,2007,20070711,False,,Neovascular AMD: out of the forest and into the trees.
+829,28406860,0.2337,6429,2018,20170414,True,,PREDICTIVE VALUE OF OPTICAL COHERENCE TOMOGRAPHIC FEATURES IN THE BEVACIZUMAB AND RANIBIZUMAB IN PATIENTS WITH DIABETIC MACULAR EDEMA (BRDME) STUDY.
+816,23257663,0.2337,2073,2013,20121222,True,,Intravitreal ranibizumab for acute central serous chorioretinopathy.
+823,27202093,0.2337,2749,2014,20160521,False,,Outcomes of Patients With Neovascular Age-Related Macular Degeneration (Namd) In Greece Under Ranibizumab.
+803,17474969,0.2337,14261,2007,20070504,False,,Intravitreous bevacizumab and blood pressure: does 'safe' mean 'safe enough'?
+828,28106891,0.2337,6427,2017,20170121,False,,"Neovascular age-related macular degeneration: is it worthwhile treating an eye with poor visual acuity, if the visual acuity of the fellow eye is good?"
+820,25103848,0.2337,5923,2014,20140809,True,,Refractive outcomes following bevacizumab monotherapy compared with conventional laser treatment: a randomized clinical trial.
+833,7532393,0.2337,8619,1995,19950201,False,,Treatment of subfoveal choroidal neovascularization.
+844,17317391,0.2227,39447,2007,20070224,True,,"Cardiovascular disease, its risk factors and treatment, and age-related macular degeneration: Women's Health Initiative Sight Exam ancillary study."
+839,15056736,0.2227,9695,2004,20040402,False,,Treatment of age-related macular degeneration.
+852,23087419,0.2227,15959,2013,20121023,True,,Subconjunctival bevacizumab induces regression of corneal neovascularisation: a pilot randomised placebo-controlled double-masked trial.
+861,26599187,0.2227,5703,2015,20151125,False,,VEGF Inhibitors for AMD and Diabetic Macular Edema.
+842,17027721,0.2227,9704,2006,20061010,False,,Treatment of age-related macular degeneration.
+848,22426346,0.2227,12,2012,20120320,True,,EVEREST study: efficacy and safety of verteporfin photodynamic therapy in combination with ranibizumab or alone versus ranibizumab monotherapy in patients with symptomatic macular polypoidal choroidal vasculopathy.
+856,24357839,0.2227,17333,2014,20131221,False,,Local safety of repeated intravitreal Ozurdex.
+860,26446737,0.2227,8982,2015,20151009,False,,Defining response to anti-VEGF therapies in neovascular AMD.
+864,8352298,0.2227,6250,1993,19930815,True,,Pattern-reversal electroretinographic follow-up of laser photocoagulation for subfoveal neovascular lesions in age-related macular degeneration.
+838,12750083,0.2227,10131,2003,20030517,False,,Anti-vascular endothelial growth factor therapy for neovascular age-related macular degeneration: promises and pitfalls.
+841,16963866,0.2227,20867,2006,20060912,False,,Regression of neovascular iris vessels by intravitreal injection of bevacizumab.
+837,12602372,0.2227,5410,2003,20030227,True,,Verteporfin: new indication. New indication in complications of high myopia: no sustained benefit.
+836,12511348,0.2227,1795,2003,20030104,True,,Scotoma size and reading speed in patients with subfoveal occult choroidal neovascularization in age-related macular degeneration.
+851,23053340,0.2227,6589,2012,20121012,True,,[Treatment of central serous chorioretinopathy: MicroPulse photocoagulation versus bevacizumab].
+858,25618425,0.2227,6505,2015,20150126,False,,"Optical coherence tomography, fluorescein angiography, and the management of neovascular age-related macular degeneration."
+840,15229275,0.2227,9697,2004,20040702,False,,Treatment of age-related macular degeneration.
+865,8976712,0.2227,8377,1996,19961001,False,,Treatment of subfoveal pigment epithelial detachments with distant extrafoveal choroidal neovascular membranes.
+859,26107121,0.2227,4275,2012,20150625,False,,"Intravitreal Bevacizumab, Plasminogen, and Pneumatic Retinopexy for Subfoveal Hemorrhage in Age-Related Macular Degeneration."
+863,6435952,0.2227,27713,1984,19840901,True,,Site visits in a multicenter ophthalmic clinical trial.
+835,10870461,0.2227,14218,2000,20000628,False,,New treatment for macular degeneration being tested.
+891,23962657,0.2121,4266,2013,20130822,False,,Outcomes of polypoidal choroidal vasculopathy treated with ranibizumab monotherapy.
+888,23132511,0.2121,572,2014,20121108,True,,Progression of macular atrophy after PDT combined with the COX-2 inhibitor Nabumetone in the treatment of neovascular ARMD.
+904,27499517,0.2121,3408,2016,20160809,True,,Results of the 2-Year Ocriplasmin for Treatment for Symptomatic Vitreomacular Adhesion Including Macular Hole (OASIS) Randomized Trial.
+874,18519068,0.2121,25017,2008,20080604,False,,Progress toward personalized medicine for age-related macular degeneration.
+902,26332563,0.2121,30880,2015,20150903,False,,Targeting the Effect of VEGF in Diabetic Macular Edema.
+893,25473915,0.2121,4833,2014,20141205,False,,Reply to IL-18 is not therapeutic for neovascular age-related macular degeneration.
+885,21825180,0.2121,15432,2011,20110810,True,,Risk assessment model for development of advanced age-related macular degeneration.
+875,19364332,0.2121,11275,2010,20090415,False,,Topical nepafenac for treatment of exudative age-related macular degeneration.
+868,12815490,0.2121,3518,2003,20030620,True,,Measurement and analysis of visual acuity in multicenter randomized clinical trials in the United States: findings from a survey.
+886,22879421,0.2121,10837,2012,20120811,True,,Characterization of vitreoretinal interface disorders using OCT in the interventional phase 3 trials of ocriplasmin.
+890,23943683,0.2121,8679,2013,20130815,True,,Intravitreal Bevacizumab with or without Triamcinolone for Refractory Diabetic Macular Edema: Long-term Results of a Clinical Trial.
+872,18041428,0.2121,298,2007,20071129,True,,Photodynamic therapy for AMD and non-AMD patients: one-year results in Thais.
+905,28533211,0.2121,30961,2017,20170524,False,,Targeting key angiogenic pathways with a bispecific CrossMAb optimized for neovascular eye diseases.
+906,28616715,0.2121,4419,2017,20170616,True,,Effects of intravitreal injection of bevacizumab with or without anterior chamber paracentesis on intraocular pressure and peripapillary retinal nerve fiber layer thickness: a prospective study.
+908,5336004,0.2121,24872,1964,19640101,False,,Lipotriad therapy in senile macular degeneration.
+909,9930280,0.2121,19736,1998,19990204,False,,Alternative therapies in exudative age related macular degeneration.
+907,29336896,0.2121,1427,2018,20180117,True,,Targeted Retinal Photocoagulation for Diabetic Macular Edema with Peripheral Retinal Nonperfusion: Three-Year Randomized DAVE Trial.
+866,11157881,0.2121,6653,2001,20010207,True,,Manifest refraction versus autorefraction for patients with subfoveal choroidal neovascularization.
+877,19920578,0.2121,37300,1994,20091119,False,,Neovascular glaucoma-new approaches to inhibition of angiogenesis.
+867,11319602,0.2121,22786,2001,20010425,False,,Insight into age-related macular degeneration: new vision in sight.
+926,25737148,0.2018,17074,2015,20150305,False,,Erratum. Intraocular Pharmacokinetics of Ranibizumab in Vitrectomized Versus Nonvitrectomized Eyes.
+929,26210602,0.2018,6324,2015,20150727,False,,Re: Lepore et al.: Intravitreal bevacizumab versus laser treatment in type 1 retinopathy of prematurity: report on fluorescein angiographic findings (Ophthalmology 2014;121:2212-9).
+928,26210600,0.2018,6323,2015,20150727,False,,Re: Lepore et al.: Intravitreal bevacizumab versus laser treatment in type 1 retinopathy of prematurity: report on fluorescein angiographic findings (Ophthalmology 2014;121:2212-9).
+916,20136418,0.2018,9189,2010,20100209,True,,"Intravitreal bevacizumab in treatment of idiopathic persistent central serous chorioretinopathy: a prospective, controlled clinical study."
+933,4707219,0.2018,17454,1973,19730401,False,,Treatment of macular detachments.
+932,28302269,0.2018,4615,2017,20170318,False,,Panretinal Photocoagulation Versus Ranibizumab for Proliferative Diabetic Retinopathy: Patient-Centered Outcomes From a Randomized Clinical Trial.
+924,24900799,0.2018,23377,2014,20140606,False,,Inhibitors of factor d may provide a treatment for age-related macular degeneration.
+917,20887248,0.2018,9455,2011,20101005,False,,Therapeutic approaches for vision loss due to choroidal neovascularizations in age related macular degeneration.
+935,629690,0.2018,19292,1978,19780301,False,,Stereoscopic comparator. Wtih primary use for optic discs.
+936,8047345,0.2018,13140,1994,19940401,False,,Treating age-related macular degeneration.
+934,6184769,0.2018,5800,1982,19820101,True,,Treatment of neovascular senile maculopathy at the foveal capillary free zone with red krypton laser.
+919,22396971,0.2018,8075,2012,20120308,False,,Treatment of neovascular glaucoma after proton therapy for uveal melanomas with ranibizumab injection: preliminary results.
+910,15884521,0.2018,19786,2001,20050512,False,,New approaches in the management of choroidal neovascular membrane in age-related macular degeneration.
+941,15808239,0.1919,12183,2005,20050406,False,,New treatments for age-related macular degeneration.
+986,26379104,0.1919,12286,2015,20150918,False,,Reopening of a Full-Thickness Macular Hole 2 Years After Pharmacologic Closure With Ocriplasmin.
+983,25806144,0.1919,24728,2015,20150326,True,,Automatic Segmentation of Polypoidal Choroidal Vasculopathy from Indocyanine Green Angiography Using Spatial and Temporal Patterns.
+973,23753907,0.1919,10695,2012,20130612,False,,Error in Author's Name in: Intravitreal Bevacizumab for Peripapillary Choroidal Neovascular Membranes.
+940,14907044,0.1919,33007,1951,19511201,False,,The ambulatory treatment of retinal vascular disease.
+947,17264135,0.1919,12194,2007,20070201,False,,New treatments for age-related macular degeneration.
+995,28492920,0.1919,3862,2017,20170512,True,,Cost-effectiveness of Intravitreous Ranibizumab Compared With Panretinal Photocoagulation for Proliferative Diabetic Retinopathy: Secondary Analysis From a Diabetic Retinopathy Clinical Research Network Randomized Clinical Trial.
+997,28834272,0.1919,5238,2018,20170824,False,,Visual outcomes in patients with neovascular age-related macular degeneration.
+996,28507362,0.1919,25730,2017,20170517,True,,Visual outcome of retinal vein occlusion in patients residing at high altitude.
+994,28152125,0.1919,26642,2017,20170203,False,,Visual Consequences of Delivering Therapies to the Subretinal Space.
+965,21149774,0.1919,35860,2010,20101215,True,,Longitudinal and cross-sectional analyses of visual field progression in participants of the Ocular Hypertension Treatment Study.
+946,17157140,0.1919,5980,2006,20061213,False,,Verteporfin therapy for CNV secondary to OHS.
+972,22898343,0.1919,19510,2012,20120818,False,,Toward personalized medicine for age-related macular degeneration.
+939,14641151,0.1919,35008,2003,20031204,True,,"Iris colour, ethnic origin and progression of age-related macular degeneration."
+963,19752423,0.1919,5423,2009,20090916,True,,Description of the Age-Related Eye Disease Study 9-step severity scale applied to participants in the Complications of Age-related Macular Degeneration Prevention Trial.
+984,26309891,0.1919,7325,2015,20150827,False,,Tachyphylaxis during ranibizumab treatment of exudative age-related macular degeneration.
+938,14064892,0.1919,22001,1963,19630901,False,,PHOTOCOAGULATION OF RETINAL DEFECTS.
+993,27657333,0.1919,13281,2016,20160923,False,,Early Insight Into Neovascular Age-Related Macular Degeneration.
+990,26794220,0.1919,11176,2016,20160123,False,,"Re: Cho et al. ""Long-term visual outcome and prognostic factors of intravitreal anti-vascular endothelial growth factor treatment for retinal angiomatous proliferation""."
+937,11581068,0.1919,26330,2001,20011003,True,,"Depression, visual acuity, comorbidity, and disability associated with age-related macular degeneration."
+971,22858024,0.1919,27456,2012,20120804,False,,"Endophthalmitis is not a ""never event""."
+977,24492512,0.1919,3662,2014,20140205,False,,Intravitreal bevacizumab monotherapy for treatment-naive polypoidal choroidal vasculopathy.
+982,25733800,0.1919,17987,2015,20150304,True,,Population pharmacokinetics of pegaptanib sodium (Macugen(®)) in patients with diabetic macular edema.
+999,928607,0.1919,19293,1977,19771101,False,,The late CNV wave: preparation versus expectancy.
+978,24989855,0.1919,4134,2015,20140704,True,,Efficacy and safety of intravitreal bevacizumab in eyes with neovascular glaucoma undergoing Ahmed glaucoma valve implantation: 2-year follow-up.
+985,26309892,0.1919,2555,2015,20150827,False,,Subfoveal choroidal thickness changes after intravitreal bevacizumab therapy for neovascular age-related macular degeneration.
+951,17951922,0.1919,29493,2007,20071024,False,,Safety and cost-effectiveness of single dose dispensing of bevacizumab for various retinal pathologies in developing countries.
+979,25104737,0.1919,17347,2014,20140809,False,,Proliferative vitreoretinopathy and antivascular endothelial growth factor treatment.
+976,2423061,0.1919,5399,1986,19860501,True,,Argon laser photocoagulation for neovascular maculopathy. Three-year results from randomized clinical trials. Macular Photocoagulation Study Group.
+943,16966637,0.1919,38677,2006,20060913,False,,Octreotide as a treatment for uveitic cystoid macular edema.
+949,17601430,0.1919,11833,2007,20070703,False,,Statins and age-related macular degeneration: time for a randomized controlled trial?
+962,19693530,0.1919,13615,2010,20090821,False,,Optimal treatment of retinal angiomatous proliferation.
+950,17908590,0.1919,19812,2007,20071003,True,,Visual acuity as an outcome measure in clinical trials of retinal diseases.
+998,29099737,0.1919,30975,2017,20171104,False,,Treatment of Recalcitrant Cyclitic Neovascular Pupillary Membrane.
+1011,19989354,0.1824,39528,1933,20091209,False,,A Comparator for Perimeter and Scotometer Charts (No. II).
+1002,12227275,0.1824,2842,2002,20020914,True,,[Photodynamic therapy of subfoveal choroid neovascularization. Analysis of fixation behavior].
+1000,10406624,0.1824,2663,1999,19990716,True,,Laser-induced drusen reduction improves visual function at 1 year. Choroidal Neovascularization Prevention Trial Research Group.
+1001,10409997,0.1824,11064,1999,19990720,False,,Age-related macular degeneration: new treatments show promise.
+1008,18104909,0.1824,35078,1948,19481101,False,,Tissue therapy trials in ophthalmology.
+1003,13680248,0.1824,3587,2003,20030919,True,,Visual acuity and contrast sensitivity in patients with neovascular age-related macular degeneration. Results from the Radiation Therapy for Age-Related Macular Degeneration (RAD-) Study.
+1034,5310561,0.1824,37748,1969,19691013,False,,Intraocular effects on flashblindness. II. Parafoveal recovery. NADC-MR-6917.
+1033,4730080,0.1824,26718,1973,19730101,False,,The treatment of vascular retinal lesions.
+1032,29274022,0.1824,1185,2019,20171224,True,,"Outcome of ""treat and monitor"" regimen of aflibercept and ranibizumab in macular edema secondary to non-ischemic branch retinal vein occlusion."
+1007,18046226,0.1824,3635,2007,20071130,True,,"Prospective, randomized clinical trial of intravitreal triamcinolone treatment of neovascular age-related macular degeneration: one-year results."
+1027,26940679,0.1824,21436,2016,20160305,False,,Angiographically Silent Macular Edema.
+1028,27104592,0.1824,22634,2016,20160423,False,,Functional Visual Acuity in Age-Related Macular Degeneration: Erratum.
+1010,19001178,0.1824,37271,2008,20081113,False,,Neuromyelitis optica and the Optic Neuritis Treatment Trial.
+1009,18583975,0.1824,37256,2008,20080628,False,,Bringing age-related macular degeneration into focus.
+1016,22965588,0.1824,6688,2012,20120912,True,,Angiofibrotic response to vascular endothelial growth factor inhibition in diabetic retinal detachment: report no. 1.
+1004,15799725,0.1824,30602,2005,20050401,True,,Topical dorzolamide increases pericentral visual function in age-related maculopathy: pilot study findings with short-wavelength automated perimetry.
+1021,24343598,0.1824,4751,2013,20131218,False,,Treatment of polypoidal choroidal vasculopathy with intravitreal bevacizumab monotherapy.
+1015,22375096,0.1824,751,2012,20120301,True,,"Effect of photodynamic therapy (PDT), posterior subtenon injection of triamcinolone acetonide with PDT, and intravitreal injection of ranibizumab with PDT for retinal angiomatous proliferation."
+1013,21217908,0.1824,901,2010,20110111,False,,Combined photodynamic therapy and intravitreal ranibizumab as treatment for extrafoveal choroidal neovascularization associated with age-related macular degeneration.
+1035,8600400,0.1824,35612,1996,19960301,False,,What we have learned from the optic neuritis treatment trial.
+1019,23238658,0.1824,21730,2013,20121215,True,,"Diabetic retinopathy, its progression, and incident cardiovascular events in the ACCORD trial."
+1025,25762129,0.1824,7643,2015,20150313,False,,Two-year outcome of an observe-and-plan regimen for neovascular age-related macular degeneration: how to alleviate the clinical burden with maintained functional results.
+1020,23624520,0.1824,21741,2013,20130430,False,,Correspondence to: Intravitreal tumor necrosis factor inhibitors in the treatment of refractory diabetic macular edema: a pilot study from the Pan-American Collaborative Retina Study Group.
+1066,24557349,0.1733,26546,2014,20140222,True,,Circulating omega-3 Fatty acids and neovascular age-related macular degeneration.
+1041,1693498,0.1733,4430,1990,19900601,True,,Krypton laser photocoagulation for idiopathic neovascular lesions. Results of a randomized clinical trial. Macular Photocoagulation Study Group.
+1072,26957833,0.1733,28634,2016,20160310,False,,Update on Clinical Trials in Retinal Diseases.
+1039,11714119,0.1733,2121,2001,20011121,True,,Improvement in quality of life from photodynamic therapy: a Canadian perspective.
+1080,7528534,0.1733,5645,1994,19941001,True,,Interferon alfa-2a modifies the course of subfoveal and juxtafoveal choroidal neovascularisation.
+1078,28835423,0.1733,10246,2018,20170825,True,,Cost-effectiveness of age-related macular degeneration study supplements in the UK: combined trial and real-world outcomes data.
+1037,10568632,0.1733,37100,1999,19991124,False,,Vision researchers seek to be armed against damaging ARMD. Age-related macular degeneration.
+1077,28498374,0.1733,4089,2017,20170513,True,,Ranibizumab pretreatment in diabetic vitrectomy: a pilot randomised controlled trial (the RaDiVit study).
+1079,6193771,0.1733,5402,1983,19830901,True,,Argon laser photocoagulation for ocular histoplasmosis. Results of a randomized clinical trial.
+1064,23479526,0.1733,17610,2008,20130313,False,,Pharmacotherapy for age-related macular degeneration.
+1057,21742303,0.1733,404,2011,20110712,True,,A randomized pilot study of low-fluence photodynamic therapy versus intravitreal ranibizumab for chronic central serous chorioretinopathy.
+1042,16980929,0.1733,32399,2007,20060919,False,,AMD: Should we screen?
+1076,28238369,0.1733,19633,2017,20170228,False,,Delay in age-related macular degeneration treatment in Spain.
+1049,19619896,0.1733,12039,2009,20090722,True,,SCORE Study report 3: study design and baseline characteristics.
+1059,22096466,0.1733,23316,2009,20111119,False,,Intracamaral bevacizumab in neovascular glaucoma with scleromalasia and retinal detachment.
+1046,18170626,0.1733,37977,1959,19590601,False,,RETINAL DETACHMENT AT THE POSTERIOR POLE.
+1040,12523355,0.1733,7152,2002,20030114,False,,New treatments for CNV secondary to AMD: what evidence exists to supports a treatment recommendation?
+1038,10922216,0.1733,13149,2000,20000802,False,,Treatment of large macular choroidal tubercle improves vision.
+1069,26630400,0.1733,3123,2016,20151203,True,,Ranibizumab for High-Risk Proliferative Diabetic Retinopathy: An Exploratory Randomized Controlled Trial.
+1081,8774578,0.1733,21171,1996,19960831,False,,CMV retinitis monoclonal antibody trial halted.
+1036,10473495,0.1733,36358,1999,19990903,False,,Early trials of angiogenic factors have not targeted patients most at risk of ocular disease.
+1058,22039251,0.1733,9600,2011,20111101,True,,New grading criteria allow for earlier detection of geographic atrophy in clinical trials.
+1070,26720473,0.1733,15754,2015,20160101,True,,Concordance of Macular Pigment Measurement Using Customized Heterochromatic Flicker Photometry and Fundus Autofluorescence in Age-Related Macular Degeneration.
+1082,95525,0.1733,20003,1979,19791001,False,,Treatment of neovascular glaucoma.
+1119,28730115,0.1645,4151,2017,20170722,True,,Diabetic macular edema in proliferative stage treated with anti-vascular endothelial growth factor agent and triamcinolone acetonide by laser-based strategies.
+1120,28926212,0.1645,4294,2018,20170920,False,,Treatment outcomes of ziv-aflibercept for treatment-naïve polypoidal choroidal vasculopathy.
+1089,18234989,0.1645,27345,2008,20080201,False,,Report from the NEI/FDA Ophthalmic Clinical Trial Design and Endpoints Symposium.
+1125,373962,0.1645,28190,1979,19790501,False,,External monitoring in multiclinic trials: applications from ophthalmologic studies.
+1122,29283157,0.1645,12910,2018,20171229,False,,Intravitreal bevacizumab.
+1088,17998522,0.1645,32419,2007,20071114,False,,Lessons from the ischemic optic neuropathy decompression trial: a decade later.
+1095,20926818,0.1645,8937,2011,20101008,True,,Changes in retinal sensitivity in geographic atrophy progression as measured by microperimetry.
+1128,775696,0.1645,20336,1975,19750401,False,,Treatment of senile macular disease.
+1121,29146648,0.1645,35473,2017,20171118,True,,Economic evaluation of an e-mental health intervention for patients with retinal exudative diseases who receive intraocular anti-VEGF injections (E-PsEYE): protocol for a randomised controlled trial.
+1114,27716748,0.1645,3458,2017,20161008,False,,Aflibercept in persistent neovascular AMD: comparison of different treatment strategies in switching therapy.
+1113,27716747,0.1645,3457,2017,20161008,False,,Aflibercept in persistent neovascular AMD: comparison of different treatment strategies in switching therapy.
+1084,14202517,0.1645,13776,1964,19640801,False,,PHOTOCOAGULATION TREATMENT OF ANGIOMATOSIS RETINAE.
+1117,28448655,0.1645,2611,2017,20170428,True,,"Change in Diabetic Retinopathy Through 2 Years: Secondary Analysis of a Randomized Clinical Trial Comparing Aflibercept, Bevacizumab, and Ranibizumab."
+1108,25741816,0.1645,5930,2015,20150306,True,,"Association between anatomical resolution and functional outcomes in the mivi-trust studies using ocriplasmin to treat symptomatic vitreomacular adhesion/vitreomacular traction, including when associated with macular hole."
+1116,28282694,0.1645,25720,2017,20170311,False,,Long-Term Persistence of Subfoveal Fluid Following Ocriplasmin-Treatment of an FTMH.
+1102,22737332,0.1645,37391,2010,20120628,False,,A highly specific biomarker for early diagnosis and treatment of neovascular age-related macular degeneration.
+1101,22549056,0.1645,38089,2012,20120503,False,,Anti-vascular endothelial growth factor treatment for eye diseases.
+1098,21323540,0.1645,4738,2011,20110218,True,,Efficacy of intravitreal bevacizumab for stage 3+ retinopathy of prematurity.
+1097,21080196,0.1645,8423,2011,20101117,False,,Resolution of total retinal detachment in Coats' disease with intravitreal injection of bevacizumab.
+1124,29373870,0.1645,36197,2018,20180127,False,,
+1115,28224539,0.1645,36148,2017,20170223,False,,
+1129,9154352,0.1645,21573,1997,19970501,False,,Age-related macular degeneration: legal vs total blindness.
+1126,7689827,0.1645,686,1993,19930901,True,,Laser photocoagulation of subfoveal neovascular lesions of age-related macular degeneration. Updated findings from two clinical trials. Macular Photocoagulation Study Group.
+1090,18907860,0.1645,24141,1948,19480301,False,,Primary macular atrophy (Jadassohn).
+1111,26856543,0.1645,14365,2016,20160210,False,,Should 30 letters be added to the 4 m visual acuity score on the Early Treatment Diabetic Retinopathy Study Chart?
+1085,15078685,0.1645,26363,2004,20040414,False,,Age-related macular degeneration: treating the whole patient.
+1083,10889072,0.1645,28843,2000,20000713,False,,Hot spots in age-related macular degeneration.
+1123,29368822,0.1645,18055,2017,20180126,False,,
+1118,28492855,0.1645,38333,2017,20170512,False,,Incremental Cost-effectiveness of Proliferative Diabetic Retinopathy Treatments: The Certainty of Uncertainty.
+1127,7691775,0.1645,1573,1993,19930401,True,,Grid laser treatment of occult choroidal neovascularization in age related macular degeneration.
+1151,25621192,0.1561,15485,2014,20150127,False,,Intravitreal Anti-Vascular Endothelial  Growth Factor in Retinopathy of  Prematurity: Several Years On.
+1142,21825177,0.1561,38069,2011,20110810,True,,Influence of visual field testing frequency on detection of glaucoma progression with trend analyses.
+1167,28570733,0.1561,8252,2017,20170602,False,,Results of a Randomized Clinical Trial of Aflibercept vs Panretinal Photocoagulation for Proliferative Diabetic Retinopathy: Is It Time to Retire Your Laser?
+1135,18631336,0.1561,9440,2009,20080718,False,,Progression of tractional retinal detachment following intravitreal bevacizumab.
+1150,25109927,0.1561,24703,2014,20140812,False,,Polypoidal choroidal vasculopathy in adult chinese: the Beijing Eye Study.
+1131,16281465,0.1561,6366,2004,20051112,True,,"The Complications of Age-Related Macular Degeneration Prevention Trial (CAPT): rationale, design and methodology."
+1140,20801521,0.1561,7618,2011,20100831,True,,Development of a risk score for geographic atrophy in complications of the age-related macular degeneration prevention trial.
+1139,20508650,0.1561,16998,2010,20100529,False,,Development of crystalline keratopathy after intravitreal injections of pegaptanib.
+1145,22754958,0.1561,20563,2012,20120705,False,,Researchers study new treatment for macular degeneration.
+1136,19068377,0.1561,37275,2008,20081211,False,,"""Optical,"" not ""ocular,"" coherence tomography."
+1164,28000996,0.1561,12697,2017,20161222,False,,Increased fall risk in patients with neovascular age-related macular degeneration: a three-year follow-up study.
+1163,27813522,0.1561,8124,2017,20161105,False,,Aflibercept in diabetic macular edema: evaluating efficacy as a primary and secondary therapeutic option.
+1162,27813521,0.1561,8123,2017,20161105,False,,Aflibercept in diabetic macular edema: evaluating efficacy as a primary and secondary therapeutic option.
+1158,27101313,0.1561,6921,2016,20160422,False,,Panretinal Photocoagulation vs Anti-Vascular Endothelial Growth Factor for Proliferative Diabetic Retinopathy-Reply.
+1168,29020420,0.1561,2356,2017,20171012,False,,Treatment Burden in Neovascular AMD:Visual Acuity Outcomes are Associated With Anti-VEGF Injection Frequency.
+1148,24515989,0.1561,18563,2014,20140212,True,,Reporting of harms by randomised controlled trials in ophthalmology.
+1152,25729830,0.1561,14127,2015,20150303,False,,Pazopanib: retinal detachment.
+1161,27710144,0.1561,23451,2017,20161007,True,,Lentiviral Vector Gene Transfer of Endostatin/Angiostatin for Macular Degeneration (GEM) Study.
+1169,7529993,0.1561,2957,1995,19950101,True,,Laser photocoagulation for neovascular lesions nasal to the fovea. Results from clinical trials for lesions secondary to ocular histoplasmosis or idiopathic causes. Macular Photocoagulation Study Group.
+1165,28223773,0.1561,1174,2017,20170223,True,,"Erratum: A single-arm, investigator-initiated study of the efficacy, safety, and tolerability of intravitreal aflibercept injection in subjects with exudative age-related macular degeneration previously treated with ranibizumab or bevacizumab (ASSESS study): 12-month analysis [Corrigendum]."
+1149,24673384,0.1561,7312,2014,20140329,True,,A United Kingdom-based economic evaluation of ranibizumab for patients with retinal vein occlusion (RVO).
+1130,15211172,0.1561,24518,2004,20040624,False,,Adjunctive therapies for proliferative vitreoretinopathy.
+1190,24880560,0.148,16236,2014,20140602,False,,Subconjunctival bevacizumab for iris neovascularisation.
+1171,16388763,0.148,15144,2006,20060104,False,,Age-related macular degeneration: options for earlier detection and improved treatment.
+1203,29184088,0.148,240,2017,20171130,True,,Comparison of two-year outcomes after photodynamic therapy with ranibizumab or aflibercept for polypoidal choroidal vasculopathy.
+1184,22788788,0.148,22130,2012,20120714,False,,Is Avastin the right choice of treatment for retinopathy of prematurity?
+1188,23943682,0.148,32587,2013,20130815,False,,Macular edema: drying is not repairing.
+1198,26712560,0.148,3449,2016,20151230,True,,Changes in Retinal Nonperfusion Associated with Suppression of Vascular Endothelial Growth Factor in Retinal Vein Occlusion.
+1170,15824248,0.148,9859,2005,20050413,False,,It's time for a clinical trial to investigate intravitreal triamcinolone for macular edema due to retinal vein occlusion: the SCORE study.
+1175,19734762,0.148,3891,2009,20090908,True,,Risk factors for second eye progression to advanced age-related macular degeneration: SST report No. 21 Submacular Surgery Trials Research Group.
+1200,27116659,0.148,9508,2016,20160427,False,,Stemming the Tide of Age-Related Macular Degeneration: New Therapies for Old Retinas.
+1183,21957683,0.148,10674,2011,20111001,False,,Efficacy of intravitreal bevacizumab for stage 3+ retinopathy of prematurity.
+1186,23664208,0.148,1912,2013,20130514,True,,Photodynamic therapy versus combination therapy in polypoidal choroidal vasculopathy: changes of aqueous vascular endothelial growth factor.
+1202,29063703,0.148,11208,2018,20171025,True,,Analysis of retinal layer thickness in diabetic macular oedema treated with ranibizumab or triamcinolone.
+1179,21271293,0.148,21316,2011,20110129,True,,Analysis of retinal fundus images for grading of diabetic retinopathy severity.
+1201,28800905,0.148,1424,2017,20170813,False,,Treat-and-Extend Therapy Using Aflibercept for Neovascular Age-Related Macular Degeneration: A Prospective Clinical Trial.
+1193,25896903,0.148,26577,2015,20150422,False,,Intravitreal administration of bevacizumab: pros and cons.
+1212,17244654,0.1403,7371,2007,20070125,False,,Intravitreal Avastin for choroidal neovascularisation in pathological myopia: the controversy continues.
+1242,28930489,0.1403,27647,2017,20170921,False,,An overview of the clinical outcomes of the fluocinolone acetonide 190 µg intravitreal implant clinical evidence study in the United Kingdom (ICE-UK).

@@ -89,6 +89,60 @@ Main points:
     89.2 / 95.9**, the best model so far (val cross-fit: 66.9 / 67.0, 76.7 / 87.6; start checkpoint chosen on val).
     DTA is now stage 2 and val stays clean (paper/NOTES.md). This 9B is the teacher for the queued 0.8B and 4B
     students (open question 32).
+22. **Official CLEF TAR 2019 runs, scored on our test records (entry 26):** the best zero-shot run (Sheffield,
+    Log-likelihood) reproduces the published 29.3 MAP abs (content 27.2). The active-learning runs that use the
+    review's labels (Amsterdam) reach 56.7–59.7 MAP abs but about 50 WSS@95%; they go in a separate group.
+23. **Zero-shot MedCPT (entry 27):** cross-encoder 31.5 / 23.5 and bi-encoder 33.3 / 23.2 MAP on test (val 25.7 and
+    30.4 abs), about 10 above BM25 and about 25 below the LLM systems. With the selection criteria instead of the title
+    (article encoder on both sides) it gets worse (test 23.5 / 15.9).
+24. **LGAR reproduced on our test records (entry 28):** MAP 56.8 abstract level, exactly as published, for $26.92 via
+    OpenRouter. New content-level result: 50.8 MAP, 9.9 below Jev with the same review information (CI −15.7 to −4.1);
+    WSS@95% level with Jev at both label levels.
+24. **Distillation from the 9B + DTA teacher (entry 28, 1 seed each):** the 0.8B student reaches MAP 61.5 / 60.4
+    (+6.0 / +3.7 over the same data without distillation), the 4B student 63.5 / 66.4 and the teacher's content-level
+    WSS@95% (88.0 vs 88.1). Not yet combined with a DTA stage 2 for the student.
+25. **Training data ablation (entry 29, 0.8B, 3 seeds):** Cochrane → DTA is as good as SYNERGY+ + Cochrane → DTA
+    (MAP 59.7 / 57.4 vs 59.8 / 56.9; paired CIs around 0), so **SYNERGY+ is dropped from training**. DTA alone gives
+    41.7 MAP abs, SYNERGY+ → DTA (public data only) 51.3. SYNERGY+ helps only without DTA: both supply abstract-level
+    labels, and DTA does it better.
+26. **Dense MedCPT retrieval over all of PubMed beats the similar-articles graph at every budget (entry 30, no
+    model).** Over our embeddings of 40M records (date-limited), a hypothetical included-study abstract written from
+    the selection criteria (HyDE) puts about 90% of the abstract-level includes in the top ~3,400 per review (graph
+    68%) and about 99% in the top ~44k (graph 87%; 14–15 of 17 reviews at 100%). The review title alone is close
+    behind (87 / 98%). Opus 5.5 vs Llama-3.3-70B as generator: no clear difference. Search takes about 20 s.
+27. **Dense search + 0.8B screening, pilot on one val review (entry 31, CD005139, Cochrane → DTA 0.8B, PyTorch):** the
+    top 40k dense candidates hold all 112 abstract-level includes; with unjudged records counted as irrelevant, 95%
+    recall needs about 1.9k reads vs 1.0k when the same model ranks the Boolean set. On judged records alone the
+    ranking is as good (917 reads); the top unjudged records are mostly near-misses, and 2 kept records are
+    title/abstract-relevant per the Cochrane reference lists (missed by the Boolean search). 80 rec/s in PyTorch.
+
+28. **Selection criteria optimized with GEPA for a review without fixed criteria (entry 32, pilot):** starting from
+    criteria written from the reviewers' screening questions, 10 GEPA proposals (Sonnet 5.5, $0.33) scored by the
+    0.8B model raise sensitivity at P ≥ 0.5 from 29.5% to 86.3% (specificity 99.5 → 97.2) and TNR@95% from 74.5 to
+    93.9 on the next search update (u7, scored once), as on val. Criteria in gepa/criteria/.
+29. **Stage-2 ratio 1:1 instead of 1:3 does not help (entry 33, 0.8B, 3 seeds):** ranking unchanged (MAP abs +0.3,
+    WSS@95% abs −1.0, CIs include 0), probabilities higher everywhere (mean P 0.16 vs 0.11 at 1.5% includes; ECE
+    0.15 vs 0.09) with the same slope. A constant prior correction from the training ratio removes most of the
+    miscalibration of both (ECE ≈ 0.003, simulated on cached scores). Keep 1:3.
+30. **OneJev 1.6 is a better untuned screener but no better after training (entry 34, 0.8B, 3 seeds):** zero-shot
+    WSS@95% +6 abs / +10 content (CIs exclude 0); after Cochrane → DTA every difference is within ±1 (MAP +0.5 / +0.9,
+    CIs include 0). The training data, not the base release, sets the quality. Staying on 1.0 costs nothing.
+31. **Stage 2 at the natural include share (1.46%) does not help (entry 35, 3 seeds):** 19× the steps; MAP abs −0.3,
+    content −3.0 [−6.0, −0.3], WSS@95% abs +1.6 (CI includes 0) against 1:3. Over 1:1 / 1:3 / natural, more excludes
+    trade content-level MAP for abstract-level WSS@95%, all within a few points.
+32. **Probabilities: calibrated across reviews after a prior-shift correction, not within a review (entry 36).** The
+    training ratio shifts every logit by the prior offset (slope ≈ 1); one constant from the training include share
+    gives 1:3 O/E 0.97, ECE 0.002 at abstract level (natural-share training: O/E 0.40), ranking unchanged. Per review
+    the include rate is off by about 2× either way and no per-review prior correction fixes it (true share: ×2.1 →
+    ×1.8; EM fails). Include counts are about 20× over-dispersed against independent Bernoulli decisions, so ΣP is no
+    per-review estimate of the includes.
+33. **Stage 2 on the cleaned official DTA dev set (71 topics, 3× the includes): 1:1 = 1:3; both ≥ the old 36-topic
+    data (entry 37).** 1:1 − 1:3: MAP abs −0.2 [−1.1, +0.7], content +0.6 [−0.3, +1.6]; new 1:3 vs old release 1:3:
+    +1.8 MAP abs [+0.3, +3.5], content −0.5 (several factors). Both calibrated after the prior-shift correction (O/E
+    abs 1.09 / 0.87). Decision (user, 2026-11-26): stage 2 = 71 topics at 1:1 (same ranking, half the steps).
+34. **Cochrane pretraining is still needed with the larger stage 2 (entry 38, 3 seeds):** without it, MAP abs −15.0
+    [−21.9, −7.9], MAP content −16.7 [−24.8, −8.6], WSS@95% content −10.0 (stage 2 = 71 topics, 1:3). 3× the stage-2
+    data narrows the gap only slightly (entry 29: −18 MAP abs on 36 topics).
 
 ## Common setup
 
@@ -1535,6 +1589,690 @@ GPU 1 shared with another user's jobs, 77 s/step): entry 22 step 423 (merged; ch
   4× more data (36 reviews vs 11–12 per fold) and 120 vs 32 steps; one seed, so not separated.
 - This model is the teacher of open question 32.
 
+## 26. Official CLEF TAR 2019 participant runs on our test records (2026-11-23)
+
+Script: [scripts/eval_clef2019_runs.py](scripts/eval_clef2019_runs.py). Run files: the organisers' copy
+(github.com/CLEF-TAR/tar, `2019-TAR/participant-runs/Runs.zip`), unpacked to `data/raw/clef2019_runs/` (not
+committed). Output: `results/clef2019_runs/` (`per_review.csv`, `summary.csv`, `coverage.csv`).
+
+First baseline from the literature that we score ourselves (paper/NOTES.md "Baselines"). External systems, frozen
+in 2019, so scoring them on the 20 **test** reviews is allowed; there are no val numbers (the runs cover only the
+test topics). All 36 Intervention runs of the three Task 2 teams were scored on our 41,996 records with
+`screening.metrics`, in each run's own rank order (no ties). Every run covers all 41,996 records (0 missing); Padua
+files have 1 extra line and the `distributed_effort` runs have duplicate PMIDs (first occurrence kept). Runs that
+cover all 31 test reviews were filtered to the 20 Intervention ones.
+
+**Check:** Sheffield Log-likelihood gives MAP 29.3, R@20% 72.3, WSS@100% 38.1, the same as Wang '22 Table 2's "best
+CLEF 2019 run"; R@10% (55.1 vs 54.2) and WSS@95% (41.9 vs 45.8) differ slightly, probably from how the cutoff is
+rounded.
+
+Selected runs (all 36 in `summary.csv`); abstract-level / content-level (18 reviews), percent:
+
+| Team | Run | Uses labels of the review? | MAP | TNR@95% | R@10% | R@20% | WSS@95% | WSS@100% |
+|---|---|---|---|---|---|---|---|---|
+| Sheffield | baseline (BM25, title + Boolean query terms) | no | 24.5 / 18.5 | 49.6 / 55.7 | 49.4 / 51.8 | 65.2 / 69.5 | 42.5 / 49.2 | 38.6 / 49.8 |
+| Sheffield | **Log-likelihood** (+ terms learned on CLEF 2019 train) | no | **29.3 / 27.2** | 48.8 / 63.1 | 55.1 / 63.0 | 72.3 / 81.1 | 41.9 / 56.4 | 38.1 / 57.9 |
+| Sheffield | Chi-squared | no | 26.2 / 22.3 | 52.0 / 58.5 | 53.7 / 59.0 | 69.8 / 76.2 | 45.0 / 52.0 | 41.5 / 51.7 |
+| Padua | baseline_bm25_t1500 | no | 22.2 / 16.0 | 49.6 / 59.5 | 45.0 / 47.9 | 60.7 / 66.8 | 42.2 / 52.8 | 39.8 / 54.7 |
+| Padua | 2018_stem_original_p50_t400 (CAL) | yes | 29.0 / 22.9 | 67.7 / 80.5 | 64.3 / 69.5 | 81.7 / 88.5 | 59.6 / 73.4 | 51.4 / 75.8 |
+| Amsterdam | abs-hh-ratio (sampling + feedback) | yes | 56.7 / 84.9 | 57.5 / 84.8 | 68.3 / 88.8 | 77.3 / 94.6 | 49.8 / 77.3 | 48.0 / 75.5 |
+| Amsterdam | doc-hh-ratio | yes | 59.7 / 90.3 | 57.3 / 86.0 | 68.6 / 93.1 | 79.1 / 95.1 | 49.7 / 78.7 | 44.0 / 78.6 |
+
+**Meaning:**
+- The zero-shot runs from the shared task stay far below the LLM systems (best 29.3 MAP abs vs LGAR 56.8, Jev 57.9).
+  They give the paper its first content-level and per-review numbers for a published system.
+- Padua and Amsterdam rank with simulated relevance feedback from the qrels (active learning), so they are not
+  zero-shot and go into a separate "uses labels" group, as planned for active learning. Amsterdam reaches LGAR-level
+  MAP (56.7–59.7 abs, 84.9–90.3 content) but low WSS@95% / TNR@95% (about 50 abs), probably because the ranking after
+  its stopping point is not ordered by relevance. The `doc-*` runs presumably used content-level qrels as feedback,
+  which may explain their high content-level scores; not checked.
+- Copied number for the related-work table stays Wang '22; per-review scores for paired tests are now in
+  `per_review.csv`.
+
+## 27. Zero-shot MedCPT cross-encoder and bi-encoder, val and test (2026-11-23)
+
+Script: [scripts/medcpt_rerank.py](scripts/medcpt_rerank.py); models downloaded by
+[runs/download-medcpt.sh](runs/download-medcpt.sh) into `data/models/` (pinned revisions: Cross-Encoder `71caf65d`,
+Query-Encoder `d83a36cc`, Article-Encoder `d05a736d`; full hashes in `results/medcpt/revisions.json`). Output:
+`results/medcpt/` (`{val,test}_scores.csv` raw scores, `per_review.csv`, `summary.csv`). GPU 0, a few minutes.
+
+MedCPT (Jin et al. 2023) is the standard zero-shot biomedical retriever/reranker, trained on PubMed search logs, not on
+screening. Baseline from the literature (paper/NOTES.md "Baselines"); frozen published models, so test is scored once.
+- **Cross-encoder:** logit of [query, "title abstract"], max 512 tokens. **Bi-encoder:** dot product of query [CLS]
+  (max 64 tokens) and article [CLS] of [title, abstract] (max 512), as in the model cards.
+- **Query:** review title (test: LGAR `info.json` titles, the same as BM25 and LGAR's monoT5; val: `reviews.jsonl`).
+- **Article encoder on both sides (criteria only):** review = ["", selection criteria] (no title; the criteria text
+  our decision models get, `build_requests.criteria_text`, all four sections), record = [title, abstract]; dot
+  product. Criteria over 512 tokens are cut: 7 of 17 val and 14 of 20 test reviews (the outcome section, last, is
+  cut first).
+- **Records:** val = the 17 protocol val reviews (without CD008201, no criteria), 27,870 records (2,674 title only);
+  test = the 41,996 records of every other system (2,183 title only). Ties by BM25, then PMID. Content level: 16 val
+  and 18 test reviews. (A first run used 18 val reviews including CD008201; corrected.)
+
+Abstract-level / content-level, percent:
+
+| Split | System | MAP | TNR@95% | R@10% | R@20% | WSS@95% | WSS@100% |
+|---|---|---|---|---|---|---|---|
+| val | MedCPT cross-encoder (title) | 25.7 / 25.0 | 60.7 / 72.7 | 54.5 / 63.9 | 67.7 / 74.9 | 52.9 / 65.5 | 54.2 / 68.5 |
+| val | MedCPT bi-encoder (title) | 30.4 / 25.8 | 65.5 / 71.3 | 55.3 / 58.0 | 71.2 / 75.7 | 57.8 / 64.2 | 57.4 / 66.5 |
+| val | MedCPT article encoder, criteria only | 20.3 / 17.6 | 63.1 / 63.2 | 51.1 / 54.6 | 67.7 / 69.2 | 55.6 / 56.7 | 57.0 / 59.5 |
+| val | BM25 (title) | 16.4 / 16.8 | 47.6 / 56.4 | 36.0 / 44.0 | 54.0 / 52.9 | 41.3 / 50.1 | 41.7 / 53.8 |
+| test | MedCPT cross-encoder (title) | 31.5 / 23.5 | 64.9 / 72.6 | 61.5 / 71.4 | 75.7 / 83.6 | 57.2 / 66.1 | 55.1 / 68.3 |
+| test | MedCPT bi-encoder (title) | 33.3 / 23.2 | 62.7 / 72.8 | 60.6 / 67.9 | 75.3 / 84.9 | 55.3 / 66.1 | 54.2 / 68.0 |
+| test | MedCPT article encoder, criteria only | 23.5 / 15.9 | 54.6 / 63.1 | 52.4 / 62.5 | 69.9 / 78.3 | 47.3 / 56.6 | 43.2 / 56.1 |
+| test | BM25 (title) | 22.3 / 17.0 | 39.5 / 49.5 | 46.2 / 47.0 | 60.7 / 65.2 | 33.3 / 43.6 | 28.7 / 44.6 |
+
+**Check:** BM25 on test reproduces entry 1 exactly (MAP 22.3, TNR@95% 39.5).
+
+**Meaning:**
+- Both MedCPT variants beat BM25 by about 9–13 MAP abs, but stay about 25 MAP below the LLM systems (LGAR 56.8
+  published, Jev 57.9). A zero-shot biomedical reranker with a title query is not enough for screening.
+- Cross- and bi-encoder are about equal (bi-encoder slightly ahead on MAP); the difference is small.
+- **The criteria as a pseudo-article are worse than the title as a query** (MAP abs 20.3 vs 30.4 on val, 23.5 vs 33.3
+  on test), only about BM25 level at content level. Similarity to the criteria text is a weak screening signal for
+  MedCPT; truncation (14 of 20 test reviews) may add to it. The decision models use the same criteria much better.
+- monoT5-3B with a title query is published at 36.0 MAP abs (LGAR T7); our own monoT5 run (LGAR stage 2) will give
+  the same-record comparison. MedCPT has about 110M parameters, monoT5 3B.
+
+## 28. Distillation from the 9B + DTA teacher: 0.8B and 4B students (2026-11-23/24)
+
+Run: steps 1–3 of [runs/kd-9bdta-queue.sh](runs/kd-9bdta-queue.sh) on the old server (open question 32), students via
+[runs/kd-9bdta-resume.sh](runs/kd-9bdta-resume.sh) on the new server (0.8B GPU 0, 2026-11-23 15:47–18:22; 4B GPU 1,
+16:00–04:43). Outputs `runs/OneJev-{0.8B,4B}__plus-cochrane-train_neg1__slot-causal__kd-9bdta-w0.5__lora16__seed1/`.
+
+**Setup:** teacher = OneJev-9B step 423 + DTA stage 2 (entry 25; saw no val/test labels). It scored all 149,998
+stage-1 train rows (SYNERGY+ + Cochrane); target = 0.5 × label + 0.5 × teacher score. Students: entry-21 recipe
+(OneJev base, slot readout, LoRA r16, lr 2e-4, 60 warmup steps, 1 epoch = 2,114 steps, cosine to 0), **no stage 2**.
+Seed 1 only. Last checkpoint reported. On the new server with `flash-linear-attention` 0.6.0 and `causal-conv1d` 1.7.0
+(same kernels as the old server; throughput 25.8k tok/s vs 26.3k there).
+
+17 val reviews (content level 16), abstract-level / content-level, percent:
+
+| Run (last checkpoint) | MAP | WSS@95% | TNR@95% |
+|---|---|---|---|
+| 0.8B, same data, no distillation (entry 21 recipe, mean of 3 seeds, entry 29) | 55.5 / 56.7 | 64.5 / 81.2 | 72.4 / 88.7 |
+| 0.8B + DTA stage 2, no distillation (C, mean of 3 seeds, entry 29) | 59.8 / 56.9 | 74.3 / 85.2 | 82.7 / 92.9 |
+| **0.8B student, seed 1** | **61.5 / 60.4** | 72.4 / 85.0 | 80.5 / 92.7 |
+| **4B student, seed 1** | **63.5 / 66.4** | 75.1 / 88.0 | 83.9 / 95.8 |
+| Teacher: 9B + DTA (entry 25) | 68.7 / 70.2 | 80.2 / 88.1 | 89.2 / 95.9 |
+
+4B student by step (MAP abs / content, WSS@95% abs): 0: 43.1 / 43.9, 69.9; 423: 64.0 / 65.1, 78.9; 846: 61.9 / 64.4,
+71.0; 1269: 62.8 / 65.6, 72.0; 1692: 62.5 / 64.5, 74.2; 2114: 63.5 / 66.4, 75.1.
+
+**Meaning:**
+- **Distillation from the 9B lifts the 0.8B clearly** over the same data without it: +6.0 MAP abs, +3.7 content,
+  +7.9 WSS@95% abs (seed 1 vs the 3-seed mean; the stage-1 seeds vary by about 2.5 MAP). The teacher passes on part of
+  its DTA calibration without a stage 2 for the student.
+- **Against stage 2 without distillation (C)** the student is +1.7 MAP abs (within single-seed noise), +3.5 MAP
+  content, but −1.9 WSS@95% abs. Distillation and DTA stage 2 seem to help different things; their combination is
+  not run yet.
+- **The 4B student is level with the teacher on content-level WSS@95% and TNR@95%** (88.0 / 95.8 vs 88.1 / 95.9),
+  5 MAP below it. Its abstract-level WSS@95% drops after step 423 (78.9 → 71–75), as for the 9B (entry 22); a stage 2
+  would likely help. No non-distilled 4B slot run exists for comparison.
+- Caveats: one seed each; the teacher and students were trained with SYNERGY+, which entry 29 finds unnecessary.
+
+## 29. Data ablation: which training data matters? (0.8B, 3 seeds, 2026-11-23/24)
+
+Run: [runs/data-ablation.sh](runs/data-ablation.sh) (two GPU lanes, 2026-11-23 21:19 – 2026-11-24 07:54). Subsets:
+[scripts/split_stage1_sources.py](scripts/split_stage1_sources.py) splits the stage-1 data of entry 21 by
+`label_source` (same row order, same val files). Paired comparisons:
+[scripts/compare_run_sets.py](scripts/compare_run_sets.py).
+
+**Question (user):** is the DTA stage 2 needed, or would DTA data alone be enough; and what do SYNERGY+ and Cochrane
+each add? **Settings**, each 3 seeds (seed k = stage-1 seed k and stage-2 seed k):
+
+| | Stage 1 (OneJev-0.8B base, entry-21 recipe, 1 epoch) | Stage 2 |
+|---|---|---|
+| A | none | DTA |
+| B | Cochrane only (122,994 rows, ~1,760 steps) | DTA |
+| C | SYNERGY+ + Cochrane (149,998 rows, 2,114 steps) = entry 21 | DTA (= entry 25) |
+| D | SYNERGY+ only (27,004 rows: 17,198 abstract-, 9,806 final-labelled; ~358 steps) | DTA |
+
+Stage 1 as `runs/onejev-slot.sh` (lr 2e-4, cosine to 0) with **60 warmup steps in every setting** (warmup fraction
+rescaled for B and D; the recipe's 2.85% would give D only ~11 steps); val scored only at the end (scoring uses no
+random state, so training is unchanged). Stage 2 as entry 25 (8,420 rows, 120 steps, lr 1e-4, warmup 10%) on the
+merged stage-1 model; for A directly on the base model. C seed 1 = the existing entry 21 + 25 runs (val every 423
+steps there). D has one epoch over its data (user's choice), so far fewer steps than B and C.
+
+17 val reviews (content level 16), mean ± SD over 3 seeds, last checkpoint, abstract-level / content-level, percent:
+
+| Setting | MAP | WSS@95% | TNR@95% |
+|---|---|---|---|
+| A: DTA only | 41.7±2.7 / 38.7±1.4 | 70.4 / 75.5 | 78.8 / 83.0 |
+| D stage 1: SYNERGY+ | 47.6±4.3 / 49.2±3.3 | 72.5 / 78.6 | 80.8 / 85.9 |
+| D: SYNERGY+ → DTA | 51.3±1.2 / 48.5±1.6 | 75.1 / 78.1 | 83.8 / 85.6 |
+| B stage 1: Cochrane | 53.1±0.8 / 55.9±0.9 | 58.8 / 77.9 | 66.5 / 85.4 |
+| **B: Cochrane → DTA** | **59.7±0.8 / 57.4±1.5** | **76.0 / 84.7** | **84.7 / 92.4** |
+| C stage 1: SYNERGY+ + Cochrane | 55.5±2.6 / 56.7±2.3 | 64.5 / 81.2 | 72.4 / 88.7 |
+| **C: SYNERGY+ + Cochrane → DTA** | **59.8±0.2 / 56.9±0.8** | **74.3 / 85.2** | **82.7 / 92.9** |
+
+Per-seed MAP abs / content: A 39.4/38.1, 41.1/37.8, 44.7/40.3; D 50.2/49.9, 51.1/46.8, 52.5/49.0; B 59.5/59.1,
+60.5/56.4, 59.0/56.7; C 59.6/57.4, 59.9/56.0, 60.0/57.2.
+
+**Paired, per review (mean over seeds), A − B with 95% bootstrap CI over reviews:**
+
+| Comparison | MAP abs | WSS@95% abs | MAP content | WSS@95% content |
+|---|---|---|---|---|
+| B − C (with DTA: does SYNERGY+ add anything?) | −0.1 [−2.0, +1.5] | +1.7 [−0.7, +4.3] | +0.5 [−1.8, +2.9] | −0.5 [−1.9, +0.6] |
+| C − B, stage 1 only (without DTA) | +2.3 [−0.1, +5.3] | **+5.6 [+1.4, +10.1]** | +0.7 [−1.4, +3.2] | +3.3 [−0.5, +7.8] |
+
+**Meaning:**
+- **DTA alone is not enough:** A is about 18 MAP below B and C, far beyond seed noise.
+- **The DTA stage 2 helps in every setting**, mostly at abstract level (+4 to +7 MAP abs, +3 to +17 WSS@95% abs);
+  content-level gains only with Cochrane (WSS@95% content +4 to +7). It also stabilises runs (C: SD 2.6 → 0.2 MAP abs).
+- **SYNERGY+ is redundant once Cochrane and DTA are used:** B = C on every metric, every CI includes 0 and is narrow
+  (MAP abs within ±2). Without DTA it does help (+5.6 WSS@95% abs, CI above 0): its abstract-level labels do the job
+  that DTA does, and DTA does it better (B vs C stage 1: +4.2 MAP abs, +11.5 WSS@95% abs) with a third of the rows.
+- **Cochrane is the key data:** the public-only recipe D is about 8.5 MAP behind B/C at both levels and 7 points on
+  content-level WSS@95%.
+- **Consequence (decision 2026-11-24, paper/NOTES.md):** the recipe becomes Cochrane → DTA, without SYNERGY+.
+  Shown for the 0.8B only; to be confirmed with the 9B (the new teacher).
+
+## 30. Search without a Boolean query: dense MedCPT retrieval over all of PubMed, no model (2026-11-24)
+
+Script: [scripts/expansion_dense.py](scripts/expansion_dense.py) (`hyde --gen`, `search`, `report`); embeddings of the
+PubMed baseline 2026 from [scripts/embed_pubmed_medcpt.py](scripts/embed_pubmed_medcpt.py) (INFERENCE.md, "MedCPT
+embeddings of PubMed"; 39,994,988 records). Hypothetical documents and raw responses in `data/raw/expansion_dense/<gen>/`,
+ranked lists in `runs/expansion_dense/` (both not committed), per-review recall in `results/expansion_dense/recall.jsonl`.
+**No model scores, labels used for metrics only.**
+
+**Setup:** the 17 val reviews of entry 24, same date limit (PubMed Entrez date within the review's CLEF `ED=` range,
+here from the baseline XML History; 7.6M–29.1M records in range per review) and same qrels. Exact dot product against
+all article embeddings (fp16, one GPU, about 20 s per pass for all queries), top 1M kept. Three queries per review:
+- **HyDE (Llama):** one hypothetical included-study title + abstract, written by Llama-3.3-70B-Instruct (OpenRouter,
+  CoreWeave fp16, no fallbacks, temperature 0) from the review's **selection criteria only** (CLEF criteria XML: types
+  of studies, participants, interventions, outcome measures; no title or objectives), encoded with the MedCPT Article
+  Encoder (the corpus encoder). 237 words on average; $0.013 for 17.
+- **HyDE (Opus):** the same prompt with Claude Opus 5.5 (`anthropic/claude-opus-5.5-20260921`, provider Anthropic,
+  temperature 0). Longer documents (299 words on average) despite the same "about 250 words" instruction; $0.37.
+  max_tokens 2048 for both (Llama outputs ≤ 505 tokens, so the cap only matters for Opus).
+- **Title:** the review title through the MedCPT Query Encoder (revision `d83a36cc`). Differs from HyDE in input text
+  and encoder, so HyDE vs title is not a one-factor comparison; Llama vs Opus is (generator only).
+Recall at **each review's own budget from entry 24** (its number of date-valid LitSense seeds, + 1, 2, 3 hops), so
+every method hands the same number of candidates to the model. Every include counts as gold, including the CD006715
+include outside the date range (unreachable for dense search; the entry-24 3-hop number counts it as found, so the
+graph column for 3 hops reads 96.4 / 93.6, not 95.9 / 92.9).
+
+| Budget (mean K per review) | Graph: LitSense + similar articles (entry 24) | Dense: title | Dense: HyDE Llama | Dense: HyDE Opus |
+|---|---|---|---|---|
+| seeds (133) | 16.5 / 22.8 | 42.0 / 41.0 | 50.1 / 52.2 | **52.3 / 59.3** |
+| + 1 hop (3,401) | 67.9 / 70.9 | 87.3 / 90.1 | 89.9 / 92.8 | **90.8 / 93.0** |
+| + 2 hops (44,417) | 87.4 / 88.8 | 97.6 / 98.6 | 98.7 / 99.2 | **99.3 / 99.1** |
+| + 3 hops (~448,000) | 96.4 / 93.6 | 99.5 / 99.3 | 99.5 / 99.3 | 99.5 / 99.3 |
+| Reviews at 100% abs, 1-hop / 2-hop budget | 4 / 8 | 8 / 13 | 9 / 14 | 10 / 15 |
+
+Count for the graph from `results/expansion_val/reach{,2}.jsonl` (entry 24's text says 9 at 2 hops; the file gives 8).
+
+Macro recall abstract level / content level. Fixed K (abs / content): title 37.6 / 38.7 at 100, 73.5 / 76.7 at 1k,
+90.8 / 94.1 at 10k; HyDE Llama 49.9 / 52.3, 78.1 / 82.3, 94.7 / 97.6; HyDE Opus 45.1 / 51.3, 82.7 / 85.6, 94.6 / 95.8.
+All three reach 98.7–99.5 / 99.2–99.3 at 100k.
+
+- **Dense retrieval beats the similar-articles graph at every budget, with any query:** about 90% at the 1-hop budget
+  (graph 68%) and about 99% at the 2-hop budget (graph 87%); the graph needs about 13× more candidates for 87%.
+- **HyDE from the selection criteria adds a little over the review title**, most at small budgets (seed budget +8 to
+  +10 abs; 1-hop +3; 2-hop +1). Not a one-factor comparison (text and encoder differ).
+- **Opus vs Llama is a small difference on 17 reviews:** Opus better at the seed budget on 10 reviews, worse on 4 (+2.2
+  abs macro), nearly tied from the 1-hop budget on (4 better, 2 worse; then 1 / 1). At fixed K = 100 Llama is ahead
+  (49.9 vs 45.1). Not enough to prefer the 30× more expensive generator; both are cheap at this scale.
+- **The graph's hard cases are easy for dense search:** CD012521 (graph 0 of 2 after 2 hops) 2 of 2 within the 1-hop
+  budget for every query; CD008170 89–99% at the 2-hop budget (graph 68%).
+- **Left at the 2-hop budget (Opus):** CD006715 92% (the include outside the date range) and CD008170 97%.
+- Caveats: (1) MedCPT was trained on PubMed search logs (query → clicked article), which may include searches for these
+  reviews' studies. (2) The LLMs have read the literature: the Llama document for CD005139 resembles the MARINA trial,
+  so part of HyDE's gain may be recall of real studies; no labels or records of the review are in the prompt. (3) The
+  qrels only cover the Boolean set: this is recall of the Boolean includes, not of all relevant studies.
+
+**Stopping: fixed K vs a MedCPT score threshold (2026-11-24; `stop`, output `results/expansion_dense/stopping.jsonl`).**
+Rules: top K; absolute score ≥ t; score ≥ top-1 score − d. (a) Leave-one-review-out: each rule's setting is the
+cheapest one reaching the target macro recall on the other 16 reviews, applied to the held-out review. (b) Equal budget,
+in-sample: best macro recall at the same mean number of candidates per review (shape comparison only).
+
+| Opus HyDE, target 95% (LOO) | Recall abs | Reviews at 100% | Candidates mean (min–max) | 0.8B screening per review (max) |
+|---|---|---|---|---|
+| Fixed K (≈10.8k) | 93.9 | 12 | 9,976 (4,407–10,779) | 0.6 min (1 min) |
+| Absolute score | 95.3 | 12 | 12,593 (1,052–42,422) | 0.8 min (3 min) |
+| Relative to top-1 | 93.7 | 10 | 9,562 (362–54,492) | 0.6 min (3 min) |
+
+| Equal mean budget (Opus HyDE) | 2k | 5k | 10k | 20k | 50k |
+|---|---|---|---|---|---|
+| Fixed K | **87.2** | **93.4** | 94.6 | **97.9** | 99.3 |
+| Absolute score | 77.4 | 88.8 | 92.1 | 96.8 | 99.3 |
+| Relative to top-1 | 82.5 | 90.6 | **95.3** | 95.5 | 98.4 |
+
+- **The MedCPT score is not a better stopping signal than rank.** At equal budget, fixed K beats the absolute threshold
+  by 3–10 points up to 20k for both HyDE generators (Llama: 85.4 vs 76.5 at 2k, 97.7 vs 94.3 at 20k); for the title
+  query the threshold is ahead by about 1–2 points from 10k on. Scores do not transfer across reviews (top-1 66.5–74.9,
+  score at rank 10k 56.4–64.6). The LOO gain of the threshold (95.3 vs 93.9) comes from spending more candidates.
+- **The 99% target is unstable on 17 reviews:** for Llama HyDE every rule ends at 575k–737k candidates per review
+  (CD006715's include outside the date range caps that review at 92%, so some folds need nearly perfect recall elsewhere),
+  for Opus at 29k–65k.
+- **Screening cost is small at these budgets** (0.8B slot model, 256 / 690 rec/s with abstract / title only, measured
+  on the old server's 600 W card; this server's cards are 300 W Max-Q, and vLLM is not yet installed here): 10–30k
+  candidates are 1–2 min per review, all 17 reviews in 10–30 min; the 4B (26 / 39 rec/s, no slot model or prefix cache
+  measured) takes about 10× longer. A whole 1M list is about 1 h per review on the 0.8B.
+- Next: stop on the **decision model's** scores instead (screen in rank order, stop when no include is predicted for a
+  window); that signal is calibrated across reviews, the retrieval score is not.
+
+**Are the includes dense retrieval ranks lowest also hard for the decision model? (2026-11-24; `hard`, output
+`results/expansion_dense/hard_includes.csv`).** Per abstract-level include (416): rank in the Opus-HyDE list vs the
+0.8B slot model's saved val score (step 2114, scored on the Boolean candidate set; entry 21) against its leave-one-
+review-out threshold for 95% sensitivity (scripts/expansion_val.py `loo_thresholds`).
+
+| Dense rank of the include | Includes | Kept by the model | Median P(include) |
+|---|---|---|---|
+| ≤ 1k | 268 | 95.9% | 0.848 |
+| 1k–10k | 113 | 90.3% | 0.731 |
+| 10k–100k | 33 | 93.9% | 0.693 |
+| > 100k or not found | 2 | 2 of 2 | 0.684 |
+
+- **Mostly different errors.** Spearman(dense rank, P) = −0.34 pooled, −0.36 to +0.12 within reviews with ≥ 8
+  includes. Of each review's lowest-ranked include, the model keeps 16 of 17 (CD008170's at dense rank 195,778 with
+  P 0.50; CD006715's include outside the date range with P 0.87). Only CD005139's two lowest (dense 16k–18k, P 0.05,
+  threshold 0.076) are hard for both. So a larger retrieval budget is not wasted: the model would keep most of the
+  includes found deep in the list.
+- Caveat: "kept" is measured within the Boolean set; screening 10k–30k dense candidates per review with the same
+  threshold passes more false positives (not measured, unjudged records).
+
+## 31. Dense search + 0.8B screening on one val review (CD005139) vs the Boolean benchmark setting (2026-11-24)
+
+Scripts: [scripts/expansion_dense_texts.py](scripts/expansion_dense_texts.py) (texts of the top 40k from the local
+baseline XML), [scripts/expansion_dense_screen.py](scripts/expansion_dense_screen.py) (PyTorch scoring, OneJev's
+`collect_slot_logits`), [scripts/expansion_dense_compare.py](scripts/expansion_dense_compare.py). Outputs
+`results/expansion_dense/screen_CD005139.json`, `compare_CD005139.json`, `unjudged_top_CD005139.csv`; scores in
+`runs/expansion_dense/screen/` (not committed). **One review, one seed: a pilot, not a result.**
+
+**Setup:** CD005139 (anti-VEGF for neovascular AMD; 5,392 Boolean records, 112 abstract-level / 68 content-level
+includes). Candidates: top 40,000 of the Opus-HyDE dense list (entry 30), date-limited; they contain all 112
+includes and 4,707 of the 5,392 Boolean records. Model: **Cochrane → DTA stage 2, 0.8B, seed 1, last checkpoint**
+(stage-1 adapter merged locally, stage-2 LoRA on top; the recipe of paper/NOTES.md 2026-11-24; val MAP 59.5 / 59.1).
+Not vLLM (not installed on this server): PyTorch bf16 on GPU 0, **79.7 rec/s** (40k in 8.4 min; 85% with abstract).
+Checks: 4,646 of 4,707 Boolean records get byte-identical text (61 differ only in PubMed's newer section-label casing);
+scores vs the saved val scores Spearman 0.9995. Threshold: leave-one-review-out 95% abstract-level sensitivity of the
+same model (0.257).
+
+Abstract-level recall after reading the first N records in model order. "Boolean" = the standard benchmark setting
+(model ranks the Boolean candidate set); "dense" = model ranks the 40k dense candidates, records outside the Boolean
+set unjudged and counted as not relevant (lower bound):
+
+| N read | 250 | 500 | 1,000 | 2,000 | 5,000 | read for 95% | read for 100% |
+|---|---|---|---|---|---|---|---|
+| Boolean + model | 71.4 | 84.8 | 95.5 | 99.1 | 100 | 997 | 3,385 |
+| Dense 40k + model | 64.3 | 79.5 | 88.4 | 95.5 | 98.2 | 1,878 | 18,254 |
+| Dense 40k + model, judged records only | 72.3 | 83.9 | 95.5 | 99.1 | 100 | 917 | 2,840 |
+| Dense 40k, retrieval order (no model) | 25.0 | 30.4 | 48.2 | 63.4 | 90.2 | 8,810 | 17,522 |
+
+Content level: Boolean + model 95% after 469 reads, dense + model after 652. Percentage metrics are not comparable
+across the two lists (same includes, 7× more easy negatives): dense WSS@95% 90.3 vs 76.5, R@10% 98.2 vs 84.8,
+MAP 42.2 vs 49.3. At the threshold: Boolean set 515 kept, 95 of 112 includes; dense 733 kept, 94 of 112, 243 of them
+outside the Boolean set.
+
+- **Without a Boolean query the reading cost for 95% recall roughly doubles on this review (about 1.9k vs 1.0k
+  records), if every unjudged record is irrelevant.** On the judged records alone the model ranks as well as in the
+  Boolean setting (917 vs 997 for 95%), so the whole difference is unjudged records ranked between the includes.
+- **The last includes are the problem:** 100% needs 18k reads (Boolean 3.4k), because the 2 lowest includes have low
+  model scores (entry 30: hard for both retrieval and model).
+- **Unjudged records ranked high are mostly near-misses, not obvious errors:** top of the list are verteporfin PDT
+  RCTs without anti-VEGF (TAP, VIP), anti-VEGF trials in non-AMD CNV (MINERVA, RADIANCE), dosing-schedule trials (TREND,
+  TREX), aflibercept (VIEW subgroups), secondary analyses and letters on included trials (CATT, AURA); some may pass
+  title/abstract screening, e.g. LAPTOP (ranibizumab vs PDT in polypoidal choroidal vasculopathy, rank 104 / 173).
+- **Studies the Boolean search missed:** 4 unjudged records in the 40k are in the review's Cochrane reference lists
+  (pub4, by PMID): a report of the included study VISION 2004 (PMID 24045343, dense rank 1,839, P 0.61, kept) and
+  excluded-after-full-text studies Cohen 2008 (kept) and MIRA-1 2005 (2 reports, P 0.04, not kept). So at least 2
+  title/abstract-relevant records were found and kept that the benchmark labels count as irrelevant.
+  Availability check (2026-11-24): all 4 were in PubMed and MEDLINE-indexed long before the CLEF search limit
+  (ED ≤ 2018-01-31; Entrez dates 2003-01-28, 2005-06-11, 2008-07-22, 2013-09-19; the dense search applies the ED range
+  anyway). The Boolean query's structure is the likely reason they were missed (term check on 2026 baseline title,
+  abstract and MeSH; Ovid not rerun):
+  - VISION report: passes the RCT filter and the disease block, but has no anti-VEGF term and no angiogenesis-inhibitor
+    MeSH, so it fails the intervention block.
+  - Cohen 2008: a cost-effectiveness model; it names ranibizumab but has none of the RCT-filter text words and is not
+    an RCT by publication type.
+  - MIRA-1: rheopheresis, no anti-VEGF term.
+
+  CLEF's own labels follow the Cochrane excluded list. All 37 excluded-list reports of pub4 that are in the Boolean set
+  are labelled abstract-level include (and content-level exclude). By that rule all 4 records are missing
+  abstract-level includes: 1 included report (VISION) and 3 excluded-after-full-text reports (Cohen 2008, MIRA-1 ×2).
+  The model kept 2 of the 4 and missed both MIRA-1 reports (P 0.04; rheopheresis, not anti-VEGF).
+  VISION as a study is not missing from CLEF: 5 of its other reports (PMIDs 16138974, 16138964, 17419956, 17509689,
+  17585313) are in the Boolean set and labelled include at both levels. Only the 2013 secondary report 24045343 is
+  absent. So the dense search found a missing include report, not a missing included study; CLEF counts recall per
+  report.
+- Next: judge the top unjudged records (e.g. the 243 kept outside the Boolean set) against the criteria (person or LLM
+  judge, paper/NOTES.md "Labels outside the Boolean candidate set"); repeat on more reviews; vLLM for throughput.
+
+## 32. Selection criteria for a review without fixed criteria, optimized with GEPA (pilot, 2026-11-24)
+
+**Question:** for a review that has no proper selection criteria yet (interventions in schizophrenia and other
+psychotic disorders; reviewers' include/exclude decisions from its search updates), can automatic prompt
+optimization find criteria that make our decision model reproduce the reviewers' title/abstract decisions? Only the
+criteria text is optimized; the model is fixed.
+
+**Setup** ([scripts/gepa_criteria.py](scripts/gepa_criteria.py), [runs/gepa-criteria.sh](runs/gepa-criteria.sh),
+criteria in [gepa/](gepa/README.md)):
+
+- Data (`external/dspy/`, not committed; cleaned labels): train = 70% of `pure_dataset_u6.csv` (5,101 records, 433
+  includes), val = 30% (2,187, 187), split stratified by label with same-title records kept together; test = u7,
+  `pure_dataset_splits.csv` (both of its splits) without the 480 records (102 includes) that are the same paper as a
+  u6 record (title or DOI): 5,267 records, 430 includes. The raw export `dataset_u7.csv` has the same records but
+  134 differing labels on records not in u6 and marks re-found u6 papers as exclude; only its DOIs are used. The
+  u6/u7 overlap is papers found again by the update search in another version (author format, abstract, DOI
+  differ; only 28% identical abstracts), missed by exact deduplication.
+- Scorer: OneJev-0.8B slot model distilled from the 9B + DTA teacher (entry 28, last checkpoint), training layout,
+  PyTorch path. Records without abstract scored on the title; no record dropped.
+- Seed: Cochrane-style criteria ("Types of studies / participants / interventions") written from all of the
+  reviewers' I/E screening questions.
+- GEPA 0.1.4 `optimize_anything`, one record per example, score = P(include) for an include and 1 − P(include) for
+  an exclude; GEPA's train and val example sets class-balanced (every include + equal sample of excludes: 866 /
+  374). Reflection LM sees 8 records per step: title, full abstract, predicted and expected probability. Reflection
+  LM `anthropic/claude-sonnet-5.5` (OpenRouter), 10 proposals. Raw responses cached in the run dir.
+- Cost: 10 calls, 90.6k input + 15.0k output tokens, **$0.33**; GPU about 10 min.
+
+**Result** (all records, not balanced; sensitivity/specificity at P ≥ 0.5; ranking metrics over the whole set):
+
+| Criteria | Set | Sens. | Spec. | MAP | WSS@95% | TNR@95% | R@20% |
+|---|---|---|---|---|---|---|---|
+| Seed | u6 val | 27.3 | 99.8 | 73.8 | 58.8 | 69.4 | 89.8 |
+| GEPA pilot best | u6 val | **84.5** | 96.5 | **81.1** | **81.0** | **93.6** | **99.5** |
+| Seed | **u7 test** | 29.5 | 99.5 | 70.2 | 63.8 | 74.5 | 90.7 |
+| GEPA pilot best | **u7 test** | **86.3** | 97.2 | **85.6** | **81.7** | **93.9** | **99.1** |
+
+GEPA val score (mean P of the right decision, balanced): seed 0.652, best 0.836 (proposal 4 of 10; proposal 1
+already 0.828). u7 including the overlap records: best 86.5 / 97.0, MAP 87.2 (seed 28.6 / 99.5, 72.2). Test scored
+once with the frozen seed and best criteria (`test_metrics.json`).
+
+**Meaning:**
+- The seed was far too narrow: it gave only about 30% of the reviewers' includes P ≥ 0.5. The optimized criteria
+  admit registry records, protocols, post hoc / pooled / qualitative reports of trials, mixed severe-mental-illness
+  samples with psychosis, and early-phase drug studies for schizophrenia, and exclude non-psychosis populations and
+  studies without an intervention. Sensitivity +57 points for −2.3 specificity on u7.
+- The ranking metrics, which were not optimized, improve as much (u7 TNR@95% 74.5 → 93.9, MAP +15), and u7 confirms
+  the val numbers: no sign of overfitting to u6.
+- One short run (10 proposals, 1 seed). Some statements look fitted to single records ("priming or vignette
+  experiments", "Dutch trial register", "healthy volunteers" for schizophrenia drugs); a person who knows the review
+  should check them. A longer run or a second seed would show which statements are stable.
+
+## 33. Stage-2 negative ratio: 1 exclude per include instead of 3 (0.8B, 3 seeds, 2026-11-25)
+
+**Question:** does the DTA stage 2 work as well with 1:1 rows (as in stage 1) as with the 1:3 rows of the release recipe?
+
+**Run:** [runs/neg-ratio-check.sh](runs/neg-ratio-check.sh), release code. One factor: the stage-2 rows are a nested
+1:1 subset of the 1:3 release rows (`data/dev/rows/dta_1to1`, 4,390 rows, all 2,195 includes;
+`scripts/subsample_negatives.py --ratio 1 --seed 0`). Same start models (`runs/0.8B_cochrane_seed{1,2,3}`, OneJev-0.8B
+`c02e305`), lr 1e-4, warmup 10%, 1 epoch, same seeds; fewer rows, so 63 instead of ~121 steps. Compared against the
+release runs `0.8B_cochrane_dta_seed{1,2,3}`. Val = 17 CLEF TAR 2019 Intervention reviews, 27,870 records, last
+checkpoint, fp32 readout. Outputs `runs/dev/0.8B_cochrane_dta1to1_seed{s}/`, comparison
+`runs/neg-ratio-check.compare.txt`.
+
+**Ranking** (paired per review, mean over 3 seeds, 95% bootstrap CI over reviews; A = 1:1, B = 1:3):
+
+| Labels | Metric | 1:1 | 1:3 | A − B [CI] | A > B |
+|---|---|---|---|---|---|
+| abstract | MAP | 59.7 | 59.4 | +0.3 [−1.4, +2.8] | 10/17 |
+| abstract | WSS@95% | 74.6 | 75.6 | −1.0 [−2.5, +0.2] | 7/17 |
+| abstract | TNR@95% | 83.1 | 84.3 | −1.1 [−2.8, +0.2] | 7/17 |
+| content | MAP | 58.6 | 56.8 | +1.7 [−0.3, +4.4] | 11/16 |
+| content | WSS@95% | 84.1 | 84.5 | −0.4 [−0.9, −0.0] | 5/16 |
+| content | TNR@95% | 91.8 | 92.2 | −0.4 [−0.9, −0.0] | 5/16 |
+
+**Calibration** (`scripts/calibration.py`, abstract-level labels, all val records pooled; include rate 1.5%):
+
+| Run | Mean P | ECE | Brier | Slope | Share P > 0.5 | Recall at P > 0.5 |
+|---|---|---|---|---|---|---|
+| 1:1, seeds 1/2/3 | 0.155 / 0.159 / 0.169 | 0.140 / 0.144 / 0.154 | 0.078 / 0.079 / 0.084 | 0.97 / 0.97 / 1.08 | 11.8–13.3% | 89–92% |
+| 1:3, seeds 1/2/3 | 0.114 / 0.108 / 0.105 | 0.099 / 0.093 / 0.090 | 0.054 / 0.050 / 0.046 | 0.95 / 0.96 / 1.11 | 7.8–8.7% | 82–85% |
+| either, prior-corrected (simulated) | 0.012–0.018 | 0.002–0.003 | 0.011–0.012 | unchanged | 0.2–0.5% | 8–23% |
+
+Prior correction: each logit shifted by log(odds of the natural stage-2 include share / odds of the training ratio),
+natural share = 2,195 / 147,988 = 1.48% (`data/dev/natural/rows/dta_natural`, built by
+[runs/dta-natural-rows.sh](runs/dta-natural-rows.sh)), i.e. −3.10 for 1:3 and −4.20 for 1:1. Uses no val labels.
+Simulated on the cached scores, not trained.
+
+**Meaning:**
+- 1:1 ranks as well as 1:3 (MAP within noise, WSS@95% about 1 point lower at abstract level, CI includes 0). It saves
+  about 6 minutes per 0.8B run.
+- The ratio moves the calibration level, not the slope: 1:1 raises every logit by about 0.7 (expected up to log 3 =
+  1.1), so at a fixed 0.5 threshold it flags 12–13% of records instead of 8%. Both ratios overpredict at a 1.5% base
+  rate.
+- A constant prior correction from the training ratio brings both to the base rate (ECE 0.09–0.15 → 0.003). After it,
+  a 0.5 threshold catches few includes; thresholds or stopping rules must be set on the corrected scale.
+- Keep 1:3 (release recipe). Whether training at the natural ratio (148k rows, ~17× the steps) also changes ranking is
+  open; its calibration level is expected to be close to the corrected scores.
+- Update 2026-11-26 (entries 35, 36): the natural rows hold 2,160 includes after the extended leakage guard (1.46%,
+  offsets 3.17 / 4.21); natural training is not better ranked, and stays 2–3× too high where the corrected 1:3 is
+  calibrated.
+
+## 34. OneJev 1.6 instead of OneJev 1.0 as start weights (0.8B, 3 seeds, 2026-11-25/26)
+
+**Question:** does the newer OneJev release (OmniJev/OneJev1.6-0.8B `bcd88a38`) give a better screener than OneJev 1.0
+(`c02e305`) once trained with our recipe? Information only: the decision to stay on 1.0 was taken before the result
+(paper/NOTES.md 2026-11-25; 1.6 adds unreleased training data, so contamination with CLEF/Cochrane cannot be audited).
+
+**Run:** [runs/onejev16-check.sh](runs/onejev16-check.sh), release code. One factor: the start weights (same
+architecture, tokenizer, chat template and config, checked byte for byte). Same rows (`data/release/rows`: Cochrane,
+DTA 1:3), hyperparameters and seeds as the release runs `0.8B_cochrane{,_dta}_seed{1,2,3}`, which are the comparison.
+Zero-shot: both untuned models score the 17 val reviews. Val = 17 CLEF TAR 2019 Intervention reviews, 27,870 records,
+last checkpoint, fp32 readout. Outputs `runs/dev/0.8B-oj16_*`, `runs/dev/0.8B_zeroshot_onejev{10,16}`; comparison
+`runs/onejev16-check.compare.txt`. GPU 0, 22:23–05:46 (about 2.4 h per seed).
+
+**Result** (paired per review, mean over 3 seeds, 95% bootstrap CI over reviews; A = 1.6, B = 1.0):
+
+| Model | Labels | MAP A / B | A − B [CI] | WSS@95% A / B | A − B [CI] |
+|---|---|---|---|---|---|
+| untuned (zero-shot) | abstract | 24.1 / 20.2 | +3.8 [−1.1, +9.1] | 59.4 / 53.3 | +6.0 [+1.8, +10.6] |
+| untuned (zero-shot) | content | 24.0 / 19.7 | +4.3 [−2.5, +11.6] | 66.0 / 55.9 | +10.1 [+4.2, +16.5] |
+| Cochrane stage | abstract | 52.5 / 52.8 | −0.3 [−4.0, +4.9] | 57.0 / 60.1 | −3.0 [−7.7, +0.9] |
+| Cochrane stage | content | 56.3 / 56.2 | +0.1 [−5.5, +6.0] | 76.3 / 78.6 | −2.3 [−6.9, +0.9] |
+| Cochrane → DTA | abstract | 59.9 / 59.4 | +0.5 [−1.4, +3.0] | 74.8 / 75.6 | −0.8 [−2.4, +0.6] |
+| Cochrane → DTA | content | 57.8 / 56.8 | +0.9 [−1.6, +3.8] | 84.4 / 84.5 | −0.1 [−0.7, +0.4] |
+
+TNR@95% follows WSS@95% (final models: −0.9 abstract, −0.1 content).
+
+**Meaning:**
+- Untuned, 1.6 is the better screener (WSS/TNR@95% +6 to +11, CIs exclude 0). After our training the lead is gone:
+  every difference of the final models is within ±1 and every CI includes 0.
+- The training data, not the base release, sets the quality of the fine-tuned model. Staying on 1.0 costs nothing
+  measurable; the paper's results do not hinge on one base checkpoint. A footnote at most.
+- The 1.6 weights of all sizes (0.8B, 4B, 9B, 27B; checksums verified) are in the HF cache; not needed for the main line.
+
+## 35. Stage 2 at the natural include share instead of 1:3 (0.8B, 3 seeds, 2026-11-25/26)
+
+**Question:** does DTA stage 2 on every candidate of the 36 CLEF TAR 2018 DTA training topics (natural include share)
+rank or calibrate better than 3 sampled excludes per include?
+
+**Run:** [runs/dta-natural.sh](runs/dta-natural.sh), release code. Rows `data/dev/natural/rows/dta_natural`
+([runs/dta-natural-rows.sh](runs/dta-natural-rows.sh)): 147,988 rows, 2,160 includes (1.46%). Start: the release
+stage-1 models `runs/0.8B_cochrane_seed{1,2,3}` (OneJev 1.0), lr 1e-4, warmup 10%, 1 epoch, seeds 1–3. **Not one
+factor:** 1 epoch is about 2,128 steps instead of about 121, and the rows follow the extended leakage guard (val,
+test, test_other), which removes 92 rows (35 includes) that the release 1:3 rows still contain (paper/NOTES.md
+"Leakage gap"). Val scored at step 120 (still in warmup) and at the last step. GPU 1, 23:30–06:41 (about 2.4 h per
+seed, 1:3: about 12 min). Outputs `runs/dev/0.8B_cochrane_dtanatural_seed{s}/`; comparison
+`runs/dta-natural.compare.txt`.
+
+**Ranking** (paired per review, mean over 3 seeds; B = release 1:3, last checkpoint):
+
+| Natural, checkpoint | Labels | MAP A / B | A − B [CI] | WSS@95% A / B | A − B [CI] |
+|---|---|---|---|---|---|
+| last | abstract | 59.1 / 59.4 | −0.3 [−2.3, +1.8] | 77.2 / 75.6 | +1.6 [−1.6, +5.0] |
+| last | content | 53.8 / 56.8 | **−3.0 [−6.0, −0.3]** | 84.3 / 84.5 | −0.3 [−2.3, +1.7] |
+| step 120 | abstract | 51.9 / 59.4 | −7.5 [−12.0, −3.7] | 71.7 / 75.6 | −3.9 [−6.4, −1.7] |
+| step 120 | content | 51.5 / 56.8 | −5.3 [−8.7, −2.3] | 81.8 / 84.5 | −2.8 [−5.2, −0.9] |
+
+Against 1:1 (entry 33), last checkpoint: MAP abs −0.6, content −4.8 [−9.2, −0.8]; WSS@95% abs +2.6, content +0.2.
+
+**Calibration:** entry 36.
+
+**Meaning:**
+- Over the three ratios the trade-off is monotonic but small: more excludes per include lower content-level MAP
+  (1:1 58.6, 1:3 56.8, natural 53.8) and raise abstract-level WSS@95% (74.6, 75.6, 77.2). Only natural vs 1:3 on
+  content-level MAP has a CI that excludes 0.
+- The natural share costs about 19× the steps and is not better calibrated than a prior-corrected 1:3 model (entry
+  36). Nothing argues for it. Step 120 is no fair comparison (in warmup, lr not decayed).
+
+## 36. Calibration of the stage-2 ratios: prior-shift correction, per-review correction, independence (2026-11-26)
+
+**Question:** how well calibrated are the probabilities of the 0.8B Cochrane → DTA models trained at 1:1 (entry 33),
+1:3 (release) and the natural share (entry 35); does a correction from the training prior fix them; can a per-review
+correction help; can the decisions be treated as independent Bernoulli draws?
+
+**Data:** the cached val score files (17 reviews, 27,870 records, last checkpoint, 3 seeds), nothing retrained.
+Abstract-level include share 1.5%, content-level 1.0%. Scripts: [scripts/calibration.py](scripts/calibration.py),
+[scripts/plot_reliability.py](scripts/plot_reliability.py) (also writes the corrected score files to
+`runs/dev/priorshift/`), [scripts/threshold_metrics.py](scripts/threshold_metrics.py),
+[scripts/review_prior.py](scripts/review_prior.py). Outputs in `results/calibration/`.
+
+**Prior-shift correction:** p' = sigmoid(logit p − logit π_train + logit π_target), with π_train the include share of
+the model's stage-2 rows (1:1: 50.0%; 1:3: 26.1%, 2,195 / 8,420, some topics have fewer than 3 excludes per include;
+natural: 1.46%) and π_target the natural DTA share (2,160 / 147,988 = 1.46%). Offsets 4.21 / 3.17 / 0. Training data
+only; no val label. Monotonic within a model, so every ranking metric is unchanged (checked: MAP, WSS@95%, TNR@95%
+identical per review).
+
+**Pooled calibration** (abstract level, mean over 3 seeds; CITL = calibration-in-the-large, intercept with slope 1):
+
+| Run | Mean P | O/E | CITL | Slope | Brier | NLL | ECE | Share P > 0.5 | Recall at P > 0.5 |
+|---|---|---|---|---|---|---|---|---|---|
+| Cochrane stage only | 0.116 | 0.13 | −3.19 | 0.88 | 0.049 | 0.170 | 0.101 | 7.1% | 72% |
+| 1:1 raw | 0.161 | 0.09 | −4.00 | 1.01 | 0.080 | 0.256 | 0.146 | 12.4% | 90% |
+| 1:3 raw | 0.109 | 0.14 | −3.22 | 1.01 | 0.050 | 0.160 | 0.094 | 8.2% | 83% |
+| natural, step 120 | 0.032 | 0.47 | −1.00 | 0.90 | 0.015 | 0.058 | 0.017 | 0.9% | 24% |
+| natural, last | 0.038 | 0.40 | −1.15 | 1.23 | 0.014 | 0.057 | 0.023 | 0.9% | 28% |
+| 1:1 corrected | 0.013 | 1.18 | +0.22 | 1.01 | 0.012 | 0.045 | 0.003 | 0.3% | 12% |
+| **1:3 corrected** | 0.015 | **0.97** | **−0.05** | 1.01 | **0.011** | **0.044** | **0.002** | 0.4% | 17% |
+
+Content level after correction: O/E 1:1 0.77, 1:3 0.63, natural 0.26.
+
+Reliability diagram (log-log, log-spaced bins, raw and corrected): `results/calibration/reliability_dta_ratio.png`
+(bin values in the `.csv`). Raw, every curve lies below the diagonal and the three run roughly parallel; corrected,
+1:1 and 1:3 follow the diagonal from about 1e-4 to 0.6, natural stays 2–3× too high.
+
+**Threshold metrics** (1:3, abstract level, records pooled; `results/calibration/threshold_metrics.txt`):
+
+| Cutoff | Version | Precision | Recall | F1 | Records flagged | F1, mean over reviews |
+|---|---|---|---|---|---|---|
+| 0.5 | raw | 15.2 | 83.3 | 25.7 | 8.2% | 44.4 |
+| 0.5 | corrected | 64.7 | 16.8 | 26.3 | 0.4% | 33.7 |
+| 0.1 | raw | 6.1 | 97.0 | 11.5 | 23.6% | 28.1 |
+| 0.1 | corrected | 23.9 | 65.1 | 34.9 | 4.1% | 50.3 |
+
+Best F1 over all cutoffs (chosen on val, oracle) 41.4 for both: the correction moves the cutoff, not the ranking.
+
+**Per-review correction** (`results/calibration/review_prior.txt`; per review, mean over reviews then seeds; 1:3,
+abstract level):
+
+| Correction | Median O/E | Spread of O/E across reviews | Brier ×100 | F1@0.5 | F1@0.2 | F1@0.1 |
+|---|---|---|---|---|---|---|
+| global (above) | 1.36 | ×2.1 | 2.82 | 33.7 | 53.1 | 50.3 |
+| EM prior estimate per review (Saerens et al. 2002; no labels) | 1.79 | ×670 | 4.06 | 26.9 | 23.5 | 23.2 |
+| true include share per review (oracle, uses labels) | 1.31 | ×1.8 | 2.69 | 34.1 | 49.0 | 54.0 |
+
+EM collapses to 0 includes in 7 of 17 reviews and overshoots in others (CD008170: 823 estimated, 88 true, global 262).
+1:1 and natural show the same pattern.
+
+**Independence test** (1:3 corrected, abstract level): if records were independent Bernoulli draws with the corrected
+P, a review's include count would have mean ΣP and SD √ΣP(1−P). z = (true − ΣP) / SD over 17 reviews × 3 seeds: mean
+1.59, SD **4.55** (expected 1), |z| > 2 in **59%** (expected 5%). Examples (seed 1): CD005139 112 true vs ΣP 44
+(z +11.5), CD008170 88 vs 262 (z −11.9), CD010526 21 vs 5 (z +8.3). Total over 17 reviews: 416 true vs ΣP 372–479 by
+seed (2–3 SD off).
+
+**Meaning:**
+- The training ratio sets the calibration level, not the slope (≈ 1.0 for all). The raw offset matches the prior
+  shift predicted from the training include share (1:3: CITL −3.22 vs 3.17 expected; 1:1: −4.00 vs 4.21).
+- One constant from the training data makes 1:3 (and 1:1) well calibrated pooled at abstract level (O/E 0.97, ECE
+  0.002), better than training at the natural share (O/E 0.40), at no training cost and with the ranking unchanged.
+  This corrects entry 33's expectation that natural training would land close to the corrected scores: it stays 2–3×
+  too high, and the gap grows with training (O/E 0.47 at step 120, 0.40 at the end). The cause is not tested.
+- Content-level probabilities stay too high after the correction (O/E 0.63): the model learns abstract-level
+  inclusion.
+- Calibrated across reviews, not within one. Per review the include rate is off by about 2× either way; a per-review
+  prior correction cannot fix it, even with the true share (spread ×2.1 → ×1.8), and the label-free EM estimate fails.
+  Most of the per-review error is a different score shape per review, not a different prior.
+- The decisions are not independent: per-review include counts are about 20× over-dispersed (4.55²) against
+  independent Bernoulli draws; errors share a review-level shift (logit P(include | record, review r) = logit p + u_r,
+  SD of u_r roughly 0.7). ΣP is no reliable per-review estimate of the includes, and intervals or stopping rules that
+  assume independence are about 4.5× too narrow. Ranking metrics, WSS/TNR and a global fixed threshold do not depend
+  on independence.
+- F1 at a fixed cutoff mostly shows where the cutoff sits on the probability scale; for screening (recall near 95%)
+  the correction changes nothing. Its use is interpretable probabilities, not better decisions.
+- For the paper: report the corrected probabilities with pooled calibration (Brier, O/E, CITL, slope, reliability
+  diagram) at abstract level, and state the per-review spread and the over-dispersion as limits; no per-review
+  calibration claim, no ΣP-based stopping.
+
+## 37. Stage 2 on the cleaned DTA part of the official CLEF TAR 2019 development set: 1:1 vs 1:3 (0.8B, 3 seeds, 2026-11-26)
+
+**Question (user):** with 3× the stage-2 data, is 1:1 now as good as 1:3 at a comparable number of steps? And how do
+the new rows compare with the old 36-topic release rows?
+
+**Data** ([scripts/build_dta71.py](scripts/build_dta71.py), `data/dev/dta71/`; paper/NOTES.md "Data", rules of
+2026-11-26): the 72 DTA topics of the 2019 development set (2018 Task 2 Training + Testing, "full" abstract-level
+qrels) minus CD011686 (a test review) = 71 topics; criteria from the Cochrane pages with tables removed (CLEF format),
+11 topics fetched on 2026-11-26 (5 with full criteria from PMC); strict leakage guard (6,510 pool records left out by
+PMID, 8 fetched records by title); records without abstract dropped. Nested sampling: one fixed random exclude order
+per topic (seed 0); 1:3 takes the first 3 valid excludes per include, 1:1 the first one (1:1 ⊂ 1:3). Rows: 1:1
+14,238, 1:3 28,473 (one topic 3 excludes short), 7,119 includes (old release: 2,160 includes, 36 topics, 1:2.84).
+
+**Runs** ([runs/dta71-ratio.sh](runs/dta71-ratio.sh); `runs/dev/0.8B_cochrane_dta71_{1to1,1to3}_seed{1,2,3}`): start
+= release stage-1 models `runs/0.8B_cochrane_seed{s}` (old stage-1 rows; val unaffected), release code, lr 1e-4,
+warmup 10%, 1 epoch (1:1 ~205 steps, 20 min; 1:3 408 steps, 31 min per seed), last checkpoint. One factor in A vs
+B: the ratio (and with it the steps). Output: `runs/dta71-ratio.compare.txt`.
+
+17 val reviews (content level 16), mean over 3 seeds per review, then over reviews; paired 95% bootstrap CI:
+
+| | MAP abs | WSS@95% abs | TNR@95% abs | MAP content | WSS@95% content |
+|---|---|---|---|---|---|
+| 1:1 (71 topics) | 61.0 | 78.2 | 87.0 | 56.9 | 84.2 |
+| 1:3 (71 topics) | 61.2 | 78.1 | 87.0 | 56.4 | 84.7 |
+| old release 1:3 (36 topics) | 59.4 | 75.6 | 84.3 | 56.8 | 84.5 |
+| 1:1 − 1:3 | −0.2 [−1.1, +0.7] | +0.0 [−1.1, +1.0] | −0.0 [−1.2, +1.1] | +0.6 [−0.3, +1.6] | −0.5 [−1.2, +0.0] |
+| 1:1 − old | +1.6 [−0.2, +3.4] | +2.5 [−0.0, +5.4] | +2.7 [−0.1, +5.8] | +0.1 [−2.1, +2.3] | −0.3 [−2.2, +2.0] |
+| 1:3 − old | **+1.8 [+0.3, +3.5]** | +2.5 [−0.1, +5.6] | +2.7 [−0.2, +6.2] | −0.5 [−2.7, +1.7] | +0.2 [−1.4, +2.3] |
+
+Per-seed MAP abs / content: 1:1 61.6/59.2, 61.3/56.2, 60.2/55.4; 1:3 61.5/58.7, 61.7/55.7, 60.4/54.8.
+
+**Calibration** (val, prior-shift corrected from 0.5 / 0.25 to the natural include share of the 71 topics, 1.75%;
+mean over seeds): abstract level O/E 1.09 (1:1) vs 0.87 (1:3), CITL +0.08 vs −0.19, slope 1.17 vs 1.08, Brier 0.011
+both, ECE 0.003 both; content level O/E 0.70 vs 0.56. Raw O/E 0.09 (1:1) vs 0.14 (1:3). 1:1 varies more across seeds
+after correction (abs O/E 0.84–1.23 vs 0.77–0.93).
+
+**Meaning:**
+- With 3× the data the ratio does not matter for ranking: all 1:1 − 1:3 CIs include 0 and are narrow (within ±1.6).
+  1:1 costs half the steps. Entry 33 (old data) found the same direction.
+- The cleaned official dev data is at least as good as the old 36-topic rows: +1.6 to +1.8 MAP abs, +2.5 WSS@95% abs,
+  content level unchanged. Several factors changed at once (topics, criteria tables, guard, ratio rule), so this shows
+  the cleaning costs nothing, not which change helps.
+- Both ratios are calibrated at abstract level after the one-constant correction (entry 36 confirmed on new data).
+- **Decision (user, 2026-11-26): stage 2 = 71 topics at 1:1** (balanced, the common default; 1:3 is no better at
+  twice the steps; paper/NOTES.md). Open: does Cochrane pretraining still
+  add value with the larger stage 2? Yes: entry 38 (−15.0 MAP abs without it, 1:3 rows).
+
+## 38. Is Cochrane pretraining still needed with the larger stage 2? (0.8B, 3 seeds, 2026-11-26)
+
+**Question (user):** with 3× the stage-2 data (entry 37), does stage 1 still add value?
+
+**Runs** ([runs/dta71-nopretrain.sh](runs/dta71-nopretrain.sh); `runs/dev/0.8B_base_dta71_1to3_seed{1,2,3}`): stage 2
+on the dta71 1:3 rows of entry 37, started from the OneJev-0.8B base (pinned revision) instead of the stage-1 model;
+everything else as entry 37 (lr 1e-4, warmup 10%, 1 epoch, 408 steps, last checkpoint). One factor: the start model.
+Compared with `runs/dev/0.8B_cochrane_dta71_1to3_seed{s}`. Run on the 1:3 rows only; not repeated at 1:1, the final
+ratio (user, 2026-11-26; 1:1 and 1:3 rank the same, entry 37). Output: `runs/dta71-nopretrain.compare.txt`.
+
+17 val reviews (content level 16), mean over 3 seeds per review, then over reviews; paired 95% bootstrap CI:
+
+| | MAP abs | WSS@95% abs | TNR@95% abs | MAP content | WSS@95% content | TNR@95% content |
+|---|---|---|---|---|---|---|
+| no pretraining → DTA 71 | 46.2 | 71.2 | 79.7 | 39.7 | 74.7 | 82.1 |
+| Cochrane → DTA 71 | 61.2 | 78.1 | 87.0 | 56.4 | 84.7 | 92.4 |
+| difference | **−15.0 [−21.9, −7.9]** | **−6.9 [−12.3, −1.9]** | **−7.2 [−13.0, −1.8]** | **−16.7 [−24.8, −8.6]** | **−10.0 [−16.7, −4.4]** | **−10.3 [−17.0, −4.5]** |
+
+Per-seed MAP abs / content without pretraining: 47.3/40.7, 45.7/38.3, 45.6/39.9. Better without pretraining in 2 of 17
+reviews (MAP abs) and 1 of 16 (WSS@95% content).
+
+**Meaning:**
+- Cochrane pretraining stays: every metric is worse without it, every CI excludes 0, at both label levels.
+- More stage-2 data narrows the gap only a little: entry 29 (36 topics) had DTA only 41.7 vs 59.7 MAP abs (−18); now
+  46.2 vs 61.2 (−15). At content level the model without pretraining stays near 39–40 MAP: the final-decision
+  knowledge comes from the Cochrane data, as the paper's framing says (scarce title/abstract labels, plentiful final
+  decisions).
+- Training loss on the DTA rows was only 4–6% higher without pretraining (step 180), so the gain is in transfer to
+  new reviews, not in fitting the stage-2 data.
+
 ## Recipe for later decision-model runs (decided 2026-11-20)
 
 These are fixed for all later runs unless a run tests one of them:
@@ -1565,6 +2303,13 @@ Update 2026-11-23:
 - **Stage 2 = 1 epoch on the CLEF TAR 2018 DTA training topics** (entry 25): as good as the val cross-fit, and val
   stays clean. Recipe: new LoRA r16 on the merged stage-1 model, lr 1e-4, warmup 10%, cosine to 0, binary
   abstract-level targets, all includes + 3 negatives per include.
+
+Update 2026-11-24:
+- **Stage 1 = Cochrane only, without SYNERGY+** (entry 29): equal to SYNERGY+ + Cochrane once the DTA stage 2 is used
+  (paired CIs around 0, 3 seeds). Point 2 (all 92 SYNERGY+ train reviews) no longer applies; SYNERGY+ is not trained on
+  (paper/NOTES.md decision 2026-11-24).
+- **Distillation from a 9B teacher** helps the 0.8B (entry 28, 1 seed); not yet combined with a DTA stage 2 for the
+  student, and the teacher still has SYNERGY+ in its stage 1.
 
 ## Open questions / next runs
 
@@ -1629,7 +2374,25 @@ Update 2026-11-23:
 31. **Full texts:** `scripts/fetch_fulltext.py --subset core` restarted 2026-11-22 after a crash (non-UTF-8 redirect);
     Europe PMC answers HTTP 500 for about half the papers, retried later with `--retry-europepmc`. Unused key:
     `WILEY_TDM_TOKEN` (Wiley TDM API for subscribed papers).
-32. **9B teacher after DTA stage 2, then distillation** (queued 2026-11-23, `runs/kd-9bdta-queue.sh`, GPU 1, seed 1):
-    9B step 423 + stage 2 on the DTA topics (entry 25) → scores all 149,998 train rows (it saw no val/test labels, so
-    the students stay zero-shot) → targets 0.5 × label + 0.5 × teacher → OneJev-0.8B student, then OneJev-4B student,
-    both with the entry-21 recipe. Stage 2 for the students is not queued yet.
+32. ~~9B teacher after DTA stage 2, then distillation~~: done, entry 28 (0.8B student 61.5 / 60.4 MAP, 4B student
+    63.5 / 66.4; seed 1 each).
+33. **9B on the new recipe (Cochrane → DTA, no SYNERGY+)**: checks that entry 29 holds at 9B and gives the new teacher.
+    Measure the step time first; ask before the full run.
+34. **Distillation + DTA stage 2 for the student**: entry 28 suggests the two help different metrics (MAP vs
+    abstract-level WSS@95%). 3 seeds, with the new teacher of 33.
+35. **SYNERGY as an appendix comparison with LGAR**: map LGAR's 26 original SYNERGY reviews onto the SYNERGY+ split
+    and check that none is in any training set of the final models (paper/NOTES.md decision 2026-11-24).
+36. **Future work: a trained asymmetric retriever (criteria → studies), assessed 2026-11-24, not planned now.** Train
+    only the query side (MedCPT Query Encoder or a small adapter, input = selection criteria) against the frozen MedCPT
+    article embeddings of PubMed, so nothing is re-embedded; Cochrane stage 1, DTA stage 2 as for the decision models.
+    Why not now (entry 30): Opus HyDE already reaches 93% / 98% / 99.3% abstract-level recall at 5k / 20k / 50k
+    candidates, 0.8B screening of 50k takes about 3 min per review, and the model keeps 94% of the includes ranked
+    10k–100k; only 35 of 416 val includes rank below 10k, too few to show a gain on 17 reviews. Worth it if the
+    screener is the 4B/9B (10–30× slower), or to replace the LLM HyDE step (no external call, no "LLM remembers the
+    study" caveat). Design notes: (1) Cochrane *excluded* studies are full-text excludes, i.e. title/abstract
+    positives, so they must not be pushed apart; stage-1 positives = included + excluded studies, negatives = in-batch
+    and random date-valid records, not PubMed similar articles (unjudged). (2) True title/abstract negatives only in the
+    DTA stage 2 (abstract-level excludes). (3) A calibrated retrieval score would enable score-based stopping, but the
+    decision model already provides calibrated scores cheaply. Pilot: recall at 2k / 5k / 10k on the 17 val reviews vs
+    Opus HyDE (same leakage guard; held-out Cochrane reviews for power); drop it if it does not clearly win at 2k–5k.
+    First check: how many Cochrane included studies have a PMID in the embedding files.

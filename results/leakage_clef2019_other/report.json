@@ -1,0 +1,428 @@
+{
+ "test_reviews": 11,
+ "test_records": 40425,
+ "test_pmids_without_text": 3,
+ "max_share": 0.2,
+ "reviews": {
+  "CD008874": {
+   "type": "dta",
+   "title": "Airway physical examination tests for detection of difficult airway management in apparently normal adult patients",
+   "records": 2382,
+   "includes_abs": 118,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 34,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 16
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 18,
+    "shared_test_includes": 1,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 5,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD009044": {
+   "type": "dta",
+   "title": "Diagnostic tests for autism spectrum disorder (ASD) in preschool children",
+   "records": 3169,
+   "includes_abs": 11,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 33,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 23
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 281,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 1
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 9,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD011686": {
+   "type": "dta",
+   "title": "Triage tools for detecting cervical spine injury in pediatric trauma patients",
+   "records": 9729,
+   "includes_abs": 64,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 47,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 23
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 4,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 3
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 134,
+    "shared_test_includes": 1,
+    "shared_papers_positive_in_source": 1
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 20,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD012080": {
+   "type": "dta",
+   "title": "Non‐invasive diagnostic tests for Helicobacter pylori infection",
+   "records": 6643,
+   "includes_abs": 77,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 116,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 47
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 1,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 19,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 22,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD012233": {
+   "type": "dta",
+   "title": "Transabdominal ultrasound and endoscopic ultrasound for diagnosis of gallbladder polyps",
+   "records": 472,
+   "includes_abs": 43,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {
+     "CD010339 (full qrels pool)": 0.261
+    },
+    "shared_papers": 5,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 2,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD012567": {
+   "type": "dta",
+   "title": "Positron emission tomography (PET) and magnetic resonance imaging (MRI) for assessing tumour resectability in advanced epithelial ovarian/fallopian tube/primary peritoneal cancer",
+   "records": 6735,
+   "includes_abs": 11,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 11,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 4
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 64,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 18
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 65,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 18,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD012669": {
+   "type": "dta",
+   "title": "Point‐of‐care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma",
+   "records": 1260,
+   "includes_abs": 71,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 2,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 1
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 4,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 6,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD012768": {
+   "type": "dta",
+   "title": "Xpert® MTB/RIF assay for extrapulmonary tuberculosis and rifampicin resistance",
+   "records": 131,
+   "includes_abs": 45,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 2,
+    "shared_test_includes": 1,
+    "shared_papers_positive_in_source": 0
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 13,
+    "shared_test_includes": 5,
+    "shared_papers_positive_in_source": 13
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 1,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD011558": {
+   "type": "qualitative",
+   "title": "Factors that influence the provision of intrapartum and postnatal care by skilled birth attendants in low‐ and middle‐income countries: a qualitative evidence synthesis",
+   "records": 2168,
+   "includes_abs": 2,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 31,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 15
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 36,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 1
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 36,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  },
+  "CD011787": {
+   "type": "qualitative",
+   "title": "Parents' and informal caregivers' views and experiences of communication about routine childhood vaccination: a synthesis of qualitative evidence",
+   "records": 4369,
+   "includes_abs": 111,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 76,
+    "shared_test_includes": 1,
+    "shared_papers_positive_in_source": 38
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 4,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 23,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 862,
+    "shared_test_includes": 40,
+    "shared_papers_positive_in_source": 8
+   }
+  },
+  "CD012661": {
+   "type": "prognosis",
+   "title": "Development of type 2 diabetes mellitus in people with intermediate hyperglycaemia",
+   "records": 3367,
+   "includes_abs": 192,
+   "cochrane": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 87,
+    "shared_test_includes": 4,
+    "shared_papers_positive_in_source": 40
+   },
+   "dta2018": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 0,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   },
+   "synergy": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 15,
+    "shared_test_includes": 1,
+    "shared_papers_positive_in_source": 0
+   },
+   "tar2019": {
+    "same_review_id": false,
+    "same_review_title": [],
+    "source_reviews_over_share": {},
+    "shared_papers": 18,
+    "shared_test_includes": 0,
+    "shared_papers_positive_in_source": 0
+   }
+  }
+ }
+}

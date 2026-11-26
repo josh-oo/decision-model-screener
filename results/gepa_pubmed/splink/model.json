@@ -1,0 +1,295 @@
+{
+    "link_type": "link_only",
+    "probability_two_random_records_match": 2.449437230919477e-05,
+    "retain_matching_columns": true,
+    "retain_intermediate_calculation_columns": true,
+    "additional_columns_to_retain": [],
+    "sql_dialect": "duckdb",
+    "linker_uid": "7icosgh7",
+    "em_convergence": 0.0001,
+    "max_iterations": 25,
+    "match_weight_column_prefix": "mw_",
+    "term_frequency_adjustment_column_prefix": "tf_",
+    "comparison_vector_value_column_prefix": "gamma_",
+    "unique_id_column_name": "unique_id",
+    "source_dataset_column_name": "source_dataset",
+    "blocking_rules_to_generate_predictions": [
+        {
+            "blocking_rule": "l.\"doi\" = r.\"doi\"",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.\"title\" = r.\"title\"",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "(l.\"au\" = r.\"au\") AND (l.\"page\" = r.\"page\")",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "(l.\"issn\" = r.\"issn\") AND (l.\"vol\" = r.\"vol\")",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "(l.\"au\" = r.\"au\") AND (l.\"year\" = r.\"year\")",
+            "sql_dialect": "duckdb"
+        },
+        {
+            "blocking_rule": "l.words[1] = r.words[1] and l.year = r.year",
+            "sql_dialect": "duckdb"
+        }
+    ],
+    "comparisons": [
+        {
+            "output_column_name": "doi",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"doi_l\" IS NULL OR \"doi_r\" IS NULL",
+                    "label_for_charts": "doi is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"doi_l\" = \"doi_r\"",
+                    "label_for_charts": "Exact match on doi",
+                    "m_probability": 0.9926510208218154,
+                    "u_probability": 5.600276207797433e-05,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.007348979178184569,
+                    "u_probability": 0.999943997237922,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "ExactMatch"
+        },
+        {
+            "output_column_name": "title",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"title_l\" IS NULL OR \"title_r\" IS NULL",
+                    "label_for_charts": "title is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"title_l\" = \"title_r\"",
+                    "label_for_charts": "Exact match on title",
+                    "m_probability": 0.9430831643371804,
+                    "u_probability": 2.0223536692096715e-05,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "array_length(list_intersect(\"words_l\", \"words_r\")) >= 6",
+                    "label_for_charts": "Array intersection size >= 6",
+                    "m_probability": 0.03195601153243622,
+                    "u_probability": 0.0021758605144867734,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "jaro_winkler_similarity(\"title_l\", \"title_r\") >= 0.92",
+                    "label_for_charts": "Jaro-Winkler distance of title >= 0.92",
+                    "m_probability": 0.0010967679623164687,
+                    "u_probability": 4.2007346244711273e-07,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "array_length(list_intersect(\"words_l\", \"words_r\")) >= 3",
+                    "label_for_charts": "Array intersection size >= 3",
+                    "m_probability": 0.004139589424346111,
+                    "u_probability": 0.05078670157837203,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.01972446674372078,
+                    "u_probability": 0.9470167942969867,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        },
+        {
+            "output_column_name": "au",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"au_l\" IS NULL OR \"au_r\" IS NULL",
+                    "label_for_charts": "au is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"au_l\" = \"au_r\"",
+                    "label_for_charts": "Exact match on au",
+                    "m_probability": 0.9787861324497582,
+                    "u_probability": 0.00056892314543332,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "jaro_winkler_similarity(\"au_l\", \"au_r\") >= 0.95",
+                    "label_for_charts": "Jaro-Winkler distance of au >= 0.95",
+                    "m_probability": 0.007302389509778397,
+                    "u_probability": 4.411547433499044e-05,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "jaro_winkler_similarity(\"au_l\", \"au_r\") >= 0.88",
+                    "label_for_charts": "Jaro-Winkler distance of au >= 0.88",
+                    "m_probability": 0.00775390246298891,
+                    "u_probability": 0.0004923453409272989,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.006157575577474416,
+                    "u_probability": 0.9988946160393044,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "JaroWinklerAtThresholds"
+        },
+        {
+            "output_column_name": "year",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"year_l\" IS NULL OR \"year_r\" IS NULL",
+                    "label_for_charts": "year is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"year_l\" = \"year_r\"",
+                    "label_for_charts": "Exact match on year",
+                    "m_probability": 0.9599458834886916,
+                    "u_probability": 0.028098143641472388,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ABS(\"year_l\" - \"year_r\") <= 1",
+                    "label_for_charts": "Absolute difference of 'year' <= 1",
+                    "m_probability": 0.03343393876173294,
+                    "u_probability": 0.053923355161319395,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.005133140877558485,
+                    "u_probability": 0.9179785011972083,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "CustomComparison"
+        },
+        {
+            "output_column_name": "vol",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"vol_l\" IS NULL OR \"vol_r\" IS NULL",
+                    "label_for_charts": "vol is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"vol_l\" = \"vol_r\"",
+                    "label_for_charts": "Exact match on vol",
+                    "m_probability": 0.9950254331155086,
+                    "u_probability": 0.011736594279288776,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.00497456688449148,
+                    "u_probability": 0.9882634057207113,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "ExactMatch"
+        },
+        {
+            "output_column_name": "page",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"page_l\" IS NULL OR \"page_r\" IS NULL",
+                    "label_for_charts": "page is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"page_l\" = \"page_r\"",
+                    "label_for_charts": "Exact match on page",
+                    "m_probability": 0.986497766220101,
+                    "u_probability": 0.00131244402812233,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.01350223377989901,
+                    "u_probability": 0.9986875559718776,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "ExactMatch"
+        },
+        {
+            "output_column_name": "issn",
+            "comparison_levels": [
+                {
+                    "sql_condition": "\"issn_l\" IS NULL OR \"issn_r\" IS NULL",
+                    "label_for_charts": "issn is NULL",
+                    "fix_m_probability": false,
+                    "fix_u_probability": false,
+                    "is_null_level": true
+                },
+                {
+                    "sql_condition": "\"issn_l\" = \"issn_r\"",
+                    "label_for_charts": "Exact match on issn",
+                    "m_probability": 0.9035714615432217,
+                    "u_probability": 0.014434545046789945,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                },
+                {
+                    "sql_condition": "ELSE",
+                    "label_for_charts": "All other comparisons",
+                    "m_probability": 0.09642853845677829,
+                    "u_probability": 0.98556545495321,
+                    "fix_m_probability": false,
+                    "fix_u_probability": false
+                }
+            ],
+            "comparison_description": "ExactMatch"
+        }
+    ]
+}
