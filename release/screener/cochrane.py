@@ -4,13 +4,15 @@ We ship no Cochrane text. `labels/` holds only identifiers and labels:
 
   cochrane_reviews.tsv   stage-1 reviews: review_id, doi (the review version we used), criteria_sha1
   cochrane_records.tsv   stage-1 rows in training order: review_id, pmid, label (1 included study, 0 similar article)
-  dta_reviews.tsv        Cochrane pages of the CLEF TAR 2018 Task 2 training topics (stage-2 criteria):
-                         review_id, doi, criteria_source (full / abstract), criteria_sha1
+  dta_reviews.tsv        stage-2 criteria: the 71 DTA topics of the CLEF TAR 2019 development set we train on:
+                         review_id, doi, criteria_source, pmcid, criteria_sha1. criteria_source "full" = the review's
+                         Cochrane Library /full page; "pmc_full" = the same review version on PubMed Central (the
+                         Cochrane page shows only the abstract for these 5 reviews)
 
 `build()` downloads each review's /full page from the Cochrane Library (selection criteria) and the records' titles
 and abstracts from PubMed, and writes the files `1_data.ipynb` reads:
 
-  data/raw/cochrane/reviews.jsonl     review_id, doi, criteria (the four 'Types of ...' sections)
+  data/raw/cochrane/reviews.jsonl     review_id, doi, criteria (the review's criteria sections, see sections())
   data/raw/cochrane/records.jsonl     review_id, record_id, pmid, title, abstract, label_final
   data/raw/cochrane_criteria.jsonl    review, doi, criteria_source, criteria (stage-2 reviews)
 
@@ -55,11 +57,18 @@ def tsv(name: str) -> list:
 
 # ---------------------------------------------------------------- page -> criteria
 
+TABLE_ID = re.compile(r"-tblf?-\d+")   # table wrappers on Cochrane and PMC pages
+
+
 class TextLines(HTMLParser):
-    """HTML to text lines; headings are prefixed with '#' by level."""
+    """HTML to text lines; headings are prefixed with '#' by level.
+    Tables are left out (CLEF TAR format, decision 2026-11-26): every element whose id contains "-tbl-" (Cochrane
+    `<div class="table" id="CD...-tbl-0001">`, PMC `<section id="CD...-tbl-0001">`) with its caption, cells, footnotes
+    and viewer links; the text around it, including a sentence that points to the table, is kept."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.lines, self.buf, self.skip, self.head = [], [], 0, None
+        self.tbl_tag, self.tbl_depth = None, 0
 
     def flush(self):
         text = " ".join("".join(self.buf).split())
@@ -71,6 +80,11 @@ class TextLines(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in SKIP:
             self.skip += 1
+        if self.tbl_tag == tag:
+            self.tbl_depth += 1
+        elif self.tbl_tag is None and TABLE_ID.search(dict(attrs).get("id") or ""):
+            self.tbl_tag, self.tbl_depth = tag, 1
+            self.skip += 1
         if tag in BLOCK:
             self.flush()
             if tag in HEAD:
@@ -79,6 +93,11 @@ class TextLines(HTMLParser):
     def handle_endtag(self, tag):
         if tag in SKIP:
             self.skip = max(0, self.skip - 1)
+        if tag == self.tbl_tag:
+            self.tbl_depth -= 1
+            if self.tbl_depth == 0:
+                self.tbl_tag = None
+                self.skip = max(0, self.skip - 1)
         if tag in BLOCK:
             self.flush()
             if tag in HEAD:
@@ -115,40 +134,39 @@ def abstract_criteria(lines: list):
     return "\n".join(l for l in lines[i + 1:j] if l != "available in").strip() or None
 
 
-def split_sections(criteria: str):
-    """'#### Types of ...' headings -> the four sections; deeper headings become 'Heading: text'. None otherwise."""
+def sections(criteria: str):
+    """Every '#### heading' block of the criteria section, whatever the review type, as {key: text}; deeper headings
+    become 'Heading: text'. The four standard intervention headings get short keys (prompt.SECTIONS renders them
+    back); any other heading is its own key. Text before the first heading goes under "Criteria", a repeated heading
+    is appended. None if there is no text. (Same as scripts/prepare_cochrane_data.py generic_sections.)"""
     blocks, cur = {}, None
     for line in criteria.split("\n"):
         if line.startswith("### "):
             continue
         if line.startswith("#### "):
             cur = line[5:].strip()
-            if cur in blocks:
-                return None
-            blocks[cur] = []
-        elif cur is None:
-            return None
+            blocks.setdefault(cur, [])
         elif line.startswith("#####"):
-            blocks[cur].append(line.lstrip("#").strip() + ":")
+            blocks.setdefault(cur or "Criteria", []).append(line.lstrip("#").strip() + ":")
         elif line.strip():
-            blocks[cur].append(line.strip())
-    if list(blocks) != list(SECTIONS):
-        return None
+            blocks.setdefault(cur or "Criteria", []).append(line.strip())
     out = {}
     for name, ls in blocks.items():
         text = ""
         for l in ls:  # glue "Heading:" onto the next line
             text += (" " if text.endswith(":") else "\n" if text else "") + l
-        out[SECTIONS[name]] = text.strip()
-    return out
+        if text.strip():
+            out[SECTIONS.get(name, name)] = text.strip()
+    return out or None
 
 
 # ---------------------------------------------------------------- download
 
-def page(doi: str, session, retries: int = 4):
-    """/full page of one review version, cached. A page without the methods criteria (the server sometimes returns
-    only the abstract, and always does for paywalled reviews) is retried and not cached."""
-    path = PAGES / (re.sub(r"[^a-zA-Z0-9]", "_", doi) + ".html")
+def page(doi: str, session, retries: int = 4, url: str = None):
+    """/full page of one review version (or `url`, the review's PubMed Central page), cached. A page without the
+    methods criteria (the Cochrane server sometimes returns only the abstract, and always does for paywalled reviews;
+    PMC asks for a reCAPTCHA after a few scripted requests) is retried and not cached."""
+    path = PAGES / (re.sub(r"[^a-zA-Z0-9]", "_", doi) + ("_pmc" if url else "") + ".html")
     if path.exists():
         return path.read_text(errors="replace")
     text = None
@@ -156,7 +174,7 @@ def page(doi: str, session, retries: int = 4):
         if attempt:
             time.sleep(15 * attempt)
         try:
-            r = session.get(f"https://www.cochranelibrary.com/cdsr/doi/{doi}/full", timeout=60,
+            r = session.get(url or f"https://www.cochranelibrary.com/cdsr/doi/{doi}/full", timeout=60,
                             headers={"User-Agent": "Mozilla/5.0"})
         except requests.RequestException:
             continue
@@ -170,12 +188,15 @@ def page(doi: str, session, retries: int = 4):
     return text
 
 
-def criteria(doi: str, source: str, session):
-    html = page(doi, session, retries=0 if source == "abstract" else 4)
+def criteria(doi: str, source: str, session, pmcid: str = None):
+    """source "full": the Cochrane /full page; "pmc_full": the PMC copy of the same version (pmcid); "abstract": the
+    abstract's Selection criteria (not used for the reported data)."""
+    url = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/" if source == "pmc_full" else None
+    html = page(doi, session, retries=0 if source == "abstract" else 4, url=url)
     if html is None:
         return None
     ls = lines(html)
-    return full_criteria(ls) if source == "full" else abstract_criteria(ls)
+    return abstract_criteria(ls) if source == "abstract" else full_criteria(ls)
 
 
 def build(limit: int = None):
@@ -196,7 +217,7 @@ def build(limit: int = None):
     with open(out / "reviews.jsonl", "w") as f:
         for r in tqdm(reviews, desc="Cochrane stage-1 reviews"):
             text = criteria(r["doi"], "full", session)
-            sec = split_sections(text) if text else None
+            sec = sections(text) if text else None
             if sec is None:
                 missing.append(r["review_id"])
                 continue
@@ -205,7 +226,7 @@ def build(limit: int = None):
 
     with open(out.parent / ("cochrane_pilot_criteria.jsonl" if limit else "cochrane_criteria.jsonl"), "w") as f:
         for r in tqdm(dta, desc="Cochrane stage-2 reviews"):
-            text = criteria(r["doi"], r["criteria_source"], session)
+            text = criteria(r["doi"], r["criteria_source"], session, r.get("pmcid") or None)
             if text is None:
                 missing.append(r["review_id"])
                 continue

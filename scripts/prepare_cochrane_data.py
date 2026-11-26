@@ -16,7 +16,7 @@ Labels: included study -> label_final 1, excluded study -> label_final 0 (both a
 excluded studies passed title/abstract screening). label_abstract is null: Cochrane does not report
 title/abstract decisions. Easy negatives (records excluded at title/abstract) are not in here yet.
 """
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -29,7 +29,7 @@ from screening import RAW, fetch_pubmed  # noqa: E402
 
 REFS_DIR = RAW / "cochrane_html" / "html"
 CRITERIA = ROOT / "data" / "processed" / "cochrane_criteria.jsonl"
-OUT = ROOT / "data" / "processed" / "cochrane"
+OUT = Path(os.environ.get("COCHRANE_DIR", ROOT / "data" / "processed" / "cochrane"))  # v2: data/processed/cochrane_v2
 
 # All CLEF TAR 2019 Task 2 Intervention reviews (val and test), every version is left out.
 TAR = set("""CD005139 CD005253 CD006715 CD007868 CD008018 CD008170 CD008201 CD010019 CD010355 CD010526
@@ -121,6 +121,56 @@ def split_sections(criteria):
     return out
 
 
+def generic_sections(criteria):
+    """v2 (decision 2026-11-26): every '#### heading' block, whatever the review type, as {key: text}. The four standard
+    intervention headings get the keys of split_sections (so those reviews render exactly as before); any other
+    heading is its own key (rendered as 'Heading: text'). Text before the first heading goes under "Criteria"; a
+    repeated heading is appended. None if there is no text at all."""
+    blocks, cur = {}, None
+    for line in criteria.split("\n"):
+        if line.startswith("### "):
+            continue
+        if line.startswith("#### "):
+            cur = line[5:].strip()
+            blocks.setdefault(cur, [])
+        elif line.startswith("#####"):
+            blocks.setdefault(cur or "Criteria", []).append(line.lstrip("#").strip() + ":")
+        elif line.strip():
+            blocks.setdefault(cur or "Criteria", []).append(line.strip())
+    out = {}
+    for name, lines in blocks.items():
+        text = ""
+        for l in lines:  # glue "Heading:" onto the next line
+            text += (" " if text.endswith(":") else "\n" if text else "") + l
+        if text.strip():
+            out[SECTIONS.get(name, name)] = text.strip()
+    return out or None
+
+
+def held_out_v2():
+    """Review IDs never used in stage 1 (v2): all 49 CLEF TAR 2019 val/test reviews (rule 1) and the stage-2 topics
+    (data/dev/dta71/build.json: the 71 topics and the left-out duplicate)."""
+    sys.path.insert(0, str(ROOT / "release"))
+    from screener import data
+    held = {rid for split in data.held_out_records().values() for rid in split[0]}
+    b = json.load(open(ROOT / "data" / "dev" / "dta71" / "build.json"))
+    return held | TAR, set(b["topics"]) | set(b["left_out"])
+
+
+def quality_v2(row, held, stage2):
+    if not row["review"].startswith("CD"):
+        return "methodology review (MR)"
+    if row["review"] in held:
+        return "CLEF TAR 2019 val/test review"
+    if row["review"] in stage2:
+        return "stage-2 topic (CLEF TAR 2019 development, DTA)"
+    if row["criteria_source"] != "full":
+        return "criteria from abstract only"
+    if generic_sections(row["criteria"]) is None:
+        return "empty criteria section"
+    return None
+
+
 def quality(row):
     """Reason the criteria are not usable, or None."""
     if not row["review"].startswith("CD"):
@@ -149,14 +199,18 @@ def main():
     ap.add_argument("--no-fetch", action="store_true", help="selection and counts only, no PubMed calls")
     ap.add_argument("--min-included", type=int, default=3,
                     help="minimum included studies with a PubMed ID (to have positives at all)")
+    ap.add_argument("--v2", action="store_true", help="review rules of 2026-11-26 (any review type, >= 1 included)")
     args = ap.parse_args()
+    if args.v2:
+        assert "COCHRANE_DIR" in os.environ, "v2 writes to its own directory: set COCHRANE_DIR"
+        held, stage2 = held_out_v2()
     OUT.mkdir(parents=True, exist_ok=True)
 
     crit = [json.loads(l) for l in CRITERIA.open()]
     refs = references()
     reasons, selected = Counter(), []
     for row in crit:
-        why = quality(row)
+        why = quality_v2(row, held, stage2) if args.v2 else quality(row)
         if why is None:
             ref = refs.get(row["doi"])
             n_inc = sum(any(r["pmid"] for r in s["reports"]) for s in ref.get("included", [])) if ref else 0
@@ -194,7 +248,7 @@ def main():
           f"reports without PMID: {dict(no_pmid)}")
 
     summary = {"reviews_in": len(crit), "reviews_selected": len(selected), "selection": dict(reasons),
-               "min_included": args.min_included, "pairs": len(pairs), "pmid_in_both_lists": conflicts,
+               "rules": "v2" if args.v2 else "v1", "min_included": args.min_included, "pairs": len(pairs), "pmid_in_both_lists": conflicts,
                "reports_without_pmid": dict(no_pmid),
                "pairs_by_kind": dict(Counter(h[0] for _, _, h in pairs))}
     if args.no_fetch:
@@ -206,7 +260,7 @@ def main():
         for row in selected:
             f.write(json.dumps({"review_id": row["review"], "source": "cochrane", "split": "train",
                                 "title": row["title"], "objectives": row["objectives"],
-                                "criteria": split_sections(row["criteria"]), "doi": row["doi"],
+                                "criteria": (generic_sections if args.v2 else split_sections)(row["criteria"]), "doi": row["doi"],
                                 "access_status": row["access_status"]}, ensure_ascii=False) + "\n")
     stats = Counter()
     with (OUT / "records.jsonl").open("w") as f:

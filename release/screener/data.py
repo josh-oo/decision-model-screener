@@ -3,9 +3,10 @@
   benchmark   CLEF TAR 2019 Task 2 Intervention: 17 val reviews (development) and 20 test reviews, every record kept
   test_other  the other 11 CLEF TAR 2019 Task 2 test reviews (DTA 8, Qualitative 2, Prognosis 1), held out
   stage 1     Cochrane reviews: criteria, included studies (label 1) and PubMed similar articles (label 0)
-  stage 2     CLEF TAR 2018 Task 2 training topics (Cochrane DTA reviews) with abstract-level labels
+  stage 2     the DTA part of the CLEF TAR 2019 development set (71 Cochrane DTA reviews), abstract-level labels
 """
 import json
+import math
 import os
 import random
 import re
@@ -38,7 +39,10 @@ CLEF2019 = {  # split -> parts (reviews, qrels path with {} = abs/content, crite
 }
 HELD_OUT = ("val", "test", "test_other")   # every split whose papers are removed from training (leakage guard)
 XML_SECTIONS = {"TypesofStudies": "studies", "TypesofParticipants": "participants",
-                "TypesofInterventions": "interventions", "TypesofOutcomeMeasures": "outcomes"}
+                "TypesofInterventions": "interventions", "TypesofOutcomeMeasures": "outcomes",
+                # other review types (test_other): rendered under their own heading
+                "IndexTests": "Index tests", "TargetConditions": "Target conditions",
+                "ReferenceStandards": "Reference standards"}
 
 
 def read(path):
@@ -74,6 +78,10 @@ def qrels(path) -> dict:
     return out
 
 
+def clef2019_ids(split: str) -> list:
+    return [rid for cfg in CLEF2019[split] for rid in cfg["reviews"]]
+
+
 def clef2019(split: str):
     """Reviews (criteria None where CLEF TAR has no criteria file) and every (review, record) pair of a split."""
     repo = clef_repo()
@@ -87,6 +95,7 @@ def clef2019(split: str):
                 root = ET.parse(xml).getroot()
                 criteria = criteria_text({k: (root.findtext(tag) or "").strip()
                                           for tag, k in XML_SECTIONS.items()}) or None
+                assert {c.tag for c in root} <= set(XML_SECTIONS) | {"Objectives"}, f"{rid}: unknown criteria tag"
             reviews[rid] = criteria
             records += [dict(review_id=rid, pmid=pmid, label_abstract=int(y),
                              label_final=int(labels["content"][r, pmid]))
@@ -111,29 +120,19 @@ def benchmark_rows(split: str):
     return rows, meta
 
 
-def experiment_order(n: int, other_rows: int = 27_004, seed: int = 17) -> list:
-    """Row order of our runs. They shuffled the Cochrane rows together with 27,004 SYNERGY+ rows (seed 17) and later
-    left those out (FINDINGS entry 29). A shuffle depends only on the number of items, so shuffling positions the
-    same way gives the same order without the SYNERGY+ rows. Since 2026-11-25 the record list has 478 fewer rows
-    (papers of the 11 other CLEF TAR 2019 test reviews removed), so the order differs from runs before that."""
-    positions = list(range(other_rows + n))
-    random.Random(seed).shuffle(positions)
-    return [i - other_rows for i in positions if i >= other_rows]
-
-
 def held_out_records():
     """Every record (any label) of every held-out review: the papers training must not contain."""
     return {split: data for split in HELD_OUT for data in [clef2019(split)]}
 
 
 def cochrane_rows(path):
-    """Stage 1 from the Cochrane build (reviews.jsonl, records.jsonl): one row per included study or negative.
+    """Stage 1 from the Cochrane build (reviews.jsonl, records.jsonl): one row per included study or negative, in
+    the order of the records.
     labels/cochrane_records.tsv is already clean (no paper of a held-out review; 1_data.ipynb asserts it)."""
     reviews = {r["review_id"]: r for r in read(path / "reviews.jsonl")}
     records = read(path / "records.jsonl")
     rows, meta = [], []
-    for i in experiment_order(len(records)):
-        r = records[i]
+    for r in records:  # file order = training order (labels/cochrane_records.tsv, shuffled once when written)
         rows.append(row(r["review_id"], r["record_id"], "cochrane", criteria_text(reviews[r["review_id"]]["criteria"]),
                         r, r["label_final"]))
         meta.append(dict(review_id=r["review_id"], record_id=r["record_id"], label_source="cochrane"))
@@ -156,44 +155,62 @@ def dta_criteria(markdown: str) -> str:
     return "\n".join(out) if out else markdown.strip()
 
 
-def dta_rows(cochrane_criteria, held_out_keys: set, neg_ratio: float = 3.0, seed: int = 0):
-    """Stage 2: every abstract-level include of the CLEF TAR 2018 training topics plus `neg_ratio` sampled excludes
-    per include. Leakage guard: papers that are held-out records (any label) are removed, before sampling by PMID and
-    after the text fetch by title; records without abstract are left out. The 30 CLEF TAR 2018 test topics are never
-    read."""
+def dta_rows(cochrane_criteria, held_out_keys: set, ratios=(1, 3), seed: int = 0) -> dict:
+    """Stage 2 (decision 2026-11-26): the DTA part of the official CLEF TAR 2019 development set, i.e. the 72 DTA
+    topics of the 2018 Task 2 Training and Testing topic files (their 2018 "full" abstract-level qrels are the 2019
+    development qrels), minus the topic that is also a 2019 test review (CD011686): 71 topics.
+    Per topic all includes and, per include, `ratio` excludes. The excludes come from one fixed random order per topic
+    (seed 0); after the leakage guard (held-out papers by PMID before the text fetch, by title after it) and dropping
+    records without abstract, ratio r takes the first r valid excludes per valid include, so the 1:1 rows are a subset
+    of the 1:3 rows. Returns {ratio: (rows, meta)}. Same as scripts/build_dta71.py (development rows of FINDINGS 37)."""
+    held_reviews = {rid for split in HELD_OUT for rid in clef2019_ids(split)}
     task2 = clef_repo() / "2018-TAR" / "Task2"
-    topics = sorted(os.listdir(task2 / "Training" / "topics"))
-    assert not set(topics) & set(os.listdir(task2 / "Testing" / "topics"))
+    topics = sorted(set(os.listdir(task2 / "Training" / "topics")) | set(os.listdir(task2 / "Testing" / "topics")))
+    topics = [t for t in topics if t not in held_reviews]
     criteria = {r["review"]: r["criteria"] for r in read(cochrane_criteria) if r.get("criteria")}
+    assert not [t for t in topics if t not in criteria], "stage-2 topics without criteria: run cochrane.build()"
     labels = defaultdict(dict)
-    for (t, p), y in qrels(task2 / "Training" / "qrels" / "full.train.abs.2018.qrels").items():
-        labels[t][p] = int(y)
+    for part, name in (("Training", "full.train.abs.2018.qrels"), ("Testing", "full.test.abs.2018.qrels")):
+        for (t, p), y in qrels(task2 / part / "qrels" / name).items():
+            labels[t][p] = int(y)
     rng = random.Random(seed)
-    picked, n_guard = [], 0
-    for t in [t for t in topics if t in criteria]:
+    pos, order, n_pmid = {}, {}, 0
+    for t in topics:
         clean = {p: y for p, y in labels[t].items() if "pmid:" + p not in held_out_keys}
-        n_guard += len(labels[t]) - len(clean)
-        pos = sorted(p for p, y in clean.items() if y)
-        neg = sorted(p for p, y in clean.items() if not y)
-        picked += [(t, p, 1) for p in pos]
-        picked += [(t, p, 0) for p in rng.sample(neg, min(len(neg), round(neg_ratio * len(pos))))]
-    text = pubmed.fetch(sorted({p for _, p, _ in picked}))
-    n_title = sum(bool(paper_keys(text.get(p) or {}) & held_out_keys) for _, p, _ in picked)
-    picked = [(t, p, y) for t, p, y in picked if not paper_keys(text.get(p) or {}) & held_out_keys]
-    print(f"dta: {n_guard:,} pool records left out by PMID, {n_title} sampled records by title")
-    picked = [(t, p, y) for t, p, y in picked if (text.get(p) or {}).get("abstract", "").strip()]
-    rng.shuffle(picked)
-    rows = [row(t, f"pmid:{p}", "clefdta2018", dta_criteria(criteria[t]), text[p], y) for t, p, y in picked]
-    meta = [dict(review_id=t, record_id=f"pmid:{p}", label_source="abstract") for t, p, _ in picked]
-    return rows, meta
+        n_pmid += len(labels[t]) - len(clean)
+        pos[t] = sorted(p for p, y in clean.items() if y)
+        order[t] = rng.sample(sorted(p for p, y in clean.items() if not y), len(clean) - len(pos[t]))
 
+    def valid(p, text):
+        rec = text.get(p) or {}
+        return rec.get("abstract", "").strip() and not paper_keys(rec) & held_out_keys
 
-def soft_targets(rows: list, teacher: dict, weight: float = 0.5) -> list:
-    """Distillation targets: yes = (1 - weight) * label + weight * teacher P(include), matched by row id."""
-    out = []
-    for r in rows:
-        y = (1 - weight) * r["target"]["yes"] + weight * teacher[r["id"]]
-        out.append({**r, "target": {"yes": y, "no": 1 - y}})
+    top = max(ratios)
+    take = {t: math.ceil((top + 1) * len(pos[t])) for t in topics}  # fetch a few more excludes than needed
+    while True:
+        text = pubmed.fetch(sorted({p for t in topics for p in pos[t] + order[t][:take[t]]}))
+        short = []
+        for t in topics:
+            vp = [p for p in pos[t] if valid(p, text)]
+            vn = [p for p in order[t][:take[t]] if valid(p, text)]
+            if len(vn) < top * len(vp) and take[t] < len(order[t]):
+                short.append(t)
+                take[t] = min(len(order[t]), take[t] + 2 * len(pos[t]) + 20)
+        if not short:
+            break
+    n_title = sum(bool(paper_keys(text.get(p) or {}) & held_out_keys) for t in topics for p in pos[t] + order[t][:take[t]])
+    print(f"dta: {len(topics)} topics; {n_pmid:,} pool records left out by PMID, {n_title} fetched records by title")
+    out = {}
+    for ratio in ratios:
+        picked = []
+        for t in topics:
+            vp = [p for p in pos[t] if valid(p, text)]
+            vn = [p for p in order[t][:take[t]] if valid(p, text)][:ratio * len(vp)]
+            picked += [(t, p, 1) for p in vp] + [(t, p, 0) for p in vn]
+        random.Random(seed).shuffle(picked)
+        rows = [row(t, f"pmid:{p}", "clefdta2019dev", dta_criteria(criteria[t]), text[p], y) for t, p, y in picked]
+        meta = [dict(review_id=t, record_id=f"pmid:{p}", label_source="abstract") for t, p, _ in picked]
+        out[ratio] = (rows, meta)
     return out
 
 

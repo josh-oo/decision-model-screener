@@ -14,7 +14,7 @@ SECTIONS = {"studies": "Types of studies", "participants": "Types of participant
 
 
 def criteria_text(criteria: dict) -> str:
-    return "\n".join(f"{SECTIONS[k]}: {v}" for k, v in criteria.items() if v)
+    return "\n".join(f"{SECTIONS.get(k, k)}: {v}" for k, v in criteria.items() if v)  # other keys: own heading
 
 
 def row(review_id: str, record_id: str, source: str, criteria: str, record: dict, label: float) -> dict:

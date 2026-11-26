@@ -25,7 +25,7 @@ Negatives: per review the first round(k * positives) records of negatives.jsonl,
 in a seeded random order, so this is a random subsample of the 3-per-positive sample. Reviews with fewer
 negatives keep all they have (counted as short). Reviews without any negative are left out.
 """
-import argparse, json, sys
+import argparse, json, os, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_requests import norm_title, paper_keys  # noqa: E402
 
-DIR = ROOT / "data" / "processed" / "cochrane"
+DIR = Path(os.environ.get("COCHRANE_DIR", ROOT / "data" / "processed" / "cochrane"))  # v2: cochrane_v2
 HELD = ROOT / "data" / "processed" / "training"
 
 
@@ -47,6 +47,9 @@ def main():
     ap.add_argument("--neg-per-pos", type=float, default=1.0)
     ap.add_argument("--max-overlap", type=float, default=0.2,
                     help="leave out a Cochrane review covering more than this fraction of a val/test review's records")
+    ap.add_argument("--release-guard", action="store_true",
+                    help="v2: guard = every paper (PMID, DOI, title) of the 49 CLEF TAR 2019 val/test reviews, as the "
+                         "release (release/screener/data.py); no review-share or review-title rule (dropped 2026-11-25)")
     args = ap.parse_args()
     out = DIR / f"train_neg{args.neg_per_pos:g}"
     out.mkdir(exist_ok=True)
@@ -74,11 +77,22 @@ def main():
                 held_records[r["review_id"]].append(paper_keys(r))
     all_held = set().union(*(k for recs in held_records.values() for k in recs))
     held_titles = {norm_title(r["title"]): rid for rid, r in held_reviews.items()}
+    if args.release_guard:  # review IDs are already excluded in prepare_cochrane_data.py --v2
+        sys.path.insert(0, str(ROOT / "release"))
+        from screener import data as rdata
+        held = rdata.held_out_records()
+        all_held = set().union(*(rdata.paper_keys(r) for split in held.values() for r in split[1]))
+        held_records, held_titles = {}, {}
+        paper_keys_ = rdata.paper_keys
+    else:
+        paper_keys_ = paper_keys
     overlap_dropped = {}
     for rv in reviews:
         rid = rv["review_id"]
         if norm_title(rv["title"]) in held_titles:
             overlap_dropped[rid] = f"same review title as {held_titles[norm_title(rv['title'])]}"
+            continue
+        if args.release_guard:
             continue
         mine = set().union(set(), *map(paper_keys, pos[rid] + neg[rid]))
         if not mine & all_held:
@@ -91,7 +105,7 @@ def main():
     shared = Counter()
     for d, kind in ((pos, "positive"), (neg, "negative")):
         for rid in d:
-            keep = [r for r in d[rid] if not paper_keys(r) & all_held]
+            keep = [r for r in d[rid] if not paper_keys_(r) & all_held]
             shared[kind] += len(d[rid]) - len(keep)
             d[rid] = keep
     for kind, n in shared.items():
@@ -128,7 +142,7 @@ def main():
 
     n_pos = sum(r["label_final"] == 1 for r in records)
     summary = {
-        "neg_per_pos": args.neg_per_pos,
+        "neg_per_pos": args.neg_per_pos, "guard": "release (49 reviews)" if args.release_guard else "v1",
         "reviews_in": len(reviews), "reviews_kept": len(kept_reviews),
         "reviews_left_out": dict(Counter(v.split(":")[0] for v in dropped_reviews.values())), "reviews_left_out_ids": dropped_reviews,
         "records": len(records), "positives": n_pos, "negatives": len(records) - n_pos,

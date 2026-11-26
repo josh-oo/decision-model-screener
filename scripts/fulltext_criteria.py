@@ -33,11 +33,18 @@ BLOCK = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "section", "br", 
 HEAD = {"h1", "h2", "h3", "h4", "h5", "h6", "title"}
 
 
+TABLE_ID = re.compile(r"-tblf?-\d+")   # table wrappers on Cochrane and PMC pages
+
+
 class TextLines(HTMLParser):
-    """HTML or JATS XML to text lines; headings are prefixed with '#' by level."""
+    """HTML or JATS XML to text lines; headings are prefixed with '#' by level.
+    Tables are left out (CLEF TAR format, decision 2026-11-26): every element whose id contains "-tbl-" (Cochrane
+    `<div class="table" id="CD...-tbl-0001">`, PMC `<section id="CD...-tbl-0001">`) with its caption, cells, footnotes
+    and viewer links; the text around it, including a sentence that points to the table, is kept."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.lines, self.buf, self.skip, self.head = [], [], 0, None
+        self.tbl_tag, self.tbl_depth = None, 0
 
     def flush(self):
         text = " ".join("".join(self.buf).split())
@@ -48,6 +55,11 @@ class TextLines(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style", "nav", "header", "footer"):
             self.skip += 1
+        if self.tbl_tag == tag:
+            self.tbl_depth += 1
+        elif self.tbl_tag is None and TABLE_ID.search(dict(attrs).get("id") or ""):
+            self.tbl_tag, self.tbl_depth = tag, 1
+            self.skip += 1
         if tag in BLOCK:
             self.flush()
             if tag in HEAD:
@@ -56,6 +68,11 @@ class TextLines(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style", "nav", "header", "footer"):
             self.skip = max(0, self.skip - 1)
+        if tag == self.tbl_tag:
+            self.tbl_depth -= 1
+            if self.tbl_depth == 0:
+                self.tbl_tag = None
+                self.skip = max(0, self.skip - 1)
         if tag in BLOCK:
             self.flush()
             if tag in HEAD:

@@ -39,7 +39,7 @@ import fulltext_criteria as F  # noqa: E402
 load_dotenv(ROOT / ".env")
 API_KEY = os.getenv("NCBI_API_KEY")
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-DIR = ROOT / "data" / "processed" / "cochrane"
+DIR = Path(os.environ.get("COCHRANE_DIR", ROOT / "data" / "processed" / "cochrane"))  # v2: cochrane_v2
 FULL = RAW / "cochrane_full"
 NEIGHBORS = RAW / "pubmed_neighbors.jsonl"
 SUMMARY = RAW / "pubmed_summary.jsonl"
