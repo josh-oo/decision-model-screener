@@ -14,6 +14,7 @@ reviews are skipped on a rerun.
 
     CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/lgar_rerank.py            # monoT5 scores (GPU)
     .venv/bin/python scripts/lgar_rerank.py --evaluate                        # combine with LLM scores, metrics
+    add --split test_other for the other 11 CLEF TAR 2019 test reviews (outputs *_test_other.csv)
 """
 import argparse, json, os, sys
 from pathlib import Path
@@ -23,6 +24,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import screening  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts"))
+from lgar_openrouter import load  # noqa: E402  (records + LGAR info per split)
 
 MONOT5 = "castorini/monot5-3b-msmarco-10k"
 MONOT5_REV = "bc0c419a438c81f592f878ce32430a1823f5db6c"
@@ -31,12 +34,11 @@ LLM_RUN = screening.RESULTS / "lgar" / "llama-3.3-70b__coreweave-fp16__scale0-19
 INFO = ROOT / "external" / "lgar" / "implementation" / "data" / "tar2019" / "intervention" / "info.json"
 
 
-def score_monot5(batch_size):
+def score_monot5(batch_size, split):
     import torch
     from transformers import T5ForConditionalGeneration, T5Tokenizer
 
-    records, _ = screening.load_records()
-    info = json.loads(INFO.read_text())
+    records, info = load(split)
     # local copy of the pinned revision (runs/lgar-monot5.sh downloads and checks it), else the Hub
     src, rev = (os.environ["MONOT5_PATH"], None) if os.environ.get("MONOT5_PATH") else (MONOT5, MONOT5_REV)
     tok = T5Tokenizer.from_pretrained(src, revision=rev, legacy=False)
@@ -65,11 +67,12 @@ def score_monot5(batch_size):
         print(review, len(df), flush=True)
 
 
-def evaluate():
-    records, criteria = screening.load_records()
-    records = screening.add_bm25(records, criteria)
-    llm = pd.read_csv(LLM_RUN / "scores.csv", dtype={"pmid": str})
-    t5 = pd.concat(pd.read_csv(p, dtype={"pmid": str}) for p in sorted(T5_DIR.glob("CD*.csv")))
+def evaluate(split):
+    records, info = load(split)
+    records = screening.add_bm25(records, info)
+    sfx = "" if split == "test" else f"_{split}"
+    llm = pd.read_csv(LLM_RUN / f"scores{sfx}.csv", dtype={"pmid": str})
+    t5 = pd.concat(pd.read_csv(T5_DIR / f"{r}.csv", dtype={"pmid": str}) for r in sorted(records.review.unique()))
     df = records.merge(llm[["review", "pmid", "llm_score", "status"]], on=["review", "pmid"], how="left") \
                 .merge(t5, on=["review", "pmid"], how="left")
     assert df.llm_score.notna().all() and df.monot5.notna().all(), "missing LLM or monoT5 scores"
@@ -94,14 +97,15 @@ def evaluate():
                 m = screening.metrics(ranked[label])
                 if m:
                     per.append({"system": name, "review": review, "level": label.removeprefix("label_"), **m})
-    pd.DataFrame(per).to_csv(LLM_RUN / "per_review.csv", index=False)
-    df[["review", "pmid", "llm_score", "monot5", "lgar"]].to_csv(LLM_RUN / "final_ranking.csv", index=False)
-    print("wrote", LLM_RUN / "per_review.csv")
+    pd.DataFrame(per).to_csv(LLM_RUN / f"per_review{sfx}.csv", index=False)
+    df[["review", "pmid", "llm_score", "monot5", "lgar"]].to_csv(LLM_RUN / f"final_ranking{sfx}.csv", index=False)
+    print("wrote", LLM_RUN / f"per_review{sfx}.csv")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--evaluate", action="store_true")
     ap.add_argument("--batch-size", type=int, default=32)
+    ap.add_argument("--split", default="test", choices=["test", "test_other"])
     args = ap.parse_args()
-    evaluate() if args.evaluate else score_monot5(args.batch_size)
+    evaluate(args.split) if args.evaluate else score_monot5(args.batch_size, args.split)

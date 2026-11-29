@@ -25,6 +25,7 @@ skipped on reading). The last line of a PMID wins. scores.csv is rebuilt from th
 
     .venv/bin/python scripts/lgar_openrouter.py --reviews CD011571          # pilot
     .venv/bin/python scripts/lgar_openrouter.py                              # all 20 test reviews
+    .venv/bin/python scripts/lgar_openrouter.py --split test_other           # the other 11 test reviews
 """
 import argparse, hashlib, json, os, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -49,6 +50,29 @@ URL = "https://openrouter.ai/api/v1/chat/completions"
 LOW, HIGH = "0", "19"
 MAX_REQUESTS = 4          # LGAR num_of_max_requests
 INFO = LGAR_DIR / "implementation" / "data" / "tar2019" / "intervention" / "info.json"
+OTHER_TYPES = ("dta", "qualitative", "prognosis")   # LGAR's info.json for the other 11 CLEF TAR 2019 test reviews
+
+
+def load(split="test"):
+    """Records (review, pmid, title, abstract, label_abs, label_content) and LGAR's review info for a split.
+    test = the 20 Intervention reviews (screening.load_records); test_other = the other 11 test reviews (DTA 8,
+    qualitative 2, prognosis 1), the same 40,425 pairs as release benchmark/test_other, with LGAR's info.json of
+    each type (same prompt as for Intervention; LGAR runs every type with the same configuration)."""
+    if split == "test":
+        records, _ = screening.load_records()
+        return records, json.loads(INFO.read_text())
+    sys.path.insert(0, str(ROOT / "release"))
+    from screener import data
+    _, recs = data.clef2019("test_other")
+    records = pd.DataFrame(recs).rename(columns={"review_id": "review", "label_abstract": "label_abs",
+                                                 "label_final": "label_content"})
+    records["title"], records["abstract"] = records.title.fillna(""), records.abstract.fillna("")
+    records["label_content"] = records.label_content.fillna(0).astype(int)
+    info = {}
+    for t in OTHER_TYPES:
+        info.update(json.loads((INFO.parent.parent / t / "info.json").read_text()))
+    assert set(records.review) == set(info), set(records.review) ^ set(info)
+    return records, info
 
 
 def builder():
@@ -148,7 +172,8 @@ def summarize(pb, cached):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--reviews", nargs="*", help="default: all 20 test reviews")
+    ap.add_argument("--split", default="test", choices=["test", "test_other"])
+    ap.add_argument("--reviews", nargs="*", help="default: every review of the split")
     ap.add_argument("--provider", default="coreweave/fp16", help="OpenRouter endpoint tag, pinned, no fallbacks")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
@@ -160,8 +185,7 @@ def main():
     out_dir = screening.RESULTS / "lgar" / run
     provider = {"order": [args.provider], "allow_fallbacks": False}
 
-    records, _ = screening.load_records()
-    info = json.loads(INFO.read_text())
+    records, info = load(args.split)
     reviews = args.reviews or sorted(records.review.unique())
     records = records[records.review.isin(reviews)].copy()
     pb = builder()
@@ -190,7 +214,8 @@ def main():
     scores["llm_score"] = scores.decision.astype(float)
     scores.loc[scores.status == "parse_failed", "llm_score"] = mean
     scores.loc[scores.status == "api_failed", "llm_score"] = -1.0
-    path = out_dir / ("scores.csv" if not args.reviews else f"scores__{'_'.join(sorted(reviews))}.csv")
+    stem = "scores" if args.split == "test" else f"scores_{args.split}"
+    path = out_dir / (f"{stem}.csv" if not args.reviews else f"{stem}__{'_'.join(sorted(reviews))}.csv")
     scores.sort_values(["review", "pmid"]).to_csv(path, index=False)
 
     print(scores.status.value_counts().to_string())
