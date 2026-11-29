@@ -22,3 +22,5 @@ external/
 
 # raw vLLM benchmark logs (results are kept in bench/*.txt)
 bench/*.log
+
+# code release: its own data, runs and OneJev checkout

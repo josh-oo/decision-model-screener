@@ -63,20 +63,22 @@ def fp32_readout(model):
         del weight
 
 
-def score(bundle, rows: list, device: str = "cuda:0", batch_tokens: int = 32768, fp32: bool = True) -> np.ndarray:
+def score(bundle, rows: list, device: str = "cuda:0", batch_tokens: int = 32768, fp32: bool = True,
+          logp: bool = False) -> np.ndarray:
     """P(include) for every row: softmax over the A/B letter logits at the last token, as OneJev trains it.
-    fp32=False reproduces the bf16 readout used before 2026-11-24 (FINDINGS entries 21-29)."""
+    fp32=False reproduces the bf16 readout used before 2026-11-24 (FINDINGS entries 21-29).
+    logp=True returns the log-softmax over the slots instead, shape (rows, 2) as [yes, no]."""
     import torch
     from train import common
     with torch.autocast("cuda", dtype=torch.bfloat16), (fp32_readout(bundle.model) if fp32 else nullcontext()):
         scored = common.collect_slot_logits(bundle, rows, max_len=10**6, batch_tokens=batch_tokens, max_rows=64,
                                             device=device, quiet=True)
     assert sorted(s.idx for s in scored) == list(range(len(rows))), "rows were skipped"
-    p = np.zeros(len(rows))
+    lp = np.zeros((len(rows), 2))
     for s in scored:
         assert s.labels == ["yes", "no"]
-        p[s.idx] = torch.softmax(torch.tensor(s.logits, dtype=torch.float32), -1)[0].item()
-    return p
+        lp[s.idx] = torch.log_softmax(torch.tensor(s.logits, dtype=torch.float32), -1).numpy()
+    return lp if logp else np.exp(lp[:, 0])
 
 
 def load_run(run: str, device: str = "cuda:0", merge: bool = True):
@@ -130,9 +132,10 @@ def merge(run: str, model: str, adapter: str = "adapter") -> Path:
 
 def train(name: str, model: str, data: str, *, lr: float, warmup_frac: float, seed: int,
           gradient_checkpointing: bool, save_every: int = 100_000, max_steps: int = 0, val_limit: int = 0,
-          eval_every: int = 100_000, device: str = "cuda:0") -> dict:
+          eval_every: int = 100_000, device: str = "cuda:0", epochs: int = 1) -> dict:
     """One epoch of LoRA training on rows/<data>/train.jsonl, then the val reviews are scored with the final weights
     (and every `eval_every` steps, for watching the run; the reported model is always the last step).
+    `epochs` > 1 only for the step-matched ablation (with `max_steps`, the cosine schedule ends at max_steps).
 
     Fixed for every stage and size: LoRA r16 / alpha 16 / dropout 0 on all linear projections, AdamW with weight
     decay 0.01, cosine schedule to 0, steps of at least 64 rows (16,384 padded tokens per micro-batch), OneJev's loss
@@ -151,14 +154,24 @@ def train(name: str, model: str, data: str, *, lr: float, warmup_frac: float, se
         val_rows, val_meta = val_rows[:val_limit], val_meta[:val_limit]
     result = {}
 
+    # val loss = OneJev's training loss (sft.slot_loss: CE + 1.0 * Brier over the two slots, mean over rows), against
+    # the same `target` field the train rows carry, so train/loss and val/loss can be compared for overfitting.
+    # Unlike training: val is ~1.5% includes (train is balanced) and is read out without augmentation, so the
+    # level differs from train/loss; watch the trend over steps.
+    val_target = np.array([[r["target"]["yes"], r["target"]["no"]] for r in val_rows])
+
     def score_val(model, bundle, eval_sets, a, rank, world, step, logf, is_main):
         model.eval()
+        lp = score(bundle, val_rows, device, logp=True)
+        ce = -(val_target * lp).sum(1)
+        brier = ((np.exp(lp) - val_target) ** 2).sum(1)
         scores = val_meta.drop(columns="label_source")
-        scores.insert(2, "p", score(bundle, val_rows, device))
+        scores.insert(2, "p", np.exp(lp[:, 0]))
         (run / "val_scores").mkdir(exist_ok=True)
         scores.to_json(run / "val_scores" / f"step-{step:06d}.jsonl", orient="records", lines=True)
         table = summary(scores)
-        result.update(step=step, **{f"{m} {lvl}": table.loc[lvl, m] for lvl in table.index for m in table.columns})
+        result.update(step=step, loss=(ce + brier).mean(), ce=ce.mean(), brier=brier.mean(),
+                      **{f"{m} {lvl}": table.loc[lvl, m] for lvl in table.index for m in table.columns})
         with open(run / "val_metrics.jsonl", "a") as f:
             f.write(json.dumps({k: float(v) if k != "step" else v for k, v in result.items()}) + "\n")
         torch.cuda.empty_cache()
@@ -167,7 +180,7 @@ def train(name: str, model: str, data: str, *, lr: float, warmup_frac: float, se
     sft.run_evals = score_val
     sft.load_eval_rows = lambda path, limit=0: []
     argv = ["--model", str(model), "--train", str(DATA / "rows" / data / "train.jsonl"), "--name", name,
-            "--runs-dir", str(RUNS), "--device", device, "--lr", str(lr), "--epochs", "1", "--max-len", "8192",
+            "--runs-dir", str(RUNS), "--device", device, "--lr", str(lr), "--epochs", str(epochs), "--max-len", "8192",
             "--batch-tokens", "16384", "--max-rows", "64", "--accum-rows", "64", "--lora-r", "16", "--lora-alpha",
             "16", "--lora-dropout", "0", "--weight-decay", "0.01", "--warmup-frac", str(warmup_frac), "--seed",
             str(seed), "--log-every", "20", "--lora-autocast", "--save-every", str(save_every),
