@@ -235,7 +235,9 @@ Boolean query misses, at a comparable reading workload.
    ([runs/dense-9b-100k.sh](../runs/dense-9b-100k.sh)). K = 50,000 stays the frozen setting; the 9B at 50k is read off
    the same scores (subset). The 100k result is a robustness row, reported whatever it shows, and is not used to change
    K.
-- **HyDE generator (open, 2026-11-28):** entry 30 found no clear difference between Llama-3.3-70B and Opus 5.5
+- **HyDE generator (decided 2026-11-29, user: Llama-3.3-70B is reported in method and results; Opus only as the val
+  comparison of entry 30, no Opus run on test). K = 50k is argued in the paper as "recall flat from 30k to 50k" (Llama
+  98.6 → 98.7 on val), not as Opus's 99% cut.** Earlier note (2026-11-28): entry 30 found no clear difference between Llama-3.3-70B and Opus 5.5
   on 17 reviews. Proposal: Llama-3.3-70B as the reported generator (open weights, so the query step can be rerun
   later, also locally; Opus snapshots get retired), Opus as a robustness row on the same reviews.
 

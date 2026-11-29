@@ -218,3 +218,36 @@ ties change ranking metrics by several points. Throughput is reported in \S\ref{
 % release/screener/model.py notes P(include) changes up to ~0.09 when merged into bf16 -- check which one the test
 % scores use and state it (training-time val scoring keeps the adapter separate).
 % bf16 Gated DeltaNet state in vLLM (smaller cache blocks): appendix with the serving details (INFERENCE.md).
+
+\subsection{Screening without a Boolean query}
+\label{sec:method-search}
+
+A screener that scores hundreds of records per second can screen candidates from a search that needs no Boolean
+query. We retrieve candidates from all of PubMed with the review's selection criteria and let the decision model
+rank them. As the query, an LLM writes one hypothetical included study, a title and an abstract of about 250 words,
+from the review's selection criteria alone (HyDE;~\citealp{gao2023precise}); it sees no title, objectives, label or
+record of the review. We use Llama-3.3-70B-Instruct~\citep{grattafiori2024llama3}, an open-weight model, at
+temperature~0, so that the query step can be rerun. The MedCPT article encoder~\citep{jin2023medcpt} embeds the
+hypothetical study, and we search all 39{,}994{,}988 records of the 2026 PubMed baseline, which we embedded with the
+same encoder, by exact inner product. Only records that entered PubMed within the date range of the review's own
+search are eligible, so the search cannot find what the review's searchers could not have found.
+% FINDINGS entries 30, 43; paper/NOTES.md "Experiment: search without a Boolean query". Generator pinned on OpenRouter
+% (meta-llama/llama-3.3-70b-instruct, provider CoreWeave fp16, no fallbacks, max_tokens 2048), raw responses cached
+% (data/raw/expansion_dense/llama/); 237 words on average on val. Date range = the CLEF topic's ED= limit (PubMed
+% Entrez date). Exact search: fp16, one GPU, about 20 s for all queries. The prompt is in scripts/expansion_dense.py.
+% Llama as the reported generator (decision 2026-11-29, user): open weights, the run frozen 2026-11-28 used it; Opus 5.5
+% gives the same recall on val (entry 30), appendix.
+
+We screen a fixed number of candidates per review, the top $K = 50{,}000$, chosen on the validation reviews. Recall
+of the abstract-level includes is flat from 30{,}000 to 50{,}000 candidates (98.6 to 98.7\%), and a fixed rank
+cutoff is better than a threshold on the retrieval score: at the same number of candidates it reaches 3 to 10 points
+more recall up to 20{,}000 candidates, because the scores are on different scales for different reviews. The 0.8B
+model screens 50{,}000 records in about three minutes, so the cutoff is set by recall, not cost. The decision model
+then ranks the candidates as in the standard setting, and a threshold fitted on the validation reviews decides which
+records a reviewer reads (\S\ref{sec:setup}).
+% K: val, Llama HyDE, abstract-level macro recall of the Boolean-set includes (max 99.5: CD006715 has one include
+% outside its date range); 95% at 10,680, 99% at 648,048 (one include of CD011380 below rank 200k); vs the full 1M list
+% 50k loses 0.8 points. Fixed K vs MedCPT score threshold: entry 30 "Stopping" (Llama 85.4 vs 76.5 at 2k, 97.7 vs 94.3
+% at 20k; top-1 scores 66.5-74.9 across reviews). Frozen 2026-11-28 before any test score (user).
+% Threshold: 0.8B = 95% pooled abstract-level sensitivity on its val scores of the dense candidates (leave-one-review-
+% out on val); 9B = the same on its val Boolean-set scores (no 9B val dense scores), see results.

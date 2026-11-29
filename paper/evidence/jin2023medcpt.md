@@ -7,6 +7,12 @@ Source: Jin et al., Bioinformatics 39(11) btad651, 2023: published abstract (Eur
 - related_work.tex: "A model cheap enough to score all of PubMed for any review question, combined with dense biomedical retrieval~\citep{jin2023medcpt}, removes the dependence on the query."
 - evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
 
+- method.tex: "The MedCPT article encoder~\citep{jin2023medcpt} embeds the hypothetical study, and we search all
+  39{,}994{,}988 records of the 2026 PubMed baseline, which we embedded with the same encoder, by exact inner product."
+  (Supported by the Section 4 excerpt: a document encoder whose articles "can be encoded offline", matched to the
+  query by nearest neighbor search. Our use of the article encoder for the HyDE text, instead of the query encoder, is
+  our choice; the record count and the exact search are ours, FINDINGS entry 30.)
+
 ## Excerpts (verbatim)
 
 Abstract (Bioinformatics, Europe PMC):
