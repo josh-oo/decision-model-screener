@@ -58,7 +58,10 @@ Status 2026-11-22. Phases run in order; each ends with a fixed artefact so later
 - [x] Stage-2 ratio 1:1 vs 1:3 (FINDINGS entry 33, 3 seeds): no ranking gain, worse calibration level. Keep 1:3.
 - [ ] Stage 2 at the natural include share (148k rows; `runs/dta-natural.sh`, started 2026-11-25), scored at step
       120 and at the end; compare ranking and calibration with 1:3 and with a prior-corrected 1:3.
-- [ ] **Leakage gap in the release stage-2 rows (found 2026-11-25):** `data/release/rows/dta` was built on 24 Nov,
+- [x] **Closed for the final models (checked 2026-11-28):** the final rows (`data/release/rows/{cochrane,dta}`, rebuilt
+      2026-11-26 13:27 by 1_data with the guard) share no record ID and no review ID with val, test or test_other
+      (0 of 166,609 and 0 of 14,238 rows); every runs/final model is trained on them. Original note:
+      **Leakage gap in the release stage-2 rows (found 2026-11-25):** `data/release/rows/dta` was built on 24 Nov,
       before `test_other` (the other 11 CLEF 2019 test reviews) joined the leakage guard on 25 Nov. It holds 92 rows
       (35 includes) that are papers of those 11 reviews (90 of 92 listed in
       `results/leakage_clef2019_other/shared_papers.tsv`). Intervention val/test are not affected. Every current
@@ -71,11 +74,17 @@ Status 2026-11-22. Phases run in order; each ends with a fixed artefact so later
       (official training topics, papers recur across related DTA topics); the stage-1 overlap is our own Cochrane
       data and has no such argument.
 - [ ] 4B and 9B with the same final recipe (9B = quality ceiling; decision 2026-11-25).
-- [ ] Untuned OneJev asked zero-shot at each size, as the base line for the fine-tuning (Dinzinger et al.: up to 9B,
-      decision fine-tuning added nothing over the untuned model on TREC DL/BEIR). Exists on val as step 0 of the
-      training runs: 0.8B 20.5 MAP abs (entry 21; fine-tuned 58.4), 9B 54.8 (entry 22; fine-tuned 63.7). Missing:
-      4B; rescore at step 0 if the final input or prompt differs from entries 21/22; test once frozen. Note 9B
-      WSS@95 abs untuned 75.1 > fine-tuned 59.0 (old recipe, no stage 2): recheck with the final recipe.
+- [ ] **CLEF TAR only at matched steps (user, 2026-11-28; val only, no test).** 0.8B, 3 seeds: base → DTA 1:1 rows
+      for 2,600 steps (= the two-stage total) vs the final Cochrane → DTA, plus 1 epoch on the same rows.
+      `runs/clef-only.sh` (queued 2026-11-28 13:52 CET, ~6 h once both GPUs are free); placeholder in
+      appendix.tex `app:clef-only` and one sentence in method.tex "Cochrane pretraining" (`[not]`), to fill from
+      `runs/clef-only.compare.txt` + a FINDINGS entry.
+- [x] Untuned OneJev asked zero-shot at each size, as the base line for the fine-tuning (Dinzinger et al.: up to 9B,
+      decision fine-tuning added nothing over the untuned model on TREC DL/BEIR). **Done 2026-11-28 (FINDINGS 41):**
+      all three sizes, release input, vLLM, val + test + test_other, test scored once. Test MAP abs untrained /
+      fine-tuned: 0.8B 20.7 / 59.1, 4B 45.9 / 65.4, 9B 54.1 / 68.2. The earlier 9B WSS@95 abs oddity (untuned 75.1 >
+      fine-tuned 59.0, old recipe) is gone with the final recipe (val 75.3 < 83.3). In paper/results.tex
+      (tab:main) and the Pareto figure.
 - [ ] Freeze: final 0.8B and 4B configuration and checkpoints, written here with date and run names.
 
 **Phase 3: Baselines** (see "Baselines"; can run in parallel with phase 2)
@@ -131,6 +140,11 @@ Status 2026-11-22. Phases run in order; each ends with a fixed artefact so later
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-28 | **Screening speed in the paper = mean over reviews of the per-review speed (user).** Each review timed alone with vLLM: prefix cache reset, all its records in one call (they share the review prefix), as when screening one review (`scripts/score_vllm.py`, per review in `runs/final/<run>/vllm/speed_reviews.jsonl`). Measured on the test scoring of the final models, one model alone per GPU | Matches the use case (one review at a time); a split-wide batch would mix reviews and overstate it |
+| 2026-11-28 | **Last checkpoint for all sizes; no checkpoint selection (by the criterion fixed beforehand).** 0.8B checkpoint study (runs/final/ckpt-study/summary.txt, 3 seeds, stage 2 from every stage-1 checkpoint): best stage-1 checkpoint vs last after stage 2, val MAP abs −1.1 [−2.5, +0.4], content −2.2 [−3.8, −0.7]; stage-1 val does not predict post-stage-2 val (Spearman over checkpoints +0.03 / −0.09 / +0.37); oracle +0.6 [−1.4, +3.1] MAP abs. Supersedes the 2026-11-27 selection row below; method.tex updated | Stage 2 recovers the stage-1 dip (4B val MAP abs 56.0 → 67.3, 9B → 69.2). Keeps one rule for all sizes and honest val numbers |
+| 2026-11-27 | **SUPERSEDED 2026-11-28 (last checkpoint kept). Was pending the 0.8B checkpoint study (runs/ckpt-study-0.8B.sh, result Saturday ~08:30 CET; user: decide on 0.8B first whether to select or take the last checkpoint because stage 2 recovers it). **Decision criterion, fixed 2026-11-28 00:50 CET before the study result and before any test score: switch to selection only if "best stage-1 checkpoint" beats "last" on val MAP abs (mean over 3 seeds, paired 95% CI over reviews excluding 0); otherwise the last checkpoint stays for all sizes.** Test scoring of the last-checkpoint models is queued for after the study (runs/test-final.sh). 4B and 9B: stage-1 checkpoint selected on val (user).** Rule (fixed before scoring, scripts/ckpt_select.py): score every saved stage-1 adapter (every 352 steps) and the last step on val; stage 2 from the one with the best val MAP abs (ties: later step); final model = the better of that and stage 2 from the last step, by val MAP abs (ties: last). Test scored once on the selected models. The 0.8B keeps the last checkpoint (no intermediate saves; flat val curve from step 882, 3 seeds). Paper: method.tex "Training", val numbers of 4B/9B called optimistic. Supersedes "last checkpoint, never chosen on val" (D5, AGENTS.md) for these two sizes | Both stage-1 runs at lr 1e-4 peaked on val around step 882 of 2,395 and fell afterwards (4B step 882 → 2,205: MAP abs 64.7 → 55.8, content 69.3 → 61.8; 9B 67.2 → 64.8 at step 1,323), the 4B below the 2026-11-25 4B at lr 2e-4. Early stopping on the dev set is standard and keeps test clean. Caveat: one seed, so the choice partly fits checkpoint noise (about 4 MAP at 0.8B); saves every 352 steps do not match the evals every 441, so the step-882 peak itself has no adapter (setting copied from the 1,764-step runs; future runs: save_every = eval_every) |
+| 2026-11-27 | **One learning rate for both stages: 1e-4 (user).** Stage 1 lr 1e-4 instead of 2e-4; stage 2 stays 1e-4; everything else as before. Final models: 0.8B `runs/final/0.8B_cochrane_lr0.0001_dta_seed{1,2,3}`, 4B and 9B `runs/final/{4B,9B}_cochrane_lr0.0001_*` (started 2026-11-27). Supersedes the stage-1 lr of 2026-11-24 | The two rates had no documented reason: stage 2's 1e-4 was set in entry 23 without one, and no cited source supports a separate second-stage rate. 0.8B, stage-1 v2 data, 3 seeds, val: stage-1 lr 1e-4 vs 2e-4 gives MAP abs +3.7 (mean over seeds) after stage 1 and +1.4 after stage 2 (higher for every seed), WSS@95% abs −1.0. Stage 2 is insensitive to its rate (5e-5 vs 1e-4: MAP abs −0.1, content +0.9). Against the 2026-11-26 best (entry 37, old stage-1 data, lr 2e-4) the final 0.8B is level: MAP abs −0.8 [−3.4, +1.6], content +0.4 [−2.8, +3.3], WSS@95% abs −2.0 [−5.4, +0.4] (several factors: data, lr, warmup). FINDINGS entry still to write |
+| 2026-11-26 | **Explicit zero-shot framing (user).** The paper calls our setting *zero-shot* and defines it per review: no relevance label of the screened review is used to train the model or build its input; training on other reviews is allowed (leakage guard). Defined in method.tex, used in introduction.tex and abstract.tex; results tables group "zero-shot (no labels of the target review)" (ours, LGAR, MedCPT, Jev, untuned OneJev, BM25) apart from "uses labels of the target review" (CLEF feedback runs, active learning). Intro cites Konzett et al. 2026 (ML screening tools evaluated for EULAR RA guideline reviews) as practice context | Our fine-tuned models were otherwise described only by paraphrase, while "zero-shot" was used for the baselines alone, which suggested ours are not. Defining it per review (as LGAR uses the term while relying on a pretrained LLM) preempts the objection that fine-tuned models cannot be zero-shot, and builds on the active-learning decision of 2026-11-24 |
 | 2026-11-26 | **Stage-1 warmup = 3% of the steps (user).** warmup_frac 0.03 instead of 0.0346 (which was 60 of 1,764 steps); stage 2 unchanged (10%) | The QLoRA code default (warmup_ratio 0.03), together with its lr 2e-4: a literature default, no tuning to defend |
 | 2026-11-26 | **Distillation is not part of the paper; removed from the release (user).** release/notebooks/3_distill.ipynb, data.soft_targets, the kd runs of reproduce.sh and the README recipe row removed; notebooks renumbered (3_evaluate, 4_serve_vllm). FINDINGS entries on distillation stay as history | Not reported, so not shipped |
 | 2026-11-26 | **Stage-1 review rules v2 (user).** Keep every review type; drop the four-section rule, the 20-character core-section rule, the 300-8,000 character limits and the post-hoc-notes filter; at least 1 (not 3) included study with a PubMed ID; exclude by ID all 49 val/test reviews and the stage-2 topics. Kept: free full text latest version, no methodology reviews, full criteria section (not abstract-only), >= 1 positive with abstract and >= 1 negative. Each section keeps its own heading. 7,550 -> 5,208 reviews before the record steps (prepare_cochrane_data.py --v2, data/processed/cochrane_v2). PubMed data from the local 2026 baseline (option B); NCBI only for similar-article links (110.6 MB at 0.24 MB/s) and records newer than the baseline | Every remaining rule has a reason we can state (appendix); the dropped ones removed valid reviews (e.g. "RCTs." as types of studies; documented post-hoc changes, ~10% of reviews, which match the included studies); DTA is a main aspect now. Not ablated: fewer and more principled rules, checked in the final retrain |
@@ -181,11 +195,49 @@ paragraph on D6–D7 that explains why serving cost drove the architecture.
 ## Experiment: search without a Boolean query (PubMed)
 
 **Claim to test:** the 0.8B model is cheap enough that a search no longer needs a hand-built Boolean query:
-retrieve candidates from the review description, let the model screen them, and expand through PubMed similar
-articles until nothing new passes. It should find included studies a Boolean query misses, at a comparable
-reading workload.
+retrieve candidates from the review description and let the model screen them. It should find included studies a
+Boolean query misses, at a comparable reading workload.
 
-**Pipeline (proposed 2026-11-22):**
+**Current pipeline (2026-11-28; replaces the similar-articles graph below, FINDINGS entries 30–31):**
+1. **Query:** one hypothetical included-study title + abstract (HyDE) written by an LLM from the review's selection
+   criteria only (no title, objectives, labels or records), encoded with the MedCPT Article Encoder
+   ([scripts/expansion_dense.py](../scripts/expansion_dense.py) `hyde`, `search`). The review title through the
+   MedCPT Query Encoder is the no-LLM reference.
+2. **Retrieve:** exact dot product against our own MedCPT embeddings of the PubMed baseline 2026 (39,994,988 records,
+   `data/processed/pubmed_medcpt/`, INFERENCE.md), restricted to the review's CLEF Entrez-date range; about 20 s for
+   all queries on one GPU. No E-utilities calls.
+3. **Cut:** a fixed top K per review, fitted on the 17 val reviews and frozen before test
+   ([scripts/dense_cutoff.py](../scripts/dense_cutoff.py), `results/expansion_dense/cutoffs.json`). A fixed K, not a
+   MedCPT score threshold: rank beats the score at equal budget for HyDE, and scores do not transfer across reviews
+   (entry 30). The macro ceiling is 99.5% abstract-level, because CD006715 has one include outside its date range.
+   Val, abstract-level macro recall of the Boolean-set includes (in-sample fit / LORO estimate of the same rule):
+
+   | Query | K for 95% | K for 99% | Recall at K = 30k | Recall at K = 50k |
+   |---|---|---|---|---|
+   | HyDE Llama-3.3-70B | 10,680 (95.0 / 92.9) | 648,048 (99.5 / 97.3) | 98.6 | 98.7 |
+   | HyDE Opus 5.5 | 10,580 (95.5 / 93.9) | 28,787 (99.2 / 98.5) | 99.3 | 99.3 |
+   | Review title | 28,282 (95.6 / 93.3) | 106,277 (99.5 / 98.8) | 96.1 | 98.1 |
+
+   Llama's large K for 99% comes from one of CD011380's 8 includes (rank > 200k). At 50k the gap to Opus is that
+   include (0.7 points macro). Screening is cheap at these sizes: 50k records take about 3 min per review with the
+   final 0.8B (258 rec/s, results/pyramid/speed_*.json), about 1 h for 20 reviews. So choose K for recall, not cost.
+   **Proposal (2026-11-28, not decided): K = 50,000 for every query**, a round number above the 99% cut of the best
+   query (Opus 28,787); against the full 1M list it loses 0.2 points (Opus), 0.8 (Llama) and 1.4 (title).
+4. **Screen** the top K with the 0.8B in vLLM; rank by P(include); a reading cutoff from the model's leave-one-review-
+   out threshold on val, or a model-score stopping rule (screen in rank order, stop after a window with no predicted
+   include; not run yet). Check one val review in vLLM first (entry 31 used the PyTorch path).
+   **Run 2026-11-28 (FINDINGS entry 43, frozen setting, test once):** test sensitivity at the val threshold equals
+   the Boolean setting (91.4 vs 91.0 abs); 1,437 vs 308 records kept, 80% unjudged. Open: judge a sample of the top
+   unjudged records; stopping rule.
+   **Pre-declared 2026-11-29, before scoring (user):** final 9B on the top 100k of the 20 test reviews
+   ([runs/dense-9b-100k.sh](../runs/dense-9b-100k.sh)). K = 50,000 stays the frozen setting; the 9B at 50k is read off
+   the same scores (subset). The 100k result is a robustness row, reported whatever it shows, and is not used to change
+   K.
+- **HyDE generator (open, 2026-11-28):** entry 30 found no clear difference between Llama-3.3-70B and Opus 5.5
+  on 17 reviews. Proposal: Llama-3.3-70B as the reported generator (open weights, so the query step can be rerun
+  later, also locally; Opus snapshots get retired), Opus as a robustness row on the same reviews.
+
+**Earlier pipeline (proposed 2026-11-22, superseded by dense retrieval on 2026-11-24, entry 30):**
 1. **Seeds:** first-stage retrieval with the review's selection criteria (or review abstract) as the query.
    PubMed's own search ANDs the terms of a long query and returns little or nothing, so use a dense retriever:
    MedCPT query encoder against NCBI's precomputed MedCPT article embeddings of PubMed
@@ -250,6 +302,13 @@ is a seed problem: CD012521 0/2 even after 2 hops. **Unguided 3 hops:** 95.9% ab
 PubMed). Next: model-guided third hop, end-to-end recall with the model, MedCPT dense retrieval at the same budget,
 includes outside the Boolean set, a stopping rule.
 
+**Dense retrieval (2026-11-24, FINDINGS entry 30) replaced the graph:** at the same per-review budgets HyDE + MedCPT
+reaches about 90% at the 1-hop budget (graph 68%) and about 99% at the 2-hop budget (graph 87%), including CD012521,
+which the graph never reached. The graph is kept only as the history of the design. **Pilot with the model (entry 31,
+CD005139, top 40k):** about 1.9k reads for 95% recall vs 1.0k in the Boolean setting if every unjudged record counts as
+irrelevant; on judged records alone the same as Boolean (917 vs 997). 2 title/abstract-relevant records that the
+Boolean search missed were found and kept (Cochrane reference lists).
+
 **Future work (2026-11-24): trained asymmetric retriever** (selection criteria → included studies, query side only,
 frozen MedCPT article embeddings, Cochrane → DTA stages). Not pursued now: dense HyDE retrieval + cheap 0.8B screening
 leave little headroom (FINDINGS entry 30); details and design caveats in FINDINGS open question 36. Mention in the
@@ -263,18 +322,24 @@ search"). This takes the claim from 20 reviews to hundreds; CLEF stays the setti
 
 **Risks / checks:**
 - Title-only records (11.7M) rank worse (MAP abs 51.9 vs 67.0 on val sample, entry 21).
-- Off-topic false positives: 4B flags 0.4% of off-topic records at its 95%-sensitivity threshold. With expansion
-  each false positive also pulls in its neighbours; the stopping rule must not let this run away (budget cap).
+- Off-topic false positives: 4B flags 0.4% of off-topic records at its 95%-sensitivity threshold. A larger K adds
+  near-misses ranked between the includes (entry 31: reading cost for 95% about doubles if unjudged = irrelevant).
 - Leakage: held-out and test reviews must be absent from training, including their included studies (guard D10).
-- E-utilities rate limits (10 requests/s with an API key) and caching of every `elink` response.
+- Contamination: MedCPT was trained on PubMed search logs; the HyDE LLMs have read the literature (entry 30 caveats).
+- Unjudged records: test qrels only cover the Boolean set, so test recall is of Boolean includes plus the few known
+  includes outside it; report the two bounds of "Labels outside the Boolean candidate set".
 
-**Steps:**
-1. Resolve PMIDs of the included/excluded studies of the 20 test and 17 val reviews (DOI/title matching); recount
-   inside vs outside the candidate set, with the date limit.
-2. Reachability analysis on val (seeds from MedCPT and from Best Match; 1–3 hops).
-3. Reserve the held-out Cochrane reviews before the final training run.
-4. Tune t and p on val; pilot the pipeline on one val review; then the 20 test reviews and the held-out reviews.
-5. Exhaustive PubMed scan for 1–2 reviews as the ceiling.
+**Steps (updated 2026-11-28):**
+1. ~~Reachability on val (graph, 1–3 hops)~~ done (entry 24), superseded by dense retrieval (entry 30).
+2. Freeze the HyDE generator and K on val (`scripts/dense_cutoff.py`; proposal above).
+3. Pilot: one val review through the vLLM 0.8B on the top K; then all 17 val reviews, choose the reading cutoff or
+   stopping rule on val.
+4. Resolve PMIDs of the included/excluded studies of the 20 test reviews (DOI/title matching); recount inside vs
+   outside the candidate set, with the date limit.
+5. Test: HyDE documents for the 20 test reviews (one API call each), search, top K, screen; scored once with the frozen
+   setting. About 1 h of GPU at K = 50k.
+6. Held-out Cochrane reviews (if reserved before the final training run) and an exhaustive PubMed scan for 1–2 reviews
+   as the ceiling (about 37 h of 0.8B per review).
 
 ## Planned evaluations (proposed 2026-11-25, not decided)
 
@@ -306,6 +371,24 @@ Nogueira et al. 2019, multi-stage BERT reranking; check both before citing).
   would share the 9B's errors if distilled), so their errors are correlated: good for filtering, small gain from
   ensembling. Is 4B in the middle worth it, or 0.8B → 9B?
 - The 9B is a reported model since 2026-11-25 (D8). Needs its throughput as a slot model.
+- **Is the 4B middle stage worth it? (plan 2026-11-26)** The 0.8B passes M records; c₄, c₉ = cost per record
+  (1/rec/s, same GPU); the 4B keeps a fraction f. 0.8B → 9B costs M·c₉, 0.8B → 4B → 9B costs M·c₄ + f·M·c₉, so the
+  4B only saves compute if **f < 1 − c₄/c₉**: at ~99–100% sensitivity it must drop more than c₄/c₉ of the 0.8B
+  survivors (e.g. 26 vs a hypothetical 8 rec/s → > 30%). Per record (cost-sensitive cascade view): c₄ <
+  P(drop)·c₉ − P(drop ∧ include)·λ; λ (a lost include) is large, so fix recall ≥ 95% as a constraint instead.
+  - Measure the 4B's specificity on the **0.8B survivors** (hard negatives, correlated errors), not on all records.
+  - If the final score is the 9B's alone, the 4B cannot improve the ranking at a fixed M; it only trades compute for
+    lost includes. So compare at **equal GPU budget**: 0.8B → 9B with a larger M vs 0.8B → 4B → 9B.
+  - Procedure: score all val records once with 0.8B, 4B, 9B; simulate every cascade offline (grid over each stage's
+    keep rule); plot cost vs end-to-end recall / TNR@95 for 2- and 3-stage designs. The 4B is worth it only if
+    3-stage points dominate the 2-stage frontier. Thresholds leave-one-review-out on the 17 val reviews; test once
+    with the frozen cascade.
+  - Expectation: on CLEF Boolean sets (a few thousand records per review) 9B on all survivors is cheap, so the 4B
+    likely does not pay; the question matters at PubMed scale. Needs: 9B slot-model throughput, 4B specificity on
+    0.8B survivors.
+  - Cited (2026-11-26): FrugalGPT `chen2023frugalgpt` (arXiv v1) in related_work.tex, evidence in
+    paper/evidence/chen2023frugalgpt.md. Its problem = ours inverted (max quality s.t. average cost ≤ budget; we
+    minimise cost s.t. recall ≥ 95%). Open: TMLR version unverified; full passages from the PDF.
 
 **E3. Do long criteria make the models overconfident?** All three models once trained.
 - Define first: criteria length in tokens; "overconfident" = calibration (ECE, Brier, reliability curve) and the
@@ -650,9 +733,9 @@ related-work table.
 | MedCPT cross-encoder and bi-encoder (zero-shot, title query) | Is a biomedical reranker enough? | must | done, val + test (FINDINGS 27) |
 | Qwen3-Reranker 0.6B / 4B (zero-shot) | Same input/output shape and size as our models, general relevance training: what does screening training add? | must | – |
 | Qwen3.5 instruct, prompted yes/no probability | Same backbone without fine-tuning | must | – |
-| LGAR re-run from released code (Llama-3.3-70B) | Per-review scores and CIs for the main prior work | must | done, test (FINDINGS 28): 56.8 MAP abs as published; LLM via OpenRouter CoreWeave fp16 |
+| LGAR re-run from released code (Llama-3.3-70B) | Per-review scores and CIs for the main prior work | must | done, test (FINDINGS 28): 56.8 MAP abs as published; LLM via OpenRouter CoreWeave fp16. Other 11 test reviews (DTA/qualitative/prognosis) done 2026-11-28 with LGAR's own info.json per type, $25.69 (FINDINGS 42) |
 | One frontier API LLM (binary + graded) | Upper reference with cost | must (subset if costly) | – |
-| Jev zero-shot | Commercial decision model reference | must | done (test) |
+| Jev zero-shot | Commercial decision model reference | must | done (test) with the LGAR input and the review abstract (entries 1, 3), not with our models' request. **Done, test (2026-11-28, FINDINGS 40):** MAP 53.8 abs / 62.0 content, $3.19; other 11 test reviews done too (FINDINGS 42, $2.12) (`scripts/jev_release.py`, cache `results/jev_release/test/`, one record per call, one run; Jev is not deterministic, FINDINGS 39): test once with the release request (full-text criteria as state, record in the question; `data/release/rows/benchmark/test.jsonl`, est. $4.3 at one record per call). **Val is not rerun now (user, 2026-11-28):** entry 9 used the old request (record in the state); rerun val ($1.6 est.) with the release request if a Jev val/test pair in one format is needed |
 | monoT5-3B | LGAR's re-ranker | nice | done, test (FINDINGS 28): 37.2 MAP abs |
 | PubMedBERT/BioBERT cross-encoder on our train data | Older supervised approach given the same training data | nice | – |
 | Qwen3-Reranker fine-tuned on our train data | Equal-size, equal-data control | nice | – |

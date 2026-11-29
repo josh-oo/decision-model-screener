@@ -53,7 +53,10 @@ general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning fo
 9B~\citep{dinzinger2026systemone}. We therefore do not claim a better readout; our case rests on cost and
 adaptation to the screening domain. Architecturally, they are pointwise scorers that read a score from one position of a pretrained model, as
 in monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}; because all records of a review share
-the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap.
+the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap. Models of several sizes also allow a
+cascade, which sends each input to a list of models in turn and stops once an answer is judged
+reliable~\citep{chen2023frugalgpt}; in screening, the smallest model filters the records for the larger ones.
+% Cascade sentence: depends on experiment E2 (paper/NOTES.md); drop or point to the results once E2 is run.
 
 \paragraph{Evaluation practice.}
 Results across these studies are hard to compare (Table~\ref{tab:landscape}). Of the 22 screening studies we cite,

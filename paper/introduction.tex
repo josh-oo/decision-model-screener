@@ -11,7 +11,9 @@ because it is where most records have to be read. It is also error-prone; a sing
 relevant studies~\citep{gartlehner2020single}. Automating it has been studied for two decades, as citation
 classification~\citep{cohen2006reducing}, active learning, first evaluated for legal
 e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview},
-and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}.
+and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}. Machine learning tools that prioritise
+records are now evaluated in practice, for example on the reviews behind the EULAR recommendations for rheumatoid
+arthritis~\citep{konzett2026evaluating}.
 
 Generative LLMs now screen records from the review's criteria alone, without labels from the review at
 hand~\citep{guo2024automated,cao2025prompt}, and LLM-based rankers are the strongest methods on CLEF TAR that use
@@ -30,8 +32,12 @@ generative LLMs at a fraction of their cost~\citep{matsui2026jev,jo2026labelfree
 models keep this quality, how they compare on a shared ranking benchmark, and what becomes possible when
 screening is cheap enough to drop the Boolean query.
 
-We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters for title and abstract
-screening without any labels of the target review. Because labelled screening decisions are scarce, we first
+We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters for \emph{zero-shot} title
+and abstract screening: the models are trained on other reviews and never see a label of the review they screen,
+only its description and its records. This is the setting of the LLM rankers above, and it differs from active
+learning, where the model is retrained on the labels the reviewer assigns while screening the same
+review~\citep{vandeschoot2021asreview}. A zero-shot screener can rank a review's records before anyone has read
+them. Because labelled screening decisions are scarce, we first
 pretrain the models on the inclusion lists of 4{,}980 Cochrane reviews as distant supervision and then train them on
 the abstract-level decisions of other reviews. We evaluate them on the intervention reviews of CLEF TAR
 2019~\citep{kanoulas2019clef}.

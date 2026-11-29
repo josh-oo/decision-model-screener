@@ -10,6 +10,7 @@ Source: van de Schoot et al., Nature Machine Intelligence 3, 2021, abstract (via
 - (planned) evaluation-landscape table in the paper
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
 - method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}, does not match our task."
+- introduction.tex: "This is the setting of the LLM rankers above, and it differs from active learning, where the model is retrained on the labels the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}." (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
 
 
 ## Excerpts (verbatim)

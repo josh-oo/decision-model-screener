@@ -58,3 +58,64 @@ diagnostic test accuracy, 14 prognosis, 1 qualitative and 15 other reviews (for 
 % is counted in the row above).
 % "Methodology": the 42 non-CD IDs are all MR (checked 2026-11-26). An empty criteria section: 0 reviews (not shown).
 % Paper-level guard (PMID, DOI, title against all 49 reviews) is in the main text ("No leakage").
+
+\section{Training on CLEF TAR data alone}
+\label{app:clef-only}
+
+% Runs: runs/clef-only.sh (2026-11-28 12:56 - 2026-11-29 01:35 UTC), outputs runs/final/0.8B_base_dta{,_2600steps}_seed{1,2,3};
+% numbers from runs/clef-only.compare.txt (scripts/compare_run_sets.py). Validation reviews only; the test reviews are
+% not scored for this ablation (user, 2026-11-28).
+Is Cochrane pretraining needed, or would the main training data alone do as well if trained for as long? A model
+pretrained on Cochrane sees about 2{,}600 optimizer steps in total (about 2{,}400 in pretraining and about 200 on
+the 71 CLEF TAR topics), while a model trained only on the CLEF TAR topics for one epoch sees about 200. To separate
+the training data from the amount of training, we train the 0.8B model from the base model on the same 14{,}238
+CLEF TAR rows for 2{,}600 steps (about 13 epochs), with the learning rate of both stages ($10^{-4}$), the
+pretraining warmup (3\%) and cosine decay to zero, and report the last step. We compare it with the two-stage model
+and with one epoch on the same rows (the main-training recipe without pretraining), each over three seeds, on the
+17 validation reviews at both label levels (Table~\ref{tab:clef-only}).
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & & \multicolumn{3}{c}{Abstract level} & \multicolumn{3}{c}{Content level} \\
+    \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+    Training data & Steps & MAP & WSS@95\% & TNR@95\% & MAP & WSS@95\% & TNR@95\% \\
+    \midrule
+    Cochrane $\rightarrow$ CLEF TAR (ours) & 2{,}600 & \textbf{60.2} & \textbf{76.2} & \textbf{84.8} & \textbf{57.3} & \textbf{84.5} & \textbf{92.2} \\
+    CLEF TAR only, 1 epoch & 204 & 44.7 & 70.2 & 78.7 & 39.5 & 75.4 & 82.8 \\
+    CLEF TAR only, same steps & 2{,}600 & 32.6 & 67.7 & 76.2 & 26.1 & 71.7 & 79.1 \\
+    \midrule
+    1 epoch $-$ ours & & $-$15.6 & $-$5.9 & $-$6.1 & $-$17.8 & $-$9.2 & $-$9.4 \\
+    & & {\scriptsize[$-$23.2, $-$8.5]} & {\scriptsize[$-$12.0, $-$0.4]} & {\scriptsize[$-$12.6, $-$0.2]}
+      & {\scriptsize[$-$26.8, $-$9.4]} & {\scriptsize[$-$15.6, $-$3.7]} & {\scriptsize[$-$15.9, $-$3.7]} \\
+    Same steps $-$ ours & & $-$27.7 & $-$8.5 & $-$8.6 & $-$31.3 & $-$12.8 & $-$13.1 \\
+    & & {\scriptsize[$-$37.2, $-$18.1]} & {\scriptsize[$-$16.1, $-$1.5]} & {\scriptsize[$-$16.8, $-$1.2]}
+      & {\scriptsize[$-$41.7, $-$21.1]} & {\scriptsize[$-$20.6, $-$6.0]} & {\scriptsize[$-$20.9, $-$6.1]} \\
+    Same steps $-$ 1 epoch & & $-$12.1 & $-$2.5 & $-$2.5 & $-$13.5 & $-$3.7 & $-$3.7 \\
+    & & {\scriptsize[$-$19.6, $-$5.8]} & {\scriptsize[$-$5.6, $+$0.1]} & {\scriptsize[$-$5.8, $+$0.3]}
+      & {\scriptsize[$-$20.7, $-$6.7]} & {\scriptsize[$-$6.9, $-$1.1]} & {\scriptsize[$-$6.9, $-$1.1]} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Training on CLEF TAR data alone vs Cochrane pretraining followed by CLEF TAR (0.8B, 17 validation
+  reviews, mean over three seeds of the last step, in percent). Steps: optimizer steps in total, mean over seeds
+  (ours: about 2{,}396 in pretraining and 204 on CLEF TAR). The lower rows give paired differences with a 95\%
+  bootstrap confidence interval over reviews. Content level: 16 of the 17 reviews.}
+  \label{tab:clef-only}
+\end{table*}
+% Per-seed MAP abs / content: ours 61.1/58.7, 59.5/56.9, 60.1/56.3; 1 epoch 45.0/39.5, 45.8/39.3, 43.2/39.8;
+% same steps 32.1/27.3, 34.9/26.2, 30.7/24.7. Steps per seed: ours 2,395+203, 2,394+205, 2,398+205; 1 epoch 203, 205,
+% 205; same steps 2,600 each. Val curve (val_metrics.jsonl, every 203 steps) of the same-steps runs, mean over seeds:
+% MAP abs 47.9 (step 203), 48.2 (406), 45.1 (609), 41.4 (812), ..., 32.6 (2,600); val loss 0.67 -> 2.38.
+
+Training longer on the CLEF TAR rows does not close the gap; it widens it. The model trained for as many steps as
+ours is 27.7 MAP points below it at the abstract level and 31.3 at the content level, and 12 to 14 MAP points below
+a single epoch on the same rows. Its validation MAP is highest after one to two epochs (48.2 at the abstract level,
+mean over seeds, after 406 steps) and then falls steadily while the validation loss rises: with 71 topics the model
+over-fits the training reviews. Even this best point, chosen on the validation reviews, stays 12 MAP points below the
+pretrained model. Every difference to our model excludes zero, at both label levels. The gain comes from the Cochrane
+data, not from the extra steps.
+% Earlier evidence (1 epoch, older data): without pretraining -15.0 MAP abs [-21.9, -7.9], -16.7 MAP content
+% (FINDINGS 38, 1:3 rows, 408 steps); -18 MAP abs (FINDINGS 29, 36 topics). Exact step counts of the two-stage seeds:
+% 2,395+203, 2,394+205, 2,398+205; the CLEF-only runs use 2,600 (13 epochs capped at 2,600 steps).

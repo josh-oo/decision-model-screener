@@ -8,8 +8,14 @@
 Screening one review means ranking the records of a search by how likely each is to meet the review's
 eligibility criteria. We cast it as one typed question per record: given the review's selection criteria $c$ and a
 record $r$ (title and abstract), a decision model returns $p(\text{include} \mid c, r)$, and the records of a review
-are ranked by this probability. No label of the review being screened is used, either to train the model or to
-build its input; the model is trained on other reviews only (\S\ref{sec:method-data}).
+are ranked by this probability. We call a screener \emph{zero-shot} if it uses no relevance label of the review it
+screens, neither to train the model nor to build its input. Our models are trained on screening decisions of other
+reviews only (\S\ref{sec:method-data}), which share no review and no record with the evaluation reviews
+(Section~\ref{sec:setup}); on each evaluation review they are therefore zero-shot in this sense, like the LLM
+rankers and the proprietary decision model we compare with. Zero-shot here is defined per review: it does not
+mean that the model was never trained on the screening task.
+% Decision 2026-11-26 (NOTES): explicit zero-shot framing. Active learning (uses the target review's labels) is a
+% separate setting, reported in its own group (decision 2026-11-24).
 
 \subsection{Decision model and readout}
 \label{sec:method-model}
@@ -104,7 +110,8 @@ same way. And Cochrane reviews are a common source of training data for screenin
 instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}, and
 \citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane
 reviews. We use Cochrane data in the same way but only as pretraining, and we need nothing from a review except its
-criteria and the list of studies it included. These lists are distant
+criteria and the list of studies it included. Training on the CLEF TAR topics alone for as many steps does not reach the
+pretrained model (Appendix~\ref{app:clef-only}). These lists are distant
 supervision~\citep{mintz2009distant}, in the way \citet{dehghani2017weak} train rankers on labels that no human
 assigned for the task. We start from the 7{,}550 Cochrane reviews that PubMed marks as free full text (latest
 version of each) and keep 4{,}980 of every review type (Table~\ref{tab:cochrane-funnel} in
@@ -174,17 +181,29 @@ never screened: a few may be eligible studies the review's search missed.
 
 Each stage trains a LoRA adapter~\citep{hu2022lora} (rank 16, $\alpha = 16$, no dropout) on all linear projections
 for one epoch, with AdamW~\citep{loshchilov2019adamw} (weight decay 0.01), steps of at least 64 rows, a linear warmup and a
-cosine decay to zero. Cochrane pretraining uses a learning rate of $2 \cdot 10^{-4}$ and a warmup over 3\% of
-the steps, the defaults of the QLoRA code release~\citep{dettmers2023qlora}; the main training on the CLEF
-TAR 2019 development set trains a new adapter on the merged pretrained model with a learning rate of $10^{-4}$ and 10\% warmup. The loss
+cosine decay to zero. Both stages use a learning rate of $10^{-4}$. Cochrane pretraining warms up over 3\% of
+the steps, the default of the QLoRA code release~\citep{dettmers2023qlora}; the main training on the CLEF
+TAR 2019 development set trains a new adapter on the merged pretrained model with 10\% warmup. The loss
 is OneJev's cross-entropy plus a Brier term over the two options, and OneJev's augmentation randomises the option
 order and the layout of the state. Rows longer than 8{,}192 tokens are left out of training (\textbf{[k]} in pretraining).
 % Hyperparameters: literature defaults, not tuned (decision 2026-11-24): lr 2e-4 and warmup_ratio 0.03 in the QLoRA
 % code (github.com/artidoro/qlora; the code, not the paper, which uses no warmup and a constant schedule); warmup needed against early collapse (entries 11, 13). The "4 rows"
 % count was 4 in entry 21 (old data); recount on the v2 rows (no criteria length limit any more). Warmup: release
 % warmup_frac=0.03 since 2026-11-26 (user; = warmup_ratio of the QLoRA code). Models before: 0.0346 (60 of 1,764 steps).
-All three sizes use the same recipe and hyperparameters, which were not tuned on validation reviews. We report the
-last checkpoint of each run, never one chosen on validation reviews, and train three seeds per configuration.
+% lr 1e-4 in both stages: decision 2026-11-27 (paper/NOTES.md). Stage-1 lr 2e-4 (QLoRA code default) vs 1e-4 on the
+% 0.8B, 3 seeds: +1.4 MAP abs after stage 2; the appendix reports this ablation (FINDINGS entry to write). Say so
+% instead of "not tuned": the stage-1 lr was compared on validation reviews.
+All three sizes use the same recipe and hyperparameters. Apart from the pretraining learning rate, which we compared
+at $2 \cdot 10^{-4}$ (the QLoRA default) and $10^{-4}$ on the 0.8B model (Appendix~\textbf{[ref]}), they were not
+tuned on validation reviews. We report the last checkpoint of each stage, never one chosen on validation reviews,
+and train three seeds of the 0.8B model and one of the 4B and 9B models. Stage-1 validation scores fluctuate, but
+choosing the stage-1 checkpoint on them does not help after stage 2 (Appendix~\textbf{[ref]}).
+% Checkpoint study (decision 2026-11-28, criterion fixed 2026-11-28 00:50 CET before the result and before any test
+% score; runs/final/ckpt-study/summary.txt): 0.8B, 3 seeds, stage 2 from every stage-1 checkpoint (every 441 steps).
+% Best stage-1 checkpoint vs last, after stage 2, val: MAP abs -1.1 [-2.5, +0.4], MAP content -2.2 [-3.8, -0.7];
+% Spearman of stage-1 vs post-stage-2 MAP abs over checkpoints +0.03 / -0.09 / +0.37 per seed. Even the oracle
+% checkpoint (best after stage 2) gives only +0.6 [-1.4, +3.1] MAP abs. The 4B/9B stage-1 dips (val MAP abs 4B 64.7 at
+% step 882 -> 56.0 at the end) are recovered by stage 2 (4B 67.3, 9B 69.2 val MAP abs).
 % 9B: one seed per run so far (decision 2026-11-25); say so in the results if it stays that way.
 
 \subsection{Screening at scale}
