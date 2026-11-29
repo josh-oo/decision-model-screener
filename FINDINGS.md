@@ -143,6 +143,29 @@ Main points:
 34. **Cochrane pretraining is still needed with the larger stage 2 (entry 38, 3 seeds):** without it, MAP abs −15.0
     [−21.9, −7.9], MAP content −16.7 [−24.8, −8.6], WSS@95% content −10.0 (stage 2 = 71 topics, 1:3). 3× the stage-2
     data narrows the gap only slightly (entry 29: −18 MAP abs on 36 topics).
+35. **Jev scores are noisy from call to call; several records per call change them no more than that (entry 39, one
+    test review, 195 records):** the same request twice gives a different score for 37% of the records (max 0.09,
+    Spearman 0.98); 8 records per call differs from 1 per call by the same amount (Spearman 0.985, AP 79.8 vs
+    80.5 / 80.9). Batching would cut a Jev run's cost by about 65%.
+36. **Our models vs zero-shot Jev with the same request, test (entry 40, $3.19):** Jev 53.8 / 62.0 MAP (abs / content).
+    4B +11.6 / +8.2 and 9B +14.4 / +8.8 MAP (CIs exclude 0); 0.8B +5.3 abs (CI includes 0), +7.8 WSS@95% abs, level
+    at content level (−3.9 MAP, CI includes 0).
+37. **Fine-tuning is needed at every size (entry 41, test once):** untrained OneJev 1.0 vs fine-tuned, MAP abs 0.8B
+    20.7 → 59.1, 4B 45.9 → 65.4, 9B 54.1 → 68.2 (CIs exclude 0, 19–20 of 20 reviews better). The fine-tuned 0.8B
+    beats the untrained 9B at the abstract level. On the 11 other review types the gain is smaller (9B +4.7, CI
+    includes 0).
+38. **Jev and LGAR on all 31 CLEF TAR 2019 test reviews; by review type (entry 42, $2.12 + $25.69):** over all 31,
+    MAP abs LGAR 49.7, Jev 50.1, 0.8B 53.2, 4B 58.1, 9B 60.2. On DTA (8; our stage 2 trains on other DTA reviews) our
+    models beat both on WSS@95% (+8 to +10 abs, CIs exclude 0) and LGAR on MAP abs (+10 to +12, 8/8), and are level
+    with Jev on MAP. Qualitative (2) and prognosis (1) are too few to rank.
+39. **Search without a Boolean query matches the Boolean setting on recall (entry 43, frozen, test once, 3 seeds):**
+    Llama HyDE → MedCPT top 50k over PubMed → final 0.8B. The top 50k hold 98.3 / 99.9% of the test includes (abs /
+    content); at the val-fitted threshold sensitivity is 91.4 / 96.9 vs 91.0 / 96.8 on the Boolean set. It keeps
+    1,437 records per review vs 308, 80% of them unjudged (counted as irrelevant, so a worst case); on judged records
+    the ranking is the same (reads for 95%: 167 vs 172). 50k records take about 3 min per review. Only 1.1% of the
+    kept unjudged records are confirmed relevant by the Cochrane reference lists (a floor). **The 9B (one seed)**
+    needs a median 366 reads for 95% vs 1,053 (14 of 18 reviews fewer) and keeps 999 records at 92.6 / 98.4
+    sensitivity; 100k candidates instead of 50k add +0.7 points for +25% records, so K = 50k stays.
 
 ## Common setup
 
@@ -2272,6 +2295,287 @@ reviews (MAP abs) and 1 of 16 (WSS@95% content).
   decisions).
 - Training loss on the DTA rows was only 4–6% higher without pretraining (step 180), so the gain is in transfer to
   new reviews, not in fitting the stage-2 data.
+
+## 39. Jev: several records per call, and call-to-call noise (pilot on one test review, 2026-11-28)
+
+**Question (user):** the Decisions API bills the state (the review's criteria) once per call. Asking several
+records as separate questions in one call would cut a Jev test run from about $4.3 to $1.5 (8 records per call). Does
+it change the scores?
+
+**Run** ([scripts/jev_batch_check.py](scripts/jev_batch_check.py); cache `results/jev_batch_check/CD011977/`): the
+release request of our final models (`data/release/rows/benchmark/test.jsonl`: full-text criteria as state, record
+in the question), `typesafe/jev-1.14` (every response: `-20261014`), test review CD011977 (195 records, 49
+abstract-level includes). Four runs over the same records: one record per call (question `include`) twice, and 8
+records per call (questions `q0`..`q7`) in file order and after a seeded shuffle. Labels are never sent. 0 failed
+calls; $0.012 per single run, $0.005 per batched run, $0.034 in total. **Test review used:** no choice is made on
+its scores (only whether the batched scores equal the single ones); `single_a` is the one-record-per-call release
+request and can be reused for this review in the full Jev test run.
+
+| vs `single_a` | identical scores | mean abs diff | max abs diff | Spearman | AP abs |
+|---|---|---|---|---|---|
+| `single_a` | – | – | – | – | 80.5 |
+| `single_b` (same requests again) | 62.6% | 0.0090 | 0.09 | 0.982 | 80.9 |
+| `batch8_order` | 64.6% | 0.0079 | 0.11 | 0.985 | 79.8 |
+| `batch8_shuffled` | 60.5% | 0.0089 | 0.07 | 0.984 | 80.6 |
+
+AP: mean over 200 random tie-breaks (Jev returns two decimals).
+
+**Meaning:**
+- **Jev is not deterministic:** the same request twice gives a different score for 37% of the records (up to 0.09).
+  So a single Jev run has noise of its own; small MAP differences between Jev inputs (entries 1–8) can be within it.
+- **Batching adds no difference beyond that noise:** batched vs single differs as much as single vs single, in either
+  grouping, and AP stays within 79.8–80.9. One review and 195 records cannot rule out a small systematic effect.
+
+## 40. Zero-shot Jev on the 20 test reviews with our models' request (2026-11-28)
+
+**Run** ([scripts/jev_release.py](scripts/jev_release.py); cache `results/jev_release/test/typesafe_jev-1.14/`, scores
+`results/jev_release/test/scores.csv`, `per_review.csv`): `typesafe/jev-1.14` (every response `-20261014`) gets exactly
+the release request of our final models (`data/release/rows/benchmark/test.jsonl`: full-text selection criteria as
+state, the `include` question with the record), one record per call, label removed. All 20 test reviews, 41,996
+records; CD011977 reused from entry 39 (`single_a`, the same request). 0 failed calls, $3.19. **Test touched once**
+for this configuration; Jev is a pinned, frozen model and nothing was chosen. One run: Jev is not deterministic (entry 39).
+Metrics: [release/screener/metrics.py](release/screener/metrics.py), the scorer of our models (ties by record id;
+mean over 20 random tie-breaks differs by ≤ 0.4).
+
+| Jev, release request | Labels | MAP | WSS@95% | TNR@95% | R@10% |
+|---|---|---|---|---|---|
+| | abs (20) | 53.8 | 64.5 | 72.9 | 74.7 |
+| | content (18) | 62.0 | 82.2 | 89.7 | 91.4 |
+
+Final models (last checkpoint, vLLM scores from `runs/test-final.sh`) minus Jev, same records, per review, paired 95%
+bootstrap CI over reviews (0.8B: mean of 3 seeds per review):
+
+| Model − Jev | MAP abs | WSS@95% abs | MAP content | WSS@95% content |
+|---|---|---|---|---|
+| 0.8B | +5.3 [−0.4, +11.6] (15/20) | **+7.8 [+1.9, +13.8]** (16/20) | −3.9 [−10.5, +3.0] (6/18) | −0.3 [−3.9, +4.3] (8/18) |
+| 4B | **+11.6 [+7.2, +16.5]** (17/20) | **+12.1 [+6.6, +18.1]** (19/20) | **+8.2 [+3.1, +13.7]** (11/18) | +3.4 [−0.2, +8.8] (13/18) |
+| 9B | **+14.4 [+8.6, +20.9]** (17/20) | **+12.8 [+6.6, +19.3]** (16/20) | **+8.8 [+3.5, +15.1]** (12/18) | **+4.1 [+0.4, +10.0]** (11/18) |
+
+**Meaning:**
+- With the same request, the 4B and 9B models beat zero-shot Jev on MAP at both label levels; the 0.8B beats it on
+  abstract-level WSS@95% and is level at content level.
+- Jev with our request is below its earlier test runs with the LGAR input (57.9 MAP abs, entry 1) and the review
+  abstract (61.2, entry 3); those used BM25 tie-breaking and other inputs (entry 3 chosen on test), so they are not
+  the comparison for the paper.
+
+## 41. Untrained base models vs the final fine-tuned models, val + all 31 test reviews (2026-11-28)
+
+**Run** ([runs/score-base.sh](runs/score-base.sh), [scripts/base_report.py](scripts/base_report.py); scores
+`runs/final/base_<size>_seed0/vllm/`, report `results/base/report.md`): OneJev 1.0 at 0.8B, 4B and 9B (pinned
+revisions in `release/screener/model.py`), no adapter, exported like `model.merge` and scored with the same vLLM
+scorer, release input and fp32 readout as the final models (`scripts/score_vllm.py`; GPU 0: 9B, GPU 1: 4B then 0.8B).
+Val (17), test (20 Intervention) and test_other (11). **Test and test_other scored once (frozen published models,
+no choice made).** Compared with the final models of entries 37/38 (last checkpoint; 0.8B mean of seeds 1-3, 4B and
+9B seed 1) on the same records. MAP / TNR@95%, macro over reviews, abstract / content level; paired difference with
+95% bootstrap CI over reviews.
+
+| test (20) | MAP abs | MAP content | TNR@95% abs | TNR@95% content | rec/s |
+|---|---|---|---|---|---|
+| untrained 0.8B | 20.7 | 15.9 | 52.4 | 58.8 | 276 |
+| untrained 4B | 45.9 | 49.9 | 66.2 | 82.7 | 55 |
+| untrained 9B | 54.1 | 58.6 | 74.2 | 90.2 | 29 |
+| fine-tuned 0.8B | 59.1 | 58.1 | 81.0 | 89.1 | 271 |
+| fine-tuned 4B | 65.4 | 70.2 | 85.7 | 93.0 | 55 |
+| fine-tuned 9B | 68.2 | 70.8 | 86.3 | 93.8 | 29 |
+
+Gain from fine-tuning, MAP abs (CI; reviews better): test 0.8B +38.4 (27.7 to 49.6; 19/20), 4B +19.5 (15.2 to 24.0;
+20/20), 9B +14.1 (8.9 to 20.1; 19/20). Val: +40.0, +24.4, +14.6 (untrained 20.2 / 42.8 / 54.7). test_other (11):
++23.5 (15.1 to 31.2), +8.3 (2.0 to 15.2), +4.7 (-0.1 to 9.0) (untrained 18.9 / 36.5 / 41.0).
+
+**Meaning:**
+- Fine-tuning helps at every size, most for the smallest model; the untrained 0.8B is close to BM25 on MAP. The
+  fine-tuned 0.8B beats the untrained 9B at the abstract level (59.1 vs 54.1) at nine times the speed; at the
+  content level they are on par.
+- Unlike Dinzinger et al. (decision fine-tuning adding nothing over the untuned model on TREC DL/BEIR), screening
+  needs the fine-tuning. The old-recipe oddity (9B untuned WSS@95 abs above fine-tuned, entry 22) does not hold for
+  the final recipe (val WSS@95 abs 75.3 untrained vs 83.3).
+- On the 11 other review types the gain shrinks with size; for the 9B it is not clearly above zero at the abstract
+  level. The stage-2 training (DTA topics) helps less there than on Intervention.
+- Untrained and fine-tuned speeds agree (same architecture and input); differences are run-to-run noise.
+
+## 42. Jev and LGAR on the other 11 CLEF TAR 2019 test reviews; all systems by review type (2026-11-28)
+
+**Runs** (user: complete the test scoring of both baselines on all 31 CLEF TAR 2019 Task 2 test reviews):
+- **Jev:** [scripts/jev_release.py](scripts/jev_release.py) `--split test_other`, as entry 40 (release request, one
+  record per call). 11 reviews (DTA 8, qualitative 2, prognosis 1), 40,425 records, 0 failed calls, $2.12, every
+  response `jev-1.14-20261014`. Cache `results/jev_release/test_other/`.
+- **LGAR:** as the Intervention re-run (LGAR's prompt code at the pinned commit, Llama-3.3-70B via OpenRouter, CoreWeave
+  fp16, no fallbacks; monoT5-3B ties), with LGAR's own `info.json` of each type (`dta`, `qualitative`, `prognosis`;
+  same prompt and configuration as for Intervention). [scripts/lgar_openrouter.py](scripts/lgar_openrouter.py) and
+  [scripts/lgar_rerank.py](scripts/lgar_rerank.py) `--split test_other` (records: release `data.clef2019("test_other")`,
+  the same 40,425 pairs). 40,425 ok, 0 parse or API failures, $25.69; monoT5 on GPU 0. Outputs
+  `results/lgar/llama-3.3-70b__coreweave-fp16__scale0-19__rq/{scores,final_ranking,per_review}_test_other.csv`.
+- Test touched once for each of these frozen configurations. Our models: the frozen final models of entry 40
+  (`runs/test-final.sh`, last checkpoint; 0.8B mean of 3 seeds per review).
+
+All systems scored with [release/screener/metrics.py](release/screener/metrics.py) on the same records (LGAR: its
+final rank, so no ties; LGAR Intervention MAP abs 56.8, as published and as entry 28). Per review:
+`results/jev_release/per_review_all_systems_by_type.csv`. Macro mean over the reviews of each type:
+
+| Type | Labels | n | MAP LGAR / Jev / 0.8B / 4B / 9B | WSS@95% LGAR / Jev / 0.8B / 4B / 9B |
+|---|---|---|---|---|
+| Intervention | abs | 20 | 56.8 / 53.8 / 59.1 / 65.4 / 68.2 | 68.6 / 64.5 / 72.3 / 76.6 / 77.3 |
+| Intervention | content | 18 | 50.8 / 62.0 / 58.1 / 70.2 / 70.8 | 82.7 / 82.2 / 81.9 / 85.6 / 86.3 |
+| DTA | abs | 8 | 35.0 / 44.6 / 44.7 / 46.4 / 47.1 | 66.2 / 65.7 / 73.7 / 75.5 / 75.4 |
+| DTA | content | 8 | 30.5 / 38.8 / 37.2 / 34.9 / 33.9 | 75.3 / 76.8 / 80.3 / 81.4 / 80.3 |
+| qualitative | abs | 2 | 28.2 / 29.7 / 25.5 / 30.9 / 29.9 | 79.4 / 76.8 / 75.8 / 84.2 / 85.1 |
+| qualitative | content | 1 | 37.7 / 42.3 / 38.4 / 46.3 / 55.5 | 91.6 / 91.2 / 89.6 / 90.9 / 91.6 |
+| prognosis | abs | 1 | 67.9 / 60.1 / 57.8 / 60.1 / 65.6 | 73.4 / 62.0 / 67.3 / 70.6 / 72.3 |
+| prognosis | content | 1 | 52.6 / 50.5 / 43.5 / 47.7 / 51.1 | 82.6 / 72.6 / 79.2 / 78.1 / 80.7 |
+| all 31 | abs | 31 | 49.7 / 50.1 / 53.2 / 58.1 / 60.2 | 68.9 / 65.5 / 72.7 / 76.6 / 77.2 |
+| all 31 | content | 28 | 44.6 / 54.2 / 50.9 / 58.4 / 59.0 | 80.9 / 80.6 / 81.6 / 84.3 / 84.6 |
+
+DTA, paired 95% bootstrap CI over the 8 reviews (model − baseline; reviews where the model is better):
+
+| | MAP abs | WSS@95% abs | MAP content | WSS@95% content |
+|---|---|---|---|---|
+| 9B − Jev | +2.6 [−6.8, +11.5] 5/8 | **+9.7 [+2.9, +17.1]** 7/8 | −4.9 [−13.9, +2.3] 4/8 | **+3.5 [+0.9, +6.9]** 7/8 |
+| 4B − Jev | +1.8 [−7.0, +11.0] 4/8 | **+9.8 [+2.3, +17.2]** 7/8 | −3.8 [−10.6, +2.1] 3/8 | **+4.6 [+1.4, +8.3]** 6/8 |
+| 0.8B − Jev | +0.1 [−8.3, +8.6] 5/8 | **+8.0 [+1.2, +15.2]** 6/8 | −1.5 [−15.7, +12.8] 4/8 | **+3.4 [+0.4, +6.7]** 5/8 |
+| 9B − LGAR | **+12.1 [+5.8, +19.0]** 8/8 | **+9.2 [+2.9, +18.4]** 8/8 | +3.4 [−6.4, +12.6] 5/8 | **+5.1 [+0.7, +10.6]** 6/8 |
+| 4B − LGAR | **+11.4 [+6.1, +17.8]** 8/8 | **+9.3 [+2.9, +18.1]** 8/8 | +4.4 [−1.3, +10.2] 5/8 | **+6.2 [+1.3, +12.4]** 6/8 |
+| 0.8B − LGAR | **+9.7 [+5.3, +15.2]** 8/8 | **+7.5 [+1.2, +17.1]** 8/8 | +6.7 [−7.8, +19.6] 5/8 | **+5.0 [+0.5, +11.0]** 6/8 |
+
+**Meaning:**
+- **DTA is not zero-shot by review type for our models:** stage 2 trains on the 71 DTA topics of the CLEF TAR 2019
+  development set (other reviews; the leakage guard holds). Jev and LGAR have no screening training. Say so wherever
+  DTA is compared.
+- On DTA our models beat both baselines on WSS@95% at both label levels and LGAR on abstract-level MAP (8/8 reviews);
+  MAP against Jev is level (CIs include 0), and at content level the larger models are slightly below Jev (CI
+  includes 0). Model size does not help on DTA (MAP 44.7 / 46.4 / 47.1 abs).
+- Qualitative (2 reviews) and prognosis (1) are examples, not category means; on prognosis LGAR is best.
+- Over all 31 reviews the order is the same as on Intervention: 9B ≥ 4B > 0.8B > Jev ≈ LGAR (abstract-level MAP);
+  at content level Jev is ahead of the 0.8B.
+
+## 43. Search without a Boolean query: Llama HyDE → MedCPT top 50k → final 0.8B, val + test (2026-11-28)
+
+Scripts: [scripts/dense_search.py](scripts/dense_search.py) (`hyde`, `search`, `rows`, `report`),
+[runs/dense-search.sh](runs/dense-search.sh) (scoring, [scripts/score_vllm.py](scripts/score_vllm.py) unchanged).
+Outputs `results/dense_search/report.md`, `per_review.csv`, `rows.log`; scores in
+`runs/final/0.8B_cochrane_lr0.0001_dta_seed{1,2,3}/vllm_dense/` (not committed). **Setting frozen 2026-11-28 (user)
+before scoring; test touched once with it.**
+
+**Setup** (paper/NOTES.md, "Experiment: search without a Boolean query"): the 17 val + 20 test CLEF TAR 2019
+Intervention reviews. Query: one hypothetical included-study abstract written by Llama-3.3-70B from the selection
+criteria only (HyDE, entry 30), MedCPT Article Encoder, exact search over our MedCPT embeddings of the PubMed baseline
+2026 (40M records), limited to the review's CLEF Entrez-date range. Candidates: **top K = 50,000 per review**
+(1.85M records per seed; 0 dropped, records without abstract scored on the title). Model: the **final 0.8B**
+(Cochrane → DTA, `0.8B_cochrane_lr0.0001_dta`, seeds 1–3, last checkpoint) in vLLM 0.34.0, served as trained.
+Reference: the same model on the Boolean set (the benchmark records; scores of the frozen final run).
+- Labels: CLEF qrels, abstract- and content-level. **They judge only the Boolean set: a retrieved record outside it is
+  counted as irrelevant**, so every dense number below is a lower bound on precision and workload efficiency (entry 31
+  found title/abstract-relevant records among them).
+- Threshold: highest P with pooled abstract-level sensitivity ≥ target on val (leave-one-review-out on val; all 17
+  val reviews for test), fitted separately for the dense and the Boolean setting. Targets 90% and 95%.
+- Record text comes from the local baseline XML, not E-utilities: of the Boolean records inside the top 50k, 39,984
+  prompts are identical to the benchmark rows and 415 differ (text updates between the baseline and the benchmark
+  fetch).
+- Speed: 304 rec/s mean over the 111 review runs (239–507), 101 min per seed for all 37 reviews on one GPU.
+
+Macro over reviews (all 37 have an abstract-level include), mean over 3 seeds:
+
+| | Split | Dense (top 50k) | Boolean set |
+|---|---|---|---|
+| Includes retrieved, abs / content | test | 98.3 / 99.9 | 100 / 100 |
+| | val | 98.7 / 99.2 | 100 / 100 |
+| Sensitivity at the 95% threshold, abs / content | test | **91.4 / 96.9** | 91.0 / 96.8 |
+| | val (LORO) | 92.9 / 98.9 | 93.7 / 99.6 |
+| Records kept per review at the 95% threshold | test | 1,437 (1,144 unjudged) | 308 of 2,100 |
+| | val | 1,559 (1,224 unjudged) | 350 of 1,639 |
+| Sensitivity at the 90% threshold, abs / content | test | 85.2 / 95.2 | 84.3 / 95.1 |
+| Records kept per review at the 90% threshold | test | 651 (445 unjudged) | 209 of 2,100 |
+| Reads for 95% abs recall in model order, median | test (18) | 1,053 (judged only 167) | 172 |
+| | val (15) | 412 (judged only 79) | 80 |
+
+- Seed spread, test, 95% target: dense sensitivity abs 89.9–92.9, Boolean 89.9–91.9; kept dense 1,265–1,689.
+- Per review, test (sensitivity abs at 95%, seed mean, dense − Boolean): 7 better, 2 worse, 11 equal; mean +0.4 points
+  (range −4.4 to +4.8). Val: 2 / 3 / 12, mean −0.8.
+- Reads for 95%: medians over the reviews where the top 50k hold ≥ 95% of the includes (test 18 of 20; not CD011571,
+  13 of 15 retrieved, and CD012551, 62 of 68; val 15 of 17, not CD006715 and CD011380), the same reviews for both
+  columns.
+- Missed by retrieval (seed independent): test 6 reviews lose 1–7 abs includes (CD011571 2 of 15, CD012551 6 of 68,
+  CD012069 7 of 320); content-level, only CD012069 loses 4 of 245.
+
+**Meaning:**
+- **Without a Boolean query, the 0.8B finds as many of the CLEF includes as with one:** at the val-fitted threshold,
+  sensitivity on test is 91.4 vs 91.0 (abs) and 96.9 vs 96.8 (content). The 1.7% of abstract-level includes the
+  search misses are offset by model ranking; content-level includes are almost all retrieved (99.9%).
+- **The price is reading volume, as far as the qrels can tell:** 1,437 vs 308 records kept per review, and 80% of the
+  kept dense records are outside the Boolean set, i.e. unjudged. On judged records the model ranks the same in both
+  settings (reads for 95%: 167 vs 172), so the extra reading is entirely unjudged records. How many of them are
+  relevant is unknown; without that the workload comparison is a worst case for dense search. Still, 1,437 records
+  to read is fewer than the 2,100-record Boolean set a reviewer screens without a model, and no query is needed.
+- Neither setting reaches the 95% target on test (91%): the val threshold transfers equally badly in both, so this is
+  the threshold rule, not the search.
+- Screening 50k records costs about 3 min per review on one GPU, so the candidate cut, not compute, limits recall.
+- **Not measured yet:** relevance of the top unjudged records (an LLM or human judgment of a sample), and the
+  model-score stopping rule (NOTES step 4).
+
+**Unjudged records in the Cochrane reference lists (2026-11-29, no model, no API).**
+[scripts/dense_unjudged_cochrane.py](scripts/dense_unjudged_cochrane.py); outputs `results/dense_search/unjudged_cochrane*.{csv,log}`.
+Matching as entry 31 (PMID, else exact normalized title), stricter: title only for Cochrane reports without PMID, the
+title unique in the review's top 50k and ≥ 4 words (generic titles such as "Chronic prostatitis." matched 25 records).
+The lists are those of the latest Cochrane version; it matches CLEF's labels (80–100% of each review's content-level
+includes are in its included list), and every missing report with a PubMed date lies in the review's CLEF date range.
+- Test: 294 unjudged records in the top 50k are in the lists (106 reports of included studies, 179 excluded after full
+  text, 9 awaiting/ongoing; 18 of 20 reviews). By CLEF's own rule all are abstract-level includes. The 0.8B keeps 247
+  of them at the 95% cut (seed mean; 95 of the 106 included reports), **1.1% of the 22,884 unjudged records kept**
+  (val 1.0%).
+- Val CD007868 (fluoride toothpastes): the CLEF Boolean set holds 300 records and 5 of the review's references (an
+  update search); the dense search finds 176 further references. A benchmark artefact, report separately.
+- Many matches are further reports of studies CLEF already has (as VISION in entry 31): missing include reports,
+  not new studies.
+- Meaning: a hard floor only. The reference lists hold only records that reached full text, so they cannot say how
+  many of the other 99% of kept unjudged records are relevant; that needs the LLM judge.
+- **Are the matches true includes?** ([scripts/dense_unjudged_verify.py](scripts/dense_unjudged_verify.py),
+  `results/dense_search/unjudged_verify.{csv,log}`; first author and year from the local baseline XML.)
+  (1) Match: 504 of 532 (val + test) pass an automatic first-author check; of the 28 failures 26 are spelling only
+  (Unicode hyphens, "El Shora", name order, a co-author as study label). Doubtful: CD004414 Brüning 2008 → PMID 16842553
+  (Madan 2006, P 0.03, not kept; probably a wrong PubMed link on the Cochrane page) and CD010558 Omidi 2013 → Hamidian
+  2013 (title match). So the matching is about 99% right. (2) Label rule: of the Cochrane reports inside the Boolean
+  set, CLEF labels 92.8% of the excluded-study reports (333 / 359) and 83.1% of the included-study reports abstract-level
+  include; without CD009069 (8 of 53 included reports labelled) 92.8% too. So a matched record would carry CLEF's
+  abstract-level include about 93% of the time. (3) New or known: on test, 227 of the 294 belong to studies with no
+  report in the Boolean set (55 included studies, 159 excluded, 7 awaiting/ongoing); 67 are further reports of studies
+  already there. **55 included studies in 13 test reviews are absent from CLEF's Boolean set; the 0.8B keeps 52 of
+  their 57 reports with all 3 seeds.**
+  - Caveat, review versions: our reference lists are the latest Cochrane versions. For 10 of these 13 reviews the
+    version is from 2017–2018, close to CLEF's; CD012069 (2021, 20 of the 55 studies), CD009642 (2020, 14) and CD012551
+    (2024, 1) are later updates, so their studies may have been added after CLEF's version, although every record has a
+    PubMed date before CLEF's search end. Robust count: about 20 new included studies in 10 reviews.
+
+**9B robustness row (pre-declared 2026-11-29 before scoring, paper/NOTES.md; test touched once).** Final 9B
+(`9B_cochrane_lr0.0001_dta_seed1`, one seed, last checkpoint) on the top **100k** of the 20 test reviews
+([runs/dense-9b-100k.sh](runs/dense-9b-100k.sh); 2M records, 0 failed, 35 rec/s per GPU, ~9.5 h on 2 GPUs). K = 50k
+is the first 50k by dense rank of the same scores. Cut: the 9B has no val dense scores, so its 95% cut is fitted on its
+val **Boolean-set** scores (0.248); the 0.8B gets the same kind of cut for comparison (its entry-43 dense-fitted cut in
+brackets). [scripts/dense_9b_report.py](scripts/dense_9b_report.py); `results/dense_search/9b_report.md`,
+`9b_per_review.csv`. Macro over 20 test reviews (0.8B: mean of 3 seeds), CLEF qrels, unjudged = irrelevant:
+
+| | 0.8B, 50k | 9B, 50k | 9B, 100k |
+|---|---|---|---|
+| Includes retrieved, abs / content | 98.3 / 99.9 | 98.3 / 99.9 | 99.0 / 100 |
+| Sensitivity at the cut, abs / content | 90.4 / 96.8 [91.4 / 96.9] | 92.6 / 98.4 | 93.3 / 98.4 |
+| Records kept per review (unjudged) | 1,283 (1,003) [1,437] | 999 (765) | 1,253 (1,012) |
+| Same model on the Boolean set: sensitivity abs / content, kept | 91.0 / 96.8, 308 | 93.5 / 98.4, 248 | |
+| Reads for 95% abs, median, 18 reviews (judged only) [Boolean set] | 1,053 (167) [172] | 366 (116) [118] | 385 (116) [118] |
+
+- 9B vs 0.8B at 50k, per review: reads for 95% lower in 14 of 18 (median ratio 0.54); sensitivity at the cut better /
+  worse / equal in 8 / 4 / 8, mean +2.2 points (95% bootstrap CI −0.7 to +5.7).
+- 100k vs 50k (9B): 8 more abs includes retrieved, in 4 reviews (CD010038, CD011571, CD012069, CD012551); about 6 of
+  them kept, for 5,073 more kept records in total (+254 per review). Reads for 95% rise from 366 to 385.
+
+**Meaning:**
+- **The 9B cuts the reading volume of search without a query by about a third to a half:** 95% recall after a median
+  366 reads vs 1,053 for the 0.8B, and 999 vs ~1,300 records kept at a higher sensitivity (92.6 vs 90.4 abs). The gain
+  is mostly on the unjudged records: on judged records alone it is 116 vs 167, the same ratio as in the Boolean setting
+  (118 vs 172). So the larger model mainly ranks the near-miss records outside the Boolean set lower.
+- **Again level with its own Boolean setting on recall** (92.6 / 98.4 vs 93.5 / 98.4), at about 4× the records kept.
+- **100k does not pay:** +0.7 points sensitivity (abs) for +25% records kept; content-level unchanged. K = 50k stays,
+  as pre-declared.
+- One 9B seed; single 0.8B checkpoints vary by ~4 MAP, the 9B less is assumed but not measured. The 9B's cut is fitted
+  on Boolean-set scores; for the 0.8B that cut keeps fewer records than the dense-fitted one (1,283 vs 1,437) at 1 point
+  lower sensitivity, so the cut type matters by about that much.
 
 ## Recipe for later decision-model runs (decided 2026-11-20)
 

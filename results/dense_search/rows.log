@@ -1,0 +1,49 @@
+1,469,012 PMIDs in 976 baseline files
+  parsed 0/976
+  parsed 100/976
+  parsed 200/976
+  parsed 300/976
+  parsed 400/976
+  parsed 500/976
+  parsed 600/976
+  parsed 700/976
+  parsed 800/976
+  parsed 900/976
+val CD005139: 50,000 rows (43,655 with abstract), 4,896 of 5,392 Boolean records, 112 of 112 abs includes
+val CD005253: 50,000 rows (44,717 with abstract), 945 of 2,014 Boolean records, 4 of 4 abs includes
+val CD006715: 50,000 rows (46,545 with abstract), 96 of 149 Boolean records, 12 of 13 abs includes
+val CD007868: 50,000 rows (36,422 with abstract), 228 of 300 Boolean records, 5 of 5 abs includes
+val CD008018: 50,000 rows (45,174 with abstract), 636 of 739 Boolean records, 17 of 17 abs includes
+val CD008170: 50,000 rows (43,116 with abstract), 8,516 of 12,320 Boolean records, 87 of 88 abs includes
+val CD010019: 50,000 rows (40,525 with abstract), 247 of 728 Boolean records, 1 of 1 abs includes
+val CD010355: 50,000 rows (42,653 with abstract), 37 of 43 Boolean records, 9 of 9 abs includes
+val CD010526: 50,000 rows (42,748 with abstract), 505 of 652 Boolean records, 21 of 21 abs includes
+val CD010778: 50,000 rows (43,867 with abstract), 270 of 339 Boolean records, 26 of 26 abs includes
+val CD011380: 50,000 rows (39,061 with abstract), 55 of 66 Boolean records, 7 of 8 abs includes
+val CD011436: 50,000 rows (42,577 with abstract), 264 of 290 Boolean records, 25 of 25 abs includes
+val CD012120: 50,000 rows (44,411 with abstract), 92 of 169 Boolean records, 7 of 7 abs includes
+val CD012223: 50,000 rows (41,149 with abstract), 1,748 of 2,456 Boolean records, 12 of 12 abs includes
+val CD012347: 50,000 rows (47,948 with abstract), 780 of 1,098 Boolean records, 16 of 16 abs includes
+val CD012521: 50,000 rows (46,372 with abstract), 306 of 375 Boolean records, 2 of 2 abs includes
+val CD012930: 50,000 rows (41,432 with abstract), 722 of 740 Boolean records, 50 of 50 abs includes
+test CD000996: 50,000 rows (38,501 with abstract), 157 of 281 Boolean records, 9 of 9 abs includes
+test CD001261: 50,000 rows (35,752 with abstract), 444 of 571 Boolean records, 72 of 72 abs includes
+test CD004414: 50,000 rows (40,453 with abstract), 167 of 336 Boolean records, 16 of 16 abs includes
+test CD006468: 50,000 rows (38,941 with abstract), 1,881 of 3,874 Boolean records, 52 of 52 abs includes
+test CD007867: 50,000 rows (37,445 with abstract), 797 of 943 Boolean records, 17 of 17 abs includes
+test CD009069: 50,000 rows (39,168 with abstract), 1,471 of 1,757 Boolean records, 78 of 78 abs includes
+test CD009642: 50,000 rows (46,727 with abstract), 1,471 of 1,922 Boolean records, 62 of 62 abs includes
+test CD010038: 50,000 rows (44,601 with abstract), 2,454 of 8,867 Boolean records, 22 of 23 abs includes
+test CD010239: 50,000 rows (43,684 with abstract), 206 of 224 Boolean records, 12 of 12 abs includes
+test CD010558: 50,000 rows (46,630 with abstract), 1,430 of 2,815 Boolean records, 36 of 37 abs includes
+test CD010753: 50,000 rows (45,449 with abstract), 1,931 of 2,539 Boolean records, 28 of 29 abs includes
+test CD011140: 50,000 rows (29,842 with abstract), 153 of 289 Boolean records, 4 of 4 abs includes
+test CD011571: 50,000 rows (34,785 with abstract), 113 of 146 Boolean records, 13 of 15 abs includes
+test CD011768: 50,000 rows (45,306 with abstract), 2,083 of 9,160 Boolean records, 54 of 54 abs includes
+test CD011977: 50,000 rows (46,300 with abstract), 165 of 195 Boolean records, 49 of 49 abs includes
+test CD012069: 50,000 rows (43,868 with abstract), 2,842 of 3,479 Boolean records, 313 of 320 abs includes
+test CD012164: 50,000 rows (37,587 with abstract), 53 of 61 Boolean records, 7 of 7 abs includes
+test CD012342: 50,000 rows (33,740 with abstract), 1,102 of 2,353 Boolean records, 6 of 6 abs includes
+test CD012455: 50,000 rows (44,333 with abstract), 664 of 1,593 Boolean records, 7 of 7 abs includes
+test CD012551: 50,000 rows (42,730 with abstract), 472 of 591 Boolean records, 62 of 68 abs includes
+check vs benchmark rows (Boolean records in the top K): 39,984 identical prompts, 415 differ
