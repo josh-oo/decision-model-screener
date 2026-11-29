@@ -7,22 +7,23 @@
 % add this file's sentences to their "Supports" lists when they exist.
 
 \paragraph{Benchmark.}
-We evaluate on the intervention reviews of CLEF TAR 2019 Task~2~\citep{kanoulas2019clef}. Each review comes with
+We evaluate on CLEF TAR 2019 Task~2~\citep{kanoulas2019clef}. Each review comes with
 the records its Boolean search returned and its selection criteria, which we take from the files CLEF TAR provides
-for each review: the text of the review's criteria section, in the same four sections as in training.
+for each review: the text of the review's criteria section, in its sections, as in training.
 % CLEF's folder is named "protocols", but the files hold the published review's criteria (past tense, "We included
 % ..."), as four text fields plus objectives, without tables (checked 2026-11-26 on the 40 Intervention reviews: same
 % text as the Cochrane page, median 2,858 vs 3,441 chars incl. our headings; CD006715 1,982 vs 46,649 with 5 tables). Titles and abstracts come from PubMed. We keep every
-record; a record without an abstract is scored on its title alone. All development decisions are made on 17 of the
-benchmark's training reviews (validation, 27{,}870 records); the 20 test reviews (41{,}996 records) are scored once
-per frozen model (Table~\ref{tab:eval-data}). The remaining 11 test reviews of other types (diagnostic test
-accuracy, qualitative, prognosis) are scored with the same frozen models, without any tuning, as a test of
-generalisation. Diagnostic test accuracy is the review type of the main training; qualitative and prognosis
-reviews appear only in pretraining, 1 and 14 of its 4{,}980 reviews
-(\S\ref{sec:method-data}).
+record; a record without an abstract is scored on its title alone. All development decisions are made on 17 intervention reviews of the
+benchmark's development set (validation, 27{,}870 records). The test set is all 31 test reviews of the benchmark
+(82{,}421 records): 20 intervention, 8 diagnostic test accuracy, 2 qualitative and 1 prognosis review
+(Table~\ref{tab:eval-data}). Each frozen model scores it once, and every test result is the macro average over all
+31 reviews; results per review type are in Table~\ref{tab:by-type}. Diagnostic test accuracy is the review type of
+the main training (on other reviews); qualitative and prognosis reviews appear only in pretraining, 1 and 14 of its
+4{,}980 reviews (\S\ref{sec:method-data}).
 % Val = the 20 Intervention training reviews minus CD011571 and CD012164 (also test reviews) and CD008201 (no criteria
-% file). 2,183 test pairs have no abstract. Report on all 31 test reviews: decision 2026-11-25 (NOTES), made before
-% any of the 11 was scored. CD011787 (qualitative) shares 862 records with CD010038: mention with the macro over 31.
+% file). 2,183 of the 20 Intervention test pairs have no abstract (recount for all 31). Report on all 31 test reviews:
+% decision 2026-11-25 (NOTES), made before any of the 11 was scored; one table over all 31, types only in the per-type
+% table (user, 2026-11-29). CD011787 (qualitative) shares 862 records with CD010038: mention with the macro over 31.
 
 \begin{table}[t]
   \centering
@@ -32,15 +33,15 @@ reviews appear only in pretraining, 1 and 14 of its 4{,}980 reviews
     Set & Reviews & Records & Includes (abs./cont.) \\
     \midrule
     Validation & 17 & 27{,}870 & 416 / 269 \\
-    Test & 20 & 41{,}996 & 937 / 510 \\
-    Test, other types & 11 & 40{,}425 & 745 / 372 \\
+    Test & 31 & 82{,}421 & 1{,}682 / 882 \\
     \bottomrule
   \end{tabular}
-  \caption{Evaluation data: intervention reviews of CLEF TAR 2019 Task~2. Other types: 8 diagnostic test accuracy,
-  2 qualitative, 1 prognosis review. Includes at the abstract level (passed title and abstract screening) and the
+  \caption{Evaluation data from CLEF TAR 2019 Task~2. Validation: intervention reviews of the development set. Test:
+  all test reviews (20 intervention, 8 diagnostic test accuracy, 2 qualitative, 1 prognosis). Includes at the abstract level (passed title and abstract screening) and the
   content level (included after full text).}
   \label{tab:eval-data}
 \end{table}
+% Test = 20 Intervention (41,996 records; 937 / 510 includes) + 11 other types (40,425; 745 / 372).
 % Other types: records 30,521 + 6,537 + 3,367 = 40,425; abstract includes 440 + 113 + 192 = 745; content 372 in all
 % (NOTES "Data"). Check these sums against the release notebook before submission.
 
@@ -48,9 +49,9 @@ reviews appear only in pretraining, 1 and 14 of its 4{,}980 reviews
 CLEF TAR labels each record at two levels: \emph{abstract level}, whether it passed title and abstract screening,
 and \emph{content level}, whether the study was finally included. Title and abstract screening is judged by the
 first, but missing a finally included study is what changes a review's conclusions, so we report both and name the
-level in every table. Reviews without content-level includes are left out at that level (2 test reviews, 1
+level in every table. Reviews without content-level includes are left out at that level (3 test reviews, 1
 validation review).
-% Test: CD011140 and CD012342 have no content-level includes (FINDINGS "Common setup"); val: 16 of 17 with content
+% Test: CD011140, CD012342 (Intervention) and CD011558 (qualitative) have no content-level includes (FINDINGS "Common setup"); val: 16 of 17 with content
 % includes (entry 27). Cite kusa2023outcome / norman2019impact for "changes conclusions" once verified (both
 % UNVERIFIED in references.bib, not cited yet).
 

@@ -1,12 +1,13 @@
 \section{Results}
 \label{sec:results}
-% DRAFT (2026-11-28). Started with the main test table, the gain from fine-tuning and the speed/quality figure.
-% Sources: results/base/report.md (scripts/base_report.py: ours and untrained, same vLLM scorer and metric code),
-% results/pyramid/report.md (pyramid), scripts/plot_pareto.py REF (baselines). Every test number = one scoring of a
-% frozen configuration. Fine-tuned 0.8B = mean of 3 seeds; 4B and 9B = one seed (decision 2026-11-25).
-% Jev row: our models' request (full-text criteria as state, record in the question), one run, FINDINGS entry 40
+% DRAFT (2026-11-28; full test set 2026-11-29). Every test number is over all 31 CLEF TAR 2019 Task 2 test reviews
+% (user, 2026-11-29: no separate Intervention / other-type tables; review types only in Table tab:by-type).
+% Source: results/test_all/report.md (scripts/test_all_report.py, from the cached per-review scores of FINDINGS
+% entries 27, 40, 41, 42 and the pyramid run; no re-scoring). Every test number = one scoring of a frozen
+% configuration. Fine-tuned 0.8B = mean of 3 seeds; 4B and 9B = one seed (decision 2026-11-25).
+% Jev row: our models' request (full-text criteria as state, record in the question), one run, FINDINGS entries 40, 42
 % (Jev is not deterministic, entry 39). TODO before submission: add monoT5-3B, MedCPT cross-encoder and the CLEF runs
-% (separate group: uses labels of the target review). test_other table (NOTES decision 2026-11-25).
+% (separate group: uses labels of the target review).
 
 \begin{table}[t]
   \centering
@@ -19,51 +20,96 @@
     System & abs. & cont. & abs. & cont. & rec/s \\
     \midrule
     \multicolumn{6}{l}{\emph{Ours, fine-tuned}} \\
-    0.8B (3 seeds) & 59.1 & 58.1 & 81.0 & 89.1 & 271 \\
-    4B & 65.4 & 70.2 & 85.7 & 93.0 & 55 \\
-    9B & \textbf{68.2} & \textbf{70.8} & \textbf{86.3} & \textbf{93.8} & 29 \\
+    0.8B (3 seeds) & 53.2 & 50.9 & 81.4 & 88.8 & 283 \\
+    4B & 58.1 & 58.4 & 85.7 & 91.7 & 57 \\
+    9B & \textbf{60.2} & \textbf{59.0} & \textbf{86.1} & \textbf{91.9} & 30 \\
     \midrule
     \multicolumn{6}{l}{\emph{Untrained (OneJev 1.0)}} \\
-    0.8B & 20.7 & 15.9 & 52.4 & 58.8 & 276 \\
-    4B & 45.9 & 49.9 & 66.2 & 82.7 & 55 \\
-    9B & 54.1 & 58.6 & 74.2 & 90.2 & 29 \\
+    0.8B & 20.1 & 14.7 & 52.5 & 60.3 & 287 \\
+    4B & 42.6 & 41.3 & 69.0 & 82.0 & 57 \\
+    9B & 49.4 & 50.1 & 76.0 & 88.1 & 30 \\
     \midrule
     \multicolumn{6}{l}{\emph{Other zero-shot systems}} \\
-    Jev (API) & 53.8 & 62.0 & 72.9 & 89.7 & -- \\
-    LGAR (API) & 56.8 & 50.8 & 76.8 & 89.8 & -- \\
-    MedCPT bi-encoder & 33.3 & 23.2 & 62.7 & 72.8 & -- \\
-    BM25 & 22.3 & 17.0 & 39.5 & 49.5 & -- \\
+    Jev (API) & 50.1 & 54.2 & 73.9 & 87.9 & -- \\
+    LGAR (API) & 49.7 & 44.6 & 76.8 & 87.9 & -- \\
+    MedCPT bi-encoder & 28.7 & 20.2 & 63.1 & 70.3 & -- \\
+    BM25 & 18.4 & 13.4 & 38.3 & 50.8 & -- \\
     \bottomrule
   \end{tabular}
-  \caption{CLEF TAR 2019 Intervention test (20 reviews, 41{,}996 records), macro over reviews, at the abstract
-  and the content level. All systems are run by us on the same records; no label of a test review is used.
-  rec/s: records per second on one GPU (mean over reviews, vLLM); API systems run on other hardware.}
+  \caption{CLEF TAR 2019 test (all 31 reviews, 82{,}421 records), macro over reviews, at the abstract and the
+  content level (28 reviews with content-level includes). All systems are run by us on the same records; no label
+  of a test review is used. rec/s: records per second on one GPU (mean over reviews, vLLM); API systems run on other
+  hardware. Per review type: Table~\ref{tab:by-type}.}
   \label{tab:main}
 \end{table}
 
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{lrrrrrrrr}
+    \toprule
+     & \multicolumn{2}{c}{Intervention (20)} & \multicolumn{2}{c}{DTA (8)} & \multicolumn{2}{c}{Qualitative (2)}
+     & \multicolumn{2}{c}{Prognosis (1)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+    System & abs. & cont. & abs. & cont. & abs. & cont. & abs. & cont. \\
+    \midrule
+    \multicolumn{9}{l}{\emph{Ours, fine-tuned}} \\
+    0.8B (3 seeds) & 59.1 & 58.1 & 44.7 & 37.2 & 25.5 & 38.4 & 57.8 & 43.5 \\
+    4B & 65.4 & 70.2 & 46.4 & 34.9 & \textbf{30.9} & 46.3 & 60.1 & 47.7 \\
+    9B & \textbf{68.2} & \textbf{70.8} & \textbf{47.1} & 33.9 & 29.9 & \textbf{55.5} & 65.6 & 51.1 \\
+    \midrule
+    \multicolumn{9}{l}{\emph{Untrained (OneJev 1.0)}} \\
+    0.8B & 20.7 & 15.9 & 20.9 & 12.6 & 7.5 & 9.3 & 25.6 & 15.9 \\
+    4B & 45.9 & 49.9 & 35.9 & 21.6 & 24.9 & 35.8 & 64.8 & 50.3 \\
+    9B & 54.1 & 58.6 & 42.2 & 32.9 & 26.2 & 39.2 & 60.9 & 46.6 \\
+    \midrule
+    \multicolumn{9}{l}{\emph{Other zero-shot systems}} \\
+    Jev (API) & 53.8 & 62.0 & 44.6 & \textbf{38.8} & 29.7 & 42.3 & 60.1 & 50.5 \\
+    LGAR (API) & 56.8 & 50.8 & 35.0 & 30.5 & 28.2 & 37.7 & \textbf{67.9} & \textbf{52.6} \\
+    MedCPT bi-encoder & 33.3 & 23.2 & 21.3 & 14.6 & 16.8 & 20.4 & 19.2 & 9.9 \\
+    BM25 & 22.3 & 17.0 & 13.1 & 7.4 & 5.8 & 5.4 & 8.1 & 4.3 \\
+    \bottomrule
+  \end{tabular}
+  \caption{MAP on the CLEF TAR 2019 test reviews by review type (number of reviews in brackets), macro over the
+  reviews of each type, at the abstract and the content level (content level: 18 intervention and 1 qualitative
+  review have content-level includes). Same scores as Table~\ref{tab:main}. Our models are trained on diagnostic
+  test accuracy (DTA) reviews of the development set, which share no review and no record with the test reviews;
+  the qualitative and prognosis columns are single reviews, not category means.}
+  \label{tab:by-type}
+\end{table*}
+
 \paragraph{Fine-tuning.}
 Fine-tuning improves every model size over the untrained OneJev model it starts from (Table~\ref{tab:main}), and
-the gain is largest for the smallest model. On test, abstract-level MAP rises by 38.4 points for the 0.8B model
-(95\% CI 27.7 to 49.6; better on 19 of 20 reviews), by 19.5 for the 4B (15.2 to 24.0; 20 of 20) and by 14.1 for the
-9B (8.9 to 20.1; 19 of 20). Untrained, the 0.8B model has a lower MAP than BM25; fine-tuned, it is above both API
-systems on MAP and TNR@95\% at the abstract level. At the abstract level, the fine-tuned 0.8B is also better than
-the untrained 9B (59.1 vs 54.1 MAP), which is about nine times slower; at the content level the two are on par.
-% Content level, test: 0.8B +42.1 (28.3 to 56.5), 4B +20.3 (13.2 to 28.9), 9B +12.2 (7.3 to 17.6). Val shows the
-% same order (0.8B +40.0, 4B +24.4, 9B +14.6 MAP abs). On the 11 other test reviews the gain is smaller for the
-% larger models (MAP abs: 0.8B +23.5, 4B +8.3, 9B +4.7 with CI -0.1 to 9.0): report with the test_other table.
+the gain is largest for the smallest model. On the 31 test reviews, abstract-level MAP rises by 33.1 points for the
+0.8B model (95\% CI 25.3 to 41.7; better on 29 of 31 reviews), by 15.6 for the 4B (11.4 to 19.7; 29 of 31) and by
+10.7 for the 9B (6.8 to 15.2; 28 of 31). Untrained, the 0.8B model is close to BM25 on MAP; fine-tuned, it is above
+both API systems on MAP and TNR@95\% at the abstract level. At the abstract level, the fine-tuned 0.8B is also
+better than the untrained 9B (53.2 vs 49.4 MAP), which is about nine times slower; at the content level the two are
+on par. By review type (Table~\ref{tab:by-type}), fine-tuning helps every size on the intervention, diagnostic
+test accuracy and qualitative reviews; the one exception is the single prognosis review, on which the untrained 4B
+is ahead of the fine-tuned 4B.
+% Content level, 31 reviews: 0.8B +36.1 (26.5 to 46.3), 4B +17.1 (11.4 to 23.8), 9B +8.9 (4.8 to 13.3). Val shows the
+% same order (0.8B +40.0, 4B +24.4, 9B +14.6 MAP abs). 0.8B vs Jev, MAP abs +3.1 [-1.4, +7.9], TNR abs +7.5
+% [+2.8, +12.2]; vs LGAR, MAP abs +3.5 [-1.4, +8.0], TNR abs +4.6 [+0.2, +9.0]: MAP differences not significant,
+% say so if the text claims more than "above". Content level: Jev ahead of the 0.8B (54.2 vs 50.9, -3.3 [-9.0, +2.6]).
+% By type: on 11 other-type reviews the 9B gain is +4.7 MAP abs (CI -0.1 to 9.0; FINDINGS 41). On DTA, model size
+% does not help, and DTA is the review type of our main training (FINDINGS 42): say so where DTA is discussed.
 % Bootstrap: 10,000 resamples of the reviews (metrics.paired); no multiple-comparison correction decided yet
 % (NOTES "Validity issues").
 
 \paragraph{Speed and quality.}
 Figure~\ref{fig:pareto} places each model by its screening speed. Fine-tuning does not change the speed, so each
 untrained model sits directly below its fine-tuned counterpart.
-% TODO: pyramid text (results/pyramid/report.md; 4B@0.98 -> 9B chosen on val: 68.2 MAP abs at 0.70 of the 9B cost).
+% TODO: pyramid text (results/test_all/report.md; 4B@0.98 -> 9B chosen on val: 60.2 MAP abs on all 31 test reviews,
+% 42.5 rec/s vs 30 for the 9B alone).
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/pareto_test.pdf}
-  \caption{Speed against screening quality on the 20 CLEF TAR 2019 Intervention test reviews. Filled circles:
-  fine-tuned models; hollow circles: the same models untrained. Grey: screening pyramids whose filters keep at
-  least 95\% of the abstract-level includes on the validation reviews. Dashed: systems that run on other hardware.}
+  \input{figures/pareto_test.tex}
+  \caption{Speed against screening quality on all 31 CLEF TAR 2019 test reviews. Filled circles: fine-tuned models;
+  hollow circles: the same models untrained. Grey: screening pyramids whose filters keep at least 95\% of the
+  abstract-level includes on the validation reviews. Dashed: systems that run on other hardware.}
   \label{fig:pareto}
 \end{figure*}
+% Figure: pgfplots code generated by scripts/test_all_report.py (paper/figures/pareto_test.tex). Needs pgfplots with
+% the groupplots library in the preamble.

@@ -13,31 +13,32 @@ abstract's short \emph{Selection criteria} paragraph is available. Each review i
 \begin{table}[h]
   \centering
   \small
-  \begin{tabular}{lrr}
+  \begin{tabular}{lr}
     \toprule
-    Step & Removed & Left \\
+    Step & Removed \\
     \midrule
-    Free full-text Cochrane reviews, latest version & & 7{,}550 \\
-    Methodology review & 42 & 7{,}508 \\
-    CLEF TAR 2019 validation or test review & 49 & 7{,}459 \\
-    Review of the main training & 60 & 7{,}399 \\
-    Criteria only from the abstract & 1{,}019 & 6{,}380 \\
-    No included study with a PubMed ID & 1{,}172 & 5{,}208 \\
-    No negative left after filtering$^{b}$ & 169 & 5{,}039 \\
-    No included study with an abstract & 59 & 4{,}980 \\
+    Methodology review & 42 \\
+    CLEF TAR 2019 validation or test review & 49 \\
+    Review of the main training & 60 \\
+    No selection criteria in full text & 1{,}019 \\
+    No included study with a PubMed ID & 1{,}172 \\
+    No negative left after filtering & 169 \\
+    No included study with an abstract & 59 \\
     \bottomrule
   \end{tabular}
-  \caption{Selection of the Cochrane pretraining reviews. Methodology reviews study research methods, not health
-  questions. Evaluation reviews and the reviews of the main training are seen only where we use them. A page that
-  shows only the abstract has a one-sentence summary of the criteria instead of the criteria section. The last three
-  steps follow from the need for positives and negatives (Section~\ref{sec:method-data}). $^{b}$92 of
-  them: no plausible date of the last search found on the page, so no similar article can be checked against it.}
+  \caption{Selection of the Cochrane pretraining reviews: reviews removed at each step, from 7{,}550 free full-text
+  Cochrane reviews (latest version) to 4{,}980. Methodology reviews study research methods, not health questions.
+  Evaluation reviews and the reviews of the main training are seen only where we use them. A page that shows only
+  the abstract has a one-sentence summary of the criteria instead of the criteria section. The last three steps
+  follow from the need for positives and negatives (Section~\ref{sec:method-data}).}
   \label{tab:cochrane-funnel}
 \end{table}
 
 The pretraining reviews are of every type, by the headings of their criteria sections: 4{,}876 intervention, 74
 diagnostic test accuracy, 14 prognosis, 1 qualitative and 15 other reviews (for example of research methods).
 
+% "No negative left": 92 of the 169 have no plausible date of the last search on the page, so no similar article
+% can be checked against it (footnote removed from the table, user 2026-11-29).
 % Sources (2026-11-26): data/processed/cochrane_v2/summary.json ("selection"; scripts/prepare_cochrane_data.py --v2
 % quality_v2(), checked in this order, each review counted once; --min-included 1) and train_neg1/summary.json
 % ("reviews_left_out"; scripts/build_cochrane_train.py --release-guard; it checks "no negative" before "no
@@ -63,7 +64,8 @@ diagnostic test accuracy, 14 prognosis, 1 qualitative and 15 other reviews (for 
 \label{app:clef-only}
 
 % Runs: runs/clef-only.sh (2026-11-28 12:56 - 2026-11-29 01:35 UTC), outputs runs/final/0.8B_base_dta{,_2600steps}_seed{1,2,3};
-% numbers from runs/clef-only.compare.txt (scripts/compare_run_sets.py). Validation reviews only; the test reviews are
+% numbers from runs/clef-only.compare.txt (scripts/compare_run_sets.py, paired) and runs/clef-only.ci.txt
+% (scripts/ci_run_sets.py, CI of each row's mean). Validation reviews only; the test reviews are
 % not scored for this ablation (user, 2026-11-28).
 Is Cochrane pretraining needed, or would the main training data alone do as well if trained for as long? A model
 pretrained on Cochrane sees about 2{,}600 optimizer steps in total (about 2{,}400 in pretraining and about 200 on
@@ -84,24 +86,20 @@ and with one epoch on the same rows (the main-training recipe without pretrainin
     Training data & Steps & MAP & WSS@95\% & TNR@95\% & MAP & WSS@95\% & TNR@95\% \\
     \midrule
     Cochrane $\rightarrow$ CLEF TAR (ours) & 2{,}600 & \textbf{60.2} & \textbf{76.2} & \textbf{84.8} & \textbf{57.3} & \textbf{84.5} & \textbf{92.2} \\
+    & & {\scriptsize[49.9, 69.7]} & {\scriptsize[68.4, 83.3]} & {\scriptsize[77.7, 90.8]}
+      & {\scriptsize[44.1, 69.5]} & {\scriptsize[79.7, 88.8]} & {\scriptsize[88.0, 95.8]} \\
     CLEF TAR only, 1 epoch & 204 & 44.7 & 70.2 & 78.7 & 39.5 & 75.4 & 82.8 \\
+    & & {\scriptsize[35.1, 54.0]} & {\scriptsize[61.9, 78.5]} & {\scriptsize[70.8, 86.4]}
+      & {\scriptsize[28.8, 50.1]} & {\scriptsize[65.9, 83.6]} & {\scriptsize[73.2, 90.8]} \\
     CLEF TAR only, same steps & 2{,}600 & 32.6 & 67.7 & 76.2 & 26.1 & 71.7 & 79.1 \\
-    \midrule
-    1 epoch $-$ ours & & $-$15.6 & $-$5.9 & $-$6.1 & $-$17.8 & $-$9.2 & $-$9.4 \\
-    & & {\scriptsize[$-$23.2, $-$8.5]} & {\scriptsize[$-$12.0, $-$0.4]} & {\scriptsize[$-$12.6, $-$0.2]}
-      & {\scriptsize[$-$26.8, $-$9.4]} & {\scriptsize[$-$15.6, $-$3.7]} & {\scriptsize[$-$15.9, $-$3.7]} \\
-    Same steps $-$ ours & & $-$27.7 & $-$8.5 & $-$8.6 & $-$31.3 & $-$12.8 & $-$13.1 \\
-    & & {\scriptsize[$-$37.2, $-$18.1]} & {\scriptsize[$-$16.1, $-$1.5]} & {\scriptsize[$-$16.8, $-$1.2]}
-      & {\scriptsize[$-$41.7, $-$21.1]} & {\scriptsize[$-$20.6, $-$6.0]} & {\scriptsize[$-$20.9, $-$6.1]} \\
-    Same steps $-$ 1 epoch & & $-$12.1 & $-$2.5 & $-$2.5 & $-$13.5 & $-$3.7 & $-$3.7 \\
-    & & {\scriptsize[$-$19.6, $-$5.8]} & {\scriptsize[$-$5.6, $+$0.1]} & {\scriptsize[$-$5.8, $+$0.3]}
-      & {\scriptsize[$-$20.7, $-$6.7]} & {\scriptsize[$-$6.9, $-$1.1]} & {\scriptsize[$-$6.9, $-$1.1]} \\
+    & & {\scriptsize[23.2, 42.8]} & {\scriptsize[58.8, 76.4]} & {\scriptsize[67.4, 84.6]}
+      & {\scriptsize[16.5, 36.5]} & {\scriptsize[61.4, 80.7]} & {\scriptsize[68.5, 87.8]} \\
     \bottomrule
   \end{tabular}
   \caption{Training on CLEF TAR data alone vs Cochrane pretraining followed by CLEF TAR (0.8B, 17 validation
   reviews, mean over three seeds of the last step, in percent). Steps: optimizer steps in total, mean over seeds
-  (ours: about 2{,}396 in pretraining and 204 on CLEF TAR). The lower rows give paired differences with a 95\%
-  bootstrap confidence interval over reviews. Content level: 16 of the 17 reviews.}
+  (ours: about 2{,}396 in pretraining and 204 on CLEF TAR). In brackets: 95\% bootstrap confidence interval over
+  reviews; paired differences between the rows are given in the text. Content level: 16 of the 17 reviews.}
   \label{tab:clef-only}
 \end{table*}
 % Per-seed MAP abs / content: ours 61.1/58.7, 59.5/56.9, 60.1/56.3; 1 epoch 45.0/39.5, 45.8/39.3, 43.2/39.8;
@@ -114,8 +112,10 @@ ours is 27.7 MAP points below it at the abstract level and 31.3 at the content l
 a single epoch on the same rows. Its validation MAP is highest after one to two epochs (48.2 at the abstract level,
 mean over seeds, after 406 steps) and then falls steadily while the validation loss rises: with 71 topics the model
 over-fits the training reviews. Even this best point, chosen on the validation reviews, stays 12 MAP points below the
-pretrained model. Every difference to our model excludes zero, at both label levels. The gain comes from the Cochrane
-data, not from the extra steps.
+pretrained model. Paired over reviews, every difference to our model excludes zero, at both label levels (MAP,
+abstract level: one epoch $-$15.6, 95\% CI $-$23.2 to $-$8.5; same steps $-$27.7, $-$37.2 to $-$18.1; content
+level: $-$17.8, $-$26.8 to $-$9.4; $-$31.3, $-$41.7 to $-$21.1). The gain comes from the Cochrane data, not from the
+extra steps.
 % Earlier evidence (1 epoch, older data): without pretraining -15.0 MAP abs [-21.9, -7.9], -16.7 MAP content
 % (FINDINGS 38, 1:3 rows, 408 steps); -18 MAP abs (FINDINGS 29, 36 topics). Exact step counts of the two-stage seeds:
 % 2,395+203, 2,394+205, 2,398+205; the CLEF-only runs use 2,600 (13 epochs capped at 2,600 steps).

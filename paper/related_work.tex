@@ -16,7 +16,7 @@ reviews and finds many existing datasets too small or affected by data leakage~\
 largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic
 areas~\citep{chan2025comprehensive}. We follow \citet{scells2017collection} in taking labels from the inclusion
 lists of Cochrane reviews, but use them as training data (3,436 reviews) rather than as an evaluation set, and
-evaluate on CLEF TAR 2019, which has abstract-level labels for intervention reviews and published results of
+evaluate on CLEF TAR 2019, which has abstract-level labels for reviews of four types and published results of
 recent LLM systems.
 
 \paragraph{LLMs for screening.}
@@ -29,13 +29,14 @@ but low precision~\citep{sciurti2026compact}. Few studies train models for scree
 7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}, and CARF adapts language
 models with expert feedback on their reasoning~\citep{agarwal2026carf}. Because Bio-SIEVE was trained on most CLEF
 TAR topics, it can be compared on that benchmark only on the remaining ones~\citep{wang2024zeroshot}; its training
-reviews include 14 of the 20 test reviews we evaluate on. On CLEF TAR,
+reviews include at least 14 of the 31 test reviews we evaluate on. On CLEF TAR,
 zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering
 framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural
 ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system on CLEF TAR 2019 by MAP. Recommendations for evaluating LLM
 screening ask for designs that guard against leakage and include non-LLM baselines~\citep{madeyski2026llm4screenlit}.
 % Own check (2026-11-25): Bio-SIEVE's published train_dois.txt contains 14 of our 20 CLEF TAR 2019 Intervention test
-% reviews and 12 of 18 val reviews (matched by CD number). Scratch check, not yet a script: add one before submission.
+% reviews and 12 of 18 val reviews (matched by CD number). The 11 other-type test reviews are not checked yet
+% ("at least"; check them before submission). Scratch check, not yet a script: add one before submission.
 
 \paragraph{Decision models.}
 Typed decision models return a probability over caller-defined options without generating
