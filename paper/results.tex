@@ -123,12 +123,12 @@ is ahead of the fine-tuned 4B.
 Figure~\ref{fig:pareto} places each model by its screening speed. Fine-tuning does not change the speed, so each
 untrained model sits directly below its fine-tuned counterpart.
 
-The sizes can also be combined in a screening pyramid: the 4B model scores every record and passes those above a
+The sizes can also be combined in a screening cascade: the 4B model scores every record and passes those above a
 threshold to the 9B model, which ranks them; the records it holds back follow in the 4B model's order, so no record
-is dropped. The threshold keeps 98\% of the abstract-level includes on the validation reviews. Among the pyramids of
+is dropped. The threshold keeps 98\% of the abstract-level includes on the validation reviews. Among the cascades of
 MedCPT, 0.8B and 4B filters before the 9B model, this is the cheapest that keeps at least 95\% of the
 abstract-level includes and a TNR@95\% within one point of the 9B model's on the validation reviews. On the test
-reviews, the 9B model scores 19\% of the records, the pyramid screens 42.5 records per second instead of 30, and MAP
+reviews, the 9B model scores 19\% of the records, the cascade screens 42.5 records per second instead of 30, and MAP
 stays at 60.2 (abstract level); the filter passes 97.5\% of the abstract-level and 99.3\% of the content-level
 includes. On the Boolean search results this saving hardly matters, since the 9B model alone screens an average
 review in about a minute. It would matter for the much larger candidate sets of the search without a Boolean query
@@ -138,14 +138,14 @@ review in about a minute. It would matter for the much larger candidate sets of 
 % fitted on all 17 val reviews, applied once). Speed = records / (sum over stages of records scored / that model's
 % measured vLLM rec/s), i.e. computed per stage, not measured end to end. 9B scores 19.2% of records (micro); filter
 % sensitivity macro over 31 reviews, below 100% on 13 reviews, minimum 76.9%. The cheapest design under the
-% sensitivity-only rule (MedCPT -> 0.8B) is not reported. Decision 2026-11-29 (NOTES): pyramid only as this paragraph
+% sensitivity-only rule (MedCPT -> 0.8B) is not reported. Decision 2026-11-29 (NOTES): cascade (called pyramid in code and FINDINGS) only as this paragraph
 % and the diamond in Figure 1; the frontier of all designs is not shown because it is read off the test reviews.
 
 \begin{figure*}[t]
   \centering
   \input{figures/pareto_test.tex}
   \caption{Speed against screening quality on all 31 CLEF TAR 2019 test reviews. Filled circles: fine-tuned models;
-  hollow circles: the same models untrained (OneJev 1.0). Fine-tuned 0.8B: mean over three seeds. Diamond: the screening pyramid 4B$\rightarrow$9B, chosen on the
+  hollow circles: the same models untrained (OneJev 1.0). Fine-tuned 0.8B: mean over three seeds. Diamond: the screening cascade 4B$\rightarrow$9B, chosen on the
   validation reviews. Dashed: systems that run on other hardware.}
   \label{fig:pareto}
 \end{figure*}
