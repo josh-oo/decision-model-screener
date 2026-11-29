@@ -1,0 +1,3 @@
+[submodule "paper/latex"]
+	path = paper/latex
+	url = git@github.com:josh-oo/Small-Decision-Models-for-Systematic-Review-Screening-at-Scale.git
