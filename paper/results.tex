@@ -11,35 +11,36 @@
 
 \begin{table}[t]
   \centering
-  \small
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lrrrrr}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrrr}
     \toprule
-     & \multicolumn{2}{c}{MAP} & \multicolumn{2}{c}{TNR@95\%} & \\
-    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    System & abs. & cont. & abs. & cont. & rec/s \\
+     & \multicolumn{2}{c}{MAP} & \multicolumn{2}{c}{WSS@95\%} & \multicolumn{2}{c}{TNR@95\%} & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+    System & abs. & cont. & abs. & cont. & abs. & cont. & rec/s \\
     \midrule
-    \multicolumn{6}{l}{\emph{Ours, fine-tuned}} \\
-    0.8B (3 seeds) & 53.2 & 50.9 & 81.4 & 88.8 & 283 \\
-    4B & 58.1 & 58.4 & 85.7 & 91.7 & 57 \\
-    9B & \textbf{60.2} & \textbf{59.0} & \textbf{86.1} & \textbf{91.9} & 30 \\
+    \multicolumn{8}{l}{\emph{Fine-tuned}} \\
+    0.8B & 53.2 & 50.9 & 72.7 & 81.6 & 81.4 & 88.8 & 283 \\
+    4B & 58.1 & 58.4 & 76.6 & 84.3 & 85.7 & 91.7 & 57 \\
+    9B & \textbf{60.2} & \textbf{59.0} & \textbf{77.2} & \textbf{84.6} & \textbf{86.1} & \textbf{91.9} & 30 \\
     \midrule
-    \multicolumn{6}{l}{\emph{Untrained (OneJev 1.0)}} \\
-    0.8B & 20.1 & 14.7 & 52.5 & 60.3 & 287 \\
-    4B & 42.6 & 41.3 & 69.0 & 82.0 & 57 \\
-    9B & 49.4 & 50.1 & 76.0 & 88.1 & 30 \\
+    \multicolumn{8}{l}{\emph{Untrained}} \\
+    0.8B & 20.1 & 14.7 & 45.5 & 53.9 & 52.5 & 60.3 & 287 \\
+    4B & 42.6 & 41.3 & 61.2 & 75.1 & 69.0 & 82.0 & 57 \\
+    9B & 49.4 & 50.1 & 67.7 & 80.9 & 76.0 & 88.1 & 30 \\
     \midrule
-    \multicolumn{6}{l}{\emph{Other zero-shot systems}} \\
-    Jev (API) & 50.1 & 54.2 & 73.9 & 87.9 & -- \\
-    LGAR (API) & 49.7 & 44.6 & 76.8 & 87.9 & -- \\
-    MedCPT bi-encoder & 28.7 & 20.2 & 63.1 & 70.3 & -- \\
-    BM25 & 18.4 & 13.4 & 38.3 & 50.8 & -- \\
+    \multicolumn{8}{l}{\emph{Baselines}} \\
+    Jev (API) & 50.1 & 54.2 & 65.5 & 80.6 & 73.9 & 87.9 & -- \\
+    LGAR (API) & 49.7 & 44.6 & 68.9 & 80.9 & 76.8 & 87.9 & -- \\
+    MedCPT & 28.7 & 20.2 & 55.9 & 63.9 & 63.1 & 70.3 & -- \\
+    BM25 & 18.4 & 13.4 & 32.0 & 45.0 & 38.3 & 50.8 & -- \\
     \bottomrule
   \end{tabular}
   \caption{CLEF TAR 2019 test (all 31 reviews, 82{,}421 records), macro over reviews, at the abstract and the
-  content level (28 reviews with content-level includes). All systems are run by us on the same records; no label
-  of a test review is used. rec/s: records per second on one GPU (mean over reviews, vLLM); API systems run on other
-  hardware. Per review type: Table~\ref{tab:by-type}.}
+  content level (28 reviews with content-level includes). Fine-tuned 0.8B: mean over three seeds; 4B and 9B: one
+  seed. Untrained: the OneJev 1.0 models we start from. MedCPT: the bi-encoder. All systems are run by us on the same
+  records; no label of a test review is used. rec/s: records per second on one GPU (mean over reviews, vLLM); API
+  systems run on other hardware. Per review type: Table~\ref{tab:by-type}.}
   \label{tab:main}
 \end{table}
 
@@ -53,26 +54,27 @@
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
     System & abs. & cont. & abs. & cont. & abs. & cont. & abs. & cont. \\
     \midrule
-    \multicolumn{9}{l}{\emph{Ours, fine-tuned}} \\
-    0.8B (3 seeds) & 59.1 & 58.1 & 44.7 & 37.2 & 25.5 & 38.4 & 57.8 & 43.5 \\
+    \multicolumn{9}{l}{\emph{Fine-tuned}} \\
+    0.8B & 59.1 & 58.1 & 44.7 & 37.2 & 25.5 & 38.4 & 57.8 & 43.5 \\
     4B & 65.4 & 70.2 & 46.4 & 34.9 & \textbf{30.9} & 46.3 & 60.1 & 47.7 \\
     9B & \textbf{68.2} & \textbf{70.8} & \textbf{47.1} & 33.9 & 29.9 & \textbf{55.5} & 65.6 & 51.1 \\
     \midrule
-    \multicolumn{9}{l}{\emph{Untrained (OneJev 1.0)}} \\
+    \multicolumn{9}{l}{\emph{Untrained}} \\
     0.8B & 20.7 & 15.9 & 20.9 & 12.6 & 7.5 & 9.3 & 25.6 & 15.9 \\
     4B & 45.9 & 49.9 & 35.9 & 21.6 & 24.9 & 35.8 & 64.8 & 50.3 \\
     9B & 54.1 & 58.6 & 42.2 & 32.9 & 26.2 & 39.2 & 60.9 & 46.6 \\
     \midrule
-    \multicolumn{9}{l}{\emph{Other zero-shot systems}} \\
+    \multicolumn{9}{l}{\emph{Baselines}} \\
     Jev (API) & 53.8 & 62.0 & 44.6 & \textbf{38.8} & 29.7 & 42.3 & 60.1 & 50.5 \\
     LGAR (API) & 56.8 & 50.8 & 35.0 & 30.5 & 28.2 & 37.7 & \textbf{67.9} & \textbf{52.6} \\
-    MedCPT bi-encoder & 33.3 & 23.2 & 21.3 & 14.6 & 16.8 & 20.4 & 19.2 & 9.9 \\
+    MedCPT & 33.3 & 23.2 & 21.3 & 14.6 & 16.8 & 20.4 & 19.2 & 9.9 \\
     BM25 & 22.3 & 17.0 & 13.1 & 7.4 & 5.8 & 5.4 & 8.1 & 4.3 \\
     \bottomrule
   \end{tabular}
   \caption{MAP on the CLEF TAR 2019 test reviews by review type (number of reviews in brackets), macro over the
   reviews of each type, at the abstract and the content level (content level: 18 intervention and 1 qualitative
-  review have content-level includes). Same scores as Table~\ref{tab:main}. Our models are trained on diagnostic
+  review have content-level includes). Same scores and systems as Table~\ref{tab:main} (fine-tuned 0.8B: mean
+  over three seeds). Our models are trained on diagnostic
   test accuracy (DTA) reviews of the development set, which share no review and no record with the test reviews;
   the qualitative and prognosis columns are single reviews, not category means.}
   \label{tab:by-type}
@@ -123,7 +125,7 @@ review in about a minute. It would matter for the much larger candidate sets of 
   \centering
   \input{figures/pareto_test.tex}
   \caption{Speed against screening quality on all 31 CLEF TAR 2019 test reviews. Filled circles: fine-tuned models;
-  hollow circles: the same models untrained. Diamond: the screening pyramid 4B$\rightarrow$9B, chosen on the
+  hollow circles: the same models untrained (OneJev 1.0). Fine-tuned 0.8B: mean over three seeds. Diamond: the screening pyramid 4B$\rightarrow$9B, chosen on the
   validation reviews. Dashed: systems that run on other hardware.}
   \label{fig:pareto}
 \end{figure*}
@@ -144,7 +146,7 @@ includes and every workload is an upper bound.
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{lrrrr}
     \toprule
-     & \multicolumn{2}{c}{0.8B (3 seeds)} & \multicolumn{2}{c}{9B} \\
+     & \multicolumn{2}{c}{0.8B} & \multicolumn{2}{c}{9B} \\
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
      & Boolean & No query & Boolean & No query \\
     \midrule
@@ -156,7 +158,8 @@ includes and every workload is an upper bound.
     Reads to 95\% abs.\ recall & 172 & 1{,}053 & 118 & 366 \\
     \bottomrule
   \end{tabular}
-  \caption{Screening with and without a Boolean query, 20 intervention test reviews. Boolean: the model ranks the
+  \caption{Screening with and without a Boolean query, 20 intervention test reviews (0.8B: mean over three seeds).
+  Boolean: the model ranks the
   records of the review's Boolean search (2{,}100 per review on average). No query: it ranks the top 50{,}000 records
   of a dense search of PubMed from the selection criteria (\S\ref{sec:method-search}). Records outside the Boolean set
   are unjudged and counted as not relevant. Threshold: fixed on the validation reviews for 95\% abstract-level
