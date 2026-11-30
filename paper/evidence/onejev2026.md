@@ -13,6 +13,8 @@ Source: OneJev repository, github.com/OmniJev/OneJev at commit 9bacd38: README.m
 - method.tex: "\subsection{Decision model and readout} \label{sec:method-model} We start from OneJev~\citep{onejev2026}, open decision models built on Qwen3.5~\citep{qwen35} in 0.8B, 4B and 9B parameters."
 - evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
 - introduction.tex: "We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters in this way for \emph{zero-shot} title and abstract screening: they never see a label of the review they screen, only its criteria and its records, so they can rank a review's records before anyone has read them."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
+- introduction.tex: "We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters in this way for \emph{zero-shot} screening, without any label of the review they screen, and evaluate them on the 31 test reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
 
 
 ## Excerpts (verbatim)

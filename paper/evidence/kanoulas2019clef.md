@@ -86,6 +86,8 @@ Section 6, Conclusions (p. 10):
 - method.tex: "The CLEF TAR reviews are themselves Cochrane reviews~\citep{kanoulas2019clef}, so the pretraining reviews match the screened ones in domain and in how their criteria are written."
   - Supported by Section 2.2 ("reviews already conducted by Cochrane researchers. These reviews can be found in the Cochrane Library") and the abstract ("31 reviews published by Cochrane"). The second half of our sentence is our inference, not from the source.
 - introduction.tex: "We evaluate them on the 31 test reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
+- introduction.tex: "We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters in this way for \emph{zero-shot} screening, without any label of the review they screen, and evaluate them on the 31 test reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
 
 ## Excerpts (verbatim)
 

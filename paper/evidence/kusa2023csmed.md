@@ -11,8 +11,12 @@ Source: Kusa et al., NeurIPS 2023 Datasets and Benchmarks, arXiv:2311.12474 PDF 
 - (planned) evaluation-landscape table in the paper
 - related_work.tex: "CSMeD consolidates nine collections into 325 reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}; the largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic areas~\citep{chan2025comprehensive}."
 - introduction.tex: "Decisions made at the title and abstract stage, the task we model, are published for few reviews, and many of these collections are small~\citep{kusa2023csmed}."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - introduction.tex: "Cochrane reviews, by contrast, list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the screening task~\citep{kusa2023csmed,chan2025comprehensive}."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - methods.tex: "Title and abstract decisions are scarce, while the final decisions of Cochrane reviews, made after reading the full text, are plentiful~\citep{kusa2023csmed} (\S\ref{sec:intro})."
+- introduction.tex: "Title and abstract decisions, the task we model, are published for few reviews~\citep{kusa2023csmed}."
+- introduction.tex: "Cochrane reviews list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the task~\citep{kusa2023csmed,chan2025comprehensive}."
 
 ## Excerpts (verbatim)
 

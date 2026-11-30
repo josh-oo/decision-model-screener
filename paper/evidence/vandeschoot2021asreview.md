@@ -16,6 +16,7 @@ Source: van de Schoot et al., Nature Machine Intelligence 3, 2021, abstract (via
 - introduction.tex: "This is the setting of the LLM rankers above, and it differs from active learning, where the model is retrained on the labels the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}." (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - introduction.tex: "Bio-SIEVE and \citet{chan2025comprehensive} train screening models on such Cochrane-derived labels~\citep{robinson2023biosieve}; active learning instead uses a few labels of the review being screened~\citep{vandeschoot2021asreview}."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 
 
 ## Excerpts (verbatim)

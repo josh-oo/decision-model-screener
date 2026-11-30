@@ -11,6 +11,7 @@ does not name the three tools or say whether they learn from the reviewers' labe
 - introduction.tex: "Machine learning tools that prioritise records are now evaluated in practice, for example on the reviews behind the EULAR recommendations for rheumatoid arthritis~\citep{konzett2026evaluating}."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - introduction.tex: "Tools that rank records for screening are therefore now being evaluated in practice, for example on the reviews behind the EULAR recommendations for rheumatoid arthritis~\citep{konzett2026evaluating}."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 
 ## Excerpts (verbatim)
 

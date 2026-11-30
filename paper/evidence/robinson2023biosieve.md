@@ -14,6 +14,7 @@ Source: Robinson et al. 2023, arXiv:2308.06610v1, abstract (arXiv API); GitHub G
   - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "Bio-SIEVE instruction-tunes 7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}, \citet{chan2025comprehensive} train a small language model on their Cochrane-derived labels, and CARF adapts language models with expert feedback on their reasoning~\citep{agarwal2026carf}."
 - introduction.tex: "Bio-SIEVE and \citet{chan2025comprehensive} train screening models on such Cochrane-derived labels~\citep{robinson2023biosieve}; active learning instead uses a few labels of the review being screened~\citep{vandeschoot2021asreview}."
+  - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 
 
 ## Excerpts (verbatim)
