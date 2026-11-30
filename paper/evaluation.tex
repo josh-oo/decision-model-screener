@@ -17,7 +17,7 @@ record; a record without an abstract is scored on its title alone. All developme
 benchmark's development set (validation, 27{,}870 records). The test set is all 31 test reviews of the benchmark
 (82{,}421 records): 20 intervention, 8 diagnostic test accuracy, 2 qualitative and 1 prognosis review
 (Table~\ref{tab:eval-data}). Each frozen model scores it once, and every test result is the macro average over all
-31 reviews; results per review type are in Table~\ref{tab:by-type}. Diagnostic test accuracy is the review type of
+31 reviews; results per review type are in Table~\ref{tab:main}. Diagnostic test accuracy is the review type of
 the main training (on other reviews); qualitative and prognosis reviews appear only in pretraining, 1 and 14 of its
 4{,}980 reviews (\S\ref{sec:method-data}).
 % Val = the 20 Intervention training reviews minus CD011571 and CD012164 (also test reviews) and CD008201 (no criteria
@@ -99,8 +99,9 @@ the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1
 same criteria;
 the untuned OneJev models~\citep{onejev2026};
 and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during
-screening are reported separately. \textbf{[Planned: Qwen3-Reranker zero-shot and fine-tuned, Qwen3.5 prompted for a
-yes/no probability, one frontier LLM.]}
+screening are reported separately. \textbf{[Planned: Qwen3-Reranker 0.6B/4B/8B zero-shot and fine-tuned with our recipe (results in, 4B/8B fine-tuned
+running), one frontier LLM.]}
+% Qwen3.5 prompted for yes/no dropped (user, 2026-11-29). Reranker results: FINDINGS 44, 46.
 % Status: NOTES "Baselines" (done: BM25, MedCPT, LGAR re-run (Llama-3.3-70B via OpenRouter), monoT5-3B, Jev, CLEF
 % runs; untuned OneJev on val/test/test_other, FINDINGS 41). Jev's reported model id: FINDINGS "Common setup". LGAR re-run reproduces
 % the published 56.8 MAP abs. Active learning = different setting, separate group (decision 2026-11-24).

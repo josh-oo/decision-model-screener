@@ -23,7 +23,7 @@ mean that the model was never trained on the screening task.
 We start from OneJev~\citep{onejev2026}, open decision models built on Qwen3.5~\citep{qwen35} in 0.8B, 4B
 and 9B parameters. OneJev renders a \emph{state} and a \emph{question} with answer options into a fixed prompt and
 reads the answer from the logits of the option letters at the last token, without generating text. We put the
-review into the state and the record into the question:
+review into the state and the record into the question (Appendix~\ref{app:prompts} shows an example):
 \begin{itemize}
   \item \textbf{State:} the review's selection criteria, as four sections (types of studies, participants,
         interventions, outcome measures).
@@ -179,13 +179,17 @@ never screened: a few may be eligible studies the review's search missed.
 \subsection{Training}
 \label{sec:method-training}
 
-Each stage trains a LoRA adapter~\citep{hu2022lora} (rank 16, $\alpha = 16$, no dropout) on all linear projections
-for one epoch, with AdamW~\citep{loshchilov2019adamw} (weight decay 0.01), steps of at least 64 rows, a linear warmup and a
+One LoRA adapter~\citep{hu2022lora} (rank 16, $\alpha = 16$, no dropout) on all linear projections is trained
+through both stages, each for one epoch, with AdamW~\citep{loshchilov2019adamw} (weight decay 0.01), steps of at least 64 rows, a linear warmup and a
 cosine decay to zero. Both stages use a learning rate of $10^{-4}$. Cochrane pretraining warms up over 3\% of
 the steps, the default of the QLoRA code release~\citep{dettmers2023qlora}; the main training on the CLEF
-TAR 2019 development set trains a new adapter on the merged pretrained model with 10\% warmup. The loss
+TAR 2019 development set continues the same adapter with a new optimizer and 10\% warmup. The loss
 is OneJev's cross-entropy plus a Brier term over the two options, and OneJev's augmentation randomises the option
 order and the layout of the state. Rows longer than 8{,}192 tokens are left out of training (\textbf{[k]} in pretraining).
+% One adapter through both stages since 2026-11-30 (user, FINDINGS 45/46; scripts/stage2_continued.py). Before: the
+% pretraining adapter merged into the weights and a new adapter in the main training. Val, 0.8B, 3 seeds: continued vs
+% new adapter MAP abs -0.1 [-1.1, +1.0], MAP content -1.2 [-2.5, +0.0]; 4B val -0.1 / -0.3 (1 seed). Test (scored
+% after the choice, not used for it): within +-0.6 at every size. Mention in the appendix if a reviewer asks.
 % Hyperparameters: literature defaults, not tuned (decision 2026-11-24): lr 2e-4 and warmup_ratio 0.03 in the QLoRA
 % code (github.com/artidoro/qlora; the code, not the paper, which uses no warmup and a constant schedule); warmup needed against early collapse (entries 11, 13). The "4 rows"
 % count was 4 in entry 21 (old data); recount on the v2 rows (no criteria length limit any more). Warmup: release
@@ -198,6 +202,8 @@ at $2 \cdot 10^{-4}$ (the QLoRA default) and $10^{-4}$ on the 0.8B model (Append
 tuned on validation reviews. We report the last checkpoint of each stage, never one chosen on validation reviews,
 and train three seeds of the 0.8B model and one of the 4B and 9B models. Stage-1 validation scores fluctuate, but
 choosing the stage-1 checkpoint on them does not help after stage 2 (Appendix~\textbf{[ref]}).
+% NOTE: the checkpoint study and the lr comparison below were run with the earlier recipe (new adapter on the merged
+% stage-1 model); not redone (user, 2026-11-29: the lr ablation was internal).
 % Checkpoint study (decision 2026-11-28, criterion fixed 2026-11-28 00:50 CET before the result and before any test
 % score; runs/final/ckpt-study/summary.txt): 0.8B, 3 seeds, stage 2 from every stage-1 checkpoint (every 441 steps).
 % Best stage-1 checkpoint vs last, after stage 2, val: MAP abs -1.1 [-2.5, +0.4], MAP content -2.2 [-3.8, -0.7];
@@ -209,14 +215,15 @@ choosing the stage-1 checkpoint on them does not help after stage 2 (Appendix~\t
 \subsection{Screening at scale}
 \label{sec:method-serving}
 
-For scoring, we merge the adapters into the model and serve it with vLLM~\citep{kwon2023vllm} with prefix caching,
+For scoring, we merge the adapter into the model and serve it with vLLM~\citep{kwon2023vllm} with prefix caching,
 so the criteria are encoded once per review. Because only the last token's two letter logits are needed, each record
 costs one forward pass over its own tokens. We compute the output layer in 32-bit precision: in bfloat16 the two
 logits are rounded so coarsely that the scores of a review take only a few hundred distinct values, and the resulting
 ties change ranking metrics by several points. Throughput is reported in \S\ref{sec:results}.
 % fp32 readout: FINDINGS open question 27 / entry 22 (ties move MAP by up to 3.4). Merged vs unmerged adapter:
-% release/screener/model.py notes P(include) changes up to ~0.09 when merged into bf16 -- check which one the test
-% scores use and state it (training-time val scoring keeps the adapter separate).
+% release/screener/model.py notes P(include) changes up to ~0.09 when merged into bf16. Every test score and the vLLM
+% val scores use the merged model (scripts/score_vllm.py); training-time val scores keep the adapter separate (0.8B
+% val MAP: 60.2 either way).
 % bf16 Gated DeltaNet state in vLLM (smaller cache blocks): appendix with the serving details (INFERENCE.md).
 
 \subsection{Screening without a Boolean query}
@@ -229,7 +236,7 @@ from the review's selection criteria alone (HyDE;~\citealp{gao2023precise}); it 
 record of the review. We use Llama-3.3-70B-Instruct~\citep{grattafiori2024llama3}, an open-weight model, at
 temperature~0, so that the query step can be rerun. The MedCPT article encoder~\citep{jin2023medcpt} embeds the
 hypothetical study, and we search all 39{,}994{,}988 records of the 2026 PubMed baseline, which we embedded with the
-same encoder, by exact inner product. Only records that entered PubMed within the date range of the review's own
+same encoder, by exact inner product; we call this the \emph{dense search}. Only records that entered PubMed within the date range of the review's own
 search are eligible, so the search cannot find what the review's searchers could not have found.
 % FINDINGS entries 30, 43; paper/NOTES.md "Experiment: search without a Boolean query". Generator pinned on OpenRouter
 % (meta-llama/llama-3.3-70b-instruct, provider CoreWeave fp16, no fallbacks, max_tokens 2048), raw responses cached
@@ -251,3 +258,22 @@ records a reviewer reads (\S\ref{sec:setup}).
 % at 20k; top-1 scores 66.5-74.9 across reviews). Frozen 2026-11-28 before any test score (user).
 % Threshold: 0.8B = 95% pooled abstract-level sensitivity on its val scores of the dense candidates (leave-one-review-
 % out on val); 9B = the same on its val Boolean-set scores (no 9B val dense scores), see results.
+
+CLEF TAR labels only the records of each review's Boolean search; a candidate outside it is unjudged, and we count it
+as not relevant. To find a lower bound on the relevant ones among them, we match the unjudged candidates against the
+reference lists on the review's Cochrane page: the studies the review included, excluded after reading the full text,
+is still assessing, or lists as ongoing. We use the newest version of each review, so the lists can also contain
+studies that the version in CLEF TAR missed. A candidate matches a report on a list by its PMID; a report without a
+PMID matches by its exact title if the title has at least four words and occurs only once among the review's
+candidates. An automatic first-author check confirms 504 of the 532 matches on the validation and test reviews, and
+all but two of the remaining 28 differ only in spelling. Every report on these lists reached the full text, so it
+passed title and abstract screening, and we count it as an abstract-level include, as CLEF TAR does: within the
+Boolean sets, CLEF TAR labels 88\% of such reports as abstract-level includes. Because the lists hold only records that reached the full text,
+the count is a lower bound.
+% FINDINGS entry 43, "Unjudged records in the Cochrane reference lists" and "Are the matches true includes?"
+% (scripts/dense_unjudged_cochrane.py, dense_unjudged_verify.py; data/processed/cochrane/references.jsonl = the latest
+% version of each review on the Cochrane site). 2 doubtful matches: CD004414 Bruening 2008 -> PMID 16842553 (probably
+% a wrong PubMed link on the Cochrane page), CD010558 Omidi 2013 -> Hamidian 2013 (title match). 88% = 687 of 785
+% reports inside the Boolean sets (excluded studies 333 / 359 = 92.8%; included 354 / 426 = 83.1%; without CD009069,
+% 8 of 53 included-study reports labelled, 92.1%). Every matched missing report has a PubMed date within the review's
+% CLEF date range (it would also pass the date filter above).
