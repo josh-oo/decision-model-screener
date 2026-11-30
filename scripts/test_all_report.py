@@ -13,11 +13,12 @@ means in results/base/speed.json and results/pyramid/speed_*.json). Pyramid: all
 Reviews without content-level includes are left out at that level (3 of 31).
 
   .venv/bin/python scripts/test_all_report.py
-  -> results/test_all/{per_review.csv,summary.csv,by_type.csv,paired.csv,report.md}, paper/figures/pareto_test.tex
+  -> results/test_all/{per_review.csv,summary.csv,by_type.csv,paired.csv,markers.csv,report.md}, paper/figures/pareto_test.tex
 """
 import json, sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -99,12 +100,50 @@ pairs["p Holm"] = pd.concat([holm(g.p) for _, g in pairs.groupby("family")]).rou
 assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18})).all()
 pairs.to_csv(OUT / "paired.csv", index=False)
 
+
+def randomization_p(d, draws=100_000):
+    """Two-sided paired randomization test: share of sign flips of the per-review differences whose mean is at least
+    as far from 0 as the observed mean. Exact (all 2^n flips) for n <= 16, else Monte Carlo with the observed flip
+    counted. Valid for any n: with 1 or 2 reviews it cannot fall below 1 or 0.5."""
+    d = np.asarray(d, float)
+    n, obs = len(d), abs(d.mean()) - 1e-9
+    if n <= 16:
+        signs = 1 - 2 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
+        return float((np.abs((signs * d).mean(1)) >= obs).mean())
+    signs = np.random.default_rng(0).choice([-1, 1], (draws, n))
+    return float(((np.abs((signs * d).mean(1)) >= obs).sum() + 1) / (draws + 1))
+
+
+# Markers of Table tab:main (2026-11-30, NOTES Decisions): every column group (All 31 and each review type), each
+# fine-tuned size vs Jev and vs LGAR, paired randomization test over the reviews of the group, Holm over the 36
+# comparisons of each column group (3 sizes x 3 metrics x 2 levels x 2 baselines).
+GROUPS = {"All": None, **{t: t for t in TYPES}}
+mk = []
+for g, t in GROUPS.items():
+    sub = per if t is None else per[per.type == t]
+    for size in ("0.8B", "4B", "9B"):
+        for other in ("Jev (API)", "LGAR (API)"):
+            for (lvl, m), ga in sub[sub.system == f"fine-tuned {size}"].groupby(["level", "metric"]):
+                if m not in TABLE_METRICS:
+                    continue
+                gb = sub[(sub.system == other) & (sub.level == lvl) & (sub.metric == m)].set_index("review_id").value
+                d = (ga.set_index("review_id").value - gb).dropna()
+                mk.append({"group": g, "level": lvl, "metric": m, "system": f"fine-tuned {size}", "vs": other,
+                           "n": len(d), "A-B": round(d.mean(), 1), "A>B": f"{(d > 0).sum()}/{len(d)}",
+                           "p": randomization_p(d.values)})
+mk = pd.DataFrame(mk)
+mk["p Holm"] = pd.concat([holm(x.p) for _, x in mk.groupby("group")])
+mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
+assert (mk.groupby("group").size() == 36).all()
+mk.to_csv(OUT / "markers.csv", index=False)
+
 md = ["# All 31 CLEF TAR 2019 Task 2 test reviews", "", "Written by scripts/test_all_report.py. Macro over reviews; "
       "content level over the 28 reviews with content-level includes.", "", "## Overall", "",
       summ.to_markdown(), "", "## By review type (reviews: "
       + ", ".join(f"{t} {n_type['abstract'][t]}/{n_type['content'][t]}" for t in TYPES) + ", abstract/content)", "",
       by_type.xs("MAP", axis=1, level="metric")[[(l, t) for l in ("abstract", "content") for t in TYPES]].to_markdown(), "", "## Paired (95% bootstrap CI; two-sided bootstrap p, Holm within each family)", "",
-      pairs.to_markdown(index=False), ""]
+      pairs.to_markdown(index=False), "", "## Table markers (paired randomization test, Holm per column group)", "",
+      mk.to_markdown(index=False), ""]
 
 # --- Figure 1: speed vs quality, pgfplots ----------------------------------------------------------------------------
 pyr = pd.read_csv(ROOT / "results/pyramid/summary.csv")
