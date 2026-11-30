@@ -5,11 +5,13 @@ Source: van de Schoot et al., Nature Machine Intelligence 3, 2021, abstract (via
 ## Supports (our text)
 
 - method.tex: "from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}" (team overlap: authors de Bruin, van de Schoot, Ma, Ferdinands appear on both; dataset hosted at github.com/asreview/synergy-dataset)
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - introduction.tex: "active learning~\citep{cormack2014evaluation,vandeschoot2021asreview}"
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text below.
 - (planned) evaluation-landscape table in the paper
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
 - method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}, does not match our task."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - introduction.tex: "This is the setting of the LLM rankers above, and it differs from active learning, where the model is retrained on the labels the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}." (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
 
 

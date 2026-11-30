@@ -5,8 +5,12 @@ Source: van der Kuil et al. 2026, Zenodo preprint, abstract (DataCite, DOI 10.52
 ## Supports (our text)
 
 - method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy}"
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - method.tex: "for more than half of its 119 datasets, SYNERGY+ records only which studies were included after full-text reading, and its reviews span four research domains." (the "more than half" count is our own, from the dataset's label fields: 54 of 119 datasets have title/abstract labels; see the repository README "Labels")
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - method.tex: "The largest open collection of screening decisions, SYNERGY+~\citep{vanderkuil2026synergyplus}, an extension of SYNERGY~\citep{debruin2023synergy} from the team behind the active-learning tool ASReview~\citep{vandeschoot2021asreview}, does not match our task."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- related_work.tex: "Its extension SYNERGY+, the largest open collection of screening decisions, spans four research domains, and for more than half of its 119 datasets it records only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}" (the "more than half" count is our own: 54 of 119 datasets have title/abstract labels, repository README "Labels")
 
 
 ## Excerpts (verbatim)

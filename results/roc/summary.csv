@@ -1,0 +1,7 @@
+system,abstract,content
+fine-tuned 0.8B,94.5,96.5
+fine-tuned 4B,95.5,97.3
+fine-tuned 9B,95.6,97.5
+Jev (API),93.1,96.6
+LGAR (API),93.4,96.0
+BM25,75.8,80.5

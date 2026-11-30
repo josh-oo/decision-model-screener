@@ -6,6 +6,9 @@ Source: Lin & Wilbur, BMC Bioinformatics 8, 2007, abstract (Europe PMC). Retriev
 
 - method.tex: "Negatives are PubMed similar articles~\citep{lin2007pmra} of the included studies"
 - method.tex: "Negatives are PubMed similar articles~\citep{lin2007pmra} of the included studies: records on the same topic that the review did not include, a stand-in for the exclusions of a real search."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- method.tex: "Negatives are PubMed similar articles~\citep{lin2007pmra} of the included studies, a stand-in for the exclusions of a real search, from which we remove every record that might be eligible or that the review already decided on."
+- appendix.tex: "From the ten most similar articles of each included study in PubMed~\citep{lin2007pmra}, we drop every candidate that might be eligible or was already decided by the review"
 
 
 ## Excerpts (verbatim)

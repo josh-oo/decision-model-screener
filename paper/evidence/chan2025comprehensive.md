@@ -5,10 +5,13 @@ Source: Chan et al., Research Synthesis Methods 16(2) 2025, abstract (Crossref).
 ## Supports (our text)
 
 - method.tex: "\citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane reviews."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "the largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic areas~\citep{chan2025comprehensive}."
 - (planned) evaluation-landscape table in the paper
 - related_work.tex: "CSMeD consolidates nine collections into 325 reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}; the largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic areas~\citep{chan2025comprehensive}."
 - method.tex: "Bio-SIEVE instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}, and \citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane reviews."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- related_work.tex: "\citet{chan2025comprehensive} train a small language model on their Cochrane-derived labels"
 
 
 ## Excerpts (verbatim)

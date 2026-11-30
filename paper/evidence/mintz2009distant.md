@@ -5,7 +5,10 @@ Source: Mintz et al., ACL-IJCNLP 2009, abstract (via Semantic Scholar). Retrieve
 ## Supports (our text)
 
 - method.tex: "These lists are distant supervision~\citep{mintz2009distant}"
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - method.tex: "These lists are distant supervision~\citep{mintz2009distant}, in the way \citet{dehghani2017weak} train rankers on labels that no human assigned for the task."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- method.tex: "These inclusion lists are distant supervision~\citep{mintz2009distant}, in the way \citet{dehghani2017weak} train rankers on labels that no human assigned for the task."
 
 
 ## Excerpts (verbatim)

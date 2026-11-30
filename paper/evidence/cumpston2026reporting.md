@@ -15,6 +15,8 @@ Excerpts were capped at 125 characters by the fetch tool; each is verbatim but m
   - Note (not a verdict): the four subsections we use (types of studies, participants, interventions, outcome
     measures) are not quoted here; they are our observation on the review pages (3,436 reviews "whose criteria have
     the four standard sections"), not claimed from this source.
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- method.tex: "And every Cochrane review declares its criteria in a section \emph{Criteria for considering studies for this review} and describes the studies it included~\citep{cumpston2026reporting}, so criteria and labels can be taken from thousands of reviews in the same way."
 
 ## Excerpts (verbatim)
 

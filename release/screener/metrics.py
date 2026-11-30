@@ -53,3 +53,26 @@ def paired(a: pd.DataFrame, b: pd.DataFrame, draws: int = 10_000) -> pd.DataFram
                      "CI low": lo, "CI high": hi, "A>B": f"{(d > 0).sum()}/{len(d)}", "p": p})
     out = pd.DataFrame(rows).set_index(["level", "metric"])
     return out.round({c: 1 for c in ("A", "B", "A-B", "CI low", "CI high")}).round({"p": 4})
+
+
+def randomization_p(d, draws=100_000):
+    """Two-sided paired randomization test: share of sign flips of the per-review differences whose mean is at least
+    as far from 0 as the observed mean. Exact (all 2^n flips) for n <= 16, else Monte Carlo with the observed flip
+    counted. Valid for any n: with 1 or 2 reviews it cannot fall below 1 or 0.5."""
+    d = np.asarray(d, float)
+    n, obs = len(d), abs(d.mean()) - 1e-9
+    if n <= 16:
+        signs = 1 - 2 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
+        return float((np.abs((signs * d).mean(1)) >= obs).mean())
+    signs = np.random.default_rng(0).choice([-1, 1], (draws, n))
+    return float(((np.abs((signs * d).mean(1)) >= obs).sum() + 1) / (draws + 1))
+
+
+def holm(pv):
+    """Holm-adjusted p-values (step-down, monotone, capped at 1)."""
+    order = pv.sort_values().index
+    adj, run = {}, 0.0
+    for i, k in enumerate(order):
+        run = max(run, min(1.0, (len(pv) - i) * pv[k]))
+        adj[k] = run
+    return pd.Series(adj)[pv.index]

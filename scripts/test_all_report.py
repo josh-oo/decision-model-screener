@@ -23,7 +23,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import paired  # noqa: E402
+from screener.metrics import holm, paired, randomization_p  # noqa: E402
 
 OUT = ROOT / "results/test_all"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -73,16 +73,6 @@ n_type = per[per.system == "fine-tuned 9B"].groupby(["level", "type"]).review_id
 TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
 
 
-def holm(pv):
-    """Holm-adjusted p-values (step-down, monotone, capped at 1)."""
-    order = pv.sort_values().index
-    adj, run = {}, 0.0
-    for i, k in enumerate(order):
-        run = max(run, min(1.0, (len(pv) - i) * pv[k]))
-        adj[k] = run
-    return pd.Series(adj)[pv.index]
-
-
 # Two families, each Holm-corrected on its own (fixed before looking at the p-values, 2026-11-30):
 # "trained": fine-tuned vs untrained, 3 sizes x 3 metrics x 2 levels = 18 tests;
 # "API": every fine-tuned size vs Jev and vs LGAR, 3 x 3 x 2 x 2 = 36 tests (the markers in Table tab:main).
@@ -99,19 +89,6 @@ pairs = pairs[pairs.metric.isin(TABLE_METRICS)].reset_index(drop=True)
 pairs["p Holm"] = pd.concat([holm(g.p) for _, g in pairs.groupby("family")]).round(4)
 assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18})).all()
 pairs.to_csv(OUT / "paired.csv", index=False)
-
-
-def randomization_p(d, draws=100_000):
-    """Two-sided paired randomization test: share of sign flips of the per-review differences whose mean is at least
-    as far from 0 as the observed mean. Exact (all 2^n flips) for n <= 16, else Monte Carlo with the observed flip
-    counted. Valid for any n: with 1 or 2 reviews it cannot fall below 1 or 0.5."""
-    d = np.asarray(d, float)
-    n, obs = len(d), abs(d.mean()) - 1e-9
-    if n <= 16:
-        signs = 1 - 2 * ((np.arange(2 ** n)[:, None] >> np.arange(n)) & 1)
-        return float((np.abs((signs * d).mean(1)) >= obs).mean())
-    signs = np.random.default_rng(0).choice([-1, 1], (draws, n))
-    return float(((np.abs((signs * d).mean(1)) >= obs).sum() + 1) / (draws + 1))
 
 
 # Markers of Table tab:main (2026-11-30, NOTES Decisions): every column group (All 31 and each review type), each

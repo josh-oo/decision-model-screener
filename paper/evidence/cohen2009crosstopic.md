@@ -5,8 +5,11 @@ Source: Cohen et al., JAMIA 16(5) 2009, structured abstract (Europe PMC, PMC2744
 ## Supports (our text)
 
 - method.tex: "for screening, data from other reviews have been used to rank the records of a new one since \citet{cohen2009crosstopic}."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - (planned) evaluation-landscape table in the paper
 - method.tex: "Training first on a larger, related labelled task and then on the target task improves pretrained models, and most when the target data are small~\citep{phang2018stilts, pruksachatkun2020intermediate}; for screening, data from other reviews have been used to rank the records of a new one since \citet{cohen2009crosstopic}."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- related_work.tex: "Few studies train models for screening, although data from other reviews have been used to rank the records of a new one since \citet{cohen2009crosstopic}."
 
 
 ## Excerpts (verbatim)

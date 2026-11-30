@@ -7,8 +7,12 @@ Source: Robinson et al. 2023, arXiv:2308.06610v1, abstract (arXiv API); GitHub G
 - (planned) evaluation-landscape table in the paper
 - related_work.tex: "Bio-SIEVE instruction-tunes 7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}"
 - method.tex: "Bio-SIEVE instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}"
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "Bio-SIEVE instruction-tunes 7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}, and CARF adapts language models with expert feedback on their reasoning~\citep{agarwal2026carf}."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - method.tex: "Bio-SIEVE instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}, and \citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane reviews."
+  - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
+- related_work.tex: "Bio-SIEVE instruction-tunes 7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}, \citet{chan2025comprehensive} train a small language model on their Cochrane-derived labels, and CARF adapts language models with expert feedback on their reasoning~\citep{agarwal2026carf}."
 
 
 ## Excerpts (verbatim)
