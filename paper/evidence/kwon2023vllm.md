@@ -7,9 +7,12 @@ Source: Kwon et al., SOSP 2023, abstract (via Semantic Scholar). Retrieved 2026-
 - method.tex: "A serving engine with prefix caching~\citep{kwon2023vllm} therefore computes the review once and continues from its cached state for each record"
 - method.tex: "we merge the adapters into the model and serve it with vLLM~\citep{kwon2023vllm} with prefix caching"
 - related_work.tex: "because all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "Architecturally, they are pointwise scorers that read a score from one position of a pretrained model, as in monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}; because all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - method.tex: "\subsection{Screening at scale} \label{sec:method-serving} For scoring, we merge the adapters into the model and serve it with vLLM~\citep{kwon2023vllm} with prefix caching, so the criteria are encoded once per review."
 - method.tex: "A serving engine with prefix caching~\citep{kwon2023vllm} therefore computes the review once and continues from its cached state for each record, and records cannot influence each other's scores."
+- related_work.tex: "Like monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}, the models score each record pointwise; since all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap, and the sizes allow a cascade~\citep{chen2023frugalgpt} in which the smallest model filters the records for the larger ones."
 
 
 ## Excerpts (verbatim)

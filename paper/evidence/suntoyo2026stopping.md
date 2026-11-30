@@ -11,6 +11,7 @@ PMC). Retrieved 2026-11-25.
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
   - RESOLVED 2026-11-25 by rewording (was VERDICT: NO ACCESS: only the abstract is available; it describes cosine-similarity (embedding) ordering, screening with "System-One Nouls" (TypeSafe's API primitive) and a consecutive-exclude stopping rule with "the proprietary decision endpoint used here", but does not name Jev.)
 - related_work.tex: "For screening, the proprietary model Jev matched generative LLMs on two reviews at a fraction of their cost~\citep{matsui2026jev}, and scored records of 128 reviews and, on 1{,}999 held-out records, came within 0.011 AUC of a frontier LLM at about 1/700 of its list-price cost~\citep{jo2026labelfree}; a proprietary System One decision endpoint has also been combined with embedding-ordered screening and a stopping rule~\citep{suntoyo2026stopping}."
+- discussion.tex: "A per-review stopping rule could close this gap; a rule that stops after a run of consecutive excludes has been combined with a proprietary decision endpoint~\citep{suntoyo2026stopping}, and our open models make it possible to test such rules on the full ranking without per-call cost."
 
 
 ## Excerpts (verbatim)

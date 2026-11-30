@@ -6,12 +6,18 @@ Source: Wang et al., ECIR 2024, arXiv:2401.06320v2 (HTML), Sections 2 and 6, foo
 
 - (planned) evaluation-landscape table in the paper
 - related_work.tex: "On CLEF TAR, zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}"
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "Because Bio-SIEVE was trained on most CLEF TAR topics, it can be compared on that benchmark only on the remaining ones~\citep{wang2024zeroshot}"
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - introduction.tex: "Generative LLMs now screen records from the review's criteria alone, without labels from the review at hand~\citep{guo2024automated,tran2024sensitivity,cao2025prompt}, and LLM-based pipelines lead the CLEF TAR benchmark~\citep{wang2024zeroshot,jaumann2025lgar}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
   - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: Wang et al. study LLM screening as set-based classification (balanced accuracy, recall, WSS) and say explicitly that this is a different task from the CLEF TAR screening-prioritisation task; their best system is an ensemble that includes a fine-tuned BioBERT; they beat their BioBERT baseline and Bio-SIEVE, not the CLEF TAR ranking runs.)
 - related_work.tex: "Because Bio-SIEVE was trained on most CLEF TAR topics, it can be compared on that benchmark only on the remaining ones~\citep{wang2024zeroshot}; its training reviews include 14 of the 20 test reviews we evaluate on."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "On CLEF TAR, zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system on CLEF TAR 2019 by MAP."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
+- related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
+- related_work.tex: "The Cochrane labels come from full-text screening, and Bio-SIEVE was trained on most CLEF TAR topics~\citep{wang2024zeroshot}, including at least 14 of our 31 test reviews."
 
 
 ## Excerpts (verbatim)

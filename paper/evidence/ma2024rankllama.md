@@ -5,6 +5,9 @@ Source: Ma, Wang, Yang, Wei, Lin, SIGIR 2024, arXiv:2310.08319v1 PDF (preprint o
 ## Supports (our text)
 
 - related_work.tex: "Architecturally, they are pointwise scorers that read a score from one position of a pretrained model, as in monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}; because all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
+- related_work.tex: "Like monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}, the models score each record pointwise; since all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap, and the sizes allow a cascade~\citep{chen2023frugalgpt} in which the smallest model filters the records for the larger ones."
+
 
 ## Excerpts (verbatim)
 

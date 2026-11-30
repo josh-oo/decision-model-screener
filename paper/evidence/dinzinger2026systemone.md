@@ -5,7 +5,11 @@ Source: Dinzinger et al. 2026, arXiv:2610.32318, abstract (arXiv API). Retrieved
 ## Supports (our text)
 
 - related_work.tex: "and on general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning for backbones up to 9B~\citep{dinzinger2026systemone}."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "The evidence on the readout is mixed: an early survey finds that the typed readout has not yet shown an independent accuracy advantage over label-probability readouts, and that Jev's clearest gains are in latency and cost~\citep{tang2026typed}, and on general retrieval benchmarks, reranker fine-tuning beats decision fine-tuning for backbones up to 9B~\citep{dinzinger2026systemone}."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
+- related_work.tex: "We do not claim a better readout, which has not shown an accuracy advantage over label probabilities~\citep{tang2026typed,dinzinger2026systemone}; our case rests on cost and adaptation to the domain."
+- discussion.tex: "On general retrieval benchmarks, decision fine-tuning adds nothing over the untuned model up to 9B and loses to reranker fine-tuning on the same backbones~\citep{dinzinger2026systemone}; on screening, our fine-tuning adds 11 to 34 MAP points."
 
 
 ## Excerpts (verbatim)

@@ -9,9 +9,12 @@ verified (OpenReview blocked the fetch); cite arXiv v1 until checked. The excerp
 ## Supports (our text)
 
 - related_work.tex: "Models of several sizes also allow a cascade, which sends each input to a list of models in turn and stops once an answer is judged reliable~\citep{chen2023frugalgpt}; in screening, the smallest model filters the records for the larger ones."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
   - Note (not a verdict): the second half of the sentence is our setting, not FrugalGPT's claim. FrugalGPT orders
     the list by a learned router; increasing cost appears in its case study (GPT-J, J1-L, GPT-4), not in the
     definition.
+- related_work.tex: "Like monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}, the models score each record pointwise; since all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap, and the sizes allow a cascade~\citep{chen2023frugalgpt} in which the smallest model filters the records for the larger ones."
+
 
 ## Excerpts (verbatim)
 

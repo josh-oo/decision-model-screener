@@ -5,8 +5,11 @@ Source: Agarwal et al. 2026, arXiv:2610.38041v1, abstract (arXiv API). Retrieved
 ## Supports (our text)
 
 - related_work.tex: "and CARF adapts language models with expert feedback on their reasoning~\citep{agarwal2026carf}."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - (planned) evaluation-landscape table in the paper
 - related_work.tex: "Bio-SIEVE instruction-tunes 7B LLaMA and Guanaco models on decisions of Cochrane reviews~\citep{robinson2023biosieve}, and CARF adapts language models with expert feedback on their reasoning~\citep{agarwal2026carf}."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
+- related_work.tex: "Few studies train screening models on other reviews: Bio-SIEVE instruction-tunes 7B models on Cochrane decisions~\citep{robinson2023biosieve}, \citet{chan2025comprehensive} train a small model on Cochrane reference lists, and CARF learns from expert feedback~\citep{agarwal2026carf}."
 
 
 ## Excerpts (verbatim)

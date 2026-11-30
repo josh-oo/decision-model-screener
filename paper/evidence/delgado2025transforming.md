@@ -11,6 +11,7 @@ Source: Delgado-Chaves et al., PNAS 2025;122(2):e2411962122 (doi 10.1073/pnas.24
 - related_work.tex: "Besides depending on how the criteria are worded, some models fail to classify every record~\citep{delgado2025transforming}."
 - introduction.tex: "They are \emph{sensitive} to how criteria~\citep{delgado2025transforming} and prompts~\citep{cao2025prompt,tran2024sensitivity} are worded."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
+- discussion.tex: "It cannot fail to answer, as some generative models do~\citep{delgado2025transforming}, and evaluation guidelines then ask to count such records as includes~\citep{madeyski2026llm4screenlit}."
 
 
 ## Excerpts (verbatim)

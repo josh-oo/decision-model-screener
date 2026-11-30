@@ -13,6 +13,8 @@ Source: (a) Published version, Ann Intern Med 2024;177(6):791-799 (doi 10.7326/M
 - introduction.tex: "They are \emph{sensitive} to how criteria~\citep{delgado2025transforming} and prompts~\citep{cao2025prompt,tran2024sensitivity} are worded."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "\paragraph{LLMs for screening.} Most LLM screening studies prompt large, closed generative models for an include/exclude decision on a few reviews~\citep{guo2024automated,tran2024sensitivity,cao2025prompt}, sometimes as an ensemble~\citep{sanghera2025ensembles}; a scoping review of LLMs across systematic-review tasks finds few validated applications and calls them ``not yet ready for use''~\citep{lieberum2025scoping}."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
+- related_work.tex: "\paragraph{Neural screening models.} Most LLM screening studies prompt large, closed generative models for an include/exclude decision on a few reviews~\citep{guo2024automated,tran2024sensitivity,cao2025prompt,sanghera2025ensembles}, and a scoping review finds them ``not yet ready for use''~\citep{lieberum2025scoping}."
 
 
 ## Excerpts (verbatim)

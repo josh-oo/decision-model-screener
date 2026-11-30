@@ -13,6 +13,7 @@ Source: Chan et al., Research Synthesis Methods 16(2) 2025, abstract (Crossref).
 - method.tex: "Bio-SIEVE instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}, and \citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane reviews."
   - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "\citet{chan2025comprehensive} train a small language model on their Cochrane-derived labels"
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - introduction.tex: "Cochrane reviews, by contrast, list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the screening task~\citep{kusa2023csmed,chan2025comprehensive}."
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - introduction.tex: "Bio-SIEVE and \citet{chan2025comprehensive} train screening models on such Cochrane-derived labels~\citep{robinson2023biosieve}; active learning instead uses a few labels of the review being screened~\citep{vandeschoot2021asreview}."
@@ -20,6 +21,7 @@ Source: Chan et al., Research Synthesis Methods 16(2) 2025, abstract (Crossref).
 - introduction.tex: "Cochrane reviews list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the task~\citep{kusa2023csmed,chan2025comprehensive}."
 - related_work.tex: "Collections with more reviews take their labels from the reference lists of Cochrane reviews: \citet{scells2017collection} derive 94 topics this way, and \citet{chan2025comprehensive} more than 8,600 reviews."
 - related_work.tex: "These lists hold the studies included and excluded after reading the full text, so they only approximate the decisions made at the title and abstract stage~\citep{chan2025comprehensive}."
+- related_work.tex: "Few studies train screening models on other reviews: Bio-SIEVE instruction-tunes 7B models on Cochrane decisions~\citep{robinson2023biosieve}, \citet{chan2025comprehensive} train a small model on Cochrane reference lists, and CARF learns from expert feedback~\citep{agarwal2026carf}."
 
 
 ## Excerpts (verbatim)

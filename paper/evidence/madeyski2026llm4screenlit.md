@@ -7,7 +7,11 @@ arXiv:2511.12635v3 (arXiv API; journal_ref = the journal version). Retrieved 202
 
 - related_work.tex: "A review of 29 LLM screening studies finds that only 10\% report the Matthews correlation coefficient and only 24\% a full confusion matrix~\citep{madeyski2026llm4screenlit}."
 - related_work.tex: "Recommendations for evaluating LLM screening ask for designs that guard against leakage and include non-LLM baselines~\citep{madeyski2026llm4screenlit}."
+  - OBSOLETE 2026-11-30: removed from related work (merged into "Neural screening models"); current text below.
 - (planned) evaluation-landscape table in the paper
+- discussion.tex: "It cannot fail to answer, as some generative models do~\citep{delgado2025transforming}, and evaluation guidelines then ask to count such records as includes~\citep{madeyski2026llm4screenlit}."
+- discussion.tex: "Recommendations for evaluating LLM screening ask for designs that guard against leakage and for non-LLM baselines~\citep{madeyski2026llm4screenlit}."
+
 
 ## Excerpts (verbatim)
 

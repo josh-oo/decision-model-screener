@@ -23,6 +23,7 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - introduction.tex: "They are \emph{costly}: most studies use large closed models, the strongest open-model pipeline uses a 70B LLM and its experiments took about 11{,}000 GPU hours~\citep{jaumann2025lgar}, and compact 8--9B models run locally took up to four hours for a review of 21{,}000 records~\citep{sciurti2026compact}."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "On CLEF TAR, zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system on CLEF TAR 2019 by MAP."
+  - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - evaluation.tex: "These follow the CLEF TAR evaluation and LGAR~\citep{jaumann2025lgar}, the strongest published zero-shot system on this benchmark by MAP, so numbers are comparable with theirs."
 - introduction.tex: "Generative LLMs can screen records from the review's criteria alone, without labels from the review at hand~\citep{guo2024automated,cao2025prompt}, and LLM-based rankers are the strongest methods on CLEF TAR that use no labels of the review~\citep{jaumann2025lgar}."
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
@@ -31,6 +32,7 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - introduction.tex: "But they generate text for every record, often with models of tens of billions of parameters~\citep{jaumann2025lgar}, so they too are confined to the records of a Boolean query."
   - OBSOLETE 2026-11-30: reworded (probability sentence added before it). Current text below.
 - introduction.tex: "They also generate text for every record, often with models of tens of billions of parameters~\citep{jaumann2025lgar}, so they too are confined to the records of a Boolean query."
+- related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
 
 
 ## Excerpts (verbatim)
