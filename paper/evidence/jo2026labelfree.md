@@ -13,7 +13,9 @@ PDF (abstract, Results, Methods, Table 1-3 and figure legends). Retrieved 2026-1
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
   - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: 128 reviews were scored overall, but the comparison with the frontier LLM (within 0.011 AUC, about 1/700 of the cost) was made on 1999 held-out records from the 23 held-out reviews, not on the records of 128 reviews; the cost ratio compares Jev in ten-record batches with Claude Opus 5.5 list-price equivalent.)
 - introduction.tex: "First studies show that the proprietary decision model Jev screens comparably with generative LLMs at a fraction of their cost~\citep{matsui2026jev,jo2026labelfree}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "For screening, the proprietary model Jev matched generative LLMs on two reviews at a fraction of their cost~\citep{matsui2026jev}, and scored records of 128 reviews and, on 1{,}999 held-out records, came within 0.011 AUC of a frontier LLM at about 1/700 of its list-price cost~\citep{jo2026labelfree}; a proprietary System One decision endpoint has also been combined with embedding-ordered screening and a stopping rule~\citep{suntoyo2026stopping}."
+- introduction.tex: "Decision models, which return a probability from a single forward pass instead of generating text, screen comparably with generative LLMs at a fraction of their cost~\citep{matsui2026jev,jo2026labelfree}, but so far only with the proprietary model Jev."
 
 
 ## Excerpts (verbatim)

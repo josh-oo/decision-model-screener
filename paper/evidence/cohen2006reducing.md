@@ -11,6 +11,7 @@ Source: Cohen, Hersh, Peterson, Yen, JAMIA 13(2):206-219, 2006, full text (PMC14
 - related_work.tex: "Collections for classification-style screening include the drug-class reviews of \citet{cohen2006reducing} and SYNERGY~\citep{debruin2023synergy}."
 - evaluation.tex: "Per review we compute mean average precision (MAP), the recall after reading the top 10\% of records (R@10\%), work saved over sampling at 95\% recall (WSS@95\%)~\citep{cohen2006reducing}, and the true negative rate at 95\% recall (TNR@95\%), and we macro-average over reviews."
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 
 
 ## Excerpts (verbatim)

@@ -11,10 +11,12 @@ Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2019 TAR overview, CEUR-WS Vol-23
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning~\citep{cormack2014evaluation,vandeschoot2021asreview} and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
 - introduction.tex: "We evaluate them on the intervention reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "The CLEF eHealth TAR tasks provide reviews with the records of their Boolean searches and labels at two levels, the abstract screening decision and final inclusion~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition adds intervention, prognosis and qualitative reviews to diagnostic test accuracy reviews."
 - evaluation.tex: "\section{Experimental Setup} \label{sec:setup} \paragraph{Benchmark.} We evaluate on the intervention reviews of CLEF TAR 2019 Task~2~\citep{kanoulas2019clef}."
 - evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 
 - method.tex: "CLEF TAR provides them for its benchmark reviews: besides its test reviews, CLEF TAR 2019 Task~2 gives participants a development set of 72 diagnostic test accuracy reviews from the 2017 and 2018 editions and 20 intervention reviews~\citep{kanoulas2019clef}." (excerpt: Section 2.2, Topics)
 
@@ -83,6 +85,7 @@ Section 6, Conclusions (p. 10):
 
 - method.tex: "The CLEF TAR reviews are themselves Cochrane reviews~\citep{kanoulas2019clef}, so the pretraining reviews match the screened ones in domain and in how their criteria are written."
   - Supported by Section 2.2 ("reviews already conducted by Cochrane researchers. These reviews can be found in the Cochrane Library") and the abstract ("31 reviews published by Cochrane"). The second half of our sentence is our inference, not from the source.
+- introduction.tex: "We evaluate them on the 31 test reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
 
 ## Excerpts (verbatim)
 

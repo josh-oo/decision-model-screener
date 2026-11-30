@@ -11,6 +11,7 @@ Source: Almeida, "Introducing System One Models & Jev", TypeSafe AI Blog, 15 Sep
 - evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
   - Note: the version string jev-1.14-20261014 comes from our own API responses, not from the blog; the blog is cited only for what Jev is.
 - introduction.tex: "Decision models offer a different trade-off: instead of generating text, they return a probability over caller-defined answer options from a single call~\citep{almeida2026jev}, in one forward pass~\citep{tang2026typed}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 
 
 ## Excerpts (verbatim)

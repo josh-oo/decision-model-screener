@@ -9,6 +9,7 @@ Source: Cormack and Grossman, SIGIR 2014, pp. 153-162, authors' copy PDF (plg2.c
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
   - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: the paper evaluates active learning (CAL) for technology-assisted review in legal electronic discovery (TREC 2009 Legal Track and legal matters), not for screening in systematic reviews.)
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 
 
 ## Excerpts (verbatim)

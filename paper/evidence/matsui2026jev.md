@@ -14,7 +14,9 @@ in places (e.g. costs per run vs per 1000 records). Retrieved 2026-11-25.
 - related_work.tex: "For screening, the proprietary model Jev matched generative LLMs on two reviews at a fraction of their cost~\citep{matsui2026jev}, ranked records of 128 reviews within 0.011 AUC of a frontier LLM at about 1/700 of its cost~\citep{jo2026labelfree}, and has been combined with embedding-ordered screening and a stopping rule~\citep{suntoyo2026stopping}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
 - introduction.tex: "First studies show that the proprietary decision model Jev screens comparably with generative LLMs at a fraction of their cost~\citep{matsui2026jev,jo2026labelfree}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "For screening, the proprietary model Jev matched generative LLMs on two reviews at a fraction of their cost~\citep{matsui2026jev}, and scored records of 128 reviews and, on 1{,}999 held-out records, came within 0.011 AUC of a frontier LLM at about 1/700 of its list-price cost~\citep{jo2026labelfree}; a proprietary System One decision endpoint has also been combined with embedding-ordered screening and a stopping rule~\citep{suntoyo2026stopping}."
+- introduction.tex: "Decision models, which return a probability from a single forward pass instead of generating text, screen comparably with generative LLMs at a fraction of their cost~\citep{matsui2026jev,jo2026labelfree}, but so far only with the proprietary model Jev."
 
 
 ## Excerpts (verbatim)

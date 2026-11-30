@@ -12,6 +12,8 @@ Source: Chan et al., Research Synthesis Methods 16(2) 2025, abstract (Crossref).
 - method.tex: "Bio-SIEVE instruction-tunes LLMs on include and exclude decisions of Cochrane reviews~\citep{robinson2023biosieve}, and \citet{chan2025comprehensive} train a small language model on screening labels from more than 8{,}600 Cochrane reviews."
   - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "\citet{chan2025comprehensive} train a small language model on their Cochrane-derived labels"
+- introduction.tex: "Cochrane reviews, by contrast, list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the screening task~\citep{kusa2023csmed,chan2025comprehensive}."
+- introduction.tex: "Bio-SIEVE and \citet{chan2025comprehensive} train screening models on such Cochrane-derived labels~\citep{robinson2023biosieve}; active learning instead uses a few labels of the review being screened~\citep{vandeschoot2021asreview}."
 
 
 ## Excerpts (verbatim)

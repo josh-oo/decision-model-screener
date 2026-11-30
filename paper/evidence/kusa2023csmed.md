@@ -5,9 +5,14 @@ Source: Kusa et al., NeurIPS 2023 Datasets and Benchmarks, arXiv:2311.12474 PDF 
 ## Supports (our text)
 
 - method.tex: "Labelled screening decisions at the title and abstract level, the task we model, are scarce: public collections of them are few, and many are small~\citep{kusa2023csmed}." (Abstract: "many of the available datasets are either too small"; "few" = CSMeD consolidates nine publicly released collections, Table 1)
+  - OBSOLETE 2026-11-30: methods data paragraph shortened (scarcity argument now in the introduction). Current text below.
 - method.tex: "Final decisions, made after reading the full text, are plentiful: every Cochrane review publishes the studies it included and those it excluded at the full-text stage~\citep{kusa2023csmed}." (Section 4.2; "plentiful" is our own framing, backed by our 3,436 pretraining reviews, not by this source)
+  - OBSOLETE 2026-11-30: methods data paragraph shortened (scarcity argument now in the introduction). Current text below.
 - (planned) evaluation-landscape table in the paper
 - related_work.tex: "CSMeD consolidates nine collections into 325 reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}; the largest resource to date covers more than 8,600 reviews and 540,000 abstracts across 51 topic areas~\citep{chan2025comprehensive}."
+- introduction.tex: "Decisions made at the title and abstract stage, the task we model, are published for few reviews, and many of these collections are small~\citep{kusa2023csmed}."
+- introduction.tex: "Cochrane reviews, by contrast, list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the screening task~\citep{kusa2023csmed,chan2025comprehensive}."
+- methods.tex: "Title and abstract decisions are scarce, while the final decisions of Cochrane reviews, made after reading the full text, are plentiful~\citep{kusa2023csmed} (\S\ref{sec:intro})."
 
 ## Excerpts (verbatim)
 

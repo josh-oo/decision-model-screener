@@ -10,6 +10,7 @@ Source: Delgado-Chaves et al., PNAS 2025;122(2):e2411962122 (doi 10.1073/pnas.24
   - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: the paper shows that LLM performance depends on how the inclusion criteria are defined/formulated, but it uses one fixed prompt template and does not test prompt wording; the "prompts" half needs another source (e.g. Cao et al. 2025 zero-shot vs optimized prompts; Tran et al. 2024 "GPT performance sensitive to prompt development").)
 - related_work.tex: "Besides depending on how the criteria are worded, some models fail to classify every record~\citep{delgado2025transforming}."
 - introduction.tex: "They are \emph{sensitive} to how criteria~\citep{delgado2025transforming} and prompts~\citep{cao2025prompt,tran2024sensitivity} are worded."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 
 
 ## Excerpts (verbatim)

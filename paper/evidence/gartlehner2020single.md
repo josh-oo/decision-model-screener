@@ -5,6 +5,8 @@ Source: Gartlehner et al., J Clin Epidemiol 2020;121:20-28 (doi 10.1016/j.jcline
 ## Supports (our text)
 
 - introduction.tex: "It is also error-prone; a single reviewer misses about 13\% of relevant studies~\citep{gartlehner2020single}."
+  - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
+- introduction.tex: "The first stage is where most records have to be read, and it is error-prone: a single reviewer misses about 13\% of relevant studies~\citep{gartlehner2020single}."
 
 ## Excerpts (verbatim)
 
