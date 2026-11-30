@@ -11,6 +11,7 @@ Source: Dinzinger et al. 2026, arXiv:2610.32318, abstract (arXiv API). Retrieved
 - related_work.tex: "We do not claim a better readout, which has not shown an accuracy advantage over label probabilities~\citep{tang2026typed,dinzinger2026systemone}; our case rests on cost and adaptation to the domain."
 - discussion.tex: "On general retrieval benchmarks, decision fine-tuning adds nothing over the untuned model up to 9B and loses to reranker fine-tuning on the same backbones~\citep{dinzinger2026systemone}; on screening, our fine-tuning adds 11 to 34 MAP points."
 
+- appendix.tex: "On screening, then, a decision model trained with our recipe ranks at least as well as a reranker trained the same way, unlike on general retrieval benchmarks~\citep{dinzinger2026systemone}; the gap is small and shrinks with size." (contrast with "reranker fine-tuning wins on every backbone", abstract)
 
 ## Excerpts (verbatim)
 
