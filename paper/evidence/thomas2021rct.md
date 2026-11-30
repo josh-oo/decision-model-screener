@@ -9,6 +9,9 @@ Source: Thomas et al., J Clin Epidemiol 133:140-151, 2021, open-access full text
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text below.
   - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: the Cochrane RCT classifier screens the stream of records retrieved by Cochrane's Centralised Search Service (sensitive searches of several databases) to populate CENTRAL, not a whole database; it does work across reviews rather than for one review.)
 - related_work.tex: "Screening beyond a single review's search results has so far been done for one fixed question, whether a record reports a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}."
+  - OBSOLETE 2026-11-30: paragraph "Search without a Boolean query" dropped; sentence reworded and moved, current text below.
+- related_work.tex (\paragraph{Neural screening models}): "Screening outside a review's search has so far answered one fixed question, whether a record reports a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}."
+  - OBSOLETE 2026-11-30: sentence dropped (user: RCT classification is a different task). Still cited in the landscape table.
 
 
 ## Excerpts (verbatim)

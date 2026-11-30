@@ -7,6 +7,7 @@ Source: Wang, Scells, Koopman, Zuccon, SIGIR 2023, arXiv:2302.03495v3 PDF (prepr
 - related_work.tex: "Generating that query automatically~\citep{scells2020automatic} or with ChatGPT~\citep{wang2023chatgpt} gains precision at the cost of recall."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text below.
 - related_work.tex: "The query can be formulated automatically from the review protocol~\citep{scells2020automatic} or written by ChatGPT, which gains precision at the cost of recall~\citep{wang2023chatgpt}."
+  - OBSOLETE 2026-11-30: no longer cited in the paper (paragraph "Search without a Boolean query" dropped: automatic Boolean query formulation still depends on a Boolean query).
 
 
 ## Excerpts (verbatim)

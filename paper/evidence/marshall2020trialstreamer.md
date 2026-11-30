@@ -7,6 +7,9 @@ Source: Marshall et al., JAMIA 27(12):1903-1912, 2020, open-access full text (Eu
 - related_work.tex: "Screening a whole database instead has so far been done for one fixed question, whether a record reports a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text below.
 - related_work.tex: "Screening beyond a single review's search results has so far been done for one fixed question, whether a record reports a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}."
+  - OBSOLETE 2026-11-30: paragraph "Search without a Boolean query" dropped; sentence reworded and moved, current text below.
+- related_work.tex (\paragraph{Neural screening models}): "Screening outside a review's search has so far answered one fixed question, whether a record reports a randomised trial~\citep{thomas2021rct,marshall2020trialstreamer}."
+  - OBSOLETE 2026-11-30: sentence dropped (user: RCT classification is a different task). No longer cited in the paper.
 
 
 ## Excerpts (verbatim)
