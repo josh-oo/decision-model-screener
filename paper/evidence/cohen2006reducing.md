@@ -9,9 +9,11 @@ Source: Cohen, Hersh, Peterson, Yen, JAMIA 13(2):206-219, 2006, full text (PMC14
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning~\citep{cormack2014evaluation,vandeschoot2021asreview} and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
 - related_work.tex: "Collections for classification-style screening include the drug-class reviews of \citet{cohen2006reducing} and SYNERGY~\citep{debruin2023synergy}."
+  - OBSOLETE 2026-11-30: Datasets paragraph of related work restructured (number of reviews with abstract-level labels). Current text below.
 - evaluation.tex: "Per review we compute mean average precision (MAP), the recall after reading the top 10\% of records (R@10\%), work saved over sampling at 95\% recall (WSS@95\%)~\citep{cohen2006reducing}, and the true negative rate at 95\% recall (TNR@95\%), and we macro-average over reviews."
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
+- related_work.tex: "Other collections are smaller or record only the final decision: the drug-class collection of \citet{cohen2006reducing} has 15 reviews, SYNERGY~\citep{debruin2023synergy} has 26, and its extension SYNERGY+ has 119 datasets from four research domains, more than half of which record only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}."
 
 
 ## Excerpts (verbatim)

@@ -8,6 +8,7 @@ Source: Wang, Scells, Clark, Koopman, Zuccon, SIGIR 2022, arXiv:2204.03096v2 PDF
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
   - RESOLVED 2026-11-25 by rewording (was VERDICT: PARTLY: the seed studies come with a new, separate collection of 40 topics (reviews by a Bond University information specialist), not added to the Scells et al. 2017 collection, which "add" next to scells2017collection suggests.)
 - related_work.tex: "\citet{scells2017collection} derive 94 topics from Cochrane reviews over about 26 million MEDLINE records, and \citet{wang2022seed} release a 40-topic collection that includes the seed studies used to build each query."
+  - OBSOLETE 2026-11-30: Datasets paragraph of related work restructured (number of reviews with abstract-level labels). Current text below.
 
 
 ## Excerpts (verbatim)

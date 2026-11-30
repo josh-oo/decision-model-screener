@@ -17,6 +17,7 @@ Source: Kusa et al., NeurIPS 2023 Datasets and Benchmarks, arXiv:2311.12474 PDF 
 - methods.tex: "Title and abstract decisions are scarce, while the final decisions of Cochrane reviews, made after reading the full text, are plentiful~\citep{kusa2023csmed} (\S\ref{sec:intro})."
 - introduction.tex: "Title and abstract decisions, the task we model, are published for few reviews~\citep{kusa2023csmed}."
 - introduction.tex: "Cochrane reviews list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the task~\citep{kusa2023csmed,chan2025comprehensive}."
+- related_work.tex: "CSMeD consolidates nine collections into 325 reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}."
 
 ## Excerpts (verbatim)
 

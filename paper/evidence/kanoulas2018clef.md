@@ -5,9 +5,11 @@ Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2018 TAR overview, CEUR-WS Vol-21
 ## Supports (our text)
 
 - related_work.tex: "The CLEF eHealth TAR tasks provide reviews with the records of their Boolean searches and labels at two levels, the abstract screening decision and final inclusion~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition adds intervention, prognosis and qualitative reviews to diagnostic test accuracy reviews."
+  - OBSOLETE 2026-11-30: Datasets paragraph of related work restructured (number of reviews with abstract-level labels). Current text below.
 - method.tex: "CLEF TAR provides them for its benchmark reviews: we train on the 36 training topics of CLEF TAR 2018 Task~2~\citep{kanoulas2018clef} that have a criteria section on their Cochrane page."
   - OBSOLETE 2026-11-26: method.tex now cites kanoulas2019clef for the training data (the 2019 development set).
   - Note (not a verdict): the source gives 42 development (training) topics, all DTA and taken from the 2017 lab; "36 ... that have a criteria section on their Cochrane page" is our own filter and is not in the source.
+- related_work.tex: "The CLEF eHealth TAR tasks provide them, together with final inclusion, for the records of each review's Boolean search~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition offers 92 development and 31 test reviews, all from Cochrane, and adds intervention, prognosis and qualitative reviews to diagnostic test accuracy reviews."
 
 ## Excerpts (verbatim)
 

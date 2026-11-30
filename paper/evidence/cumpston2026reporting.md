@@ -17,6 +17,8 @@ Excerpts were capped at 125 characters by the fetch tool; each is verbatim but m
     the four standard sections"), not claimed from this source.
   - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - method.tex: "And every Cochrane review declares its criteria in a section \emph{Criteria for considering studies for this review} and describes the studies it included~\citep{cumpston2026reporting}, so criteria and labels can be taken from thousands of reviews in the same way."
+- methods.tex: "The criteria are meant to state everything needed to decide whether a study is included~\citep{cumpston2026reporting,mckenzie2024criteria}, which is the question the model answers." (excerpt III.3.4.2: "declare all criteria used to decide which studies are included")
+- methods.tex: "And every Cochrane review reports them in the same section~\citep{cumpston2026reporting}, so pretraining, main training and evaluation use one input format, and Jev receives the same input."
 
 ## Excerpts (verbatim)
 

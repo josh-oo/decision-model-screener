@@ -9,7 +9,10 @@ Source: Scells et al., SIGIR 2017 (DOI 10.1145/3077136.3080707), author accepted
 - related_work.tex: "We follow \citet{scells2017collection} in taking labels from the inclusion lists of Cochrane reviews, but use them as training data (3,436 reviews) rather than as an evaluation set, and evaluate on CLEF TAR 2019, which has abstract-level labels for intervention reviews and published results of recent LLM systems."
   - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "\citet{scells2017collection} derive 94 topics from Cochrane reviews over about 26 million MEDLINE records, and \citet{wang2022seed} release a 40-topic collection that includes the seed studies used to build each query."
+  - OBSOLETE 2026-11-30: Datasets paragraph of related work restructured (number of reviews with abstract-level labels). Current text below.
 - related_work.tex: "We follow \citet{scells2017collection} in taking labels from the inclusion lists of Cochrane reviews, but use them as training data (4,980 reviews) rather than as an evaluation set"
+  - OBSOLETE 2026-11-30: Datasets paragraph of related work restructured (number of reviews with abstract-level labels). Current text below.
+- related_work.tex: "Collections with more reviews take their labels from the reference lists of Cochrane reviews: \citet{scells2017collection} derive 94 topics this way, and \citet{chan2025comprehensive} more than 8,600 reviews."
 
 
 ## Excerpts (verbatim)
