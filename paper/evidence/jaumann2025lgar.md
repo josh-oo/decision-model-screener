@@ -29,6 +29,8 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - introduction.tex: "But they are costly: the strongest open-model pipeline uses a 70B LLM and its experiments took about 11{,}000 GPU hours~\citep{jaumann2025lgar}, and compact 8--9B models run locally took up to four hours for a review of 21{,}000 records~\citep{sciurti2026compact}."
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - introduction.tex: "But they generate text for every record, often with models of tens of billions of parameters~\citep{jaumann2025lgar}, so they too are confined to the records of a Boolean query."
+  - OBSOLETE 2026-11-30: reworded (probability sentence added before it). Current text below.
+- introduction.tex: "They also generate text for every record, often with models of tens of billions of parameters~\citep{jaumann2025lgar}, so they too are confined to the records of a Boolean query."
 
 
 ## Excerpts (verbatim)

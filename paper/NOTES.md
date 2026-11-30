@@ -6,7 +6,9 @@ it compares against, and decisions about framing. Newest decisions at the top of
 
 ## Framing
 
-- **Working title (2026-11-25):** "Small Decision Models for Systematic Review Screening at Scale" (variant:
+- **Title (2026-11-30, user):** "Small Decision Models for Medical Systematic Review Screening at Scale" ("Medical":
+  all training and test reviews are Cochrane health-care reviews). Earlier working title (2026-11-25):
+  "Small Decision Models for Systematic Review Screening at Scale" (variant:
   "Small Decision Models for Title and Abstract Screening at Scale"). "At scale" holds without phase 5
   (throughput, entry 21); "at PubMed Scale" only if the search without a Boolean query works. Open: a
   catch phrase prefix (favourite "Probability, Not Prose:") or a model name if we release the models.

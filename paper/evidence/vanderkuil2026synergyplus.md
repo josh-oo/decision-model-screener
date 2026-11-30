@@ -12,7 +12,8 @@ Source: van der Kuil et al. 2026, Zenodo preprint, abstract (DataCite, DOI 10.52
   - OBSOLETE 2026-11-30: Cochrane pretraining shortened; text moved to related work / appendix or reworded. Current text below.
 - related_work.tex: "Its extension SYNERGY+, the largest open collection of screening decisions, spans four research domains, and for more than half of its 119 datasets it records only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}" (the "more than half" count is our own: 54 of 119 datasets have title/abstract labels, repository README "Labels")
   - OBSOLETE 2026-11-30: Datasets paragraph of related work restructured (number of reviews with abstract-level labels). Current text below.
-- related_work.tex: "Other collections are smaller or record only the final decision: the drug-class collection of \citet{cohen2006reducing} has 15 reviews, SYNERGY~\citep{debruin2023synergy} has 26, and its extension SYNERGY+ has 119 datasets from four research domains, more than half of which record only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}."
+- related_work.tex: "Other collections are smaller or record only the final decision: the drug-class collection of \citet{cohen2006reducing} has 15 reviews, SYNERGY~\citep{debruin2023synergy} has 26, and its extension SYNERGY+ has 119 reviews from four research domains, more than half of which record only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}."
+  - "119 reviews": the excerpt counts "119 SLR datasets", one dataset per systematic literature review (changed from "datasets" 2026-11-30).
 
 
 ## Excerpts (verbatim)
