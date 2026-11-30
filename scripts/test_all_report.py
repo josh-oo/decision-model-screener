@@ -69,22 +69,41 @@ by_type = per.pivot_table(index="system", columns=["level", "metric", "type"], v
 by_type.to_csv(OUT / "by_type.csv")
 n_type = per[per.system == "fine-tuned 9B"].groupby(["level", "type"]).review_id.nunique()
 
+TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
+
+
+def holm(pv):
+    """Holm-adjusted p-values (step-down, monotone, capped at 1)."""
+    order = pv.sort_values().index
+    adj, run = {}, 0.0
+    for i, k in enumerate(order):
+        run = max(run, min(1.0, (len(pv) - i) * pv[k]))
+        adj[k] = run
+    return pd.Series(adj)[pv.index]
+
+
+# Two families, each Holm-corrected on its own (fixed before looking at the p-values, 2026-11-30):
+# "trained": fine-tuned vs untrained, 3 sizes x 3 metrics x 2 levels = 18 tests;
+# "API": every fine-tuned size vs Jev and vs LGAR, 3 x 3 x 2 x 2 = 36 tests (the markers in Table tab:main).
 pairs = []
 for size in ("0.8B", "4B", "9B"):
     a, b = (per[per.system == f"{k} {size}"] for k in ("fine-tuned", "untrained"))
-    pairs.append(paired(a, b).reset_index().assign(comparison=f"fine-tuned - untrained {size}"))
-for other in ("Jev (API)", "LGAR (API)"):
-    a, b = per[per.system == "fine-tuned 0.8B"], per[per.system == other]
-    pairs.append(paired(a, b).reset_index().assign(comparison=f"fine-tuned 0.8B - {other}"))
-pairs = pd.concat(pairs)
-pairs = pairs[pairs.metric.isin(["MAP", "TNR@95%"])]
+    pairs.append(paired(a, b).reset_index().assign(comparison=f"fine-tuned - untrained {size}", family="trained"))
+for size in ("0.8B", "4B", "9B"):
+    for other in ("Jev (API)", "LGAR (API)"):
+        a, b = per[per.system == f"fine-tuned {size}"], per[per.system == other]
+        pairs.append(paired(a, b).reset_index().assign(comparison=f"fine-tuned {size} - {other}", family="API"))
+pairs = pd.concat(pairs, ignore_index=True)
+pairs = pairs[pairs.metric.isin(TABLE_METRICS)].reset_index(drop=True)
+pairs["p Holm"] = pd.concat([holm(g.p) for _, g in pairs.groupby("family")]).round(4)
+assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18})).all()
 pairs.to_csv(OUT / "paired.csv", index=False)
 
 md = ["# All 31 CLEF TAR 2019 Task 2 test reviews", "", "Written by scripts/test_all_report.py. Macro over reviews; "
       "content level over the 28 reviews with content-level includes.", "", "## Overall", "",
       summ.to_markdown(), "", "## By review type (reviews: "
       + ", ".join(f"{t} {n_type['abstract'][t]}/{n_type['content'][t]}" for t in TYPES) + ", abstract/content)", "",
-      by_type.xs("MAP", axis=1, level="metric")[[(l, t) for l in ("abstract", "content") for t in TYPES]].to_markdown(), "", "## Paired (95% bootstrap CI)", "",
+      by_type.xs("MAP", axis=1, level="metric")[[(l, t) for l in ("abstract", "content") for t in TYPES]].to_markdown(), "", "## Paired (95% bootstrap CI; two-sided bootstrap p, Holm within each family)", "",
       pairs.to_markdown(index=False), ""]
 
 # --- Figure 1: speed vs quality, pgfplots ----------------------------------------------------------------------------
@@ -110,7 +129,8 @@ for size in ("0.8B", "4B", "9B"):
     assert abs(pm.loc[size, "MAP abstract"] - summ.loc[f"fine-tuned {size}", ("abstract", "MAP")]) < 0.06, size
 pspeed = {sz: sum(json.loads((ROOT / f"results/pyramid/speed_{sp}.json").read_text())[sz] * N_REV[sp]
                   for sp in SPLITS) / 31 for sz in ("0.8B", "4B", "9B")}
-CHOSEN = "4B@0.98 -> 9B"
+CHOSEN = "0.8B@P>=0.0003 -> 9B"   # chosen on val by scripts/pyramid.py (was 4B@0.98 -> 9B with the merge + new adapter models)
+CASCADE_TEX = " $\\rightarrow$ ".join(st.split("@")[0] for st in CHOSEN.split(" -> ")).replace(" ", "")   # 0.8B$\rightarrow$9B
 REF = ["Jev (API)", "LGAR (API)", "MedCPT bi-encoder", "BM25"]
 REFNAME = {"Jev (API)": "Jev", "LGAR (API)": "LGAR", "MedCPT bi-encoder": "MedCPT", "BM25": "BM25"}
 COLOR = {"0.8B": "c08", "4B": "c4", "9B": "c9"}
@@ -159,7 +179,7 @@ for i, (m, lvl, title) in enumerate(PANELS):
     tex.append(f"\\addplot[only marks, mark=diamond*, mark size=2.4pt, cpyr, mark options={{draw=white, line width=0.5pt}}] "
                f"coordinates {{({r.rps:.1f},{r[col]:.2f})}};")
     tex.append(f"\\node[below, font=\\tiny, inner sep=1pt, yshift=-3pt] at (axis cs:{r.rps:.1f},{r[col]:.2f}) "
-               "{4B$\\rightarrow$9B};")
+               f"{{{CASCADE_TEX}}};")
 tex += ["\\end{groupplot}",
         "% legend: a plain node below the two lower panels (no extra TikZ libraries needed)",
         "\\path (group c1r2.south west) -- (group c2r2.south east) node[midway, anchor=north, yshift=-1.0cm,",
@@ -169,7 +189,7 @@ tex += ["\\end{groupplot}",
         "joined to the fine-tuned model \\\\",
         "  \\tikz\\fill[c4] (0,0) circle (2pt); & fine-tuned 4B &",
         "  \\tikz\\fill[cpyr] (0,0) -- (2.4pt,2.4pt) -- (4.8pt,0) -- (2.4pt,-2.4pt) -- cycle; & "
-        "cascade 4B$\\rightarrow$9B, chosen on validation reviews \\\\",
+        f"cascade {CASCADE_TEX}, chosen on validation reviews \\\\",
         "  \\tikz\\fill[c9] (0,0) circle (2pt); & fine-tuned 9B &",
         "  \\tikz\\draw[ctext, dashed] (0,0) -- (0.5,0); & reference systems (API or no GPU; same records)",
         "  \\end{tabular}};",
