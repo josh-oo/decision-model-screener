@@ -90,6 +90,8 @@ Section 6, Conclusions (p. 10):
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - introduction.tex: "We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters in this way for \emph{zero-shot} screening, without any label of the review they screen, and evaluate them on the 31 test reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
 - related_work.tex: "The CLEF eHealth TAR tasks provide them, together with final inclusion, for the records of each review's Boolean search~\citep{kanoulas2017clef,kanoulas2018clef,kanoulas2019clef}; the 2019 edition offers 92 development and 31 test reviews, all from Cochrane, and adds intervention, prognosis and qualitative reviews to diagnostic test accuracy reviews."
+- evaluation.tex (2026-12-01): "Mean average precision (MAP), a metric of the CLEF TAR evaluation~\citep{kanoulas2019clef}" and "Work saved over sampling (WSS@95\%)~\citep{cohen2006reducing}, also a CLEF TAR metric" (MAP and WSS95 in the metric list and results table excerpts; TNR@95% is not a CLEF TAR 2019 metric).
+
 
 ## Excerpts (verbatim)
 

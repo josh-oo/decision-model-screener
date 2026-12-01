@@ -14,6 +14,7 @@ Source: Cohen, Hersh, Peterson, Yen, JAMIA 13(2):206-219, 2006, full text (PMC14
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "Other collections are smaller or record only the final decision: the drug-class collection of \citet{cohen2006reducing} has 15 reviews, SYNERGY~\citep{debruin2023synergy} has 26, and its extension SYNERGY+ has 119 datasets from four research domains, more than half of which record only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}."
+- evaluation.tex (2026-12-01, R@10% dropped): "work saved over sampling (WSS@95\%)~\citep{cohen2006reducing} is the share of records left unread, minus the 5\% that random reading would also save" (excerpts: "work saved over and above the work saved by simple sampling", recall fixed at 0.95).
 
 
 ## Excerpts (verbatim)

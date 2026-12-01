@@ -35,6 +35,10 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
 - appendix.tex (app:reranker, 2026-12-01): "We do not use monoT5-3B~\citep{nogueira2020monot5}, LGAR's re-ranker, for this comparison: its input is truncated at 512 tokens, as in LGAR's implementation~\citep{jaumann2025lgar}, and on 11 of the 17 validation reviews the selection criteria alone are longer (median 586 tokens), so the record would be cut off."
   - Supported by the code excerpt "monoT5 client" below (truncation=True, max_length=512); the token counts are our own (appendix.tex comment).
+- evaluation.tex (2026-12-01): "As LGAR~\citep{jaumann2025lgar} does on this benchmark, we compute three metrics per review and macro-average them over reviews" and "the true negative rate (TNR@95\%), a normalised version of WSS" (Section 5.2 excerpts: CLEF TAR 2019 metrics, min-max normalised WSS = TNR at recall r, macro-averaging; Table 2 columns MAP, TNR@95%, WSS@95%).
+- evaluation.tex (2026-12-01, replaces "the strongest published zero-shot system"): "the LGAR pipeline~\citep{jaumann2025lgar}, which reports the highest MAP among the zero-shot systems it compares with on this benchmark" (see the RESOLVED verdicts above: LGAR beats every zero-shot system it compares on TAR2019 by MAP).
+- related_work.tex (2026-12-01, same rewording): "On CLEF TAR, LGAR, which reports the highest MAP among the zero-shot systems it compares with, uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}".
+
 
 ## Excerpts (verbatim)
 

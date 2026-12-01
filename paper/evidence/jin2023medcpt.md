@@ -12,6 +12,8 @@ Source: Jin et al., Bioinformatics 39(11) btad651, 2023: published abstract (Eur
   (Supported by the Section 4 excerpt: a document encoder whose articles "can be encoded offline", matched to the
   query by nearest neighbor search. Our use of the article encoder for the HyDE text, instead of the query encoder, is
   our choice; the record count and the exact search are ours, FINDINGS entry 30.)
+- evaluation.tex (2026-12-01): "The criteria are too long to be the query themselves: the MedCPT query encoder~\citep{jin2023medcpt} takes queries of up to 64 tokens, while the criteria of the validation reviews have 264 to 1{,}296 (median 442)." (64: model card code example below; the paper PDF could not be text-extracted here, so the limit is not verified from the paper. Criteria lengths: our count with the released tokenizer.)
+
 
 ## Excerpts (verbatim)
 
@@ -32,3 +34,17 @@ arXiv:2307.00589v2, Figure 1 caption:
 arXiv:2307.00589v2, Section 1 (dense retrieval):
 
 > Recent progress in IR and deep learning has shown that dense retrievers, which encode and match queries and documents as dense vectors, can perform better semantic retrieval than traditional sparse (lexical) retrievers such as BM25
+
+Model card, https://huggingface.co/ncbi/MedCPT-Query-Encoder, section "Case 1. Using the MedCPT Query Encoder", code example (retrieved 2026-12-01):
+
+> # tokenize the queries
+> encoded = tokenizer(
+>     queries, 
+>     truncation=True, 
+>     padding=True, 
+>     return_tensors='pt', 
+>     max_length=64,
+
+Model card, section "MedCPT Introduction":
+
+> Please note that the released version is slightly different from the version reported in the paper.
