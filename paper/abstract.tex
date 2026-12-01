@@ -1,4 +1,9 @@
-% Abstract. Placeholders in \textbf{[...]}: results of the frozen models on test (phase 4).
+% Abstract. Numbers: frozen continued-adapter models on the 31 test reviews (2026-11-30). MAP is abstract-level
+% (results/test_all/summary.csv; 0.8B = mean of 3 seeds, 9B one seed; best zero-shot LLM pipeline = LGAR 49.7, Jev 50.1).
+% Threshold: per model the score keeping 95% of the pooled abstract-level val includes (rule of NOTES 2026-11-29),
+% applied unchanged to test; macro over reviews, mean of 3 seeds: 93.2% abstract-level, 97.8% content-level sensitivity,
+% 77.8% of records below the threshold; 13 of 31 reviews below 95% abs, 2.3 content (results/test_all/fixed_threshold.csv,
+% scripts/fixed_threshold_test.py). 256 rec/s / 37 h: PubMed-mix benchmark, INFERENCE.md (same architecture).
 % The sentence marked PHASE5 depends on the search without a Boolean query.
 \begin{abstract}
 Title and abstract screening is one of the most laborious steps of a systematic review. Generative large
@@ -9,9 +14,10 @@ the cost, but only with a proprietary model. We ask whether small, open decision
 fine-tune decision models of 0.8B, 4B and 9B parameters on abstract-level screening decisions of other reviews,
 so that they screen a new review zero-shot, without any of its labels; because such decisions are scarce, we first pretrain the models on the
 inclusion lists of 4,980 Cochrane reviews as distant supervision. On the 31
-test reviews of the CLEF TAR 2019 screening benchmark, the 0.8B model reaches \textbf{[X]} MAP (9B: \textbf{[X9]}), compared with \textbf{[Y]} for
-the best zero-shot LLM pipeline and \textbf{[Z]} for the proprietary decision model Jev, and at a threshold fixed
-in advance it keeps \textbf{[R]}\% recall while removing \textbf{[W]}\% of the screening workload. It scores 256
+test reviews of the CLEF TAR 2019 screening benchmark, the 0.8B model reaches 53.6 MAP (9B: 60.7), compared with 49.7 for
+the best zero-shot LLM pipeline and 50.1 for the proprietary decision model Jev. At a threshold fixed
+in advance on validation reviews, it keeps 98\% of the studies included after full-text screening (93\% of those
+included at the abstract stage) while removing 78\% of the records to screen. It scores 256
 records per second on one GPU, enough to screen all of PubMed for a review in about 37 hours.
 % PHASE5: Without a Boolean query, it finds \textbf{[S]}\% of the included studies of held-out reviews.
 We release our models and code.

@@ -33,7 +33,8 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
   - OBSOLETE 2026-11-30: reworded (probability sentence added before it). Current text below.
 - introduction.tex: "They also generate text for every record, often with models of tens of billions of parameters~\citep{jaumann2025lgar}, so they too are confined to the records of a Boolean query."
 - related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
-
+- appendix.tex (app:reranker, 2026-12-01): "We do not use monoT5-3B~\citep{nogueira2020monot5}, LGAR's re-ranker, for this comparison: its input is truncated at 512 tokens, as in LGAR's implementation~\citep{jaumann2025lgar}, and on 11 of the 17 validation reviews the selection criteria alone are longer (median 586 tokens), so the record would be cut off."
+  - Supported by the code excerpt "monoT5 client" below (truncation=True, max_length=512); the token counts are our own (appendix.tex comment).
 
 ## Excerpts (verbatim)
 
@@ -103,6 +104,15 @@ Table 3 (TAR2019 rows; columns MAP TNR@95% R@20%):
 Appendix A.5 (Hardware and Experiment Statistics):
 
 > We ran our experiments on Nvidia A40 (40 GB) and Nvidia A100 (80 GB) GPUs, using up to 8 GPUs in parallel. The total amount of GPU hours was 7345h on A40 and about 3664h on A100.
+
+monoT5 client:
+
+Code (released implementation, `implementation/src/client/monoT5_client.py`, commit 49e94170dd0ff9388d0dfefecf8eec4692e8f05d, lines 26-27; our copy in `external/lgar`, read 2026-12-01):
+
+> ```
+>             input_text = f"Query: {query} Document: {doc} Relevant:"
+>             inputs = self.tokenizer.encode(input_text, return_tensors="pt", truncation=True, max_length=512)
+> ```
 
 ## Evaluation datasets and metrics (verbatim)
 

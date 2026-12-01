@@ -17,6 +17,8 @@ Source: OneJev repository, github.com/OmniJev/OneJev at commit 9bacd38: README.m
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - introduction.tex: "We fine-tune open decision models~\citep{onejev2026} of 0.8B, 4B and 9B parameters in this way for \emph{zero-shot} screening, without any label of the review they screen, and evaluate them on the 31 test reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."
 - related_work.tex: "We combine the two lines: we fine-tune open decision models~\citep{onejev2026} of three sizes, pretrain them on Cochrane inclusion lists and then train them on abstract-level decisions of reviews that share no review or paper with the test set."
+- methods.tex: "Open decision models accept the same requests as the proprietary Jev~\citep{onejev2026}, so we send the same request to our models and to Jev."
+- methods.tex: "We start from OneJev 1.0~\citep{onejev2026} because it provides open decision models of several sizes with one prompt format, released training code and a permissive license."
 
 
 ## Excerpts (verbatim)
@@ -57,3 +59,12 @@ README.md, section "License" (lines 190-192):
 > ## License
 >
 > [Apache 2.0](LICENSE)
+
+README.md, section "Send a request" (line 136):
+
+> The API is compatible with TypeSafe System One. More examples: [video](examples/video.py),
+
+README.md, section "Fine-tune" (lines 171-172):
+
+> Configs: [0.8B](train/configs/onejev_08b_full.yaml) · [4B](train/configs/onejev_4b_full.yaml) ·
+> [9B](train/configs/onejev_9b_full.yaml) · [27B](train/configs/onejev_27b_full.yaml).

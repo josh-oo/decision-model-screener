@@ -9,7 +9,10 @@ Source: Nogueira, Jiang, Pradeep, Lin, Findings of EMNLP 2020, ACL Anthology PDF
 - evaluation.tex: "BM25 with the review title as query; the MedCPT cross-encoder and bi-encoder~\citep{jin2023medcpt}, zero-shot; monoT5-3B~\citep{nogueira2020monot5} and the LGAR pipeline~\citep{jaumann2025lgar} from its released code; the proprietary decision model Jev~\citep{almeida2026jev} (version \texttt{jev-1.14-20261014}), zero-shot with the same criteria; the untuned OneJev models~\citep{onejev2026}; and the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}, of which runs that use the review's own labels during screening are reported separately."
   - Note (not a verdict): the paper calls the models T5-base/large/3B; the name "monoT5" does not occur in it (it is used for these models in later work and in the released checkpoints).
 - related_work.tex: "Like monoT5~\citep{nogueira2020monot5} and RankLLaMA~\citep{ma2024rankllama}, the models score each record pointwise; since all records of a review share the question prefix, prefix caching~\citep{kwon2023vllm} makes this cheap, and the sizes allow a cascade~\citep{chen2023frugalgpt} in which the smallest model filters the records for the larger ones."
-
+- evaluation.tex (2026-12-01): "monoT5-3B~\citep{nogueira2020monot5}, also with the review title as query, since the criteria do not fit its input of 512 tokens (Appendix~\ref{app:reranker})"
+  - The citation names the model only. The 512-token input is the truncation of LGAR's implementation, cited and quoted in jaumann2025lgar.md; the token counts are our own (appendix.tex comment).
+- appendix.tex (app:reranker, 2026-12-01): "We do not use monoT5-3B~\citep{nogueira2020monot5}, LGAR's re-ranker, for this comparison: its input is truncated at 512 tokens, as in LGAR's implementation~\citep{jaumann2025lgar}, and on 11 of the 17 validation reviews the selection criteria alone are longer (median 586 tokens), so the record would be cut off."
+  - Cited for the model only; the 512-token truncation: jaumann2025lgar.md (code excerpt).
 
 ## Excerpts (verbatim)
 
