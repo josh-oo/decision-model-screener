@@ -3101,4 +3101,10 @@ MAP content +17.6 [+6.0, +29.4] (12/16), WSS@95% content +3.4 [−5.6, +12.4].
   last abstract-level includes needed for 95% recall sit low in the ranking.
 - Completes the ablation in both directions: each stage is needed, and neither alone reaches the two-stage model at
   the abstract-level operating point. Paper: row "Cochrane only" and a paragraph in appendix app:clef-only (2026-12-01).
+- **Paper table from vLLM scores (user, 2026-12-01):** tab:clef-only is now computed from the vLLM val scores of every
+  row, as tab:reranker, so "ours" is the same in both tables ([scripts/clef_only_table.py](scripts/clef_only_table.py) →
+  `results/continued/clef_only_table.{tex,csv,txt}`, `clef_only_markers.csv`). Cochrane only (vLLM): MAP abs 56.2,
+  WSS@95% abs 60.0, TNR@95% abs 67.8, MAP content 57.4, WSS@95% content 78.8. Markers replace the CIs: paired
+  randomization test, Holm over the table's 18 comparisons (as tab:main). After Holm, Cochrane only is significantly
+  worse only in WSS@95% and TNR@95% at the abstract level (p_Holm .015); content WSS@95% −5.2 is not (.35).
 
