@@ -196,6 +196,10 @@ Main points:
     at every size but ranks below it on test: MAP abs −2.0 [−3.2, −0.8] at 4B and −3.2 [−6.7, −0.3] at 8B/9B (content
     −2.5 [−5.2, +0.7] and −3.0 [−5.1, −1.0]); WSS@95% differences within ±1.3, CIs include 0. The reranker is about
     1.3× faster. The decision model is at least as good a starting point at every size; the gap does not shrink with size.
+46. **Cochrane stage only, no CLEF TAR stage (entry 52, val only):** the CLEF TAR stage adds most at the abstract-level
+    operating point: WSS@95% abs 60.1 → 76.8 (+16.7 [+8.8, +25.2]), MAP abs 56.0 → 60.2 (+4.1 [−3.9, +11.8]); at the
+    content level MAP is unchanged (57.1 vs 56.2) and WSS@95% +5.3 [+0.1, +11.0]. Cochrane alone beats CLEF TAR alone
+    (1 epoch) on MAP (+11.3 abs, +17.6 content) but not on WSS@95% abs (−10.1 [−20.8, +0.5]): each stage has its role.
 
 ## Common setup
 
@@ -3063,3 +3067,38 @@ Fine-tuned reranker vs our fine-tuned model of the nearest size, MAP abs, paired
 - The reranker is 1.3–1.4× faster in vLLM (separate runs, same settings).
 - One seed at 4B and 8B; the val ties and test gaps are the same pattern as the 3-seed 0.6B comparison.
 - Paper: appendix app:reranker table and text, discussion sentence updated 2026-12-01.
+
+## 52. Cochrane stage only, no CLEF TAR stage, 0.8B, val (2026-12-01)
+
+**Runs** (user, 2026-12-01: the missing arm of the training-data ablation, appendix app:clef-only): no training. The
+stage-1 adapters that the continued-adapter models start from, `runs/final/0.8B_cochrane_lr0.0001_seed{1,2,3}` (lr 1e-4,
+last step 2,395 / 2,394 / 2,398), compared with the two-stage models `0.8B_cochrane_lr0.0001_dta_cont_seed{1,2,3}` and
+with CLEF TAR only, 1 epoch (`0.8B_base_dta_seed{1,2,3}`). Same source as tab:clef-only: the PyTorch val scores saved
+at the last training step (`val_scores/step-*.jsonl`, all 27,870 val records), `scripts/ci_run_sets.py` and
+`scripts/compare_run_sets.py` (mean over 3 seeds per review, paired bootstrap over reviews, 10,000 draws). Output:
+`results/continued/cochrane_only.txt`. 17 val reviews (content level 16); test not scored. vLLM val scores of the same
+merged models as a cross-check: [runs/cochrane-only-val.sh](runs/cochrane-only-val.sh) → `runs/final/<run>/vllm/`.
+They agree with the PyTorch scores within 0.4 points per seed (vLLM MAP abs 55.4 / 56.2 / 57.1 vs PyTorch 55.2 / 56.0 /
+56.9; WSS@95% abs identical for seeds 1 and 3).
+
+| Training data | MAP abs | WSS@95% abs | TNR@95% abs | MAP content | WSS@95% content | TNR@95% content |
+|---|---|---|---|---|---|---|
+| Cochrane → CLEF TAR (ours) | 60.2 [49.6, 69.8] | 76.8 [69.7, 83.4] | 85.5 [79.4, 91.0] | 56.2 [43.1, 68.1] | 84.0 [78.9, 88.5] | 91.6 [87.3, 95.5] |
+| Cochrane only | 56.0 [45.3, 66.7] | 60.1 [48.0, 71.3] | 67.9 [55.7, 79.0] | 57.1 [43.3, 70.2] | 78.7 [72.3, 85.2] | 86.3 [79.9, 92.5] |
+| CLEF TAR only, 1 epoch (entry in app:clef-only) | 44.7 | 70.2 | 78.7 | 39.5 | 75.4 | 82.8 |
+
+Paired, Cochrane only − ours: MAP abs −4.1 [−11.8, +3.9] (5/17 reviews better), WSS@95% abs −16.7 [−25.2, −8.8] (3/17),
+TNR@95% abs −17.5 [−26.5, −9.2]; MAP content +1.0 [−5.2, +7.7] (7/16), WSS@95% content −5.3 [−11.0, −0.1].
+Cochrane only − CLEF TAR only (1 epoch): MAP abs +11.3 [+1.3, +22.4] (12/17), WSS@95% abs −10.1 [−20.8, +0.5];
+MAP content +17.6 [+6.0, +29.4] (12/16), WSS@95% content +3.4 [−5.6, +12.4].
+
+**Meaning:**
+- The two stages have different roles, as designed. Cochrane (final-decision labels) gives the ranking: alone it is
+  as good as the two-stage model on content-level MAP and far better than CLEF TAR alone on MAP at both levels.
+- The CLEF TAR stage (abstract-level labels) mainly fixes the top of the include distribution at the abstract level:
+  without it, WSS@95% abs drops by 17 points (CI excludes 0) while MAP abs drops by a non-significant 4. Likely
+  reason (not tested): Cochrane labels mark abstract-level includes that fail on full text as negatives, so the
+  last abstract-level includes needed for 95% recall sit low in the ranking.
+- Completes the ablation in both directions: each stage is needed, and neither alone reaches the two-stage model at
+  the abstract-level operating point. Paper: row "Cochrane only" and a paragraph in appendix app:clef-only (2026-12-01).
+
