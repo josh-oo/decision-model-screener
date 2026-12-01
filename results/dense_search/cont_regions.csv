@@ -1,0 +1,28 @@
+seed,region,records,includes,listed,listed_included
+1,B only,21940,18,0,0
+1,"B&D, no model",13578,38,0,0
+1,"B&D, 0.8B only",1834,56,0,0
+1,"B&D, 9B only",808,45,0,0
+1,"B&D, 0.8B and 9B",3836,780,0,0
+1,"D only, no model",955424,0,37,10
+1,"D only, 0.8B only",10793,0,11,1
+1,"D only, 9B only",6648,0,20,4
+1,"D only, 0.8B and 9B",7079,0,226,91
+2,B only,21940,18,0,0
+2,"B&D, no model",13488,44,0,0
+2,"B&D, 0.8B only",1924,50,0,0
+2,"B&D, 9B only",842,51,0,0
+2,"B&D, 0.8B and 9B",3802,774,0,0
+2,"D only, no model",952154,0,31,9
+2,"D only, 0.8B only",14063,0,17,2
+2,"D only, 9B only",5982,0,18,6
+2,"D only, 0.8B and 9B",7745,0,228,89
+3,B only,21940,18,0,0
+3,"B&D, no model",13525,47,0,0
+3,"B&D, 0.8B only",1887,47,0,0
+3,"B&D, 9B only",847,56,0,0
+3,"B&D, 0.8B and 9B",3797,769,0,0
+3,"D only, no model",952400,0,37,10
+3,"D only, 0.8B only",13817,0,11,1
+3,"D only, 9B only",5509,0,18,6
+3,"D only, 0.8B and 9B",8218,0,228,89

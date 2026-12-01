@@ -39,6 +39,21 @@ DENSE = ROOT / "data" / ("dense" if K == 50_000 else f"dense_k{K}")
 ROWS = DENSE / "rows" / "benchmark"
 BENCH = ROOT / "data" / "release" / "rows" / "benchmark"
 OUT = ROOT / "results" / "dense_search"
+# DENSE_SET=cont: the continued-adapter models (recipe 2026-11-29; runs/dense-cont.sh, runs/dense-9b-cont.sh) instead of
+# the merge + new adapter models of entry 43. Outputs then get the suffix _cont; the default reproduces the old files.
+SET = os.environ.get("DENSE_SET", "")
+TAG = f"_{SET}" if SET else ""
+RUN9 = f"9B_cochrane_lr0.0001_dta{TAG}_seed1"
+DENSE9 = "vllm_dense" if SET else "vllm_dense100k"  # the old 9B scored the top 100k, the new one the top 50k
+
+
+def run08(seed):
+    return f"0.8B_cochrane_lr0.0001_dta{TAG}_seed{seed}"
+
+
+def out(name):
+    """Output path in results/dense_search/ with the model-set suffix."""
+    return OUT / f"{Path(name).stem}{TAG}{Path(name).suffix}"
 
 
 def reviews(split):
@@ -194,7 +209,7 @@ def cmd_report(args):
     rvs = {s: reviews(s) for s in SPLITS}
     rows = []
     for seed in SEEDS:
-        run = RUNS / f"0.8B_cochrane_lr0.0001_dta_seed{seed}"
+        run = RUNS / run08(seed)
         dense, boolean = {}, {}
         for s, rv in rvs.items():
             bs = pd.read_json(run / "vllm" / f"{s}_scores.jsonl", lines=True)
@@ -254,12 +269,12 @@ def cmd_report(args):
         return
     df = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT / "per_review.csv", index=False)
+    df.to_csv(out("per_review.csv"), index=False)
     cols = ["retrieved_abs", "retrieved_content", "sens_abs_dense", "sens_content_dense", "kept_dense",
             "kept_dense_unjudged", "sens_abs_boolean", "sens_content_boolean", "kept_boolean", "boolean_records"]
     has_inc = df[df.includes_abs > 0]
     macro = has_inc.groupby(["target", "split", "seed"])[cols].mean()
-    lines = [f"# Search without a Boolean query: Llama HyDE -> MedCPT top {K:,} -> 0.8B (seeds {SEEDS})", "",
+    lines = [f"# Search without a Boolean query: Llama HyDE -> MedCPT top {K:,} -> 0.8B (seeds {SEEDS}){TAG}", "",
              "Macro over reviews with an abstract-level include, mean over seeds (min-max over seeds in "
              "per_review.csv). Sensitivity against the CLEF qrels (Boolean set only; unjudged = not relevant). "
              "Threshold: highest P with pooled abstract-level sensitivity >= target on val (LORO on val, all 17 "
@@ -281,7 +296,7 @@ def cmd_report(args):
         lines.append(f"| Reads for 95% abs recall, median over reviews | {med.reads95_dense:,.0f} (judged only "
                      f"{med.reads95_dense_judged:,.0f}) | {med.reads95_boolean:,.0f} |")
         lines.append("")
-    (OUT / "report.md").write_text("\n".join(lines) + "\n")
+    (out("report.md")).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

@@ -3,7 +3,7 @@
 Running record of the experiments: what was run, on which data, what came out, and what it means.
 Newest entry at the bottom. Numbers are computed from the response caches in `results/`.
 
-## Summary so far (2026-11-23)
+## Summary so far (2026-12-01)
 
 MAP, macro over reviews. "All 20" = full benchmark; "subset" = the 10 reviews with under 1,000
 records (3,637 records), used for cheap first tests. Abstract-level / content-level labels.
@@ -166,6 +166,36 @@ Main points:
     kept unjudged records are confirmed relevant by the Cochrane reference lists (a floor). **The 9B (one seed)**
     needs a median 366 reads for 95% vs 1,053 (14 of 18 reviews fewer) and keeps 999 records at 92.6 / 98.4
     sensitivity; 100k candidates instead of 50k add +0.7 points for +25% records, so K = 50k stays.
+40. **Zero-shot Qwen baselines of our smallest size are far behind the fine-tuned 0.8B (entry 44, test once):** on
+    all 31 test reviews, MAP abs Qwen3-Reranker-0.6B 28.0, Qwen3.5-0.8B prompted 16.9 vs fine-tuned 0.8B 53.2
+    (+25.2 and +36.3, CIs exclude 0, 31/31 reviews). The prompted base says yes to 94% of records. Prompted 4B/9B
+    dropped (user, 2026-11-29); Reranker-4B zero-shot: entry 46.
+42. **Continued-adapter models on test, and the fine-tuned reranker (entry 46, test once):** the retrained 0.8B (3 seeds)
+    / 4B / 9B are within ±0.6 of the old models on test (MAP abs 53.6 / 58.6 / 60.7). Qwen3-Reranker-0.6B fine-tuned
+    with the same recipe (3 seeds) ties our 0.8B on val but is **4.1 MAP abs below on test** [−6.7, −1.7] (22/31
+    reviews), at 1.45× the speed (423 vs 290 rec/s). Zero-shot Reranker-4B: 43.5.
+43. **Threshold fixed in advance on val, test once (entry 47):** the 0.8B keeps 97.8% of the content-level and 93.2%
+    of the abstract-level includes per review while removing 77.8% of the records (4B/9B: ~99% content, 81–82%
+    removed); 13 of 31 reviews fall below 95% at the abstract level at every size.
+41. **Stage 2 with the continued stage-1 adapter, now the recipe (entry 45):** continuing the stage-1 adapter
+    instead is level at the abstract level (MAP 60.2 vs 60.2) and slightly worse at the content level (MAP −1.2,
+    WSS@95% −0.5, CIs exclude 0, 2/16 reviews better); 0.8B, 3 seeds, val. Adopted anyway as cleaner (user).
+42. **ROC-AUC compresses all LLM systems into 93–98 (entry 48):** test, 31 reviews; 4B/9B significantly above Jev and
+    LGAR at the abstract level, 0.8B not; the 0.8B's content-level gap to Jev lies at the top of the ranking (FPR
+    0.02–0.05). Appendix only; TNR@95% stays the operating point in the main text.
+43. **Fine-tuning separates the classes; lost includes sit near the threshold (entry 49):** test, 31 reviews.
+    Untrained models score 99% of records between 0.01 and 0.76; fine-tuned, excludes peak near 0.001 and includes near
+    0.95–0.98. The ≈ 7% of includes the fixed threshold loses are in the include tail near it; under 0.5% of
+    includes score below 0.01. Appendix figure.
+44. **Search without a Boolean query with the continued-adapter models (entry 50, test once per model):** point 39
+    holds. 0.8B (3 seeds): sensitivity abs 91.6 dense vs 92.0 Boolean (content 97.0 / 96.8), 1,313 vs 300 records read,
+    reads for 95% on judged records 157 vs 158. 9B: 92.0 vs 91.0 (content 98.6 / 98.5), 919 vs 220 records; it cuts the
+    unjudged reading by a third (686 vs 1,029) and needs 424 reads for 95% vs 945 for the 0.8B, but only on 10 of 18
+    reviews (earlier 9B: 366 vs 1,053, 14 of 18). Paper section updated.
+45. **Fine-tuned Qwen3-Reranker-4B and -8B (entry 51, test once):** with our recipe the reranker ties our model on val
+    at every size but ranks below it on test: MAP abs −2.0 [−3.2, −0.8] at 4B and −3.2 [−6.7, −0.3] at 8B/9B (content
+    −2.5 [−5.2, +0.7] and −3.0 [−5.1, −1.0]); WSS@95% differences within ±1.3, CIs include 0. The reranker is about
+    1.3× faster. The decision model is at least as good a starting point at every size; the gap does not shrink with size.
 
 ## Common setup
 
@@ -2577,6 +2607,188 @@ brackets). [scripts/dense_9b_report.py](scripts/dense_9b_report.py); `results/de
   on Boolean-set scores; for the 0.8B that cut keeps fewer records than the dense-fitted one (1,283 vs 1,437) at 1 point
   lower sensitivity, so the cut type matters by about that much.
 
+**Addendum (2026-11-29): overlap with the Boolean set** (`scripts/dense_boolean_overlap.py`, from the same frozen test
+score files, no new scoring; `results/dense_search/boolean_overlap.csv`). Macro over the 20 test reviews, 0.8B mean over
+3 seeds with its dense-fitted cut, 9B with its Boolean-fitted cut (as in the table above):
+
+| | 0.8B | 9B |
+|:--|--:|--:|
+| Boolean records among the top 50k (%) | 64.9 (median 76.3, range 22.7–92.0) | same |
+| Boolean abs includes among the top 50k (%) | 98.3 | 98.3 |
+| Records passed per review | 1,437 | 999 |
+| of which in the Boolean set | 293 | 235 |
+| Same model on the Boolean set: records passed | 308 | 248 |
+
+- The dense candidates hold two thirds of the Boolean records (1,003 of 2,100 per review; pooled 47.8%) but 98.3% of
+  their includes: what the dense search misses of the Boolean set is almost all excludes.
+- Of the Boolean records, the model passes about as many from the dense candidates as when it ranks the Boolean set
+  (293 vs 308; 235 vs 248): the extra reading is the ~1,100 (0.8B) / ~765 (9B) unjudged records, not Boolean ones.
+- Same records, not just as many (`scripts/dense_boolean_venn.py`, `results/dense_search/venn.csv`; mean counts per
+  review): found by Boolean only 1,097 (0.9 abs includes), by both 1,003 (46.0), by the dense search only 48,997. Read
+  behind the 0.8B: Boolean setting only 28 (0.2 includes), both 280 (41.2), no-query setting only 1,157 (0.7; 1,144 of
+  them outside the Boolean set). 9B: 14 / 234 / 765.
+- By the region of the search that found the record (paper Figure, totals over the 20 reviews, 0.8B mean over seeds):
+  found by Boolean only 21,940 (18 includes), both 20,056 (919), dense only 979,944. Read with the Boolean search:
+  0.8B 560 (4) + 5,601 (825); 9B 273 (9) + 4,693 (822). Read with the dense search: 0.8B 5,860 (838) + 22,884; 9B
+  4,695 (823) + 15,294. In every 0.8B seed each overlap record read with the Boolean search is also read with the dense
+  search (its dense threshold is lower: 0.262 vs 0.279 in seed 1); the "includes read only with the dense search" of
+  the previous bullet are such overlap records near the threshold, not records found only by the dense search.
+- Areas of the paper figure (`scripts/dense_search_regions.py`, `results/dense_search/regions.csv`; records (includes),
+  totals over the 20 reviews, 0.8B mean over seeds): Boolean only 21,940 (18). Both searches: read by neither model
+  13,440 (42), 0.8B only 1,921 (54), 9B only 756 (40), both models 3,939 (783). Dense only: neither 950,520, 0.8B only
+  14,130, 9B only 6,540, both 8,754.
+- Cochrane-listed unjudged records (the 294 above) by area: selected by neither model 31 (10 included-study reports),
+  0.8B only 13 (3), 9B only 15 (1), both 235 (92). The 9B selects 250 of the 294 (0.8B 247, seeds 246/254/242).
+
+**Addendum 2 (2026-11-29): one threshold rule for both models** (paper/NOTES.md decision of the same date;
+`scripts/dense_threshold_rule.py`, `results/dense_search/threshold_rule.json`, `9b_rule_per_review.csv`). The 9B's dense
+row above used its Boolean-fitted threshold (0.248), the 0.8B a dense-fitted one, so the two were cut differently.
+Rule: the score that keeps 95% of the 416 val abstract-level includes, where includes the dense search misses count as
+missed. It needs only each model's val scores of the includes (a record's score does not depend on the search), so no
+new scoring. The 3 val includes the top 50k misses are scored high by both models (0.8B ranks 190, 319, 361 of 416; 9B
+162, 275, 339), which is why the dense threshold is lower than the Boolean one.
+- Check on the 0.8B: from its val Boolean-set scores the rule gives 0.263 / 0.234 / 0.266 vs its frozen 0.262 / 0.225 /
+  0.270 from its val dense scores (difference = vLLM score noise between the two runs). 0.8B numbers kept as frozen.
+- 9B: 0.217 at K = 50k (0.231 at 100k), applied once to its existing test scores. Per review: 1,124 records selected
+  (was 999), 248 of them Boolean, 876 unjudged; abs recall 93.2% (was 92.6; Boolean setting 93.5: better 3, worse 3,
+  equal 14 reviews), content 98.8%. 100k: 1,347 records, 93.5% abs. Reads to 95% (366) unchanged (no threshold).
+- Figure areas with this 9B threshold (records (includes); dense-only: Cochrane-listed): both searches: neither model
+  13,329 (37), 0.8B only 1,763 (46), 9B only 867 (44), both 4,097 (792); dense only: neither 949,022 (31), 0.8B only
+  13,397 (12), 9B only 8,038 (15), both 9,487 (236). Totals: 0.8B 28,744 records, 838 includes, 247 listed; 9B 22,489,
+  836, 251. The earlier gap 838 vs 823 was the threshold, not the model.
+- The 9B numbers of `dense_boolean_overlap.py` / `dense_boolean_venn.py` above still use the 0.248 threshold.
+
+## 44. Zero-shot Qwen baselines: Qwen3-Reranker 0.6B and Qwen3.5-0.8B prompted, val + all 31 test reviews (2026-11-29)
+
+**Runs** (user, 2026-11-29: run the planned "must" baselines without training): [scripts/score_baseline_vllm.py](scripts/score_baseline_vllm.py),
+[runs/baselines-qwen.sh](runs/baselines-qwen.sh) (small models downloaded by day with the user's OK, 2 MB/s; 4B and 9B
+at night). No training; no label of any review used; prompts fixed before scoring, same for every review. Same
+records and criteria text as our models (data/release/rows/benchmark), records without abstract on the title, none
+truncated (longest prompt about 3,800 tokens). vLLM 0.34 pooling runner, fp32 readout of the answer tokens, prefix
+cache, timed per review (as our models). Test touched once per model.
+- **Qwen3-Reranker-0.6B** (`Qwen/Qwen3-Reranker-0.6B` @ e61197ed): model-card format (transformers example) with a task
+  instruction written once from our question; P = softmax(no, yes)[yes].
+- **Qwen3.5-0.8B prompted** (`Qwen/Qwen3.5-0.8B` @ 2fc06364, the base of OneJev-0.8B): chat template, non-thinking, one
+  user message (criteria, record, "Should the record be included ...? Answer with yes or no."); P = p(yes+Yes) over
+  yes/Yes/no/No.
+- Pilot 2,000 val records each (1,990 distinct scores), then val (17), test (20), test_other (11).
+
+Metrics: [scripts/baseline_report.py](scripts/baseline_report.py) → `results/baselines_qwen/report.md` (release
+metrics, ties by record_id). Macro over reviews; test = all 31 (content: 28).
+
+| System | split | MAP abs | TNR@95% abs | WSS@95% abs | MAP content | TNR@95% content | rec/s |
+|---|---|---|---|---|---|---|---|
+| Qwen3-Reranker-0.6B | val | 32.3 | 68.5 | 61.0 | 29.3 | 73.0 | 403 |
+| Qwen3.5-0.8B prompted | val | 16.1 | 37.6 | 31.4 | 14.5 | 36.7 | 275 |
+| untrained OneJev 0.8B | val | 20.2 | 60.7 | 53.4 | 19.6 | 62.4 | 259 |
+| fine-tuned 0.8B | val | 60.2 | 84.7 | 76.1 | 57.2 | 92.2 | 258 |
+| Qwen3-Reranker-0.6B | test 31 | 28.0 | 66.3 | 58.8 | 21.8 | 73.8 | 418 |
+| Qwen3.5-0.8B prompted | test 31 | 16.9 | 36.5 | 30.3 | 13.2 | 43.4 | 281 |
+| untrained OneJev 0.8B | test 31 | 20.1 | 52.5 | 45.5 | 14.7 | 60.3 | 287 |
+| fine-tuned 0.8B | test 31 | 53.2 | 81.4 | 72.7 | 50.9 | 88.8 | 283 |
+
+Fine-tuned 0.8B minus baseline, test 31 (95% bootstrap CI; reviews better): vs reranker MAP abs +25.2 [+20.3, +30.1]
+31/31, content +29.1 [+21.7, +36.9]; vs Qwen3.5-0.8B prompted MAP abs +36.3 [+29.0, +44.2] 31/31, content +37.7
+[+28.9, +46.8].
+
+Sanity checks (val): Qwen3.5-0.8B prompted gives P > 0.5 to 93.6% of records (median 0.75) but ranks above chance
+(mean per-review AUC 0.75, 1 of 17 below 0.5): a yes-bias, not a readout error. Reranker: AUC 0.88, 17.4% above 0.5.
+
+**Meaning:**
+- At the smallest size, general relevance training (reranker) gets about half of our MAP; prompting the base model
+  is below BM25 on MAP and TNR@95% (BM25 18.4 / 38.3 on test 31). The screening training, not the backbone or the
+  answer format, makes the 0.8B useful.
+- The reranker is better than the untrained OneJev 0.8B (28.0 vs 20.1 MAP abs) and 1.5x faster (418 vs 287
+  rec/s, same vLLM settings; not analysed why), but far below the fine-tuned model.
+- Timing note: during the first minute of the full scoring an idle duplicate engine (stopped manual run) held memory
+  on GPU 1; it ran no requests. Pilot timings are not reported.
+- Pending: Qwen3-Reranker-4B zero-shot (`runs/baselines/qwen.log`). Qwen3.5-4B/9B prompted dropped (user, 2026-11-29: no
+  prompted-LLM baselines in the paper).
+
+## 45. Stage 2: continued stage-1 adapter vs merged + new adapter, 0.8B, val (2026-11-29)
+
+**Question** (user, 2026-11-29): the recipe merges the stage-1 LoRA into the weights and trains a new LoRA in stage 2
+(since entry 23, never justified). Does continuing the stage-1 adapter work as well? It would be simpler to describe.
+**Run:** [scripts/stage2_continued.py](scripts/stage2_continued.py) via [runs/stage2-continued.sh](runs/stage2-continued.sh):
+`release/screener/model.train` unchanged, except that the LoRA is the stage-1 adapter of
+`0.8B_cochrane_lr0.0001_seed<s>` loaded as trainable on OneJev-0.8B (same rank, alpha, 186 target modules; checked)
+instead of a new one on the merged model. One factor changed against the final 0.8B
+(`0.8B_cochrane_lr0.0001_dta_seed<s>`): same stage-1 runs, data (dta), seeds (same row order), lr 1e-4, warmup 10%,
+cosine to 0, last step; optimizer state fresh in both. Step-1 loss equal (0.968 vs 0.970, seed 1), as expected.
+Outputs `runs/final/0.8B_cochrane_lr0.0001_dta_cont_seed{1,2,3}/` (not committed); numbers in
+`runs/final/stage2-continued.compare.txt`. Val only; test not scored.
+
+A = continued adapter, B = final 0.8B, 17 val reviews (content level: 16), mean over 3 seeds, 95% bootstrap CI over
+reviews:
+
+| Level | Metric | A | B | A − B | A better |
+|---|---|---|---|---|---|
+| abstract | MAP | 60.2 | 60.2 | −0.1 [−1.1, +1.0] | 7/17 |
+| abstract | WSS@95% | 76.8 | 76.2 | +0.6 [−0.4, +1.8] | 10/17 |
+| abstract | TNR@95% | 85.5 | 84.8 | +0.7 [−0.5, +2.0] | 10/17 |
+| content | MAP | 56.2 | 57.3 | −1.2 [−2.5, +0.0] | 2/16 |
+| content | WSS@95% | 84.0 | 84.5 | −0.5 [−0.9, −0.1] | 2/16 |
+| content | TNR@95% | 91.6 | 92.2 | −0.5 [−0.9, −0.2] | 2/16 |
+
+PyTorch val scores at the end of training (as the appendix tables). vLLM scores of the merged models give the same
+picture (content MAP −1.2 [−2.3, −0.1], WSS@95% −0.5 [−0.9, −0.1]; abstract level within ±0.6).
+
+**Meaning:** no gain from the simpler variant; at the content level it is slightly but consistently worse (14 of 16
+reviews), at the abstract level level. A possible reason, not tested: the continued adapter fits the stage-2 rows
+faster (lower train loss from step 4 on) and moves further from the Cochrane stage, whose labels are final decisions.
+The recipe stays (merge + new adapter); the paper can state that continuing the adapter was checked and is not better.
+
+**Update 2026-11-29 (user):** the continued adapter becomes the recipe anyway, because it is cleaner to describe;
+the content-level cost above is accepted and stated. All stage-2 models are retrained (paper/NOTES.md decision log).
+
+## 46. Continued-adapter recipe on test; Qwen3-Reranker-0.6B fine-tuned with it; Reranker-4B zero-shot (2026-11-30)
+
+**Runs** (user, 2026-11-29: continued adapter as the recipe, retrain stage 2, train the reranker the same way, test
+everything once, no PubMed scoring): stage 2 of the 4B and 9B with the continued stage-1 adapter
+(`scripts/stage2_continued.py`, `runs/retrain-continued.sh`); Qwen3-Reranker-0.6B fine-tuned with the same recipe
+(`scripts/train_reranker.py`: stage 1 Cochrane, stage 2 DTA with the same adapter continued; seeds 1–2 reuse the
+stage-1 adapters of 2026-11-29, seed 3 trained in full); zero-shot Qwen3-Reranker-4B (`runs/baselines-qwen.sh`).
+Val in vLLM, then test + test_other once per frozen model after a val gate (MAP abs >= 45; all passed)
+(`runs/retrain-test.sh`, `runs/retrain-test2.sh`). Last step everywhere. Numbers: `results/continued/test_report.txt`
+(ad hoc, same metrics code and bootstrap as compare_run_sets.py). Uploaded adapters (private, seed 1):
+`josh-oo/screener-{0.8B,4B,9B}` (`scripts/hf_upload_adapters.py`).
+
+Test, all 31 reviews (content level: 28), vLLM, macro mean in %:
+
+| System | MAP abs | WSS@95% abs | TNR@95% abs | MAP content | WSS@95% content | TNR@95% content | rec/s |
+|---|---|---|---|---|---|---|---|
+| 0.8B continued (3 seeds) | 53.6 | 73.2 | 81.9 | 50.4 | 82.0 | 89.3 | 290 |
+| 0.8B old, merge + new (3 seeds) | 53.2 | 72.7 | 81.4 | 50.9 | 81.6 | 88.8 | |
+| 4B continued | 58.6 | 76.5 | 85.5 | 58.5 | 84.0 | 91.3 | 57 |
+| 4B old | 58.1 | 76.6 | 85.7 | 58.4 | 84.3 | 91.7 | |
+| 9B continued | 60.7 | 76.6 | 85.5 | 59.4 | 84.6 | 92.0 | 32 |
+| 9B old | 60.2 | 77.2 | 86.1 | 59.0 | 84.6 | 91.9 | |
+| Reranker-0.6B fine-tuned, continued (3 seeds) | 49.6 | 71.6 | 80.3 | 46.6 | 80.5 | 87.8 | 423 |
+| Reranker-0.6B zero-shot | 28.0 | 58.8 | 66.3 | 21.8 | 67.1 | 73.8 | 418 |
+| Reranker-4B zero-shot | 43.5 | 68.0 | 76.4 | 39.3 | 76.8 | 83.9 | 75 |
+
+Continued minus old (paired, 95% bootstrap CI over reviews): 0.8B MAP abs +0.4 [−0.2, +1.0], content −0.5
+[−1.5, +0.7]; 4B +0.5 [−0.4, +1.5] / +0.1 [−1.0, +1.0]; 9B +0.5 [−0.1, +1.2] / +0.4 [−0.8, +1.8]; all WSS@95% and
+TNR@95% within ±0.6. The content-level loss of the 0.8B on val (entry 45) does not appear on test.
+
+Fine-tuned Reranker-0.6B minus our 0.8B (both continued, 3 seeds): MAP abs **−4.1 [−6.7, −1.7]** (reranker better on
+9/31), WSS@95% abs −1.6 [−3.4, +0.4], MAP content −3.9 [−7.5, −0.0], WSS@95% content −1.5 [−3.0, −0.1]. By split
+(MAP abs): val 60.2 vs 60.2 (−0.0 [−2.7, +2.8]); test Intervention (20) −3.7 [−6.7, −0.8]; other types (11) −4.8
+[−9.9, −0.8]. Val MAP abs of the reranker seeds: 61.0 / 60.9 / 58.6.
+
+**Meaning:**
+- The continued adapter costs nothing on test at any size; the recipe change of 2026-11-29 is safe to report.
+- With equal data and recipe, the decision-model start (OneJev-0.8B) beats the reranker start on the frozen test,
+  consistently over both review groups, although val showed a tie. This partly answers Dinzinger et al. for our task:
+  at 0.6–0.8B the decision model ranks better after fine-tuning; the reranker is 1.45× faster (timings on different
+  runs, not a clean back-to-back measurement). Val and test disagree, so claim it with the CI, not as a large effect.
+- Fine-tuning lifts the reranker from 28.0 to 49.6 MAP abs: most of the gain is the screening training.
+- Fine-tuned Reranker-4B and -8B: entry 51.
+- Paper updated 2026-11-30 to these models (main table via `scripts/main_table_tex.py`, Figure 1, text, appendix
+  CLEF-only table and example; `scripts/{base_report,pyramid,test_all_report}.py` now read the `_cont_` runs). The
+  cascade chosen on val by the unchanged rule is now 0.8B@P>=0.0003 -> 9B (was 4B@0.98 -> 9B): test 64 rec/s vs 32,
+  MAP abs 60.7 = 9B alone, filter keeps 99.4% / 99.6% of includes. Dense-search section: entry 50.
+
 ## Recipe for later decision-model runs (decided 2026-11-20)
 
 These are fixed for all later runs unless a run tests one of them:
@@ -2700,3 +2912,154 @@ Update 2026-11-24:
     decision model already provides calibrated scores cheaply. Pilot: recall at 2k / 5k / 10k on the 17 val reviews vs
     Opus HyDE (same leakage guard; held-out Cochrane reviews for power); drop it if it does not clearly win at 2k–5k.
     First check: how many Cochrane included studies have a PMID in the embedding files.
+
+## 47. Threshold fixed in advance, continued-adapter models, 31 test reviews (2026-11-30)
+
+**What:** per frozen model, the score that keeps 95% of the pooled abstract-level includes of the 17 val reviews (rule
+of paper/NOTES.md 2026-11-29, so far used for the dense setting), applied unchanged to the existing test + test_other
+scores (Boolean set, 31 reviews). No new scoring. `scripts/fixed_threshold_test.py` → `results/test_all/fixed_threshold.csv`.
+
+| Model | Threshold | Sens. abs (macro) | Sens. content (macro) | Records removed | Reviews < 95% abs / content |
+|---|---|---|---|---|---|
+| 0.8B (mean of 3 seeds) | 0.27–0.33 | 93.2 | 97.8 | 77.8% | 13 / 2.3 |
+| 4B (seed 1) | 0.336 | 92.9 | 98.8 | 81.0% | 13 / 1 |
+| 9B (seed 1) | 0.308 | 92.7 | 99.0 | 81.8% | 13 / 2 |
+
+Pooled over all test includes the 0.8B keeps 90.3% (abstract) and 94.1% (content).
+
+**Meaning:** the val threshold transfers at the content level (about 98%, the labels that change review conclusions)
+but falls short of the 95% target at the abstract level, by about 2 points in the macro mean and in 13 of 31 reviews
+at every size. Larger models remove 3–4 points more of the records at the same sensitivity. These numbers fill the
+abstract placeholders. The evaluation-section TODO (pooled vs median rule) is answered by using the pooled rule here.
+
+## 48. ROC curves and ROC-AUC, 31 test reviews (2026-11-30)
+
+**Run** ([scripts/roc_test.py](scripts/roc_test.py); outputs `results/roc/`): no new scoring. Per-record scores of
+the main table: fine-tuned 0.8B (continued adapter, seeds 1–3), 4B and 9B (seed 1), Jev (one run, entries 40/42),
+LGAR (LLM score, ties by monoT5), BM25 (review title; recomputed for the 20 intervention reviews with
+`screening.add_bm25`, cached for the other 11). AUC per review = Mann-Whitney, ties counted half (Jev: two decimals);
+macro over 31 reviews (content level 28). Curves: vertical average over reviews (and seeds). Check: MAP from the same
+score frames reproduces `results/test_all/per_review.csv` for every system.
+
+**Result** (AUC, percent, abstract / content): 0.8B 94.5 / 96.5, 4B 95.5 / 97.3, 9B 95.6 / 97.5, Jev 93.1 / 96.6,
+LGAR 93.4 / 96.0, BM25 75.8 / 80.5. Paired (randomization test, Holm over 12): 4B and 9B above both API systems at
+the abstract level (p_Holm ≤ .021), 9B also at the content level (.021 / .013); 0.8B not significant (best: abs vs
+Jev +1.4 [0.2, 2.7], p_Holm .14). Content-level curve: the 0.8B is 4–6 TPR points below max(Jev, LGAR) at FPR
+0.02–0.05 and catches up at FPR ≈ 0.19.
+
+**Meaning:** AUC orders the systems as MAP/TNR@95% do but compresses all LLM systems into 93–98, because most records
+are easy negatives; it goes in the appendix (paper appendix "ROC curves and ROC-AUC"), with TNR@95% as the screening
+operating point in the main text. The 0.8B's content-level gap to Jev sits at the top of the ranking, which is why
+its content MAP is lower while TNR@95% is similar. 4B and 9B curves overlap, so the figure leaves out the 4B.
+
+## 49. Score distribution per class, untrained vs fine-tuned, 31 test reviews (2026-11-30)
+
+**Run** ([scripts/class_hist_test.py](scripts/class_hist_test.py); outputs `results/class_hist/`, paper figure
+`paper/latex/figures/class_hist_test.tex`): no new scoring. Raw scores of the untrained base models (runs/final/base_*_seed0)
+and the fine-tuned continued-adapter models (0.8B seeds 1–3 pooled, 4B, 9B), all 31 test reviews, abstract-level
+labels; histogram of p(include) per class on a logit axis, each class normalised to its own total. Threshold: the rule
+of entry 47 (score keeping 95% of the pooled val includes), for the untrained models applied to their own val scores
+(new, not used elsewhere). Fine-tuned kept/removed numbers asserted equal to `results/test_all/fixed_threshold.csv`.
+Exploratory versions on val and the 20 Intervention reviews (with Jev and confusion matrices at 0.5):
+[scripts/plot_class_hist.py](scripts/plot_class_hist.py), [scripts/plot_confidence.py](scripts/plot_confidence.py),
+`results/calibration/{class_hist,confidence_models}.png`.
+
+**Result** (macro over reviews, abstract level): untrained 0.8B / 4B / 9B: thresholds 0.248 / 0.149 / 0.152, keep
+87.1 / 98.2 / 96.0% of includes, remove 56.6 / 43.4 / 63.1% of records; 99% of records between 0.01 and 0.76 (0.5–99.5% quantiles), modes excludes
+0.24 / 0.17 / 0.07, includes 0.33 / 0.56 / 0.33. Fine-tuned: keep 93.2 / 92.9 / 92.7%, remove 77.8 / 81.0 / 81.8%;
+modes excludes 0.0013 / 0.0008 / 0.0005, includes 0.95 / 0.97 / 0.98. Includes below 0.01: 0.30 / 0.48 / 0.42%
+(untrained: 0).
+
+**Meaning:** fine-tuning separates the classes instead of shifting them; the includes the fixed threshold loses (≈ 7%)
+lie in the include tail near the threshold, not among confidently rejected records. The untrained models' scores
+give no confident region in either direction (on val, prior-uncorrected, they are 5–20× overconfident; the
+fine-tuned models after the entry-36 correction are calibrated pooled on val, about 2× under-confident on the 20
+Intervention test reviews, whose include share is 2.2% vs the 1.46% target). In the paper appendix after the ROC
+figure (decision 2026-11-30 in paper/NOTES.md).
+
+## 50. Search without a Boolean query with the continued-adapter models, val + test (2026-12-01)
+
+**Runs** (paper TODO of 2026-11-30, user: redo the dense section with the recipe models; K = 50k only): the setting of
+entry 43, only the models changed. [runs/dense-cont.sh](runs/dense-cont.sh): `0.8B_cochrane_lr0.0001_dta_cont_seed{1,2,3}`
+on the frozen rows (`data/dense/rows/benchmark`, Llama HyDE → MedCPT top 50,000, 17 val + 20 test reviews), GPU 1,
+2026-11-30 18:36 – 2026-12-01 02:01 UTC. [runs/dense-9b-cont.sh](runs/dense-9b-cont.sh): `9B_cochrane_lr0.0001_dta_cont_seed1`
+on the 20 test reviews (no val dense scoring needed for its threshold), both GPUs, 02:01 – 08:16 UTC. Scorer
+`scripts/score_vllm.py` unchanged, vLLM 0.34. All 111 + 20 files hold 50,000 rows (none dropped, no failed review).
+Speed: 0.8B 304 rec/s (101 min per seed for 1.85M records), 9B 34 rec/s per GPU. Test touched once per frozen model.
+
+Evaluation, from the score files only: `DENSE_SET=cont scripts/dense_search.py report` (0.8B, now takes the model set
+from `DENSE_SET`; the default reproduces the entry-43 files byte for byte) → `results/dense_search/{report,per_review}_cont.*`;
+[scripts/dense_cont_report.py](scripts/dense_cont_report.py) (both models, paper numbers, Venn regions) →
+`results/dense_search/cont_{report.md,per_review.csv,regions.csv}`. Thresholds by the rule of paper/NOTES.md
+2026-11-29 (95% of the pooled val abstract-level includes; unretrieved includes count as missed): 0.8B dense 0.315 /
+0.253 / 0.283 (seeds 1–3; about +0.03 over the earlier models), Boolean 0.329 / 0.273 / 0.311; 9B dense 0.251, Boolean
+0.308. For the 0.8B the rule computed the 9B way (val Boolean-set scores of the includes inside the top 50k) is within
+0.007 of the threshold fitted on its val dense scores. Labels: CLEF qrels, Boolean set only; unjudged = not relevant.
+
+Test, 20 intervention reviews, macro over reviews (0.8B: mean over 3 seeds), threshold for 95%:
+
+| | 0.8B Boolean | 0.8B dense | 9B Boolean | 9B dense |
+|---|---|---|---|---|
+| Sensitivity abs / content | 92.0 / 96.8 | 91.6 / 97.0 | 91.0 / 98.5 | 92.0 / 98.6 |
+| Records read per review | 300 | 1,313 (285 Boolean + 1,029 unjudged) | 220 | 919 (232 + 686) |
+| Reads for 95% abs, median over 18 reviews (judged only) | 158 | 945 (157) | 119 | 424 (116) |
+| Earlier models (entry 43): sensitivity abs, records read | 91.0, 308 | 91.4, 1,437 | 93.5, 248 | 93.2, 1,124 |
+
+- Includes retrieved by the top 50k: 98.3 / 99.9% (unchanged, retrieval is model-free).
+- Dense − Boolean sensitivity abs per review: 0.8B better on 4, worse on 3, equal on 13, mean −0.4 (−6.7 to +1.3);
+  9B 5 / 2 / 13, mean +1.0 (−4.3 to +13.3).
+- Records read with the Boolean search that are also read with the dense search (pooled): 0.8B 91.7%, 9B 95.5%.
+- Cochrane-listed unjudged records (294, matching of entry 43): read by the 0.8B 240 (91 of the 106 included-study
+  reports), by the 9B 246 (95 of 106); 1.2% and 1.8% of the unjudged records read.
+- Val, 0.8B (LORO, 95%): dense 89.7 / 92.6 abs / content, 1,477 read; Boolean 90.6 / 93.3, 366 (entry 43: 92.9 / 98.9 and
+  93.7 / 99.6). The drop is mostly CD012521 (2 abs includes, 1 content): one include lands just under the threshold in
+  every seed (abs 100 → 50%, content 100 → 0%); the other reviews move by a few points either way.
+- Venn regions (Figure fig:search-venn), totals over the 20 reviews: read by both models 3,812 Boolean records (774
+  includes) and 7,681 unjudged (≥ 227 listed); 0.8B only 1,882 (51) + 12,891 (≥ 13); 9B only 832 (51) + 6,046 (≥ 19).
+
+**Meaning:**
+- Entry 43's conclusion holds with the recipe models: without a Boolean query the reviewer finds as many of the CLEF
+  includes as with it (within 1 point at both sizes, both label levels), the model ranks the judged records the same
+  (157 vs 158 reads), and the cost is reading unjudged records (1,029 per review for the 0.8B).
+- Both models read fewer records than before at about the same sensitivity (0.8B 1,313 vs 1,437; 9B 919 vs 1,124),
+  because the val thresholds are higher.
+- The 9B's advantage over the 0.8B in the dense setting is smaller than with the earlier 9B: a third less unjudged
+  reading, and fewer reads for 95% on only 10 of 18 reviews (median 424 vs 945). One 9B seed, so this difference
+  between 9B versions may be seed noise.
+- Paper (results.tex "Screening without a Boolean query", Table tab:search, Figure fig:search-venn, discussion) updated
+  2026-12-01. The 100k robustness paragraph and the effort-vs-K draft keep the earlier 9B (user, 2026-11-30); the paper
+  calls it an earlier 9B model.
+
+## 51. Qwen3-Reranker-4B and -8B fine-tuned with our recipe, val + all 31 test reviews (2026-12-01)
+
+**Runs** (user, 2026-11-29: train the reranker the same way at every size; [runs/reranker-large.sh](runs/reranker-large.sh)):
+`scripts/train_reranker.py --size {4B,8B} --seed 1`, our recipe (Cochrane stage, then the CLEF TAR DTA stage with the
+same adapter continued, last step), 20-step pilot first. 4B: GPU 1, trained 2026-11-30 01:58 – 17:59 UTC; 8B: GPU 0,
+03:17 – 2026-12-01 04:23 UTC. Merged models scored in vLLM with `scripts/score_baseline_vllm.py reranker` (model-card
+format, fp32 yes/no readout): val, then test + test_other once after the val gate (MAP abs ≥ 45: 4B 67.0, 8B 68.2).
+Every record scored (val 27,870, test 41,996, test_other 40,425, as our models). One seed each. Zero-shot
+Reranker-8B not scored (user to decide). Numbers: [scripts/reranker_ablation.py](scripts/reranker_ablation.py) →
+`results/reranker_ablation/{summary,paired,per_review}.csv, rows.tex`.
+
+Fine-tuned reranker vs our fine-tuned model of the nearest size, MAP abs, paired 95% bootstrap CI over reviews
+(reranker − ours; test = 31 reviews, content level 28):
+
+| Size | Val MAP abs | Test MAP abs | Test WSS@95% abs | Test MAP content | Test WSS@95% content | rec/s |
+|---|---|---|---|---|---|---|
+| 0.6B vs 0.8B (3 seeds, entry 46) | 60.2 vs 60.2 | 49.6 vs 53.6, −4.1 [−6.7, −1.6] | −1.6 [−3.4, +0.4] | −3.9 [−7.5, −0.0] | −1.5 [−3.0, −0.1] | 402 vs 285 |
+| 4B vs 4B | 67.0 vs 67.0, +0.1 [−3.1, +3.3] | 56.6 vs 58.6, −2.0 [−3.2, −0.8] | −1.3 [−2.9, +0.3] | −2.5 [−5.2, +0.7] | −0.5 [−1.7, +0.8] | 73 vs 57 |
+| 8B vs 9B | 68.2 vs 69.2, −1.0 [−4.7, +2.5] | 57.6 vs 60.7, −3.2 [−6.7, −0.3] | −0.9 [−3.0, +1.0] | −3.0 [−5.1, −1.0] | −0.3 [−1.6, +1.0] | 39 vs 31 |
+
+- Ours better on test MAP abs in 26 of 31 reviews (4B) and 21 of 31 (9B); content 19 / 20 of 28 (2 / 3 ties).
+- Val content level: 4B −5.6 [−11.0, −1.1], 8B/9B −3.0 [−9.9, +3.9]; val WSS@95% content 8B/9B −2.7 [−5.5, −0.6].
+- Zero-shot → fine-tuned reranker at 4B: 43.5 → 56.6 MAP abs on test.
+
+**Meaning:**
+- At every size the reranker trained on our data ties our model on val abstract-level MAP and ranks 2–4 MAP points
+  below it on test, with CIs excluding 0 at the abstract level; at the screening operating point (WSS@95%) the
+  differences are within about 1.5 points and not significant. The decision-model start is at least as good as the
+  reranker start for screening at 0.6–9B, against Dinzinger et al.'s result on general retrieval; the gap does not
+  shrink with size (4.1, 2.0, 3.2).
+- The reranker is 1.3–1.4× faster in vLLM (separate runs, same settings).
+- One seed at 4B and 8B; the val ties and test gaps are the same pattern as the 3-seed 0.6B comparison.
+- Paper: appendix app:reranker table and text, discussion sentence updated 2026-12-01.
