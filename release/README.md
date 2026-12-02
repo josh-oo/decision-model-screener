@@ -8,8 +8,8 @@ that probability. "Zero-shot" means per review: no label of a benchmark review i
 
 | Step | Data | Training |
 |---|---|---|
-| Stage 1 | 4,980 Cochrane reviews of every type: criteria, included studies (label 1), PubMed similar articles of them (label 0), 1 per included study, 166,609 rows | LoRA r16 on OneJev, 1 epoch, lr 2e-4, 3% warmup, cosine to 0 |
-| Stage 2 | DTA part of the CLEF TAR 2019 development set (71 Cochrane DTA reviews), all 7,119 abstract-level includes + 1 sampled exclude each, 14,238 rows | new LoRA r16 on the merged stage-1 model, 1 epoch, lr 1e-4, 10% warmup, cosine to 0 |
+| Stage 1 | 4,980 Cochrane reviews of every type: criteria, included studies (label 1), PubMed similar articles of them (label 0), 1 per included study, 166,609 rows | LoRA r16 on OneJev, 1 epoch, lr 1e-4, 3% warmup, cosine to 0 |
+| Stage 2 | DTA part of the CLEF TAR 2019 development set (71 Cochrane DTA reviews), all 7,119 abstract-level includes + 1 sampled exclude each, 14,238 rows | the stage-1 LoRA continued (no merge), 1 epoch, lr 1e-4, 10% warmup, cosine to 0 |
 
 The reported model is always the last checkpoint. The review is the state of OneJev's slot prompt and the record is
 part of the question, so the review prefix is computed once per review when serving with a prefix cache.
@@ -25,6 +25,7 @@ notebooks/
   3_evaluate.ipynb    val comparisons over seeds; test scores of frozen models (20 intervention + 11 other reviews)
   4_serve_vllm.ipynb  screening with vLLM: throughput and agreement with training-time scores
 reproduce.sh      every run behind the paper, in order
+boolean_replay.py why the Boolean searches missed records (appendix)
 ```
 
 Data go to `data/` and runs to `runs/` (or `$SCREENER_DATA`, `$SCREENER_RUNS`).
@@ -98,6 +99,23 @@ papermill 2_train.ipynb out/0.8B_seed1_pilot.ipynb -p pilot True      # 5 steps 
 Times on one 96 GB GPU (RTX PRO 6000 Blackwell), measured with the 3,436-review stage 1 (the current stage 1 has
 about 1.36× the rows): 0.8B stage 1 about 2.4 h, stage 2 about 20 min; 4B stage 1 about 10 h; 9B stage 1 about 13 h.
 Scoring val takes 8 min (0.8B) to 47 min (9B).
+
+## Why the Boolean searches missed records
+
+`boolean_replay.py` replays the Boolean queries of the 20 CLEF TAR 2019 intervention test reviews (Ovid MEDLINE
+syntax, from the CLEF TAR topic files) on PubMed and explains, per record, why a query did not retrieve it: rejected by
+the query's wording (with the rejecting query lines), indexed for MEDLINE only after the search date, or retrieved by
+the replay. The records are those of `labels/cochrane_listed_candidates.tsv`: candidates of our dense search outside the
+Boolean set that are on the review's Cochrane reference lists (review ID, PMID, list section).
+
+```bash
+NCBI_API_KEY=... python boolean_replay.py              # about 3,000 E-utilities requests, cached in data/raw/boolean_replay/
+python boolean_replay.py --records my_records.tsv      # any TSV with columns review, pmid
+```
+
+It first reports how much of each CLEF Boolean set the replayed query retrieves (98.7% over the 20 reviews), then
+writes `runs/boolean_replay/records.csv` and `validation.csv`. Results depend on PubMed's indexing at the time of the
+run.
 
 ## Status (internal, remove before release)
 

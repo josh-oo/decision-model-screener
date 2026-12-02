@@ -200,6 +200,15 @@ Main points:
     operating point: WSS@95% abs 60.1 → 76.8 (+16.7 [+8.8, +25.2]), MAP abs 56.0 → 60.2 (+4.1 [−3.9, +11.8]); at the
     content level MAP is unchanged (57.1 vs 56.2) and WSS@95% +5.3 [+0.1, +11.0]. Cochrane alone beats CLEF TAR alone
     (1 epoch) on MAP (+11.3 abs, +17.6 content) but not on WSS@95% abs (−10.1 [−20.8, +0.5]): each stage has its role.
+47. **PubMedQA transfer (entry 53, test once, not in the paper):** the screening fine-tuning does not transfer to
+    research-question answering. Accuracy fine-tuned − untrained: 0.8B −4.8 [−8.5, −1.0] (62.4 vs 67.2), 4B −1.2
+    [−4.6, +2.2], 9B +3.6 [+0.2, +7.0] (75.8 vs 72.2); yes/no AUROC never improves (0.8B −5.1 [−7.3, −3.0], 4B and 9B
+    −0.9 and −0.8, CIs include 0). Fine-tuning shifts answers to "yes" (0.8B: 84% yes, 2% maybe); the 9B gain is fewer "maybe"
+    answers, not better separation of yes and no.
+48. **Why the Boolean searches missed the Cochrane-listed dense candidates (entry 54):** a replay of the 20 Ovid
+    queries on PubMed (98.7% of the CLEF Boolean sets retrieved) puts 193 of the 294 down to a concept block
+    (condition/population 76, intervention 49, study design filter 68), 8 to several blocks, 1 to a NOT filter, 53 to
+    MEDLINE indexing after the search date; 39 are retrieved by the replay without an explanation.
 
 ## Common setup
 
@@ -3108,3 +3117,75 @@ MAP content +17.6 [+6.0, +29.4] (12/16), WSS@95% content +3.4 [−5.6, +12.4].
   randomization test, Holm over the table's 18 comparisons (as tab:main). After Holm, Cochrane only is significantly
   worse only in WSS@95% and TNR@95% at the abstract level (p_Holm .015); content WSS@95% −5.2 is not (.35).
 
+## 53. PubMedQA transfer check, untrained vs fine-tuned, all three sizes (2026-12-01)
+
+**What was run:** the frozen paper models (fine-tuned: 0.8B `_dta_cont` seeds 1–3, 4B and 9B seed 1; untrained:
+`base_{0.8B,4B,9B}_seed0`) on the PubMedQA PQA-L official test split, 500 items (276 yes / 169 no / 55 maybe, expert
+labels), reasoning-required setting (question + abstract without its conclusion). One 3-option Choice question per
+item with the state and option texts of Madrid-García & Merino-Barbancho 2026 (arXiv 2609.34024, Jev 1.13 on the
+same items; `paper/evidence/madridgarcia2026jev.md`), fixed before scoring, not tuned; the other 500 labelled items
+are unused. vLLM, fp32 readout of the 3 option letters, argmax prediction. Scored once per model (decision in
+paper/NOTES.md, 2026-12-01). Scripts: [scripts/pubmedqa_rows.py](scripts/pubmedqa_rows.py),
+[scripts/score_vllm_pubmedqa.py](scripts/score_vllm_pubmedqa.py), [runs/pubmedqa.sh](runs/pubmedqa.sh),
+[scripts/pubmedqa_report.py](scripts/pubmedqa_report.py) → `results/pubmedqa/{report.md,summary.csv,paired.csv}`.
+Leakage: 12 test abstracts are training records (9 Cochrane, 3 DTA), as screening records only; results without them
+differ by at most 0.6 points (report.md). One factor per size: the fine-tuning; same items and prompt for all models.
+
+**Result** (all 500; fine-tuned 0.8B = mean of 3 seeds, which score 61.2 / 63.4 / 62.6):
+
+| Model | Accuracy | Macro-F1 | ECE | Brier | AUROC yes/no | AUROC correct | Pred. yes / no / maybe % |
+|---|---|---|---|---|---|---|---|
+| untrained 0.8B | 67.2 | 51.2 | 4.8 | 0.44 | 88.1 | 75.3 | 60 / 32 / 8 |
+| fine-tuned 0.8B | 62.4 | 39.7 | 9.8 | 0.51 | 83.0 | 68.9 | 84 / 14 / 2 |
+| untrained 4B | 72.6 | 61.6 | 5.7 | 0.38 | 95.1 | 77.3 | 53 / 29 / 19 |
+| fine-tuned 4B | 71.4 | 53.6 | 5.0 | 0.39 | 94.3 | 78.7 | 70 / 22 / 9 |
+| untrained 9B | 72.2 | 61.8 | 5.8 | 0.37 | 95.9 | 79.8 | 48 / 32 / 20 |
+| fine-tuned 9B | 75.8 | 59.4 | 5.4 | 0.34 | 95.1 | 77.4 | 65 / 27 / 8 |
+
+True label shares: 55 / 34 / 11 %. Paired bootstrap over items, fine-tuned − untrained: accuracy 0.8B −4.8 [−8.5,
+−1.0], 4B −1.2 [−4.6, +2.2], 9B +3.6 [+0.2, +7.0]; AUROC yes/no 0.8B −5.1 [−7.3, −3.0], 4B −0.9 [−2.0, +0.3], 9B −0.8
+[−1.7, +0.0]. Reference, copied from the paper (related-work table only, not paired): Jev 1.13 accuracy 78.4,
+macro-F1 65.4, ECE 14.1, AUROC correct 76.6.
+
+**Meaning:**
+- No transfer gain in what the fine-tuning could teach: separating yes from no (AUROC yes/no) is unchanged at 4B/9B
+  and worse at 0.8B. Screening fine-tuning neither helps nor (at 4B/9B) harms reading a single abstract.
+- The fine-tuned models lean to "yes" (option A, the position of "include" in screening) and drop "maybe". At 0.8B
+  this costs accuracy and macro-F1; at 9B fewer "maybe" answers (20% → 8%, true 11%) happen to raise accuracy
+  (+3.6) while macro-F1 falls (61.8 → 59.4). The 9B accuracy gain is therefore a shift in the label prior, not better
+  reading. Not tested: option order (yes is always first) or a prior correction.
+- Calibration stays good (ECE 5–10 vs Jev 14 in the paper); the 0.8B fine-tuned is the worst calibrated.
+- Not in the paper unless decided; if mentioned, as a limitation/appendix line: the models are task-specific.
+
+## 54. Why the Boolean searches missed the Cochrane-listed dense candidates: query replay on PubMed, 20 test reviews (2026-12-02)
+
+**What was run.** `scripts/boolean_replay.py`: each CLEF TAR 2019 test review's Ovid MEDLINE query
+(`data/raw/tar2019/test/topics/<id>`) parsed into a tree; every leaf (heading, field-tagged term, proximity pair,
+entry-date limit) translated to PubMed syntax and run with E-utilities on the review's CLEF Boolean set plus its
+Cochrane-listed dense candidates (history server, one request per leaf); AND / OR / NOT evaluated locally. Rules:
+`exp X/` also searches `[pa]` of every pharmacological-action descriptor in X's subtree (current MeSH, NLM SPARQL;
+without it CD000996 recall 0.88, with it 1.00); renamed headings mapped by PubMed's entry-term mapping; publication
+types written as headings -> `[pt]`; adjN with a wildcard -> AND (superset); < 4-letter truncations spelled out.
+Raw responses cached in `data/raw/boolean_replay/`. `scripts/boolean_replay_report.py` labels the rejecting blocks by
+hand (dict in the script) and assigns one failure mode per record. Records: the 294 Cochrane-listed unjudged dense
+candidates (entry 50, `results/dense_search/unjudged_cochrane.csv`). No model, no labels of the test reviews used.
+
+**Validation.** Replay retrieves 41,459 of the 41,996 CLEF Boolean-set records (98.7%; macro 99.0%; 19 of 20 reviews
+>= 97.9%; CD010753 84.4%, its antidepressant block misses 397, probably pharmacological-action assignments as of 2018).
+
+**Result** (`results/boolean_replay/failure_modes_table.csv`; included / excluded / other lists / total):
+condition or population block 18 / 58 / 0 / 76; intervention 30 / 17 / 2 / 49; study design filter 11 / 56 / 1 / 68;
+several blocks 3 / 5 / 0 / 8; NOT filter 0 / 1 / 0 / 1; indexed after the search date 30 / 18 / 5 / 53; retrieved by
+the replay, unexplained 14 / 24 / 1 / 39. 38 of 294 have no abstract (19 of the 68 design-filter failures).
+
+**Indexed after the search.** The query's `ed` limit behaves as MEDLINE completion: the CLEF sets of CD012069, CD010558,
+CD009642 and CD011768 hold 0 of 17,376 records with DateCompleted after the limit (entrez date also never after it),
+while 53 listed candidates the query retrieves today were completed after it. Intervention failures include MTA-trial
+reports in CD012069 that name only "medication"/"stimulants", not methylphenidate.
+
+**Meaning.** The Boolean searches miss these studies mostly on content (wording of condition, intervention or design
+filter), and about a fifth because they were not yet indexed when the search ran. In the paper (appendix
+app:cochrane-lists, user 2026-12-02): totals only, wording 202 / indexed after the search 53 / unexplained 39, with
+three examples (CD012069 PMID 11104314, CD007867 22307571, CD010239 24991584); the concept split is by hand and stays
+out of the paper. Release: `release/boolean_replay.py` + `release/labels/cochrane_listed_candidates.tsv` reproduce
+it without the hand labels.
