@@ -5,24 +5,25 @@
 \definecolor{cpyr}{HTML}{9467BD}\definecolor{cgrid}{HTML}{E6E6E6}
 \definecolor{ctext}{HTML}{666666}
 \begin{tikzpicture}
-\begin{groupplot}[group style={group size=2 by 2, horizontal sep=1.5cm, vertical sep=1.1cm,
-    xlabels at=edge bottom, xticklabels at=edge bottom},
-  width=0.40\textwidth, height=4.6cm, xmode=log, xmin=18, xmax=500, ytick distance=10,
+% one row of four panels at full text width (2x2 left too much empty space, user 2026-12-01)
+\begin{groupplot}[group style={group size=4 by 1, horizontal sep=1.4cm},
+  scale only axis, width=2.55cm, height=3.3cm,
+  xmode=log, xmin=22, xmax=420, ytick distance=10,
   xtick={25,50,100,200,400}, xticklabels={25,50,100,200,400},
   minor xtick={}, grid=major, grid style={cgrid, line width=0.4pt},
   axis x line*=bottom, axis y line*=left, axis line style={ctext}, tick style={ctext},
-  ticklabel style={font=\scriptsize, color=ctext}, title style={font=\small, at={(0,1)}, anchor=south west},
-  xlabel={records per second, one GPU (log scale)}, xlabel style={font=\scriptsize},
+  ticklabel style={font=\scriptsize, color=ctext},
+  title style={font=\footnotesize, at={(0,1)}, anchor=south west, inner xsep=0pt},
   clip=false]
 \nextgroupplot[title={MAP, abstract level}, ymin=0, ymax=70]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,18.40) -- (axis cs:500,18.40);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,18.40) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,28.70) -- (axis cs:500,28.70);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,28.70) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,49.70) -- (axis cs:500,49.70);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,49.70) {LGAR};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,50.10) -- (axis cs:500,50.10);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,53.90) {Jev};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,18.40) -- (axis cs:420,18.40);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,18.40) {BM25};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,28.70) -- (axis cs:420,28.70);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,28.70) {MedCPT};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,49.70) -- (axis cs:420,49.70);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,49.70) {LGAR};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,50.10) -- (axis cs:420,50.10);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,53.90) {Jev};
 \draw[c08, opacity=0.6, line width=0.6pt] (axis cs:287.0,20.10) -- (axis cs:290.0,53.60);
 \addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,20.10)};
 \addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,53.60)};
@@ -37,14 +38,14 @@
 \node[above, font=\scriptsize, inner sep=1pt, yshift=2pt] at (axis cs:31.7,60.70) {9B};
 \addplot[only marks, mark=diamond*, mark size=3.4pt, cpyr, mark options={draw=white, line width=0.5pt}] coordinates {(63.6,60.68)};
 \nextgroupplot[title={MAP, content level}, ymin=0, ymax=70]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,13.40) -- (axis cs:500,13.40);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,13.40) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,20.20) -- (axis cs:500,20.20);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,20.20) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,44.60) -- (axis cs:500,44.60);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,44.60) {LGAR};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,54.20) -- (axis cs:500,54.20);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,54.20) {Jev};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,13.40) -- (axis cs:420,13.40);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,13.40) {BM25};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,20.20) -- (axis cs:420,20.20);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,20.20) {MedCPT};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,44.60) -- (axis cs:420,44.60);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,44.60) {LGAR};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,54.20) -- (axis cs:420,54.20);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,54.20) {Jev};
 \draw[c08, opacity=0.6, line width=0.6pt] (axis cs:287.0,14.70) -- (axis cs:290.0,50.40);
 \addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,14.70)};
 \addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,50.40)};
@@ -59,14 +60,14 @@
 \node[above, font=\scriptsize, inner sep=1pt, yshift=2pt] at (axis cs:31.7,59.40) {9B};
 \addplot[only marks, mark=diamond*, mark size=3.4pt, cpyr, mark options={draw=white, line width=0.5pt}] coordinates {(63.6,59.37)};
 \nextgroupplot[title={TNR@95\%, abstract level}, ymin=30, ymax=100]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,38.30) -- (axis cs:500,38.30);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,38.30) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,63.10) -- (axis cs:500,63.10);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,63.10) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,73.90) -- (axis cs:500,73.90);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,73.90) {Jev};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,76.80) -- (axis cs:500,76.80);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,78.10) {LGAR};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,38.30) -- (axis cs:420,38.30);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,38.30) {BM25};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,63.10) -- (axis cs:420,63.10);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,63.10) {MedCPT};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,73.90) -- (axis cs:420,73.90);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,73.90) {Jev};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,76.80) -- (axis cs:420,76.80);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,78.10) {LGAR};
 \draw[c08, opacity=0.6, line width=0.6pt] (axis cs:287.0,52.50) -- (axis cs:290.0,81.90);
 \addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,52.50)};
 \addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,81.90)};
@@ -81,14 +82,14 @@
 \node[above, font=\scriptsize, inner sep=1pt, yshift=2pt] at (axis cs:31.7,85.50) {9B};
 \addplot[only marks, mark=diamond*, mark size=3.4pt, cpyr, mark options={draw=white, line width=0.5pt}] coordinates {(63.6,85.35)};
 \nextgroupplot[title={TNR@95\%, content level}, ymin=30, ymax=100]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,50.80) -- (axis cs:500,50.80);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,50.80) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,70.30) -- (axis cs:500,70.30);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,70.30) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,87.90) -- (axis cs:500,87.90);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,87.90) {Jev};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:18,87.90) -- (axis cs:500,87.90);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:520,92.10) {LGAR};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,50.80) -- (axis cs:420,50.80);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,50.80) {BM25};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,70.30) -- (axis cs:420,70.30);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,70.30) {MedCPT};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,87.90) -- (axis cs:420,87.90);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,87.90) {Jev};
+\draw[ctext, dashed, line width=0.5pt] (axis cs:22,87.90) -- (axis cs:420,87.90);
+\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,92.10) {LGAR};
 \draw[c08, opacity=0.6, line width=0.6pt] (axis cs:287.0,60.30) -- (axis cs:290.0,89.30);
 \addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,60.30)};
 \addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,89.30)};
@@ -103,10 +104,11 @@
 \node[above, font=\scriptsize, inner sep=1pt, yshift=2pt] at (axis cs:31.7,92.00) {9B};
 \addplot[only marks, mark=diamond*, mark size=3.4pt, cpyr, mark options={draw=white, line width=0.5pt}] coordinates {(63.6,91.78)};
 \end{groupplot}
-% legend: a plain node below the two lower panels (no extra TikZ libraries needed). Model sizes are labelled
-% in the panels and reference systems at the dashed lines, so the legend only explains the marker shapes.
-\path (group c1r2.south west) -- (group c2r2.south east) node[midway, anchor=north, yshift=-1.0cm,
-  font=\scriptsize, inner sep=0pt] {\begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{14pt}}l@{\hspace{4pt}}l@{\hspace{14pt}}l@{\hspace{4pt}}l@{}}
+% x label and legend share one line below the panels (no extra TikZ libraries needed). Model sizes are
+% labelled in the panels and reference systems at the dashed lines, so the legend only explains marker shapes.
+\path (group c1r1.south west) -- (group c4r1.south east) node[midway, anchor=north, yshift=-0.55cm,
+  font=\scriptsize, inner sep=0pt] {\begin{tabular}{@{}l@{\hspace{22pt}}l@{\hspace{4pt}}l@{\hspace{14pt}}l@{\hspace{4pt}}l@{\hspace{14pt}}l@{\hspace{4pt}}l@{}}
+  x: records per second, one GPU (log scale) &
   \tikz\fill[ctext] (0,0) circle (2.1pt); & fine-tuned &
   \tikz\draw[ctext, fill=white, line width=0.9pt] (0,0) circle (1.8pt); & untrained &
   \tikz\fill[cpyr] (0,0) -- (3.4pt,3.4pt) -- (6.8pt,0) -- (3.4pt,-3.4pt) -- cycle; & cascade 0.8B$\rightarrow$9B

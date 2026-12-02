@@ -47,6 +47,9 @@ AUC of a frontier LLM at about 1/700 of its list-price cost~\citep{jo2026labelfr
 endpoint has also been combined with embedding-ordered screening and a stopping
 rule~\citep{suntoyo2026stopping}.
 % suntoyo2026stopping: abstract only (JMIR Preprints); it does not name Jev. Confirm in the full text, then say "Jev".
+Outside screening, TrialJev fine-tunes open decision models on TREC Clinical Trials 2021 to tell eligible from
+excluded patient--trial pairs and, at 27B, reaches 80.97\% accuracy on TREC 2022 against 79.87\% for an LLM
+fine-tuned on the same data to generate verdicts~\citep{ibrahim2026trialjev}.
 The evidence on the readout is mixed: an early survey finds that the typed readout has not yet
 shown an independent accuracy advantage over label-probability readouts, and that Jev's clearest gains are in
 latency and cost~\citep{tang2026typed}, and on
