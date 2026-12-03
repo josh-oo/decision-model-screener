@@ -13,6 +13,8 @@ boxes 3.2.a, 3.2.b). Retrieved 2026-11-30. Read verbatim up to the start of Sect
   - Note: the source supports "fixes them in its protocol" / pre-specified; "before any record is screened" follows from
     pre-specification. The clause about the abstract is our own reasoning, not from this source.
 - methods.tex: "The criteria are meant to state everything needed to decide whether a study is included~\citep{cumpston2026reporting,mckenzie2024criteria}, which is the question the model answers."
+- intro.tex (2026-12-03): "and call them PicoJev (PicoJev-0.8B, -4B and -9B), after PICO (population, intervention, comparator, outcome), the scheme on which Cochrane reviews of interventions base their selection criteria~\citep{mckenzie2024criteria}." Supported by the Key Points (acronym) and Section 3.1 ("Eligibility criteria are based on the PICO elements") excerpts below.
+- methods.tex (2026-12-03): "These follow PICO: a Cochrane review of interventions bases its eligibility criteria on the population, interventions, comparators and outcomes of its question, plus the types of studies that address it~\citep{mckenzie2024criteria}." Same excerpts. Caveat: the chapter also says outcomes are rarely eligibility criteria (excerpt below); our fourth section (outcome measures) is the review's own section, not a claim that outcomes decide eligibility.
 
 ## Excerpts (verbatim)
 
@@ -37,3 +39,23 @@ Section 3.2.1, MECIR Box 3.2.a (C5):
 Section 3.2.1, MECIR Box 3.2.b (C13):
 
 > Following pre-specified eligibility criteria is a fundamental attribute of a systematic review.
+
+## Excerpts on PICO (verbatim; retrieved 2026-12-03, same page; fragments capped at ~125 characters by the fetch tool)
+
+Key Points:
+
+> The acronym PICO (population, interventions, comparators and outcomes) helps to serve as a reminder of these.
+
+> with the additional specification of types of study that will be included, form the basis of the pre-specified eligibility criteria for the review
+
+> It is rare to use outcomes as eligibility criteria: studies should be included irrespective of whether they report outcome data
+
+Section 3.1 Introduction:
+
+> determine the elements of the review question (including the population, intervention(s), comparator(s) and outcomes, or PICO elements)
+
+> Eligibility criteria are based on the PICO elements of the review question
+
+> plus a specification of the types of studies that have addressed these questions
+
+> Outcomes usually are not part of the criteria for including studies
