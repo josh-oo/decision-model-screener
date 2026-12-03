@@ -5,7 +5,8 @@ stage 1, DTA stage 2, continued adapter, last step), and OneJev untrained and fi
 cached vLLM score files only (no scoring). Test = test + test_other (31 reviews; content level 28); val = 17 reviews.
 Seeds: per-review mean over the seeds that exist (0.6B/0.8B fine-tuned: 3; others 1). Missing runs (8B reranker) are
 skipped, so rerun when they arrive. Metrics: release/screener/metrics.py (ties by record_id), paired 95% bootstrap CI.
-rec/s: records / seconds of seed 1 over test + test_other (vLLM, per review, same settings; separate runs).
+rec/s: seed 1 on the val reviews, mean over reviews of the per-review speed (speed_reviews.jsonl: each review alone,
+prefix cache reset), as Table tab:main and release/notebooks/4_serve_vllm.ipynb.
 
 Output: results/reranker_ablation/{per_review.csv, summary.csv, paired.csv, rows.tex}
 """
@@ -16,7 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import paired, per_review  # noqa: E402
+from screener.metrics import holm, paired, per_review, randomization_p  # noqa: E402
 
 OUT = ROOT / "results/reranker_ablation"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -41,18 +42,19 @@ def scores(run, split):
     return pd.concat(pd.read_json(f, lines=True) for f in fs) if all(f.exists() for f in fs) else None
 
 
-def speed(run):
-    f = ROOT / "runs" / run / "vllm" / "speed.jsonl"
+def speed(run):  # mean over the val reviews of the per-review speed (each review alone, prefix cache reset; as Table tab:main)
+    f = ROOT / "runs" / run / "vllm" / "speed_reviews.jsonl"
     if not f.exists():
         return None
     last = {}
     for line in open(f):
         d = json.loads(line)
-        if d.get("split") in ("test", "test_other"):
-            last[d["split"]] = d
-    if len(last) < 2:
+        if d.get("split") == "val":   # user 2026-12-01: speed on the val reviews (Table tab:reranker is val only)
+            last[d["review_id"]] = d["records"] / d["seconds"]
+    if not last:
         return None
-    return sum(d["records"] for d in last.values()) / sum(d["seconds"] for d in last.values())
+    assert len(last) == 17, run
+    return sum(last.values()) / len(last)
 
 
 per, spd = [], {}
@@ -85,25 +87,43 @@ for g in GROUPS:
 pairs = pd.concat(pairs)
 pairs.to_csv(OUT / "paired.csv", index=False)
 
-# LaTeX rows: group | system | val MAP abs | test MAP abs, WSS@95% abs, MAP content, WSS@95% content | rec/s
-COLS = ["val abstract MAP", "test abstract MAP", "test abstract WSS@95%", "test final MAP", "test final WSS@95%"]
+# Markers (user 2026-12-01, as Table tab:main): fine-tuned ours vs fine-tuned reranker of its size group on the val
+# reviews, paired randomization test over reviews (per-review means over seeds), Holm over the 18 comparisons
+# (3 groups x 2 levels x 3 metrics). sigup on ours = ours significantly better, sigdown = significantly worse.
+TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
+mk = []
+for g in GROUPS:
+    a = per[(per.group == g) & (per.system == "dm_ft") & (per.split == "val")]
+    b = per[(per.group == g) & (per.system == "rr_ft") & (per.split == "val")]
+    for (lvl, m), ga in a[a.metric.isin(TABLE_METRICS)].groupby(["level", "metric"]):
+        gb = b[(b.level == lvl) & (b.metric == m)].set_index("review_id").value
+        d = (ga.set_index("review_id").value - gb).dropna()
+        mk.append({"group": g, "level": lvl, "metric": m, "n": len(d), "ours-reranker": round(d.mean(), 1),
+                   "ours>reranker": f"{(d > 0).sum()}/{len(d)}", "p": randomization_p(d.values)})
+mk = pd.DataFrame(mk)
+mk["p Holm"] = holm(mk.p)
+mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
+assert len(mk) == 18, len(mk)
+mk.to_csv(OUT / "markers_val.csv", index=False)
+sig = {(r.group, r.level, r.metric): (r"\sigup" if r["ours-reranker"] > 0 else r"\sigdown")
+       for _, r in mk.iterrows() if r["p Holm"] < 0.05}
+
+# LaTeX rows (user 2026-12-01: val only, with TNR@95%; test numbers stay in paired.csv for the text):
+# group | system | abstract MAP, WSS@95%, TNR@95% | content MAP, WSS@95%, TNR@95% | rec/s (val reviews)
+COLS = [(lv, m) for lv in ("abstract", "final") for m in TABLE_METRICS]
 lines = []
 for g in GROUPS:
     rows = summ[summ.group == g].set_index("system")
     for k in NAMES:
-        if k in rows.index:
+        if k in rows.index and pd.notna(rows.loc[k, "val abstract MAP"]):
             r = rows.loc[k]
-            cells = [f"{r[c]:.1f}" for c in COLS] + [f"{r['rec/s']:.0f}" if pd.notna(r["rec/s"]) else "--"]
+            cells = [f"{r[f'val {lv} {m}']:.1f}" + (sig.get((g, lv, m), "") if k == "dm_ft" else "") for lv, m in COLS]
+            cells += [f"{r['rec/s']:.0f}" if pd.notna(r["rec/s"]) else "--"]
         else:
             cells = ["--"] * (len(COLS) + 1)
         lines.append(f"    {g} & {NAMES[k]} & " + " & ".join(cells) + r" \\")
-    d = pairs[(pairs.group == g) & (pairs.sysA == "rr_ft") & (pairs.sysB == "dm_ft") & (pairs.split == "test")]
-    if len(d):
-        d = d.set_index(["level", "metric"])
-        f = lambda lv, m: f"{d.loc[(lv, m), 'A-B']:+.1f} [{d.loc[(lv, m), 'CI low']:+.1f}, {d.loc[(lv, m), 'CI high']:+.1f}]"
-        lines.append(f"    % {g} fine-tuned reranker - ours, test 31: MAP abs {f('abstract', 'MAP')}, WSS abs "
-                     f"{f('abstract', 'WSS@95%')}, MAP content {f('final', 'MAP')}, WSS content {f('final', 'WSS@95%')}")
     lines.append(r"    \midrule")
 (OUT / "rows.tex").write_text("\n".join(lines[:-1]) + "\n")
-print(summ.round(1)[["group", "system", "seeds"] + COLS + ["rec/s"]].to_string(index=False))
+print(summ.round(1).to_string(index=False))
+print(mk.to_string(index=False))
 print(pairs[(pairs.sysA == "rr_ft") & (pairs.sysB == "dm_ft")].to_string(index=False))

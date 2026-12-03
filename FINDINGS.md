@@ -218,6 +218,10 @@ Main points:
     on-topic studies that miss one specific criterion (no central venous catheter, healthy volunteers, staging instead
     of resectability); 29 are on the included, awaiting or ongoing lists of the review version used by CLEF, 11 of them in
     CD009069, where CLEF labels most included reports exclude. Jev fails on most of the same records.
+50. **Vs the published QA system of Akinseloyin et al. (entry 56, their per-review results, abstract level):** asked
+    their questions, our fine-tuned models score above their GPT-3.5 system with re-ranking (MAP 39.6, WSS@95% 58.5) at
+    every size, significantly only for the 9B on WSS@95% (+9.3, Holm .0025); 0.8B and 4B are on par. Their record sets
+    apparently leave out records without an abstract.
 
 ## Common setup
 
@@ -3272,3 +3276,30 @@ of one question for the whole conjunction: a record that matches intervention an
 when one participant or target-condition criterion is clearly violated. A per-criterion check (Akinseloyin-style
 questions) could address this; untested, val first. Some top false positives are label errors (CD009069), which
 caps measured precision. Appendix draft: `app:errors` in paper/latex/sections/appendix.tex.
+
+## 56. Our models vs the published QA system of Akinseloyin et al. (2024), per review, 31 test reviews (2026-12-03)
+
+**What.** Their supplement (Appendix C, Tables 9–12) gives per-review results for all 31 CLEF TAR 2019 test reviews
+and 12 variants; [scripts/akinseloyin_appendix_c.py](scripts/akinseloyin_appendix_c.py) parses it into
+`data/raw/akinseloyin2024qa/appendix_c.csv` (all 31 reviews per variant; means equal their Table 3, so "Composite
+ReRank" = their full system GPT_QA_Soft_Both_ReRank). [scripts/akinseloyin_ablation.py](scripts/akinseloyin_ablation.py)
+compares it with our fine-tuned models asked their questions (mean of P(yes)), paired randomization test over the
+reviews, Holm over 3 sizes × 2 metrics → `results/akinseloyin_ablation/vs_published.csv`. Frozen models, no new scoring.
+
+**Label level (inferred).** Their per-review recall values fit our abstract-level include counts exactly in 13/31
+reviews, in 23/31 once includes without an abstract are removed (the other 8 differ by 1–2 includes), and content
+level in 0/28. So they used abstract-level labels and apparently dropped records without an abstract; their record
+sets differ slightly from ours (we keep every record, and records without abstract are harder: entry 55).
+
+**Result (abstract level, ours − theirs, reviews where ours is better, Holm p).**
+
+| Fine-tuned | MAP (theirs 39.6) | WSS@95% (theirs 58.5) |
+|---|---|---|
+| 0.8B (3 seeds) | 40.5, +1.0, 19/31, 1.0 | 59.2, +0.7, 20/31, 1.0 |
+| 4B | 41.8, +2.2, 20/31, 1.0 | 64.0, +5.5, 24/31, .55 |
+| 9B | 45.8, +6.2, 22/31, .17 | 67.8, +9.3, 25/31, .0025 |
+
+**Meaning.** With their questions and only the mean of the answers (no re-ranking), the fine-tuned 0.8B is on par with
+their GPT-3.5 system with embedding re-ranking, and the 9B is significantly better on WSS@95%. In the paper: app:qa
+text, Table tab:qa row "GPT-3.5, published" at abstract level only.
+

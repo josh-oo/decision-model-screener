@@ -14,6 +14,14 @@ Source: Akinseloyin, Jiang, Palade, JAMIA 31(9) 2024, open-access full text PMC1
   - Supported by the Abstract excerpt ("treating each selection criterion as a question addressed by LLM") and the supplement's Appendix A (excerpt below); the count (154 questions, 5 for 30 reviews, 4 for one) is ours, from data/raw/akinseloyin2024qa/questions.json.
 - discussion.tex (Comparing screening systems, 2026-12-03): "while LGAR generates text with a 70B model for every record and the QA framework of \citet{akinseloyin2024qa} for every criterion of every record" (same support).
 
+- appendix.tex (app:qa, Table tab:qa row "GPT-3.5, published" and caption, 2026-12-03): "GPT-3.5, published: the full system of \citet{akinseloyin2024qa} with the same questions, which also re-ranks by embedding similarity to the questions and criteria (their GPT\_QA\_Soft\_Both\_ReRank, mean over the 31 reviews from their Table~3), not rerun by us; they do not state the label level and do not report TNR@95\%." Row values 39.6 MAP, 58.5 WSS@95%.
+  - Supported by Table 3 row GPT_QA_Soft_Both_ReRank, "Average" column (0.396, 0.585), the "averaged across all 31 SRs" sentence, and Table 2 (the same system per category; its values equal Table 3's). Re-ranking: Question-level re-ranking (Eq. 3) and Criteria-level re-ranking (Eq. 5) excerpts. TNR@95% is not among their seven metrics (Dataset and evaluation metrics excerpt above). Label level: the full text contains no statement of which CLEF TAR qrels were used (searched for qrel, abstract level, content level, relevance judgment; 2026-12-03).
+  - OBSOLETE 2026-12-03: first version used the ablation row GPT_QA_Soft (35.2 / 47.1); replaced by their full system (user: an ablation row would be unfair).
+- appendix.tex (app:qa, text, 2026-12-03): "With the same questions, \citet{akinseloyin2024qa} report 39.6 MAP and 58.5 WSS@95\% for their full system: GPT-3.5 answers each question in free text, a BART sentiment classifier scores the answers, and the scores are averaged and re-ranked by embedding similarity to the questions and the criteria."
+  - Supported by the Hard/Soft Answer definitions (BART classifies the LLM's responses; Eq. 2), Eq. 3, Eq. 4, Eq. 5 and the Table 3 row (excerpts below). That the questions are the same is ours: the 154 questions of Appendix A of their supplement, scored by us.
+
+- appendix.tex (app:qa, text and caption, 2026-12-03): "Their supplement also gives the results per review. Their recall values match our abstract-level labels once the records without an abstract are left out, so we compare at the abstract level only, on record sets that differ slightly from ours (we keep every record). Our fine-tuned models score higher than their system on average at every size, but only the 9B is significantly better and only on WSS@95\% ..."; caption "abstract level only (see text)".
+  - Supported by Appendix C of the supplement (Tables 9–12, per-review scores; excerpt below), parsed by scripts/akinseloyin_appendix_c.py; their per-review means of GPT QA Soft Composite ReRank equal Table 3 (0.396, 0.585). The label level is our inference, not their statement: their per-review recall values fit our abstract-level include counts in 23/31 reviews when includes without an abstract are removed (13/31 with all), content level in 0/28. The comparison and its p values are ours (results/akinseloyin_ablation/vs_published.csv).
 
 ## Excerpts (verbatim)
 
@@ -66,3 +74,65 @@ Supplementary data (ocae166_supplementary_data.docx), Appendix A, title, Table 1
 > Is the study a prospective cohort study?
 > Does the study exclude intervention trials and studies on cohorts with additional comorbidities at baseline?
 > Does the study include complete data on the transition from IH to T2DM and evaluate T2DM incidence using methods other than documents or self-report?
+
+## Per-criterion question rows of Table tab:qa (verbatim, added 2026-12-03)
+
+Source: Europe PMC fullTextXML of PMC11339526, fetched 2026-12-03 (tags stripped, whitespace collapsed).
+
+Methods, Answer scoring:
+
+> Given a candidate study d i and each question answer A i , k , we defined 2 methods, namely, the Hard Answer and Soft Answer, to assign the answer score, denoted as score ( d i , A i , k ) , using BART, which reflects the likelihood of an abstract meeting a selection criterion.
+
+> Soft Answer: In the Soft Answer method, each answer is scored by the probability of its sentiment being positive, which is calculated by BART. Thus, (2) score ( d i , A i , k ) = Pro b BART ( Positive | A i , k ) .
+
+Methods, Decision engine:
+
+> Ensemble Given a candidate study d i , the answer scores for each selection criterion are “averaged” as the score for the candidate study, denoted by score ( d i ) : (4) score ( d i ) = 1 K ∑ k = 1 K s c o r e * ( d i , A i , k ) .
+
+Results, Ablation study (variant definitions):
+
+> GPT_QA_Soft/Hard: Both question-level and criteria-level re-ranking components were removed.
+
+> To gain better insights into the latter question, we averaged the performance metrics across all 31 SRs, resulting in the “Average” columns in the table.
+
+Table 3 (caption, header and the two rows used; cell values as in the XML):
+
+> Table 3. Results of ablation study by removing one or several components from the processed question-answering framework.
+
+> Models | MAP | WSS@95%
+> Prognosis | Qualitative | DTA | Intervention | Average | Prognosis | Qualitative | DTA | Intervention | Average
+> GPT_QA_Soft | 0.350 | 0.157 | 0.255 | 0.411 | 0.352 | 0.434 | 0.599 | 0.408 | 0.486 | 0.471
+> GPT_QA_Soft_Both_ReRank | 0.430 | 0.159 | 0.315 | 0.450 | 0.396 | 0.543 | 0.576 | 0.556 | 0.600 | 0.585
+
+Methods, Answer scoring (Hard Answer, for "BART classifies LLMs' responses"):
+
+> Hard Answer: In the Hard Answer method, BART classifies LLMs’ responses into 3 distinct categories: Positive, Neutral, and Negative, and accordingly, we assign a fixed score 1, 0.5, and 0 to each category, denoted by score ( d i , A i , k ) .
+
+Methods, Question-level re-ranking:
+
+> For each Yes/No question, the cosine similarity between the question (selection criterion) and the abstract is computed based on their text embeddings encoded by an LLM, 63 and averaged with the original answer score, producing K re-ranked scores, defined by (3) scor e * ( d i , A i , k ) = 1 2 ( score ( d i , A i , k ) + cos ( d i , Q k ) ) , where cos ( d i , Q k ) is the cosine similarity between (the abstract of) a candidate study d i and one selection criterion question Q k .
+
+Methods, Criteria-level re-ranking:
+
+> Criteria-level re-ranking is done by averaging the score for candidate study d i with the cosine similarity between its abstract and the selection criteria Q . Note that we use the original selection criteria paragraph in the review protocol for calculation instead of the questions generated from it.
+
+Results, Effectiveness of the question-answering framework:
+
+> Table 2 compares our QA-based approaches (ie, the GPT_QA_Soft_Both_ReRank and GPT_QA_Hard_Both_ReRank 2 rows) against other zero-shot baselines. “Both_ReRank” means both re-raking methods were used.
+
+Table 2 (caption, header and the GPT_QA_Soft_Both_ReRank rows per category; cell values as in the XML):
+
+> Table 2. Overview and comparisons of model performances on 4 systematic review categories.
+
+> Dataset | Papers | Models | L_Rel | MAP | R@5% | R@10% | R@20% | R@50% | WSS@95% | WSS@100%
+> Prognosis: GPT_QA_Soft_Both_ReRank | 2373 | 0.430 | 0.400 | 0.653 | 0.800 | 0.984 | 0.543 | 0.289
+> Qualitative: GPT_QA_Soft_Both_ReRank | 1682 | 0.159 | 0.505 | 0.600 | 0.673 | 0.978 | 0.576 | 0.507
+> DTA: GPT_QA_Soft_Both_ReRank | 1136 | 0.315 | 0.438 | 0.593 | 0.766 | 0.941 | 0.556 | 0.506
+> Intervention: GPT_QA_Soft_Both_ReRank | 801 | 0.450 | 0.526 | 0.697 | 0.816 | 0.959 | 0.600 | 0.526
+
+Supplement (ocae166_supplementary_data.docx, retrieved 2026-12-03), Appendix C, title and first table (header and one row; "Composite ReRank" = Both_ReRank, whose per-review means equal Table 3):
+
+> Appendix C: Table Containing the Metrics of all SRs
+> Table 9: Scores for each SR topic in the Prognosis Category
+> Topic | Models | L_Rel | MAP | R@5% | R@10% | R@20% | R@30% | R@50% | WSS@95 | WSS@100
+> CD012661 | GPT QA Soft Composite ReRank | 2373 | 0.43 | 0.4 | 0.653 | 0.8 | 0.884 | 0.984 | 0.543 | 0.289

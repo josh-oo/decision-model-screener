@@ -9,13 +9,16 @@ supplement, results/critq/questions_akinseloyin_<split>.json), each asked about 
 rule: the mean of P(yes) over the review's questions (user 2026-12-03: their rule only). Ranking ties by record_id.
 Models: OneJev 0.8B/4B/9B untrained and fine-tuned (0.8B: per-review mean over seeds 1-3), Jev (jev-1.14). Frozen
 models, test scored once per configuration; the question set comes from outside, nothing was chosen on test.
-Markers: their questions vs the same model's single question, paired randomization test over reviews, Holm over all
-comparisons in the table (7 models x 2 levels x 3 metrics).
+Markers (user 2026-12-03: show that fine-tuning on the single-question format also helps on their questions): fine-tuned
+vs untrained OneJev of the same size, both with their questions, paired randomization test over reviews, Holm over the
+3 sizes x 2 levels x 3 metrics (markers.csv). Their questions vs the same model's single question is kept in
+markers_single.csv (Holm over 7 models x 2 levels x 3 metrics), not shown in the table.
 rec/s: single question from speed.jsonl (paper protocol: each review alone, prefix cache reset); their questions from
 the per-review times in runs/critq/eval_akin_<run>_<split>.log (one vLLM instance, chunks of 4,096 pairs, the record as
 the cached prefix; whole seconds). Same GPU and vLLM settings, not the same timing protocol. Mean over the 31
 reviews of the per-review speed, as Table tab:main.
-Output: results/akinseloyin_ablation/{per_review.csv, summary.csv, markers.csv, rows.tex}
+Their full system (Appendix C of their supplement, abstract level) vs our fine-tuned models: vs_published.csv.
+Output: results/akinseloyin_ablation/{per_review.csv, summary.csv, markers.csv, vs_published.csv, rows.tex}
 """
 import json, re, sys
 from pathlib import Path
@@ -119,30 +122,76 @@ for g, name, _ in MODELS:
 mk = pd.DataFrame(mk)
 mk["p Holm"] = holm(mk.p)
 mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
+mk.to_csv(OUT / "markers_single.csv", index=False)
+
+mk = []
+q = per[(per.format == "questions") & per.metric.isin(METRICS)]
+for g, name, _ in MODELS:
+    if name != "fine-tuned":
+        continue
+    base = next(n for gg, n, _ in MODELS if gg == g and n != "fine-tuned")
+    for (lvl, m), ga in q[(q.group == g) & (q.model == name)].groupby(["level", "metric"]):
+        gb = q[(q.group == g) & (q.model == base) & (q.level == lvl) & (q.metric == m)].set_index("review_id").value
+        d = (ga.set_index("review_id").value - gb).dropna()
+        mk.append({"group": g, "model": name, "level": lvl, "metric": m, "n": len(d),
+                   "ft-untrained": round(d.mean(), 1), "ft>untrained": f"{(d > 0).sum()}/{len(d)}",
+                   "p": randomization_p(d.values)})
+mk = pd.DataFrame(mk)
+mk["p Holm"] = holm(mk.p)
+mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
 mk.to_csv(OUT / "markers.csv", index=False)
-sig = {(r.group, r.model, r.level, r.metric): (r"\sigup" if r["questions-single"] > 0 else r"\sigdown")
+sig = {(r.group, r.model, r.level, r.metric): (r"\sigup" if r["ft-untrained"] > 0 else r"\sigdown")
        for _, r in mk.iterrows() if r["p Holm"] < 0.05}
 
-# rows: model | MAP | WSS@95% | TNR@95% (abstract/content) | rec/s; their questions as an indented row with markers
+# Their full system (GPT QA Soft Composite ReRank = Both_ReRank) per review from Appendix C of their supplement
+# (scripts/akinseloyin_appendix_c.py; means = Table 3). Their recall values fit abstract-level labels with the records
+# without an abstract left out (23/31 reviews exact), not content level, so: abstract level only; their record sets
+# differ slightly from ours (we keep every record). Fine-tuned models vs theirs, MAP and WSS@95%, paired randomization
+# test over the 31 reviews, Holm over 3 sizes x 2 metrics (vs_published.csv).
+pub = pd.read_csv(ROOT / "data/raw/akinseloyin2024qa/appendix_c.csv").query("variant == 'GPT QA Soft Composite ReRank'")
+pub = pd.concat([pub.set_index("review").MAP.rename("MAP"), pub.set_index("review")["WSS@95"].rename("WSS@95%")],
+                axis=1) * 100
+assert len(pub) == 31
+vp = []
+for g, name, _ in MODELS:
+    if name != "fine-tuned":
+        continue
+    for m in ("MAP", "WSS@95%"):
+        ours = q[(q.group == g) & (q.model == name) & (q.level == "abstract") & (q.metric == m)].set_index("review_id").value
+        d = (ours - pub[m]).dropna()
+        assert len(d) == 31
+        vp.append({"group": g, "metric": m, "ours": round(ours.mean(), 1), "theirs": round(pub[m].mean(), 1),
+                   "ours-theirs": round(d.mean(), 1), "ours>theirs": f"{(d > 0).sum()}/{len(d)}",
+                   "p": randomization_p(d.values)})
+vp = pd.DataFrame(vp)
+vp["p Holm"] = holm(vp.p)
+vp[["p", "p Holm"]] = vp[["p", "p Holm"]].round(4)
+vp.to_csv(OUT / "vs_published.csv", index=False)
+
+# rows: model | MAP | WSS@95% | TNR@95% (abstract/content) | rec/s; their questions only (the single question is in
+# Table tab:main); model column as in tab:reranker. Fine-tuned cells whose difference from the untrained model of the
+# same size: no markers or italics (user 2026-12-03: markers too wide, italics hardly visible); the caption names the
+# non-significant cells (markers.csv).
+assert all(r["ft-untrained"] > 0 for _, r in mk.iterrows() if r["p Holm"] < 0.05)
 mean = per.groupby(["group", "model", "format", "level", "metric"]).value.mean()
 lines, prev = [], None
 for g, name, _ in MODELS:
     if prev is not None and g != prev:
         lines.append(r"    \midrule")
     prev = g
-    for fmt in ("single", "questions"):
-        label = name if fmt == "single" else r"\quad their questions"
-        if name == "fine-tuned":
-            label = r"\quad fine-tuned" if fmt == "single" else r"\qquad their questions"
-        cells = []
-        for m in METRICS:
-            v = [f"{mean[(g, name, fmt, lv, m)]:.1f}" + (sig.get((g, name, lv, m), "") if fmt == "questions" else "")
-                 for lv in ("abstract", "final")]
-            cells.append("/".join(v))
-        s = spd[(g, name)][0 if fmt == "single" else 1]
-        cells.append(f"{s:.0f}" if s else "--")
-        lines.append(f"    {label} & " + " & ".join(cells) + r" \\")
+    label = r"\quad fine-tuned" if name == "fine-tuned" else name
+    cells = []
+    for m in METRICS:
+        v = []
+        for lv in ("abstract", "final"):
+            x = f"{mean[(g, name, 'questions', lv, m)]:.1f}"
+            v.append(x)
+        cells.append("/".join(v))
+    s = spd[(g, name)][1]
+    cells.append(f"{s:.0f}" if s else "--")
+    lines.append(f"    {label} & " + " & ".join(cells) + r" \\")
 (OUT / "rows.tex").write_text("\n".join(lines) + "\n")
 print(mean.unstack(["level", "metric"])[[(lv, m) for lv in ("abstract", "final") for m in METRICS]].round(1).to_string())
 print({k: tuple(round(x) if x else x for x in v) for k, v in spd.items()})
 print(mk.to_string(index=False))
+print(vp.to_string(index=False))

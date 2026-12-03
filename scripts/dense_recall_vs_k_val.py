@@ -51,7 +51,7 @@ tex = (rf"""% Dense search recall vs number of candidates K, 17 CLEF TAR 2019 va
 \begin{{semilogxaxis}}[width=\columnwidth, height=0.62\columnwidth, xmin=100, xmax=1000000, ymin=40, ymax=100,
   grid=major, grid style={{cgrid, line width=0.4pt}}, axis x line*=bottom, axis y line*=left,
   axis line style={{ctext}}, tick style={{ctext}}, ticklabel style={{font=\scriptsize, color=ctext}},
-  xlabel={{candidates per review $K$}}, ylabel={{recall of the includes (\%)}}, label style={{font=\small}},
+  xlabel={{candidates per review $K$ (log scale)}}, ylabel={{recall of the includes (\%)}}, label style={{font=\small}},
   legend pos=south east, legend cell align=left, legend style={{font=\scriptsize, draw=cgrid, fill=white}},
   every axis plot/.append style={{no marks}}]
 \addplot[csearch, solid, line width=1.1pt] coordinates {{{coords(1)}}};
