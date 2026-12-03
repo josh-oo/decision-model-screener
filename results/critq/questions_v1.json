@@ -1,0 +1,167 @@
+{
+ "_about": "v1: literal split of the full-text selection criteria (data/release/rows/benchmark/val.jsonl state.review.criteria) into yes/no questions, written by Claude from the criteria text only, before any scoring and without labels (2026-12-02). Each entry: [type, section, question]. type include: yes = criterion met; exclude: yes = record should be excluded. section: design, participants, intervention, comparison, detail (rarely reported in abstracts: follow-up, dose, blinding, size), outcome.",
+ "CD005139": [
+  ["include", "design", "Is the study described in the record a randomised controlled trial?"],
+  ["include", "participants", "Does the study include participants with neovascular (wet) age-related macular degeneration?"],
+  ["include", "intervention", "Does the study treat participants with an anti-VEGF (anti-vascular endothelial growth factor) agent?"],
+  ["include", "comparison", "Does the study compare anti-VEGF treatment with another treatment, sham treatment, or no treatment?"],
+  ["include", "detail", "Are participants followed for at least one year?"],
+  ["include", "outcome", "Does the study report best-corrected visual acuity or other visual function outcomes?"],
+  ["exclude", "intervention", "Does the study only compare different doses of the same anti-VEGF agent?"],
+  ["exclude", "comparison", "Does the study lack a control or comparator group?"],
+  ["exclude", "intervention", "Does the study give anti-VEGF agents in combination with another treatment?"],
+  ["exclude", "intervention", "Is the study about aflibercept (VEGF Trap-Eye, EYLEA)?"],
+  ["exclude", "intervention", "Does the study compare different treatment schedules of anti-VEGF agents (for example monthly versus as-needed dosing)?"]
+ ],
+ "CD005253": [
+  ["include", "design", "Is the study a controlled trial with random or quasi-random allocation of patients or neonatal units?"],
+  ["include", "participants", "Are the participants preterm infants (born before 37 weeks of gestation)?"],
+  ["include", "intervention", "Does the study give iodine (iodide) supplementation to the infants?"],
+  ["include", "comparison", "Is iodine supplementation compared with placebo or no supplementation?"],
+  ["include", "detail", "Is the iodide dose at least 30 micrograms per kg body weight per day?"],
+  ["include", "outcome", "Does the study report mortality, neurodevelopment, respiratory or other neonatal morbidity, or thyroid function or iodine status?"]
+ ],
+ "CD006715": [
+  ["include", "design", "Is the study described in the record a randomised controlled trial?"],
+  ["include", "participants", "Are the participants adults undergoing cardiac surgery under general anaesthesia?"],
+  ["include", "intervention", "Does one group of participants receive epidural analgesia?"],
+  ["include", "comparison", "Is epidural analgesia compared with a group that does not receive epidural analgesia (for example systemic analgesia, nerve blocks, intrapleural analgesia or wound infiltration)?"],
+  ["include", "outcome", "Does the study report mortality, myocardial infarction, pulmonary, arrhythmic or neurological complications, duration of intubation, pain scores, or haemodynamic support?"],
+  ["exclude", "design", "Is the study an observational study?"],
+  ["exclude", "design", "Is the study a quasi-randomised trial?"],
+  ["exclude", "design", "Is the study a cross-over trial?"],
+  ["exclude", "design", "Is the study a cluster-randomised trial?"],
+  ["exclude", "intervention", "Does the study compare participants with versus without spinal anaesthesia?"],
+  ["exclude", "intervention", "Does the study compare peripheral nerve blocks with systemic analgesia?"]
+ ],
+ "CD007868": [
+  ["include", "design", "Is the study a randomised controlled trial (individually or cluster-randomised)?"],
+  ["include", "participants", "Are the participants children, adolescents or adults?"],
+  ["include", "intervention", "Do participants brush their teeth with a fluoride toothpaste?"],
+  ["include", "comparison", "Is the fluoride toothpaste compared with a non-fluoride toothpaste, no toothpaste, or a toothpaste with a different fluoride concentration?"],
+  ["include", "detail", "Is the follow-up period at least one year?"],
+  ["include", "outcome", "Does the study report dental caries increment (for example DMFS, DMFT, dmfs, dmft) or the proportion of participants developing new caries?"],
+  ["exclude", "design", "Does the study use a split-mouth design?"],
+  ["exclude", "participants", "Were the participants selected because of special general or oral health conditions?"],
+  ["exclude", "intervention", "Does the intervention group, or both groups, receive an additional caries-preventive measure (for example chlorhexidine, fluoride varnish or fluoride mouthrinse) besides the toothpaste?"],
+  ["exclude", "intervention", "Does only the intervention toothpaste contain an additional active agent such as xylitol, triclosan, N-lauroyl sarcosinate or CPP-ACP?"],
+  ["exclude", "outcome", "Is caries measured only with a non-clinical examination (for example an electronic caries monitor or quantitative light-induced fluorescence)?"]
+ ],
+ "CD008018": [
+  ["include", "design", "Is the study described in the record a randomised controlled trial?"],
+  ["include", "participants", "Are the participants premenopausal women receiving chemotherapy?"],
+  ["include", "intervention", "Do participants receive a GnRH agonist or antagonist (gonadotropin-releasing hormone analogue) before or during chemotherapy?"],
+  ["include", "comparison", "Is the GnRH analogue compared with placebo, another intervention, chemotherapy alone, or another GnRH analogue regimen?"],
+  ["include", "outcome", "Does the study report menstruation recovery, premature ovarian failure, pregnancy, ovulation, ovarian reserve or hormone levels?"],
+  ["exclude", "participants", "Did the participants take oral contraceptive pills or hormone replacement therapy after chemotherapy?"]
+ ],
+ "CD008170": [
+  ["include", "design", "Is the study a randomised controlled trial with a parallel-group design?"],
+  ["include", "detail", "Is the trial double-blind?"],
+  ["include", "detail", "Is the minimum follow-up at least six months?"],
+  ["include", "participants", "Do the participants have primary (essential) hypertension or elevated blood pressure of at least 130/85 mmHg?"],
+  ["include", "intervention", "Does one group receive a renin-angiotensin system inhibitor: an ACE inhibitor (for example captopril, enalapril, lisinopril, ramipril, perindopril), an angiotensin receptor blocker (for example losartan, valsartan, candesartan, irbesartan, telmisartan) or a renin inhibitor (aliskiren)?"],
+  ["include", "comparison", "Is the renin-angiotensin system inhibitor compared with another class of antihypertensive drug (thiazide diuretic, beta-blocker, calcium channel blocker, alpha-blocker or centrally acting drug)?"],
+  ["include", "outcome", "Does the study report death, serious adverse events, cardiovascular events (myocardial infarction, stroke, heart failure), kidney failure, blood pressure or heart rate?"],
+  ["exclude", "participants", "Do the participants have proven secondary hypertension?"]
+ ],
+ "CD010019": [
+  ["include", "design", "Is the study a randomised controlled trial or a quasi-randomised controlled trial?"],
+  ["include", "participants", "Are the participants adults with acute pulmonary embolism?"],
+  ["include", "participants", "Are the participants classified as low risk (for example by the PESI, simplified PESI, Hestia criteria or Geneva prediction score)?"],
+  ["include", "intervention", "Are participants allocated to home (outpatient) treatment of pulmonary embolism, discharged within 36 hours of diagnosis?"],
+  ["include", "comparison", "Is home (outpatient) treatment compared with hospital (inpatient) treatment?"],
+  ["include", "outcome", "Does the study report mortality, bleeding, recurrence of pulmonary embolism, adverse effects, or patient satisfaction?"]
+ ],
+ "CD010355": [
+  ["include", "design", "Is the study a randomised controlled trial or a quasi-randomised controlled trial?"],
+  ["include", "participants", "Are the participants adults who underwent lung resection (pneumonectomy, lobectomy or segmentectomy) for lung cancer?"],
+  ["include", "intervention", "Do participants receive non-invasive positive pressure ventilation (CPAP or bilevel positive airway pressure) through a nasal or face mask after surgery?"],
+  ["include", "detail", "Is non-invasive ventilation started within the first 24 hours after surgery?"],
+  ["include", "comparison", "Is non-invasive ventilation compared with oxygen therapy, chest physiotherapy, breathing exercises, incentive spirometry or no intervention?"],
+  ["include", "outcome", "Does the study report pulmonary complications, intubation, mortality, antibiotic use, or length of intensive care unit or hospital stay?"],
+  ["exclude", "design", "Is the study a cross-over trial?"],
+  ["exclude", "comparison", "Does the study only compare different ventilatory modes of non-invasive ventilation?"]
+ ],
+ "CD010526": [
+  ["include", "design", "Is the study a randomised controlled clinical trial (parallel or split-mouth)?"],
+  ["include", "participants", "Do the participants receive Class I or Class II resin-based composite restorations in posterior permanent teeth?"],
+  ["include", "intervention", "Is a dental cavity liner (for example calcium hydroxide, glass ionomer, resin-modified glass ionomer or flowable composite) placed under the composite restoration?"],
+  ["include", "comparison", "Is the lined restoration compared with a composite restoration bonded directly to the tooth without a liner?"],
+  ["include", "outcome", "Does the study report postoperative hypersensitivity, restoration failure or restoration survival?"],
+  ["exclude", "intervention", "Does the study examine bases rather than liners?"],
+  ["exclude", "intervention", "Does the study examine amalgam or other metallic restorations?"],
+  ["exclude", "intervention", "Does the study examine indirect restorations?"],
+  ["exclude", "participants", "Does the study examine restorations of anterior teeth?"],
+  ["exclude", "design", "Is the study an in vitro (laboratory) study?"]
+ ],
+ "CD010778": [
+  ["include", "design", "Is the study a cohort study or a case series of patients, or a controlled trial?"],
+  ["include", "detail", "Does the study include at least 20 participants?"],
+  ["include", "participants", "Does the study include patients with central low-grade chondrosarcoma in a long bone (humerus, radius, ulna, femur, tibia or fibula)?"],
+  ["include", "intervention", "Are patients treated with intralesional surgery (curettage, with or without adjuvant such as phenol, ethanol, cryosurgery or bone cement)?"],
+  ["include", "comparison", "Is intralesional treatment compared with wide resection or amputation?"],
+  ["include", "detail", "Are patients followed for at least two years after surgery?"],
+  ["include", "outcome", "Does the study report recurrence, metastasis, survival, functional outcome or complications?"]
+ ],
+ "CD011380": [
+  ["include", "design", "Is the study described in the record a randomised controlled trial?"],
+  ["include", "participants", "Are the participants infants or children aged 0 to 24 months with infantile seborrhoeic dermatitis (cradle cap)?"],
+  ["include", "intervention", "Does the study evaluate a treatment (behavioural, pharmacological or complementary) for infantile seborrhoeic dermatitis?"],
+  ["include", "comparison", "Is the treatment compared with no treatment, placebo, or another treatment?"]
+ ],
+ "CD011436": [
+  ["include", "design", "Is the study a parallel-group randomised controlled trial?"],
+  ["include", "participants", "Are the participants children (18 years or younger) undergoing surgery?"],
+  ["include", "intervention", "Is a regional block (neuraxial block such as spinal, epidural or caudal, or a peripheral nerve block) performed with ultrasound guidance?"],
+  ["include", "comparison", "Is ultrasound guidance compared with another technique for performing the block (for example landmarks, loss of resistance, nerve stimulation or paraesthesia)?"],
+  ["include", "outcome", "Does the study report block success, pain scores, block duration, time to perform the block, needle passes, or complications?"],
+  ["exclude", "design", "Is the study an observational study?"],
+  ["exclude", "design", "Is the study a quasi-randomised trial?"],
+  ["exclude", "design", "Is the study a cross-over trial?"],
+  ["exclude", "design", "Is the study a cluster-randomised trial?"],
+  ["exclude", "participants", "Is the regional block used to treat chronic pain?"]
+ ],
+ "CD012120": [
+  ["include", "design", "Is the study a randomised controlled trial or a quasi-randomised controlled trial?"],
+  ["include", "participants", "Do the participants have spinal muscular atrophy type 3 (Kugelberg-Welander syndrome)?"],
+  ["include", "detail", "Are the participants aged five years or older, with the SMN1 gene deletion or mutation confirmed by genetic analysis?"],
+  ["include", "intervention", "Do participants receive physical exercise training of skeletal muscles (aerobic exercise or strength training)?"],
+  ["include", "detail", "Does the exercise training last at least 12 weeks?"],
+  ["include", "comparison", "Is exercise training compared with placebo, standard or usual care, or a non-physical intervention?"],
+  ["include", "outcome", "Does the study report walking distance, motor function, exercise capacity, muscle strength, fatigue, physical activity or quality of life?"],
+  ["exclude", "intervention", "Does the study evaluate respiratory muscle training?"],
+  ["exclude", "comparison", "Does the study use a non-exercised limb as the control?"]
+ ],
+ "CD012223": [
+  ["include", "design", "Is the study a randomised controlled trial or a quasi-randomised controlled trial?"],
+  ["include", "participants", "Do the participants have refractory glaucoma (uncontrolled despite medication and failed previous surgery)?"],
+  ["include", "intervention", "Do participants undergo a cyclodestructive procedure (for example cyclophotocoagulation with a laser, or endoscopic cyclophotocoagulation)?"],
+  ["include", "comparison", "Is the cyclodestructive procedure compared with an aqueous shunt (glaucoma drainage device) or another cyclodestructive procedure?"],
+  ["include", "outcome", "Does the study report pain, intraocular pressure, visual acuity, visual field, glaucoma medications, additional surgery or adverse events?"]
+ ],
+ "CD012347": [
+  ["include", "design", "Is the study a randomised controlled trial (including cluster or cross-over randomised trials)?"],
+  ["include", "participants", "Are the participants adults aged 40 years or older with chronic obstructive pulmonary disease (COPD)?"],
+  ["include", "participants", "Do the participants have depression or depressive symptoms (by diagnostic criteria or a validated questionnaire)?"],
+  ["include", "intervention", "Does the study evaluate a psychological therapy?"],
+  ["exclude", "intervention", "Is anxiety, or another comorbidity rather than depression, the primary focus of the intervention?"]
+ ],
+ "CD012521": [
+  ["include", "design", "Is the study an interventional study (a randomised controlled trial or a non-randomised interventional study)?"],
+  ["include", "participants", "Are the participants women of reproductive age (15 to 49 years), including postpartum or postabortion women?"],
+  ["include", "intervention", "Is the intervention delivered through a named social networking site on which participants have a personal account?"],
+  ["include", "intervention", "Does the intervention aim to improve uptake of or adherence to contraception?"],
+  ["include", "comparison", "Is the intervention compared with standard care or another intervention?"],
+  ["include", "outcome", "Does the study report contraception use, or attitudes or knowledge about contraception?"],
+  ["exclude", "intervention", "Is the intervention delivered by an application or website that does not require a personal account?"]
+ ],
+ "CD012930": [
+  ["include", "design", "Is the study a randomised controlled trial (parallel-group or cross-over)?"],
+  ["include", "participants", "Are the participants adults aged 40 years or older with stable chronic obstructive pulmonary disease (COPD)?"],
+  ["include", "intervention", "Do participants receive a once-daily fixed-dose combination of a long-acting beta2-agonist and a long-acting muscarinic antagonist (LABA/LAMA) in a single inhaler?"],
+  ["include", "comparison", "Is the LABA/LAMA combination compared with placebo?"],
+  ["include", "outcome", "Does the study report mortality, serious adverse events, COPD exacerbations, quality of life (SGRQ or CRQ), FEV1 or six-minute walking distance?"],
+  ["exclude", "detail", "Does the trial last three weeks or less?"]
+ ]
+}

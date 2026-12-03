@@ -1,0 +1,295 @@
+{
+ "_about": "Akinseloyin et al. 2024 (JAMIA, doi 10.1093/jamia/ocae166), supplementary Appendix A; GPT-4 questions from the inclusion criteria; all yes = include (scripts/critq_akinseloyin.py)",
+ "CD008874": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the paper investigate the diagnostic accuracy of any individual index test or combination of tests against a reference standard?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the participants in the study adults without obvious airway abnormalities?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Were laryngoscopy and tracheal intubation performed using standard equipment (laryngoscope and tracheal tube)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the paper include the evaluation of any of the following index tests: Mallampati test, modified Mallampati test, Wilson risk score, thyromental distance, sternomental distance, mouth opening test, upper lip bite test, or any combination of these?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the paper focus on the target condition of difficult airway, with one of the following reference standards: difficult face mask ventilation, difficult laryngoscopy, difficult tracheal intubation, or failed intubation?"
+  ]
+ ],
+ "CD009044": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the paper report diagnostic test accuracy for any of the six included diagnostic tools: ADI-R, GARS, DISCO, 3di, ADOS, and CARS?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the participants in the study children of preschool age (under six years of age) suspected of having an ASD?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the paper describe a multi-disciplinary assessment or similar as the reference standard for diagnosing ASD?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design of the paper a cohort, cross-sectional, randomized test accuracy, or case-control study?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the paper focus on the target condition of ASD?"
+  ]
+ ],
+ "CD011558": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on the views, experiences, and behaviors of skilled birth attendants (SBAs) and those who work with them as part of the team?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study a qualitative study?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants from low- and middle-income countries?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants from all levels of healthcare?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study conducted in a healthcare setting?"
+  ]
+ ],
+ "CD011686": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve children who have experienced blunt trauma?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the accuracy of the NEXUS criteria?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the accuracy of the Canadian C-spine Rule?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the accuracy of both the NEXUS criteria and the Canadian C-spine Rule?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study use plain radiography, computed tomography (CT), or magnetic resonance imaging (MRI) of the cervical spine as reference standards for evaluation?"
+  ]
+ ],
+ "CD011787": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study use qualitative methods for data collection and analysis?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on the views and experiences of parents and informal caregivers?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study specifically explore information about vaccination for children aged up to six years?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study analyze information about childhood vaccinations?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study conducted in any setting globally where information about childhood vaccinations is communicated or distributed?"
+  ]
+ ],
+ "CD012080": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the diagnostic accuracy of at least one of the index tests (urea breath test using isotopes such as 13C or 14C, serology, or stool antigen test Is the reference standard used in the study histopathological examination using H & E stain, special stains, or immunohistochemical stain?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the participants in the study suspected of having H pylori infection?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include human participants?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design focused on diagnostic accuracy evaluation rather than other aspects of H pylori infection?"
+  ]
+ ],
+ "CD012233": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report on the diagnostic accuracy of TAUS or EUS or both for the detection of gallbladder polyps?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report on the diagnostic accuracy of TAUS or EUS or both for the differentiation between true and pseudo polyps?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report on the diagnostic accuracy of TAUS or EUS or both for the differentiation between dysplastic polyps/carcinomas and adenomas/pseudo polyps?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study use histopathology after cholecystectomy as the reference standard for diagnostic accuracy?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "For studies on the diagnosis of gallbladder polyps, does the study also accept repeated imaging up to six months by TAUS or EUS as the reference standard?"
+  ]
+ ],
+ "CD012567": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the diagnostic accuracy of preoperative FDG-PET/CT in assessing tumour resectability in women with advanced stage (III to IV) epithelial ovarian/fallopian tube/primary peritoneal cancer?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the diagnostic accuracy of conventional MRI in assessing tumour resectability in women with advanced stage (III to IV) epithelial ovarian/fallopian tube/primary peritoneal cancer?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the diagnostic accuracy of DW-MRI in assessing tumour resectability in women with advanced stage (III to IV) epithelial ovarian/fallopian tube/primary peritoneal cancer?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on women who are scheduled to undergo primary debulking surgery?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study specifically address the accuracy of the mentioned imaging techniques (FDG-PET/CT, conventional or DW-MRI) in preoperative assessment of tumour resectability in women with advanced stage (III to IV) epithelial ovarian/fallopian tube/primary peritoneal cancer?"
+  ]
+ ],
+ "CD012661": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study investigate the development of type 2 diabetes mellitus (T2DM) in individuals with impaired glucose tolerance (IH)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study use standard definitions of IH as described by the American Diabetes Association (ADA) or World Health Organization (WHO)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study a prospective cohort study?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study exclude intervention trials and studies on cohorts with additional comorbidities at baseline?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include complete data on the transition from IH to T2DM and evaluate T2DM incidence using methods other than documents or self-report?"
+  ]
+ ],
+ "CD012669": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve a diagnostic cohort study?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Did the study enroll patients who sustained blunt injuries?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include patients of any age and gender?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study conducted in a civilian scenario?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study provide sufficient information to construct a 2 x 2 table of diagnostic accuracy?"
+  ]
+ ],
+ "CD012768": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on the diagnostic accuracy of Xpert in people with extrapulmonary TB?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include patients with TB meningitis, pleural, lymph node, bone or joint, genitourinary, peritoneal, pericardial, or disseminated TB?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study use culture as the reference standard for diagnosing extrapulmonary TB?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include a composite reference standard for diagnosing pleural TB, which considers the presence of granulomatous inflammation or a positive culture result as a positive result?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study use culture-based drug susceptibility testing or MTBDRplus as the reference standard for rifampicin resistance?"
+  ]
+ ]
+}

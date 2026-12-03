@@ -1,0 +1,350 @@
+{
+ "_about": "results/critq/questions_gepa_cleaned_test_other.json plus contrast exclusions (scripts/critq_contrast.py); failed: []",
+ "CD008874": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study in which bedside airway tests are compared with the actual outcome of tracheal intubation attempts, such as a case-control or consecutive patient series?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate bedside airway assessment tests, such as the Mallampati score, thyromental distance, sternomental distance, mouth opening, upper lip bite test, or Wilson risk score, alone or combined, to predict difficult airway or difficult laryngoscopy or intubation in adults?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate an index test based on radiological imaging rather than a bedside test?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a randomised controlled trial of a test-treatment strategy, analysed as an intervention study rather than a diagnostic accuracy study?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate only radiological imaging, such as CT, MRI, X-ray or ultrasound, to assess the airway rather than bedside tests?"
+  ]
+ ],
+ "CD009044": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study in people, such as a cohort, cross-sectional, randomised test accuracy, or case-control study?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate an autism diagnostic tool, such as a parent interview (ADI-R, DISCO, GARS, 3di), CARS, or an ADOS observation assessment, for diagnosing autism spectrum disorder against a clinical diagnosis?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the participants preschool-aged children suspected of autism spectrum disorder?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a systematic review or meta-analysis that pooled data from other studies?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate only a screening questionnaire, such as the M-CHAT, rather than a diagnostic interview or observation tool?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Do the study participants have a mean age of six years or older, such as school-aged children or adults?"
+  ]
+ ],
+ "CD011558": [
+  [
+   "include",
+   "design",
+   "Is this a qualitative study, or a mixed-methods study with qualitative findings, that collects data through interviews, focus groups, observation or document analysis and analyses it qualitatively?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study collect the views or experiences of skilled birth attendants (such as midwives, doctors, nurses or auxiliary midwives) or health facility managers who support them, on intrapartum or postnatal care?"
+  ],
+  [
+   "include",
+   "participants",
+   "Is the study set in a low- or middle-income country?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study only collect the views or experiences of women about childbirth or maternity care, or only of traditional birth attendants?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Does the study collect data only through a questionnaire survey whose responses are analysed with descriptive statistics, with no qualitative analysis?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study collect only the views or experiences of women or patients about maternity care, with no health workers or facility managers included?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study take place only in high-income countries such as the United States, United Kingdom or Australia?"
+  ]
+ ],
+ "CD011686": [
+  [
+   "include",
+   "design",
+   "Is this a primary diagnostic accuracy study using a cross-sectional or cohort design, or a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate the NEXUS criteria or the Canadian C-spine Rule for detecting cervical spine injury against a reference standard?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include children aged 0 to 18 years who had blunt trauma evaluated in an emergency department?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a case-control study?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate only imaging tests (plain radiography, CT or MRI) as the index test, rather than a clinical decision rule?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only adults aged 18 years or older?"
+  ]
+ ],
+ "CD011787": [
+  [
+   "include",
+   "design",
+   "Is this a qualitative study that collects people's views or experiences through interviews, focus groups, observation or documents and analyses them qualitatively, or a mixed-methods study reporting such qualitative findings?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study focus on the views or experiences of parents or informal caregivers of children under six years old regarding information about childhood vaccination?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study explore how information about childhood vaccinations is communicated, such as by health professionals, the media, the Internet, or in communities or homes?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a quantitative study, such as a randomised controlled trial, survey with statistical analysis, or cohort study, with no qualitative data analysis?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a systematic review or meta-analysis of other studies?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only health professionals, such as doctors, nurses or vaccinators, rather than parents or informal caregivers?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only adolescents or adults without children under six years old, such as students or the general public?"
+  ]
+ ],
+ "CD012080": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study that reports true positives, false positives, false negatives and true negatives for a test used to detect Helicobacter pylori infection?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate a urea breath test (13C or 14C), a serology test, or a stool antigen test for detecting Helicobacter pylori infection, using endoscopic biopsy with histology as the reference standard?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include symptomatic or asymptomatic people in whom Helicobacter pylori infection status is tested before eradication therapy?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a case-control study?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Is the reference standard only a rapid urease test, PCR, or culture rather than endoscopic biopsy with histology?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only people with acute upper gastrointestinal bleeding?"
+  ]
+ ],
+ "CD012233": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study, such as a cross-sectional, cohort, or randomised study, that compares transabdominal ultrasound or endoscopic ultrasound with histopathology or follow-up imaging for gallbladder polyps?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate transabdominal ultrasound (TAUS) or endoscopic ultrasound (EUS), without intravenous contrast, for detecting gallbladder polyps or distinguishing true from pseudo gallbladder polyps or dysplastic polyps from adenomas?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include adults with suspected gallbladder polyps, such as people with biliary colic or upper abdominal pain, or asymptomatic adults undergoing abdominal check-ups?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a case-control study?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate only contrast-enhanced ultrasound, that is ultrasound with intravenous contrast agent, for gallbladder polyps?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only children or adolescents under 18 years of age?"
+  ]
+ ],
+ "CD012567": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study, such as a randomised comparison of diagnostic tests or a cross-sectional, retrospective or prospective cohort study, rather than a case-control study?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate preoperative PET or PET-CT (fluorodeoxyglucose positron emission tomography), conventional MRI, or diffusion-weighted MRI, alone or added to abdominal CT, to assess whether ovarian, fallopian tube or primary peritoneal cancer is resectable at primary debulking surgery?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include adult women with advanced stage III or IV epithelial ovarian, fallopian tube or primary peritoneal cancer who are scheduled for primary debulking surgery?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this study a case-control design that compares women selected separately by disease status rather than a cohort or diagnostic accuracy study?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate only abdominal CT or ultrasound as the index test, with no PET, PET-CT or MRI assessed?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only women who receive neoadjuvant chemotherapy or interval debulking surgery before the imaging assessment of resectability?"
+  ]
+ ],
+ "CD012661": [
+  [
+   "include",
+   "design",
+   "Is this a prospective cohort study that follows people over time?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study follow people with intermediate hyperglycaemia, defined as impaired fasting glucose, impaired glucose tolerance or elevated HbA1c (glycated haemoglobin), to see whether they develop type 2 diabetes?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a retrospective cohort study that analyses existing medical or health records?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only people who already have type 2 diabetes at baseline?"
+  ]
+ ],
+ "CD012669": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic cohort study, prospective or retrospective, that compares point-of-care ultrasound (POCS/FAST) with a reference imaging or invasive test in patients?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol patients with blunt trauma (non-penetrating injury) transferred to a hospital?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate point-of-care ultrasound (POCS, including FAST) as the primary imaging test to detect thoracoabdominal injuries such as free fluid, solid organ injury, vascular injury or pneumothorax after blunt trauma?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a case-control study comparing trauma patients with healthy controls, a case series, or a case report?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a case series or case report rather than a diagnostic cohort study?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study enrol only patients with penetrating injuries such as stab or gunshot wounds?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Is the primary imaging test a plain chest X-ray or CT scan in all patients, with ultrasound not used as the first imaging test?"
+  ]
+ ],
+ "CD012768": [
+  [
+   "include",
+   "design",
+   "Is this a primary diagnostic accuracy study, such as a randomised, cross-sectional, or cohort study, of people thought to have tuberculosis?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate the Xpert MTB/RIF or Ultra assay on non-respiratory specimens (such as lymph node aspirate or tissue, pleural fluid, or cerebrospinal fluid) for extrapulmonary tuberculosis, compared with mycobacterial culture as the reference standard?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study test only sputum or other respiratory specimens (such as bronchoalveolar lavage or tracheal aspirate) for tuberculosis?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this study a case-control study or a case report?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate the Xpert MTB/RIF or Ultra assay only on sputum or other respiratory specimens, such as bronchoalveolar lavage or tracheal aspirate?"
+  ]
+ ]
+}

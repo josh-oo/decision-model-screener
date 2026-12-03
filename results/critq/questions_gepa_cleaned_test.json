@@ -1,0 +1,413 @@
+{
+ "_about": "Haiku 5.5, cleaned GEPA instructions (runs/gepa-questions/p1seed/cleaned_instructions.txt), test reviews, from the criteria only; failed []",
+ "CD000996": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an inhaled corticosteroid (ICS) in people with bronchiectasis?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the inhaled corticosteroid compared with placebo?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol children or adults with bronchiectasis that is not related to cystic fibrosis?"
+  ]
+ ],
+ "CD001261": [
+  [
+   "include",
+   "design",
+   "Is this a randomised or quasi-randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate a typhoid vaccine (live oral Ty21a, Vi polysaccharide, or Vi conjugate vaccine) in people?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the typhoid vaccine compared with no vaccine, a placebo, or a vaccine against a different disease?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults or children?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study only assess immunogenicity of a typhoid vaccine, or only a human challenge infection with S. Typhi?"
+  ]
+ ],
+ "CD004414": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial (parallel, split-body, or cross-over design) rather than a non-randomised controlled trial, review, or observational study?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a primary prevention intervention for occupational irritant hand dermatitis, such as barrier creams, moisturisers, protective gloves, or skin protection education, in workers?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the participants employees in wet work occupations (such as nurses, hairdressers, food processing workers, cleaners, or metal workers) who were free of hand dermatitis at baseline, or whose data for healthy participants are reported separately?"
+  ]
+ ],
+ "CD006468": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol people with cancer who have a central venous catheter (CVC)?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an anticoagulant (such as unfractionated heparin, low molecular weight heparin, fondaparinux, vitamin K antagonist, or a direct oral anticoagulant) given to prevent thrombosis in cancer patients with a central venous catheter?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the anticoagulant compared with placebo, no intervention, or another anticoagulant?"
+  ]
+ ],
+ "CD007867": [
+  [
+   "include",
+   "design",
+   "Is this a randomised or quasi-randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare hypocaloric nutrition support, with fewer calories than resting energy expenditure or less than 25 kcal/kg/day, given by enteral or parenteral route to adults in an intensive care unit?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the hypocaloric nutrition compared with normocaloric or hypercaloric nutrition support, or with no nutrition support?"
+  ]
+ ],
+ "CD009069": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial (phase II or phase III) in which participants are assigned to HPV vaccination or a control?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a prophylactic HPV vaccine (monovalent, bivalent or quadrivalent, made of HPV L1 virus-like particles) given by intramuscular injection?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol female participants, such as adolescent girls or young women?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the control group given a placebo, an adjuvant-only product, or a non-HPV vaccine rather than an HPV vaccine?"
+  ]
+ ],
+ "CD009642": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a continuous intravenous lidocaine infusion given to adults during surgery under general anaesthesia?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the lidocaine infusion compared with no treatment, placebo, or epidural analgesia?"
+  ]
+ ],
+ "CD010038": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or cluster randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a face-to-face education or information intervention directed to parents about routine childhood vaccination, such as lectures, group classes, counselling, home visits or outreach sessions?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the parents, guardians, or expectant parents of infants or preschool-aged children due or overdue for routine childhood vaccines?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the face-to-face vaccination education compared with usual care, no intervention, passive information, or another face-to-face intervention?"
+  ]
+ ],
+ "CD010239": [
+  [
+   "include",
+   "design",
+   "Is this a randomised or quasi-randomised trial, including cluster-randomised trials?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare a lower oxygen concentration with a higher oxygen concentration (initial FiO2 below 0.4 versus 0.4 or above) used during resuscitation at birth in preterm infants?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol preterm infants born before 37 weeks' gestation who require resuscitation at birth?"
+  ]
+ ],
+ "CD010558": [
+  [
+   "include",
+   "design",
+   "Is the study a randomised controlled trial or a cluster randomised controlled trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults with unipolar depression that has not responded, or has only partly responded, to antidepressant medication?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a treatment intended for adults with treatment-resistant unipolar depression?"
+  ]
+ ],
+ "CD010753": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, including cluster or cross-over randomised designs?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an antidepressant medication (such as an SSRI, tricyclic, MAOI, mirtazapine, trazodone, venlafaxine, bupropion, or agomelatine) given to adults with insomnia, compared with placebo, another sleep medication, a different antidepressant, or usual care or a waiting list?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the participants adults (18 years or older) with insomnia, including those with comorbid depression or anxiety?"
+  ]
+ ],
+ "CD011140": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or quasi-randomised trial that compares participants randomised to receive an implanted miniature telescope (IMT) with participants randomised not to receive it?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol participants with late or advanced age-related macular degeneration (AMD), including geographic atrophy or disciform scar with foveal involvement, in one or both eyes?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an implanted miniature telescope (IMT), such as the 2.2X or 3.0X model, in the eye of people with advanced AMD?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the IMT compared with no IMT, such as observation or standard care without implantation?"
+  ]
+ ],
+ "CD011571": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, including a multi-arm randomised trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol people with acute guttate psoriasis or chronic plaque psoriasis?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an antistreptococcal antibiotic therapy or tonsillectomy for psoriasis?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the antistreptococcal antibiotic or tonsillectomy compared with placebo, no intervention, or another antistreptococcal antibiotic?"
+  ]
+ ],
+ "CD011768": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, including a cluster-randomised trial, or a study that randomly assigns participants to groups?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an educational intervention (such as counselling, workshops, lectures, demonstrations, printed materials, or multimedia) aimed at improving complementary feeding or infant hygiene practices?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol caregivers, mothers, or pregnant women of infants aged 4 to 24 months who are starting complementary feeding?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the educational intervention compared with no intervention, usual practice, or an adjunctive intervention given to both groups?"
+  ]
+ ],
+ "CD011977": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare a blue-light filtering intraocular lens (IOL) with a non-blue-light filtering intraocular lens in people undergoing cataract surgery?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the participants adults aged 18 years or older?"
+  ]
+ ],
+ "CD012069": [
+  [
+   "include",
+   "design",
+   "Is this a comparative cohort, patient-control, non-comparative cohort, patient report or case series, or cross-sectional study of people exposed to a drug, or a randomised trial arm of such exposure, rather than a randomised trial comparing treatments or a review?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Do children or adolescents with attention deficit hyperactivity disorder (ADHD) receive methylphenidate, at any dose or formulation, as part of their treatment?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the study participants children or adolescents with ADHD, with a mean age of 18 years or younger?"
+  ],
+  [
+   "include",
+   "design",
+   "Does the study report adverse events, harms, or withdrawals from methylphenidate treatment in children or adolescents with ADHD?"
+  ]
+ ],
+ "CD012164": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, or a report of one, including abstract-only or unpublished reports?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults with venous leg ulcers, including those with comorbidities such as diabetes?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test subfascial endoscopic perforator surgery (SEPS), alone or combined with another treatment, for venous leg ulcers?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is SEPS compared with conservative management, sham surgery, another non-SEPS surgery, or an alternative active treatment for venous leg ulcers?"
+  ],
+  [
+   "exclude",
+   "comparison",
+   "Does the study compare SEPS combined with another intervention against a third intervention, rather than against a comparator that lacks SEPS?"
+  ]
+ ],
+ "CD012342": [
+  [
+   "include",
+   "design",
+   "Is the study a randomised controlled trial, a non-randomised controlled trial, or a controlled before-after study?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare therapeutic platelet transfusions given only on demand for bleeding with prophylactic platelet transfusions given when the platelet count falls below a trigger level, in people with platelet transfusion needs?"
+  ],
+  [
+   "include",
+   "participants",
+   "Do the participants have a bone marrow failure disorder, such as myelodysplastic syndrome, acquired aplastic anaemia, or a congenital bone marrow failure disorder?"
+  ]
+ ],
+ "CD012455": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or quasi-randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study give melatonin to promote night-time sleep in critically ill patients?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults admitted to an intensive care unit (ICU)?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is melatonin compared with no agent, placebo, or another agent given to promote sleep?"
+  ]
+ ],
+ "CD012551": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol men with chronic prostatitis or chronic pelvic pain syndrome (CP/CPPS)?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a non-pharmacological treatment for chronic prostatitis or chronic pelvic pain syndrome, such as acupuncture, shockwave therapy, thermotherapy, physical therapy, biofeedback, nerve stimulation, or psychological support, alone or combined with another non-drug therapy?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the non-pharmacological treatment compared with another treatment, a placebo or sham procedure, or no treatment?"
+  ]
+ ]
+}

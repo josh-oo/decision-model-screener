@@ -1,0 +1,297 @@
+{
+ "_about": "Haiku 5.5 with the instructions runs/gepa-questions/p1seed/cleaned_instructions.txt, from the criteria only",
+ "CD005139": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol participants with neovascular (wet) age-related macular degeneration (AMD)?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare an anti-vascular endothelial growth factor (anti-VEGF) treatment for neovascular AMD, such as ranibizumab or bevacizumab, with another treatment, sham treatment, or no treatment, excluding aflibercept?"
+  ]
+ ],
+ "CD005253": [
+  [
+   "include",
+   "design",
+   "Is this a randomised or quasi-randomised controlled trial, including cluster-randomised trials of neonatal units?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study give preterm infants iodine supplementation (iodide) compared with placebo or no supplementation?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol preterm infants born before 37 weeks' gestation?"
+  ]
+ ],
+ "CD006715": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial (not quasi-randomised, cross-over, or cluster-randomised) in which participants are randomly allocated to different treatments?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare epidural analgesia (a local anaesthetic, with or without an opioid, given as a single shot or continuous infusion) with a different analgesia approach in adults undergoing cardiac surgery?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the comparator a non-epidural analgesia such as systemic analgesia, peripheral nerve block, intrapleural analgesia, wound infiltration, or no epidural?"
+  ]
+ ],
+ "CD007868": [
+  [
+   "include",
+   "design",
+   "Is the study a randomised controlled trial, including individually or cluster-randomised parallel-group designs?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare toothbrushing with a fluoride toothpaste against toothbrushing with a non-fluoride or placebo toothpaste, or with a toothpaste of a different fluoride concentration, to prevent dental caries?"
+  ]
+ ],
+ "CD008018": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, or a study published as an abstract reporting a randomised comparison?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a GnRH analogue (GnRH agonist or antagonist, such as goserelin, leuprolide or triptorelin) given to protect ovarian function before or during chemotherapy?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study involve premenopausal women receiving chemotherapy for malignant or non-malignant conditions?"
+  ]
+ ],
+ "CD008170": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial that compares treatments in people?"
+  ],
+  [
+   "include",
+   "participants",
+   "Do the participants have high blood pressure or hypertension?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an renin-angiotensin system inhibitor, such as an ACE inhibitor, an angiotensin receptor blocker (ARB), or a renin inhibitor, compared with another antihypertensive drug class such as a thiazide, beta-blocker, calcium channel blocker, alpha-blocker, or central nervous system active drug?"
+  ]
+ ],
+ "CD010019": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or quasi-randomised trial that allocates participants to treatment groups?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults with low-risk acute pulmonary embolism (PE)?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare home (outpatient) management with hospital (inpatient) management for acute pulmonary embolism?"
+  ]
+ ],
+ "CD010355": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or quasi-randomised trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test non-invasive positive pressure ventilation (CPAP or bi-level positive airway pressure through a nasal or face mask) started in the immediate postoperative period after lung resection for lung cancer?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the participants adults undergoing lung resection (pneumonectomy, lobectomy or segmentectomy) for lung cancer?"
+  ]
+ ],
+ "CD010526": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, including split-mouth designs, that compares restorations in participants?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study place a dental cavity liner (such as calcium hydroxide, glass ionomer, resin-modified glass ionomer, flowable composite, zinc phosphate cement, zinc or eugenol cement) under a resin-based composite restoration in a posterior tooth?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the comparison a posterior Class I or Class II resin-based composite restoration placed without any liner?"
+  ],
+  [
+   "include",
+   "participants",
+   "Do the participants have posterior permanent teeth that receive a Class I or Class II resin-based composite restoration?"
+  ]
+ ],
+ "CD010778": [
+  [
+   "include",
+   "design",
+   "Is this a retrospective cohort study or a case series of patients treated surgically for bone tumours?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study report intralesional treatment (curettage, with or without adjuvants such as phenol, ethanol, cryosurgery or bone cement) for central low-grade chondrosarcoma in the long bones?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Does the study compare intralesional treatment with wide resection or amputation for central chondrosarcoma?"
+  ]
+ ],
+ "CD011380": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol infants or children from birth to 24 months of age with infantile seborrhoeic dermatitis (seborrhoeic dermatitis of infancy, also called cradle cap)?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test any treatment for infantile seborrhoeic dermatitis or cradle cap, whether behavioural, pharmacological, or complementary or alternative medicine?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Does the study compare a treatment with no treatment, a placebo, or another treatment or combination of treatments?"
+  ]
+ ],
+ "CD011436": [
+  [
+   "include",
+   "design",
+   "Is this a parallel randomised controlled trial that compares two techniques for performing a regional or nerve block?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study perform a neuraxial (spinal, epidural, caudal) or peripheral nerve block in children with ultrasound guidance compared with another block technique?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol children aged 18 years or younger undergoing surgery?"
+  ]
+ ],
+ "CD012120": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or quasi-randomised trial that allocates participants to groups?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a physical exercise training programme for skeletal muscles, such as aerobic exercise or strength training, lasting at least 12 weeks?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol children aged five years or older or adults with spinal muscular atrophy type 3 (Kugelberg-Welander syndrome)?"
+  ]
+ ],
+ "CD012223": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial or quasi-randomised trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study involve patients with refractory glaucoma (medically uncontrolled glaucoma after other surgery has failed) of any type, such as open-angle, angle-closure, neovascular, pigmentary, or exfoliation glaucoma?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study compare a cyclodestructive procedure (cyclophotocoagulation, such as laser cyclophotocoagulation or endoscopic cyclophotocoagulation) with an aqueous shunt or with another cyclodestructive procedure for glaucoma?"
+  ]
+ ],
+ "CD012347": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial, including a cluster randomised trial?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults aged 40 or older with chronic obstructive pulmonary disease (COPD) who also have depression or depressive symptoms?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a treatment, such as a psychological therapy, aimed at depression or depressive symptoms in people with COPD?"
+  ]
+ ],
+ "CD012521": [
+  [
+   "include",
+   "design",
+   "Is the study an interventional trial, either randomised or non-randomised, that tests an intervention in human participants?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test an intervention delivered through a social networking site (such as Facebook, Twitter or a similar platform where users have personal accounts) to improve contraception uptake, adherence, or use among women of reproductive age?"
+  ]
+ ],
+ "CD012930": [
+  [
+   "include",
+   "design",
+   "Is this a randomised controlled trial (parallel-group or cross-over) in participants?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol adults with stable chronic obstructive pulmonary disease (COPD)?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study test a once-daily fixed-dose combination inhaler of a long-acting beta-agonist (LABA) plus a long-acting muscarinic antagonist (LAMA) for COPD?"
+  ],
+  [
+   "include",
+   "comparison",
+   "Is the LABA/LAMA combination compared with placebo?"
+  ]
+ ]
+}

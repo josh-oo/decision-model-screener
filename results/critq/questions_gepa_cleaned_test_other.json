@@ -1,0 +1,195 @@
+{
+ "_about": "Haiku 5.5, cleaned GEPA instructions (runs/gepa-questions/p1seed/cleaned_instructions.txt), test_other reviews, from the criteria only; failed []",
+ "CD008874": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study in which bedside airway tests are compared with the actual outcome of tracheal intubation attempts, such as a case-control or consecutive patient series?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate bedside airway assessment tests, such as the Mallampati score, thyromental distance, sternomental distance, mouth opening, upper lip bite test, or Wilson risk score, alone or combined, to predict difficult airway or difficult laryngoscopy or intubation in adults?"
+  ],
+  [
+   "exclude",
+   "intervention",
+   "Does the study evaluate an index test based on radiological imaging rather than a bedside test?"
+  ]
+ ],
+ "CD009044": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study in people, such as a cohort, cross-sectional, randomised test accuracy, or case-control study?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate an autism diagnostic tool, such as a parent interview (ADI-R, DISCO, GARS, 3di), CARS, or an ADOS observation assessment, for diagnosing autism spectrum disorder against a clinical diagnosis?"
+  ],
+  [
+   "include",
+   "participants",
+   "Are the participants preschool-aged children suspected of autism spectrum disorder?"
+  ]
+ ],
+ "CD011558": [
+  [
+   "include",
+   "design",
+   "Is this a qualitative study, or a mixed-methods study with qualitative findings, that collects data through interviews, focus groups, observation or document analysis and analyses it qualitatively?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study collect the views or experiences of skilled birth attendants (such as midwives, doctors, nurses or auxiliary midwives) or health facility managers who support them, on intrapartum or postnatal care?"
+  ],
+  [
+   "include",
+   "participants",
+   "Is the study set in a low- or middle-income country?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study only collect the views or experiences of women about childbirth or maternity care, or only of traditional birth attendants?"
+  ]
+ ],
+ "CD011686": [
+  [
+   "include",
+   "design",
+   "Is this a primary diagnostic accuracy study using a cross-sectional or cohort design, or a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate the NEXUS criteria or the Canadian C-spine Rule for detecting cervical spine injury against a reference standard?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include children aged 0 to 18 years who had blunt trauma evaluated in an emergency department?"
+  ]
+ ],
+ "CD011787": [
+  [
+   "include",
+   "design",
+   "Is this a qualitative study that collects people's views or experiences through interviews, focus groups, observation or documents and analyses them qualitatively, or a mixed-methods study reporting such qualitative findings?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study focus on the views or experiences of parents or informal caregivers of children under six years old regarding information about childhood vaccination?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study explore how information about childhood vaccinations is communicated, such as by health professionals, the media, the Internet, or in communities or homes?"
+  ]
+ ],
+ "CD012080": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study that reports true positives, false positives, false negatives and true negatives for a test used to detect Helicobacter pylori infection?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate a urea breath test (13C or 14C), a serology test, or a stool antigen test for detecting Helicobacter pylori infection, using endoscopic biopsy with histology as the reference standard?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include symptomatic or asymptomatic people in whom Helicobacter pylori infection status is tested before eradication therapy?"
+  ]
+ ],
+ "CD012233": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study, such as a cross-sectional, cohort, or randomised study, that compares transabdominal ultrasound or endoscopic ultrasound with histopathology or follow-up imaging for gallbladder polyps?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate transabdominal ultrasound (TAUS) or endoscopic ultrasound (EUS), without intravenous contrast, for detecting gallbladder polyps or distinguishing true from pseudo gallbladder polyps or dysplastic polyps from adenomas?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include adults with suspected gallbladder polyps, such as people with biliary colic or upper abdominal pain, or asymptomatic adults undergoing abdominal check-ups?"
+  ]
+ ],
+ "CD012567": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic accuracy study, such as a randomised comparison of diagnostic tests or a cross-sectional, retrospective or prospective cohort study, rather than a case-control study?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate preoperative PET or PET-CT (fluorodeoxyglucose positron emission tomography), conventional MRI, or diffusion-weighted MRI, alone or added to abdominal CT, to assess whether ovarian, fallopian tube or primary peritoneal cancer is resectable at primary debulking surgery?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study include adult women with advanced stage III or IV epithelial ovarian, fallopian tube or primary peritoneal cancer who are scheduled for primary debulking surgery?"
+  ]
+ ],
+ "CD012661": [
+  [
+   "include",
+   "design",
+   "Is this a prospective cohort study that follows people over time?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study follow people with intermediate hyperglycaemia, defined as impaired fasting glucose, impaired glucose tolerance or elevated HbA1c (glycated haemoglobin), to see whether they develop type 2 diabetes?"
+  ]
+ ],
+ "CD012669": [
+  [
+   "include",
+   "design",
+   "Is this a diagnostic cohort study, prospective or retrospective, that compares point-of-care ultrasound (POCS/FAST) with a reference imaging or invasive test in patients?"
+  ],
+  [
+   "include",
+   "participants",
+   "Does the study enrol patients with blunt trauma (non-penetrating injury) transferred to a hospital?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate point-of-care ultrasound (POCS, including FAST) as the primary imaging test to detect thoracoabdominal injuries such as free fluid, solid organ injury, vascular injury or pneumothorax after blunt trauma?"
+  ],
+  [
+   "exclude",
+   "design",
+   "Is this a case-control study comparing trauma patients with healthy controls, a case series, or a case report?"
+  ]
+ ],
+ "CD012768": [
+  [
+   "include",
+   "design",
+   "Is this a primary diagnostic accuracy study, such as a randomised, cross-sectional, or cohort study, of people thought to have tuberculosis?"
+  ],
+  [
+   "include",
+   "intervention",
+   "Does the study evaluate the Xpert MTB/RIF or Ultra assay on non-respiratory specimens (such as lymph node aspirate or tissue, pleural fluid, or cerebrospinal fluid) for extrapulmonary tuberculosis, compared with mycobacterial culture as the reference standard?"
+  ],
+  [
+   "exclude",
+   "participants",
+   "Does the study test only sputum or other respiratory specimens (such as bronchoalveolar lavage or tracheal aspirate) for tuberculosis?"
+  ]
+ ]
+}

@@ -1,0 +1,543 @@
+{
+ "_about": "Akinseloyin et al. 2024 (JAMIA, doi 10.1093/jamia/ocae166), supplementary Appendix A; GPT-4 questions from the inclusion criteria; all yes = include (scripts/critq_akinseloyin.py)",
+ "CD000996": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the use of inhaled corticosteroids (ICS) with a placebo or no medication?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants with clinical or radiographic evidence of bronchiectasis?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include both children and adults?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study exclude individuals with cystic fibrosis?"
+  ]
+ ],
+ "CD001261": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized or quasi-randomized controlled trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare typhoid fever vaccines with other typhoid fever vaccines?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare typhoid fever vaccines with an inactive agent (placebo or vaccine for a different disease)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants who are adults and children?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Was the study conducted on human subjects as part of a challenge study?"
+  ]
+ ],
+ "CD004414": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomised controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the effectiveness of barrier creams, moisturisers, gloves, or educational interventions?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study focused on the primary prevention of occupational irritant hand dermatitis (OIHD)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the interventions being compared to a no intervention control group?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Were the interventions tested under field conditions?"
+  ]
+ ],
+ "CD006468": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study assess the benefits and harms of unfractionated heparin (UFH), low-molecular-weight heparin (LMWH), vitamin K antagonists (VKA), or fondaparinux?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants with cancer?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve people with a central venous catheter (CVC)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the effects of two of the mentioned anticoagulants?"
+  ]
+ ],
+ "CD007867": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized or quasi-randomized controlled trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare hypocaloric nutrition support to normo- or hypercaloric nutrition support or no nutrition support?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the participants of the study adults?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Were the participants hospitalized in intensive care units (ICUs)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on the effects of nutrition support on hospitalized adults in ICUs?"
+  ]
+ ],
+ "CD009069": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the efficacy and safety of HPV vaccines?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the participants exclusively females?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the control group receiving either a placebo, vaccine adjuvants, or another control vaccine?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report on the comparison of efficacy and safety outcomes between the intervention and control groups?"
+  ]
+ ],
+ "CD009642": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve a randomized controlled trial design?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the effect of continuous perioperative IV lidocaine infusion?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare IV lidocaine infusion with placebo or no treatment?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare IV lidocaine infusion with thoracic epidural analgesia (TEA)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Was the IV lidocaine infusion started intraoperatively, prior to incision, and continued until the end of surgery?"
+  ]
+ ],
+ "CD010038": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT) or a cluster-RCT?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study evaluate the effects of face-to-face interventions?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the interventions delivered to parents or expectant parents?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Do the interventions aim to inform or educate parents about early childhood vaccination?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study comparing the interventions with either a control group or another face-to-face intervention?"
+  ]
+ ],
+ "CD010239": [
+  [
+   "include",
+   "akinseloyin",
+   "Was the study a randomised controlled trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Did the study enroll preterm infants requiring resuscitation following birth?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Were the infants allocated to receive either lower (FiO2 < 0.4) or higher (FiO2 ≥ 0.4) initial oxygen concentrations?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Was the oxygen concentration titrated to target oxygen saturation?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Did the study include cluster- or quasi-randomised trials?"
+  ]
+ ],
+ "CD010558": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve participants aged 18 to 74 years diagnosed with unipolar depression?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Did the participants not respond to a minimum of four weeks of antidepressant treatment at a recommended dose?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study a randomised controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare any psychological therapy versus antidepressant treatment alone or another psychological therapy?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report primary outcomes related to change in depressive symptoms and number of dropouts from study or treatment?"
+  ]
+ ],
+ "CD010753": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve adults aged 18 years or older?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Do the participants have a primary diagnosis of insomnia?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants with comorbidities?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the intervention being studied an antidepressant used as monotherapy at any dose?"
+  ]
+ ],
+ "CD011140": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT) or quasi-randomized trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the use of inspiratory muscle training (IMT) with no IMT?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the intervention in the study focused on training the inspiratory muscles?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include a control group that does not receive IMT?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Are the outcomes of interest compared between the IMT group and the no IMT group?"
+  ]
+ ],
+ "CD011571": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve a randomised trial design?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on patients with guttate or chronic plaque psoriasis?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study investigate one or more antistreptococcal interventions?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study conducted on human subjects?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report outcomes related to the effectiveness or efficacy of the antistreptococcal interventions in patients with guttate or chronic plaque psoriasis?"
+  ]
+ ],
+ "CD011768": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare educational interventions to either no intervention or usual practice?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Was the educational intervention only available in the experimental group?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Was the adjunctive intervention available to the control group?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Were the study participants caregivers of infants aged 4 to 24 months undergoing complementary feeding, or pregnant women expected to give birth and commence complementary feeding during the study period?"
+  ]
+ ],
+ "CD011977": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve adult participants?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on cataract extraction?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the comparison between a blue-light filtering IOL and a non-blue-light filtering IOL?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study evaluating the effects of the blue-light filtering IOL on the outcomes?"
+  ]
+ ],
+ "CD012069": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study design include non-randomized comparative and non-comparative cohort studies, patient-control studies, patient reports/series, and cross-sectional studies?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve the administration of methylphenidate at any dosage or formulation?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include methylphenidate groups from randomized controlled trials (RCTs) comparing methylphenidate with other interventions for ADHD?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include data from follow-up periods in RCTs?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Do the participants in the study have a diagnosis of ADHD according to the 3rd to the 5th edition of the Diagnostic and Statistical Manual of Mental Disorders or the 9th or 10th edition of the International Classification of Diseases, with or without comorbid diagnoses?"
+  ]
+ ],
+ "CD012164": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study design a randomized controlled trial (RCT)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study focus on interventions for the treatment of venous leg ulcers?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study examine the use of SEPS (Sequential Elastic Pressure System) as an intervention?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study examine the use of SEPS in combination with another intervention?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study independent and not a duplicate of any other included study?"
+  ]
+ ],
+ "CD012342": [
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve the transfusion of platelet concentrates prepared from individual units of whole blood or by apheresis?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Is the study focused on treating or preventing bleeding among people with congenital or acquired bone marrow failure disorders?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include randomized controlled trials (RCTs)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include non-randomized controlled trials (non-RCTs)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include controlled before-and-after studies (CBAs)?"
+  ]
+ ],
+ "CD012455": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study a randomized or quasi-randomized controlled trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve adult participants (over the age of 16) admitted to the ICU?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the use of melatonin with a comparator to promote overnight sleep?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study include participants who are mechanically ventilated?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study compare the use of melatonin against no agent or against another agent specifically administered to promote sleep?"
+  ]
+ ],
+ "CD012551": [
+  [
+   "include",
+   "akinseloyin",
+   "Is the study a randomized controlled trial?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study involve men diagnosed with chronic prostatitis/chronic pelvic pain syndrome (CP/CPPS)?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study investigate non-pharmacological interventions?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Were the studies independently classified and data abstracted by two review authors?"
+  ],
+  [
+   "include",
+   "akinseloyin",
+   "Does the study report outcomes related to prostatitis symptoms or adverse events?"
+  ]
+ ]
+}
