@@ -10,6 +10,9 @@ Source: Akinseloyin, Jiang, Palade, JAMIA 31(9) 2024, open-access full text PMC1
 - related_work.tex: "On CLEF TAR, zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system on CLEF TAR 2019 by MAP."
   - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
+- results.tex (Speed and cost, 2026-12-03): "The QA framework of \citet{akinseloyin2024qa} asks an LLM one question per selection criterion, five for almost every test review, and so generates several answers per record."
+  - Supported by the Abstract excerpt ("treating each selection criterion as a question addressed by LLM") and the supplement's Appendix A (excerpt below); the count (154 questions, 5 for 30 reviews, 4 for one) is ours, from data/raw/akinseloyin2024qa/questions.json.
+- discussion.tex (Comparing screening systems, 2026-12-03): "while LGAR generates text with a 70B model for every record and the QA framework of \citet{akinseloyin2024qa} for every criterion of every record" (same support).
 
 
 ## Excerpts (verbatim)
@@ -51,3 +54,15 @@ Results (per-review results):
 Results, ablation:
 
 > Table 3 shows the results of the ablation study. Due to space limit, we focused on 3 metrics: MAP , R @ 50 % , and WSS @ 95 % .
+
+Supplementary data (ocae166_supplementary_data.docx), Appendix A, title, Table 1 caption and the questions of CD012661:
+
+> Appendix A: Table Containing Selection Criteria and Questions Generated
+
+> Table 1: Selection criteria and Questions generated for the SRs in the Prognosis Category
+
+> Does the study investigate the development of type 2 diabetes mellitus (T2DM) in individuals with impaired glucose tolerance (IH)?
+> Does the study use standard definitions of IH as described by the American Diabetes Association (ADA) or World Health Organization (WHO)?
+> Is the study a prospective cohort study?
+> Does the study exclude intervention trials and studies on cohorts with additional comorbidities at baseline?
+> Does the study include complete data on the transition from IH to T2DM and evaluate T2DM incidence using methods other than documents or self-report?
