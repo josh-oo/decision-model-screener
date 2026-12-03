@@ -17,7 +17,7 @@ Source: van der Kuil et al. 2026, Zenodo preprint, abstract (DataCite, DOI 10.52
 
 - appendix.tex (app:synergy, 2026-12-03): "The authors of SYNERGY+~\citep{vanderkuil2026synergyplus} report screening results only for active learning: ASReview LAB~\citep{vandeschoot2021asreview} with a support vector machine on three text representations (TF-IDF, mxbai and multilingual-e5 embeddings), started from one random included and one random excluded record and retrained on every label it reveals, ten runs per review with different start records. They published the screening order of every run." ("only": the preprint's Results report no other screening model; "retrained on every label": see vandeschoot2021asreview)
 - appendix.tex (app:synergy): "the 33{,}001 records that are open access with an abstract" (the filter of the synergy_dataset package that their simulations ran on; our count on the 23 test reviews; their simulation files give the same total_n_records per review)
-- appendix.tex (app:synergy): "For their runs we compute WSS@95\% with their own code, which reproduces their published results. It counts the start record as a found include but leaves it out of the number of includes that recall is divided by" (notebook cell 20 below; their total_n_relevant_records is the include count minus 1 on every test review, our check; the code reproduces Table 5 exactly) and "Per review we take the median over the ten runs, as they do"
+- appendix.tex (app:synergy, revised 2026-12-03): "Their own code differs: it counts the start include as found but leaves it out of the number of includes that recall is divided by, so recall can exceed 100\% and a run reaches 95\% before it has found 95\% of the includes. Their paper cites \citet{cohen2006reducing} for the measure and gives no reason for the difference." (notebook cell 20 below; their total_n_relevant_records is the include count minus 1 on every test review, our check; text excerpt "Performance was evaluated using WSS@95 ... [12]", [12] = Cohen et al. 2006) and "Per review we take the median over their ten runs, as they do"
 - appendix.tex tab:synergy caption: "the active-learning runs of \citet{vanderkuil2026synergyplus}"
 
 
@@ -39,7 +39,11 @@ Full preprint (Zenodo record 23687208, file SYNERGY_plus.pdf, v1, 27 Oct 2026), 
 
 > To validate that the assembled datasets are suitable for training active learning-based citation screening models, we conducted simulations using ASReview LAB [30] across the 114 SLRs. Simulations were run under three ELAS (Electronic Learning ASsistant) model configurations, allowing us to assess robustness across different text representations: (1) ELAS-u4 (TF-IDF + support vector machine (SVM)), the default configuration and a widely used baseline in the active learning screening literature [43], (2) ELAS-h3 (mxbai + SVM), where mxbai is a dense embedding model that captures semantic similarity, and (3) ELAS-l2 (multilingual-e5 + SVM), where multilingual-e5 is a multilingual dense embedding model that captures semantic similarity across languages. Each simulation was initialized with one randomly selected included and one excluded record. The remaining records were then ranked by predicted relevance and reviewed iteratively until all included records had been identified. This procedure was repeated ten times per dataset using different random seeds to account for variability introduced by the random selection of the starting records [27].
 
-> The full simulation results are available on OSF [37].
+> Performance was evaluated using WSS@95 (Work Saved over Sampling at 95% recall), which quantifies the proportion of records that need not be screened to achieve 95% recall relative to a random baseline [12]. In addition, Time to Recall at 95% (TTR@95) was used, which represents the proportion of the dataset that must be screened before 95% of included records are identified. The full simulation results are available on OSF [37].
+
+References (p. 18):
+
+> [12] Cohen, A. M., Hersh, W. R., Peterson, K. & Yen, P.-Y. Reducing workload in systematic review preparation using automated citation classification. Journal of the American Medical Informatics Association 13, 206–219 (2006).
 
 Table 5 caption and rows (p. 15):
 

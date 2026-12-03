@@ -5,6 +5,7 @@ untrained 0.8B,ASReview ELAS-h3,standard,33.6,72.1,-38.5,-46.6,-29.8,1/23,0.0
 untrained 0.8B,ASReview ELAS-h3,published,33.6,77.2,-43.6,-50.6,-36.7,0/23,0.0
 untrained 0.8B,ASReview ELAS-l2,standard,33.6,65.3,-31.7,-39.9,-23.2,2/23,0.0
 untrained 0.8B,ASReview ELAS-l2,published,33.6,76.2,-42.6,-50.1,-34.9,0/23,0.0
+untrained 0.8B,ASReview best of three,standard,33.6,74.4,-40.8,-48.6,-32.9,1/23,0.0
 untrained 0.8B,ASReview best of three,published,33.6,79.1,-45.5,-52.8,-38.2,0/23,0.0
 fine-tuned 0.8B,ASReview ELAS-u4,standard,64.3,65.2,-0.9,-10.0,8.3,10/23,0.8528
 fine-tuned 0.8B,ASReview ELAS-u4,published,64.3,73.5,-9.2,-16.1,-2.6,6/23,0.014
@@ -12,6 +13,7 @@ fine-tuned 0.8B,ASReview ELAS-h3,standard,64.3,72.1,-7.7,-15.5,-0.3,10/23,0.0605
 fine-tuned 0.8B,ASReview ELAS-h3,published,64.3,77.2,-12.9,-19.6,-6.6,6/23,0.0004
 fine-tuned 0.8B,ASReview ELAS-l2,standard,64.3,65.3,-1.0,-8.6,6.6,12/23,0.8122
 fine-tuned 0.8B,ASReview ELAS-l2,published,64.3,76.2,-11.8,-18.6,-5.5,7/23,0.0014
+fine-tuned 0.8B,ASReview best of three,standard,64.3,74.4,-10.1,-17.5,-3.1,8/23,0.0105
 fine-tuned 0.8B,ASReview best of three,published,64.3,79.1,-14.7,-21.1,-8.8,4/23,0.0
 untrained 4B,ASReview ELAS-u4,standard,63.4,65.2,-1.8,-10.3,6.2,12/23,0.6794
 untrained 4B,ASReview ELAS-u4,published,63.4,73.5,-10.1,-17.4,-3.2,7/23,0.0118
@@ -19,6 +21,7 @@ untrained 4B,ASReview ELAS-h3,standard,63.4,72.1,-8.6,-16.3,-1.5,9/23,0.0348
 untrained 4B,ASReview ELAS-h3,published,63.4,77.2,-13.8,-20.9,-7.2,4/23,0.0004
 untrained 4B,ASReview ELAS-l2,standard,63.4,65.3,-1.9,-9.5,5.2,13/23,0.6359
 untrained 4B,ASReview ELAS-l2,published,63.4,76.2,-12.7,-20.0,-6.0,5/23,0.0016
+untrained 4B,ASReview best of three,standard,63.4,74.4,-11.0,-18.3,-4.3,8/23,0.0044
 untrained 4B,ASReview best of three,published,63.4,79.1,-15.6,-22.2,-9.6,3/23,0.0
 fine-tuned 4B,ASReview ELAS-u4,standard,73.2,65.2,8.0,0.5,16.3,15/23,0.0651
 fine-tuned 4B,ASReview ELAS-u4,published,73.2,73.5,-0.3,-5.5,5.2,11/23,0.919
@@ -26,6 +29,7 @@ fine-tuned 4B,ASReview ELAS-h3,standard,73.2,72.1,1.2,-6.7,9.0,16/23,0.7828
 fine-tuned 4B,ASReview ELAS-h3,published,73.2,77.2,-4.0,-10.6,1.8,10/23,0.253
 fine-tuned 4B,ASReview ELAS-l2,standard,73.2,65.3,7.9,1.3,14.7,18/23,0.0333
 fine-tuned 4B,ASReview ELAS-l2,published,73.2,76.2,-2.9,-10.2,3.4,10/23,0.4505
+fine-tuned 4B,ASReview best of three,standard,73.2,74.4,-1.2,-8.5,5.8,14/23,0.7576
 fine-tuned 4B,ASReview best of three,published,73.2,79.1,-5.8,-12.4,-0.2,8/23,0.0803
 untrained 9B,ASReview ELAS-u4,standard,69.2,65.2,4.0,-4.4,12.4,14/23,0.3866
 untrained 9B,ASReview ELAS-u4,published,69.2,73.5,-4.3,-11.3,2.2,8/23,0.2401
@@ -33,6 +37,7 @@ untrained 9B,ASReview ELAS-h3,standard,69.2,72.1,-2.9,-10.5,4.8,11/23,0.4952
 untrained 9B,ASReview ELAS-h3,published,69.2,77.2,-8.0,-14.4,-2.2,6/23,0.0147
 untrained 9B,ASReview ELAS-l2,standard,69.2,65.3,3.9,-3.4,11.1,17/23,0.3163
 untrained 9B,ASReview ELAS-l2,published,69.2,76.2,-7.0,-13.9,-0.6,6/23,0.0556
+untrained 9B,ASReview best of three,standard,69.2,74.4,-5.2,-12.4,1.6,10/23,0.1743
 untrained 9B,ASReview best of three,published,69.2,79.1,-9.8,-16.0,-4.3,5/23,0.0022
 fine-tuned 9B,ASReview ELAS-u4,standard,78.4,65.2,13.1,6.3,20.8,18/23,0.0007
 fine-tuned 9B,ASReview ELAS-u4,published,78.4,73.5,4.9,0.8,9.5,14/23,0.0354
@@ -40,4 +45,5 @@ fine-tuned 9B,ASReview ELAS-h3,standard,78.4,72.1,6.3,1.0,12.4,17/23,0.0366
 fine-tuned 9B,ASReview ELAS-h3,published,78.4,77.2,1.2,-2.6,5.0,12/23,0.5518
 fine-tuned 9B,ASReview ELAS-l2,standard,78.4,65.3,13.1,7.9,18.6,21/23,0.0
 fine-tuned 9B,ASReview ELAS-l2,published,78.4,76.2,2.2,-2.0,6.6,14/23,0.3311
+fine-tuned 9B,ASReview best of three,standard,78.4,74.4,3.9,-0.7,9.1,15/23,0.1381
 fine-tuned 9B,ASReview best of three,published,78.4,79.1,-0.7,-4.0,2.6,11/23,0.7117

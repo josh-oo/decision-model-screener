@@ -11,12 +11,13 @@ characters), row order = works_*.zip sorted by name, members in zip order; their
 mapping is checked: the label of every simulated row equals the label at that index (asserted below). Labels:
 label_included (post-full-text). Their total_n_relevant_records is the include count without the positive prior.
 
-Their WSS@95 is computed two ways:
-  published  their notebook (cell 20): recall = (1 + found) / total_n_relevant_records, screened =
-             n_training_records / N, TTR = screened at the first recall >= 0.95, WSS = 0.95 - TTR; per review the
-             median over the seeds (reproduces their Table 5 medians on all 114 reviews, printed below).
-  standard   ours (release/screener/metrics.ranked_metrics): the two priors count as read and found, R = every
-             include, read = records until ceil(0.95 R) includes are found, WSS = (N - read) / N - 0.05.
+WSS@95 (user, 2026-12-03: one definition for every system) is the standard one, Cohen et al. 2006, as
+release/screener/metrics.ranked_metrics: R = every include, read = records until ceil(0.95 R) includes are found,
+WSS = (N - read) / N - 0.05. For their runs the two priors count as read and found (they are screened records).
+Sensitivity: "standard, priors excluded" removes both priors from N, R and the order (asreview-insights style).
+Their own notebook (cell 20; "published") divides (1 + found) by total_n_relevant_records, which excludes the
+positive prior, so recall can exceed 1, and reads screened = n_training_records / N, one record short; it reproduces
+their Table 5 (printed below) but is not used for the comparison.
 Ours: the vLLM scores of runs/synergy-test.sh restricted to the same records, ranked by p (ties by record_id),
 standard WSS@95. Zero-shot: no label of the review is used; theirs uses 2 labels plus every label it screens.
 Paired: ours - theirs per review, 95% bootstrap CI (metrics.paired) and randomization p (metrics.randomization_p).
@@ -67,6 +68,13 @@ def wss_published(g):
     return 0.95 - (float(g.n_training_records.values[hits[0]] / g.total_n_records.iloc[0]) if len(hits) else 1.0)
 
 
+def wss_priors_excluded(g, n, r):
+    order = g.sort_values("n_training_records").label.values
+    found, rr = np.cumsum(order), r - 1
+    read = int(np.argmax(found >= math.ceil(0.95 * rr))) + 1 if rr > 0 else 0
+    return (n - 2 - read) / (n - 2) - 0.05
+
+
 def wss_standard(g, n, r):
     order = np.r_[1, 0, g.sort_values("n_training_records").label.values]   # priors first, both read
     found = np.cumsum(order)
@@ -96,8 +104,10 @@ for rid in sorted(meta.review_id.unique()):
         assert d.total_n_records.iloc[0] == n and d.total_n_relevant_records.iloc[0] == r - 1, rid
         assert (fr.label.values[d.record_id] == d.label.values).all(), f"{rid} {model}: record mapping"
         per_seed = [(wss_published(g), wss_standard(g, n, r)) for _, g in d.groupby("seed")]
+        excl = [wss_priors_excluded(g, n, r) for _, g in d.groupby("seed")]
         rows += [{"review_id": rid, "system": name, "definition": "published", "value": 100 * np.median([a for a, _ in per_seed])},
                  {"review_id": rid, "system": name, "definition": "standard", "value": 100 * np.median([b for _, b in per_seed])},
+                 {"review_id": rid, "system": name, "definition": "standard, priors excluded", "value": 100 * np.median(excl)},
                  {"review_id": rid, "system": name, "definition": "standard, mean over seeds",
                   "value": 100 * np.mean([b for _, b in per_seed])}]
     keep = set(fr.record_id)
@@ -113,9 +123,8 @@ for rid in sorted(meta.review_id.unique()):
 per = pd.DataFrame(rows)
 # Most generous to them (user, 2026-12-03): per review the best of their three configurations (an oracle choice no
 # single system of theirs makes), under their own definition.
-best = per[per.system.isin(THEIRS.values()) & (per.definition == "published")].groupby("review_id").value.max()
-per = pd.concat([per, pd.DataFrame({"review_id": best.index, "system": "ASReview best of three", "definition": "published",
-                                    "value": best.values})])
+best = per[per.system.isin(THEIRS.values())].groupby(["definition", "review_id"]).value.max().reset_index()
+per = pd.concat([per, best.assign(system="ASReview best of three")])
 OUT.mkdir(parents=True, exist_ok=True)
 per.to_csv(OUT / "asreview_per_review.csv", index=False)
 sizes = pd.DataFrame(sizes)
@@ -128,7 +137,7 @@ pairs = []
 for ours in OURS:
     a = per[(per.system == ours)].assign(level="final", metric="WSS@95%")[["level", "review_id", "metric", "value"]]
     for theirs in [*THEIRS.values(), "ASReview best of three"]:
-        for dfn in (("published",) if theirs.endswith("three") else ("standard", "published")):
+        for dfn in ("standard", "published"):
             b = per[(per.system == theirs) & (per.definition == dfn)].assign(level="final", metric="WSS@95%")[["level", "review_id", "metric", "value"]]
             p = paired(a, b).reset_index()
             d = a.set_index("review_id").value - b.set_index("review_id").value
@@ -137,10 +146,12 @@ pairs = pd.concat(pairs)[["ours", "theirs", "their_definition", "A", "B", "A-B",
 pairs.to_csv(OUT / "asreview_paired.csv", index=False)
 print("\nOurs - theirs, WSS@95 (mean over reviews), 95% bootstrap CI, randomization p:\n" + pairs.to_string(index=False))
 
-# Appendix test (user, 2026-12-03: most generous to them, strictest to us): fine-tuned (standard) vs the per-review best
-# of their three configurations (their definition); randomization test over the 23 reviews, Holm over the 3 sizes.
+# Appendix test (user, 2026-12-03: most generous to them, strictest to us; one WSS definition for all): fine-tuned vs
+# the per-review best of their three configurations, standard definition; randomization test over the 23 reviews, Holm
+# over the 3 sizes.
 from screener.metrics import holm  # noqa: E402
-key = pairs[(pairs.theirs == "ASReview best of three") & pairs.ours.str.startswith("fine-tuned")].set_index("ours")
+key = pairs[(pairs.theirs == "ASReview best of three") & (pairs.their_definition == "standard")
+            & pairs.ours.str.startswith("fine-tuned")].set_index("ours")
 key = key.assign(holm=holm(key.rand_p).round(4))
 key.to_csv(OUT / "asreview_strict.csv")
-print("\nStrict test (fine-tuned vs best of three, their definition):\n" + key.to_string())
+print("\nStrict test (fine-tuned vs best of three, standard definition):\n" + key.to_string())

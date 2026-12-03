@@ -227,9 +227,10 @@ Main points:
     (4B), 47.4 → 54.2 (9B); final labels (23 reviews) 11.0 → 33.8, 37.2 → 46.2, 40.2 → 47.6, all CIs above 0. Lower than
     on CLEF TAR test; 751 records (0.65%) are training papers, without them nothing changes.
 52. **SYNERGY+ test vs the dataset authors' ASReview simulations (entry 58, their records: 33,001, open access with
-    abstract):** WSS@95 (final labels, same definition for both) fine-tuned 9B 78.4 vs ELAS-u4 65.2 / h3 72.1 / l2 65.3,
-    all paired CIs above 0, zero-shot vs active learning; 4B 73.2 on par with h3; 0.8B 64.3 on par with u4 and l2.
-    Their published WSS@95 divides by the include count without the prior include (5–11 points more here).
+    abstract):** WSS@95 (final labels, Cohen 2006 definition for every system) fine-tuned 9B 78.4 vs ELAS-u4 65.2 / h3
+    72.1 / l2 65.3 and vs the per-review best of the three 74.4 (+3.9, Holm .28); 4B 73.2 on par (−1.2); 0.8B 64.3
+    (−10.1, Holm .03); zero-shot vs active learning. Their published WSS@95 code divides by the include count without
+    the start include (5–11 points more here; no reason given, their text cites Cohen 2006).
 
 ## Common setup
 
@@ -3396,3 +3397,14 @@ recall than their active-learning baselines, which see labels from the review; t
 note their recall denominator (inflates WSS@95 by 5–11 points here). Their simulations use only 29% of the records
 (open-access with abstract), so this is not the full test split of entry 57. Their per-review numbers are a copy of
 their run, so in the paper they belong in related work or an appendix, with the setting difference stated.
+
+**Update (2026-12-03, user: one WSS@95 definition for every system).** The appendix (app:synergy, tab:synergy) uses
+the standard definition (Cohen et al. 2006: N = all records, recall over all includes; metrics.ranked_metrics) for
+their runs too, start records counted as read and the start include as found. Their notebook's deviation has no
+stated reason: their text cites Cohen 2006 for WSS@95 and defines TTR@95 over "95% of included records", and the
+notebook comment ("+1 for the guaranteed positive prior") counts the start include as found while its denominator
+(ASReview's total_n_relevant_records) excludes it. Generous to them: per-review median over their 10 runs and the
+per-review best of their three configurations (standard definition: mean 74.4, median 78.5). Fine-tuned − best of
+three [95% CI], reviews better, Holm over 3 sizes: 0.8B −10.1 [−17.5, −3.1] 8/23 .032; 4B −1.2 [−8.5, +5.8] 14/23
+.76; 9B +3.9 [−0.7, +9.1] 15/23 .28. Sensitivity: start records removed from N, R and the order (asreview-insights
+style) changes their means by ≤ 0.4. `results/synergy_test/asreview_strict.csv`.

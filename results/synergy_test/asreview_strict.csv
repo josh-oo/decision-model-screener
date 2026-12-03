@@ -1,4 +1,4 @@
 ours,theirs,their_definition,A,B,A-B,CI low,CI high,A>B,rand_p,holm
-fine-tuned 0.8B,ASReview best of three,published,64.3,79.1,-14.7,-21.1,-8.8,4/23,0.0,0.0
-fine-tuned 4B,ASReview best of three,published,73.2,79.1,-5.8,-12.4,-0.2,8/23,0.0803,0.1606
-fine-tuned 9B,ASReview best of three,published,78.4,79.1,-0.7,-4.0,2.6,11/23,0.7117,0.7117
+fine-tuned 0.8B,ASReview best of three,standard,64.3,74.4,-10.1,-17.5,-3.1,8/23,0.0105,0.0315
+fine-tuned 4B,ASReview best of three,standard,73.2,74.4,-1.2,-8.5,5.8,14/23,0.7576,0.7576
+fine-tuned 9B,ASReview best of three,standard,78.4,74.4,3.9,-0.7,9.1,15/23,0.1381,0.2762

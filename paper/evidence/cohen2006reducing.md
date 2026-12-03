@@ -16,6 +16,8 @@ Source: Cohen, Hersh, Peterson, Yen, JAMIA 13(2):206-219, 2006, full text (PMC14
 - related_work.tex: "Other collections are smaller or record only the final decision: the drug-class collection of \citet{cohen2006reducing} has 15 reviews, SYNERGY~\citep{debruin2023synergy} has 26, and its extension SYNERGY+ has 119 datasets from four research domains, more than half of which record only which studies were included after full-text reading~\citep{vanderkuil2026synergyplus}."
 - evaluation.tex (2026-12-01, R@10% dropped): "work saved over sampling (WSS@95\%)~\citep{cohen2006reducing} is the share of records left unread, minus the 5\% that random reading would also save" (excerpts: "work saved over and above the work saved by simple sampling", recall fixed at 0.95).
 
+- appendix.tex (app:synergy, 2026-12-03): "We compute WSS@95\% for every system as \citet{cohen2006reducing} define it and as in the rest of this paper: the share of all records left unread once 95\% of all includes are found, minus 5\%." and "Their paper cites \citet{cohen2006reducing} for the measure" (excerpts: "work saved over and above the work saved by simple sampling", "N is the total number of samples in the test set", recall fixed at 0.95; recall over TP and FN, i.e. all positives; the equations themselves are images in the PMC version)
+
 
 ## Excerpts (verbatim)
 
@@ -84,3 +86,7 @@ Table 6 (caption and header):
 
 > Table 6. Results of 5 × 2 Cross-validation on Data Set for Each Drug Review
 > Drug Review | WSS@95% | w | FNLR | P | R | F | WSS
+
+Methods, Evaluating the Classifier, the sentence after equation (4) (PMC1447545 as archived by the Wayback Machine, 2022; retrieved 2026-12-03; equations (4) and (5) are images):
+
+> where TP is the number of true positives identified by the classifier, TN is the number of true negatives identified by the classifier, FN is the number of false negatives identified by the classifier, R is recall and N is the total number of samples in the test set.
