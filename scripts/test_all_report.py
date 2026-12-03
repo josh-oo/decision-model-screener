@@ -197,11 +197,22 @@ for i, (m, lvl, title) in enumerate(PANELS):
         fx, fy = pspeed[sz], summ.loc[f"fine-tuned {sz}", (lvl, m)]
         ux, uy = rps[f"untrained {sz}"], unt[sz]
         tex.append(f"\\draw[{c}, opacity=0.6, line width=0.6pt] (axis cs:{ux:.1f},{uy:.2f}) -- (axis cs:{fx:.1f},{fy:.2f});")
+        # whisker: 95% bootstrap CI of the macro mean over the reviews (10,000 resamples of the reviews, seed 0, as
+        # scripts/ci_run_sets.py); unpaired, so it does not show the paired significance of Table tab:main (user 2026-12-03)
+        v = per[(per.system == f"fine-tuned {sz}") & (per.level == lvl) & (per.metric == m)].value.to_numpy()
+        clo, chi = np.percentile(np.random.default_rng(0).choice(v, (10000, len(v))).mean(1), [2.5, 97.5])
+        assert abs(v.mean() - fy) < 0.06 and lo <= clo and chi <= hi, (sz, col, clo, chi)
+        md.append(f"Figure 1 whisker {sz} {col}: {fy:.1f} [{clo:.1f}, {chi:.1f}] (n={len(v)})")
+        tex.append(f"\\draw[{c}, line width=0.6pt] (axis cs:{fx:.1f},{clo:.2f}) -- (axis cs:{fx:.1f},{chi:.2f});")
+        for yv in (clo, chi):
+            tex.append(f"\\draw[{c}, line width=0.6pt] ([xshift=-1.6pt]axis cs:{fx:.1f},{yv:.2f}) -- "
+                       f"([xshift=1.6pt]axis cs:{fx:.1f},{yv:.2f});")
         tex.append(f"\\addplot[only marks, mark=o, mark size=1.8pt, {c}, mark options={{fill=white, line width=0.9pt}}] "
                    f"coordinates {{({ux:.1f},{uy:.2f})}};")
         tex.append(f"\\addplot[only marks, mark=*, mark size=2.1pt, {c}, mark options={{draw=white, line width=0.6pt}}] "
                    f"coordinates {{({fx:.1f},{fy:.2f})}};")
-        tex.append(f"\\node[above, font=\\scriptsize, inner sep=1pt, yshift=2pt] at (axis cs:{fx:.1f},{fy:.2f}) {{{sz}}};")
+        # label right of the point (above it would collide with the whisker and, at the top, with the panel title)
+        tex.append(f"\\node[anchor=south west, font=\\scriptsize, inner sep=1pt, xshift=1.5pt] at (axis cs:{fx:.1f},{fy:.2f}) {{{sz}}};")
     # no cascade point since 2026-12-02 (user: cascade removed from the paper; one sentence in the Discussion)
 tex += ["\\end{groupplot}",
         "% x label and legend share one line below the panels (no extra TikZ libraries needed). Model sizes are",

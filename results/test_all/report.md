@@ -14,6 +14,7 @@ Written by scripts/test_all_report.py. Macro over reviews; content level over th
 | untrained 9B      |                  49.4 |                    74.1 |                      76   |                      67.7 |                 50.1 |                   87.3 |                     88.1 |                     80.9 |              30 |
 | Jev (API)         |                  50.1 |                    74.8 |                      73.9 |                      65.5 |                 54.2 |                   88.8 |                     87.9 |                     80.6 |             nan |
 | LGAR (API)        |                  49.7 |                    76.2 |                      76.8 |                      68.9 |                 44.6 |                   89.7 |                     87.9 |                     80.9 |             nan |
+| monoT5-3B         |                  30.8 |                    59.7 |                      62.8 |                      55.6 |                 22.8 |                   70   |                     73.8 |                     67.2 |             nan |
 | MedCPT bi-encoder |                  28.7 |                    57.8 |                      63.1 |                      55.9 |                 20.2 |                   65.7 |                     70.3 |                     63.9 |             nan |
 | BM25              |                  18.4 |                    43.2 |                      38.3 |                      32   |                 13.4 |                   49   |                     50.8 |                     45   |             nan |
 
@@ -29,6 +30,7 @@ Written by scripts/test_all_report.py. Macro over reviews; content level over th
 | untrained 9B      |                           54.1 |                  42.2 |                          26.2 |                        60.9 |                          58.6 |                 32.9 |                         39.2 |                       46.6 |
 | Jev (API)         |                           53.8 |                  44.6 |                          29.7 |                        60.1 |                          62   |                 38.8 |                         42.3 |                       50.5 |
 | LGAR (API)        |                           56.8 |                  35   |                          28.2 |                        67.9 |                          50.8 |                 30.5 |                         37.7 |                       52.6 |
+| monoT5-3B         |                           37.2 |                  20.1 |                          14.2 |                        21.1 |                          27.4 |                 13.9 |                         21   |                       13.3 |
 | MedCPT bi-encoder |                           33.3 |                  21.3 |                          16.8 |                        19.2 |                          23.2 |                 14.6 |                         20.4 |                        9.9 |
 | BM25              |                           22.3 |                  13.1 |                           5.8 |                         8.1 |                          17   |                  7.4 |                          5.4 |                        4.3 |
 
@@ -275,3 +277,16 @@ Written by scripts/test_all_report.py. Macro over reviews; content level over th
 | prognosis    | content  | MAP      | fine-tuned 9B   | LGAR (API) |   1 |  -3.1 | 0/1   | 1      |   1      |
 | prognosis    | content  | TNR@95%  | fine-tuned 9B   | LGAR (API) |   1 |  -5.2 | 0/1   | 1      |   1      |
 | prognosis    | content  | WSS@95%  | fine-tuned 9B   | LGAR (API) |   1 |  -5   | 0/1   | 1      |   1      |
+
+Figure 1 whisker 0.8B MAP abstract: 53.6 [45.1, 61.9] (n=31)
+Figure 1 whisker 4B MAP abstract: 58.6 [50.0, 67.1] (n=31)
+Figure 1 whisker 9B MAP abstract: 60.7 [52.5, 68.8] (n=31)
+Figure 1 whisker 0.8B MAP content: 50.4 [40.3, 60.7] (n=28)
+Figure 1 whisker 4B MAP content: 58.5 [47.8, 69.2] (n=28)
+Figure 1 whisker 9B MAP content: 59.4 [49.0, 69.7] (n=28)
+Figure 1 whisker 0.8B TNR@95% abstract: 81.9 [76.3, 87.0] (n=31)
+Figure 1 whisker 4B TNR@95% abstract: 85.5 [80.0, 90.4] (n=31)
+Figure 1 whisker 9B TNR@95% abstract: 85.5 [80.0, 90.4] (n=31)
+Figure 1 whisker 0.8B TNR@95% content: 89.3 [83.8, 94.0] (n=28)
+Figure 1 whisker 4B TNR@95% content: 91.3 [86.0, 95.7] (n=28)
+Figure 1 whisker 9B TNR@95% content: 92.0 [87.1, 96.2] (n=28)
