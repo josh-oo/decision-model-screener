@@ -1,0 +1,4 @@
+ours,theirs,their_definition,A,B,A-B,CI low,CI high,A>B,rand_p,holm
+fine-tuned 0.8B,ASReview best of three,published,64.3,79.1,-14.7,-21.1,-8.8,4/23,0.0,0.0
+fine-tuned 4B,ASReview best of three,published,73.2,79.1,-5.8,-12.4,-0.2,8/23,0.0803,0.1606
+fine-tuned 9B,ASReview best of three,published,78.4,79.1,-0.7,-4.0,2.6,11/23,0.7117,0.7117

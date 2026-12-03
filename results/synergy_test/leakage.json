@@ -1,0 +1,151 @@
+{
+ "total": {
+  "records": 115054,
+  "includes_final": 1493,
+  "trained_on": 751,
+  "trained_on_as_positive": 328,
+  "trained_on_and_include_final": 8
+ },
+ "reviews": {
+  "Abgaz_2023": {
+   "records": 733,
+   "includes_final": 33
+  },
+  "Attai_2022": {
+   "records": 3798,
+   "includes_final": 235,
+   "trained_on": 6,
+   "trained_on_as_positive": 4,
+   "trained_on_and_include_final": 0
+  },
+  "Boersma-van_Dam_2024": {
+   "records": 1961,
+   "includes_final": 102,
+   "trained_on": 10,
+   "trained_on_as_positive": 3,
+   "trained_on_and_include_final": 0
+  },
+  "Bos_2018": {
+   "records": 5072,
+   "includes_final": 10,
+   "trained_on": 36,
+   "trained_on_as_positive": 15,
+   "trained_on_and_include_final": 0
+  },
+  "Bosch_2021": {
+   "records": 5299,
+   "includes_final": 65,
+   "trained_on": 64,
+   "trained_on_as_positive": 22,
+   "trained_on_and_include_final": 5
+  },
+  "Chakraborty_2023": {
+   "records": 10771,
+   "includes_final": 28
+  },
+  "Chueca_2023": {
+   "records": 2763,
+   "includes_final": 90
+  },
+  "Donners_2021": {
+   "records": 260,
+   "includes_final": 15,
+   "trained_on": 5,
+   "trained_on_as_positive": 4,
+   "trained_on_and_include_final": 3
+  },
+  "Eggmann_2023": {
+   "records": 828,
+   "includes_final": 23,
+   "trained_on": 4,
+   "trained_on_as_positive": 1,
+   "trained_on_and_include_final": 0
+  },
+  "Hall_2011": {
+   "records": 8669,
+   "includes_final": 104,
+   "trained_on": 1,
+   "trained_on_as_positive": 0,
+   "trained_on_and_include_final": 0
+  },
+  "Harms_2024": {
+   "records": 1548,
+   "includes_final": 71
+  },
+  "Kerschbaumer_2024b": {
+   "records": 1691,
+   "includes_final": 21,
+   "trained_on": 7,
+   "trained_on_as_positive": 2,
+   "trained_on_and_include_final": 0
+  },
+  "Lewowski_2021": {
+   "records": 1642,
+   "includes_final": 45
+  },
+  "Menon_2022": {
+   "records": 950,
+   "includes_final": 74,
+   "trained_on": 1,
+   "trained_on_as_positive": 0,
+   "trained_on_and_include_final": 0
+  },
+  "Moran_2020": {
+   "records": 5244,
+   "includes_final": 142,
+   "trained_on": 23,
+   "trained_on_as_positive": 10,
+   "trained_on_and_include_final": 0
+  },
+  "Parodis_2023b": {
+   "records": 3923,
+   "includes_final": 78,
+   "trained_on": 30,
+   "trained_on_as_positive": 11,
+   "trained_on_and_include_final": 0
+  },
+  "Roberts_2021": {
+   "records": 4304,
+   "includes_final": 24,
+   "trained_on": 13,
+   "trained_on_as_positive": 6,
+   "trained_on_and_include_final": 0
+  },
+  "Seghers_2022": {
+   "records": 4522,
+   "includes_final": 28,
+   "trained_on": 55,
+   "trained_on_as_positive": 37,
+   "trained_on_and_include_final": 0
+  },
+  "Theobald_2021": {
+   "records": 351,
+   "includes_final": 35
+  },
+  "Toffalini_2021": {
+   "records": 725,
+   "includes_final": 37,
+   "trained_on": 6,
+   "trained_on_as_positive": 3,
+   "trained_on_and_include_final": 0
+  },
+  "Tumkaya_2018": {
+   "records": 721,
+   "includes_final": 52
+  },
+  "Walker_2018": {
+   "records": 47131,
+   "includes_final": 148,
+   "trained_on": 440,
+   "trained_on_as_positive": 183,
+   "trained_on_and_include_final": 0
+  },
+  "van_der_Waal_2022": {
+   "records": 2148,
+   "includes_final": 33,
+   "trained_on": 50,
+   "trained_on_as_positive": 27,
+   "trained_on_and_include_final": 0
+  }
+ }
+}

@@ -1,0 +1,1681 @@
+level,review_id,metric,value,system,records
+abstract,Abgaz_2023,MAP,16.293248729056938,base 0.8B,all
+abstract,Abgaz_2023,R@10%,16.470588235294116,base 0.8B,all
+abstract,Abgaz_2023,TNR@95%,9.25925925925926,base 0.8B,all
+abstract,Abgaz_2023,WSS@95%,3.7312414733969983,base 0.8B,all
+abstract,Boersma-van_Dam_2024,MAP,37.333360678722215,base 0.8B,all
+abstract,Boersma-van_Dam_2024,R@10%,34.95575221238938,base 0.8B,all
+abstract,Boersma-van_Dam_2024,TNR@95%,57.23342939481269,base 0.8B,all
+abstract,Boersma-van_Dam_2024,WSS@95%,46.19836817950026,base 0.8B,all
+abstract,Chakraborty_2023,MAP,3.0850794729349493,base 0.8B,all
+abstract,Chakraborty_2023,R@10%,19.0,base 0.8B,all
+abstract,Chakraborty_2023,TNR@95%,22.826601078422097,base 0.8B,all
+abstract,Chakraborty_2023,WSS@95%,17.49559001021261,base 0.8B,all
+abstract,Chueca_2023,MAP,7.424597017643183,base 0.8B,all
+abstract,Chueca_2023,R@10%,4.8979591836734695,base 0.8B,all
+abstract,Chueca_2023,TNR@95%,2.2637013502779983,base 0.8B,all
+abstract,Chueca_2023,WSS@95%,-2.5027144408251902,base 0.8B,all
+abstract,Harms_2024,MAP,13.047253281396651,base 0.8B,all
+abstract,Harms_2024,R@10%,14.788732394366196,base 0.8B,all
+abstract,Harms_2024,TNR@95%,23.684210526315788,base 0.8B,all
+abstract,Harms_2024,WSS@95%,16.963824289405682,base 0.8B,all
+abstract,Lewowski_2021,MAP,30.156834938664375,base 0.8B,all
+abstract,Lewowski_2021,R@10%,34.96932515337423,base 0.8B,all
+abstract,Lewowski_2021,TNR@95%,46.58553076402975,base 0.8B,all
+abstract,Lewowski_2021,WSS@95%,37.44823386114495,base 0.8B,all
+abstract,Moran_2020,MAP,21.86504848562922,base 0.8B,all
+abstract,Moran_2020,R@10%,21.647819063004846,base 0.8B,all
+abstract,Moran_2020,TNR@95%,29.57837837837838,base 0.8B,all
+abstract,Moran_2020,WSS@95%,21.65903890160183,base 0.8B,all
+abstract,Roberts_2021,MAP,7.990877458735748,base 0.8B,all
+abstract,Roberts_2021,R@10%,28.455284552845526,base 0.8B,all
+abstract,Roberts_2021,TNR@95%,43.62592681176752,base 0.8B,all
+abstract,Roberts_2021,WSS@95%,37.51858736059479,base 0.8B,all
+abstract,Theobald_2021,MAP,72.86054790915692,base 0.8B,all
+abstract,Theobald_2021,R@10%,16.304347826086957,base 0.8B,all
+abstract,Theobald_2021,TNR@95%,28.74251497005988,base 0.8B,all
+abstract,Theobald_2021,WSS@95%,11.23931623931624,base 0.8B,all
+abstract,Toffalini_2021,MAP,55.86036443813791,base 0.8B,all
+abstract,Toffalini_2021,R@10%,27.906976744186046,base 0.8B,all
+abstract,Toffalini_2021,TNR@95%,34.53887884267631,base 0.8B,all
+abstract,Toffalini_2021,WSS@95%,22.448275862068968,base 0.8B,all
+abstract,Tumkaya_2018,MAP,30.673619838567877,base 0.8B,all
+abstract,Tumkaya_2018,R@10%,19.852941176470587,base 0.8B,all
+abstract,Tumkaya_2018,TNR@95%,23.076923076923077,base 0.8B,all
+abstract,Tumkaya_2018,WSS@95%,14.556171983356448,base 0.8B,all
+abstract,Walker_2018,MAP,2.3089868330734413,base 0.8B,all
+abstract,Walker_2018,R@10%,18.19371727748691,base 0.8B,all
+abstract,Walker_2018,TNR@95%,10.891366704768478,base 0.8B,all
+abstract,Walker_2018,WSS@95%,5.795442490080838,base 0.8B,all
+final,Abgaz_2023,MAP,10.750703731256039,base 0.8B,all
+final,Abgaz_2023,R@10%,24.242424242424242,base 0.8B,all
+final,Abgaz_2023,TNR@95%,30.0,base 0.8B,all
+final,Abgaz_2023,WSS@95%,23.785811732605733,base 0.8B,all
+final,Attai_2022,MAP,9.41577635109576,base 0.8B,all
+final,Attai_2022,R@10%,14.468085106382977,base 0.8B,all
+final,Attai_2022,TNR@95%,35.98091495930396,base 0.8B,all
+final,Attai_2022,WSS@95%,29.044233807266984,base 0.8B,all
+final,Boersma-van_Dam_2024,MAP,25.295383696021133,base 0.8B,all
+final,Boersma-van_Dam_2024,R@10%,50.0,base 0.8B,all
+final,Boersma-van_Dam_2024,TNR@95%,59.76331360946746,base 0.8B,all
+final,Boersma-van_Dam_2024,WSS@95%,51.90973992860785,base 0.8B,all
+final,Bos_2018,MAP,8.48499272982631,base 0.8B,all
+final,Bos_2018,R@10%,80.0,base 0.8B,all
+final,Bos_2018,TNR@95%,69.06361122086132,base 0.8B,all
+final,Bos_2018,WSS@95%,63.927444794952685,base 0.8B,all
+final,Bosch_2021,MAP,2.491778043594016,base 0.8B,all
+final,Bosch_2021,R@10%,29.230769230769234,base 0.8B,all
+final,Bosch_2021,TNR@95%,21.360336262896446,base 0.8B,all
+final,Bosch_2021,WSS@95%,16.15493489337611,base 0.8B,all
+final,Chakraborty_2023,MAP,0.6357096158050342,base 0.8B,all
+final,Chakraborty_2023,R@10%,25.0,base 0.8B,all
+final,Chakraborty_2023,TNR@95%,24.201805827050173,base 0.8B,all
+final,Chakraborty_2023,WSS@95%,19.148175656856374,base 0.8B,all
+final,Chueca_2023,MAP,3.322336086552306,base 0.8B,all
+final,Chueca_2023,R@10%,6.666666666666667,base 0.8B,all
+final,Chueca_2023,TNR@95%,2.6936026936026933,base 0.8B,all
+final,Chueca_2023,WSS@95%,-2.249366630474123,base 0.8B,all
+final,Donners_2021,MAP,38.918708006830734,base 0.8B,all
+final,Donners_2021,R@10%,66.66666666666666,base 0.8B,all
+final,Donners_2021,TNR@95%,9.795918367346939,base 0.8B,all
+final,Donners_2021,WSS@95%,4.230769230769231,base 0.8B,all
+final,Eggmann_2023,MAP,10.624875911813012,base 0.8B,all
+final,Eggmann_2023,R@10%,26.08695652173913,base 0.8B,all
+final,Eggmann_2023,TNR@95%,24.84472049689441,base 0.8B,all
+final,Eggmann_2023,WSS@95%,19.27536231884058,base 0.8B,all
+final,Hall_2011,MAP,16.004820915364437,base 0.8B,all
+final,Hall_2011,R@10%,55.769230769230774,base 0.8B,all
+final,Hall_2011,TNR@95%,45.74430823117338,base 0.8B,all
+final,Hall_2011,WSS@95%,40.25320106125274,base 0.8B,all
+final,Harms_2024,MAP,8.076655486094058,base 0.8B,all
+final,Harms_2024,R@10%,19.718309859154928,base 0.8B,all
+final,Harms_2024,TNR@95%,22.81651997291808,base 0.8B,all
+final,Harms_2024,WSS@95%,16.963824289405682,base 0.8B,all
+final,Kerschbaumer_2024b,MAP,9.898700648936936,base 0.8B,all
+final,Kerschbaumer_2024b,R@10%,38.095238095238095,base 0.8B,all
+final,Kerschbaumer_2024b,TNR@95%,38.203592814371255,base 0.8B,all
+final,Kerschbaumer_2024b,WSS@95%,32.78829095209935,base 0.8B,all
+final,Lewowski_2021,MAP,11.513707796887404,base 0.8B,all
+final,Lewowski_2021,R@10%,46.666666666666664,base 0.8B,all
+final,Lewowski_2021,TNR@95%,47.589229805886035,base 0.8B,all
+final,Lewowski_2021,WSS@95%,41.406820950060904,base 0.8B,all
+final,Menon_2022,MAP,17.36798573051325,base 0.8B,all
+final,Menon_2022,R@10%,27.027027027027028,base 0.8B,all
+final,Menon_2022,TNR@95%,17.23744292237443,base 0.8B,all
+final,Menon_2022,WSS@95%,11.210526315789473,base 0.8B,all
+final,Moran_2020,MAP,5.845010231555267,base 0.8B,all
+final,Moran_2020,R@10%,28.169014084507044,base 0.8B,all
+final,Moran_2020,TNR@95%,30.88984711877695,base 0.8B,all
+final,Moran_2020,WSS@95%,25.186880244088485,base 0.8B,all
+final,Parodis_2023b,MAP,4.535484345639537,base 0.8B,all
+final,Parodis_2023b,R@10%,29.48717948717949,base 0.8B,all
+final,Parodis_2023b,TNR@95%,18.439531859557867,base 0.8B,all
+final,Parodis_2023b,WSS@95%,13.149375477950548,base 0.8B,all
+final,Roberts_2021,MAP,2.157665768394544,base 0.8B,all
+final,Roberts_2021,R@10%,33.33333333333333,base 0.8B,all
+final,Roberts_2021,TNR@95%,44.76635514018692,base 0.8B,all
+final,Roberts_2021,WSS@95%,39.53996282527881,base 0.8B,all
+final,Seghers_2022,MAP,2.386557330417682,base 0.8B,all
+final,Seghers_2022,R@10%,46.42857142857143,base 0.8B,all
+final,Seghers_2022,TNR@95%,22.185135736537607,base 0.8B,all
+final,Seghers_2022,WSS@95%,17.069880583812473,base 0.8B,all
+final,Theobald_2021,MAP,19.685348704342264,base 0.8B,all
+final,Theobald_2021,R@10%,25.71428571428571,base 0.8B,all
+final,Theobald_2021,TNR@95%,22.78481012658228,base 0.8B,all
+final,Theobald_2021,WSS@95%,15.7977207977208,base 0.8B,all
+final,Toffalini_2021,MAP,24.281902618086242,base 0.8B,all
+final,Toffalini_2021,R@10%,43.24324324324324,base 0.8B,all
+final,Toffalini_2021,TNR@95%,38.95348837209303,base 0.8B,all
+final,Toffalini_2021,WSS@95%,32.103448275862064,base 0.8B,all
+final,Tumkaya_2018,MAP,15.871975463564059,base 0.8B,all
+final,Tumkaya_2018,R@10%,26.923076923076923,base 0.8B,all
+final,Tumkaya_2018,TNR@95%,28.84902840059791,base 0.8B,all
+final,Tumkaya_2018,WSS@95%,22.045769764216367,base 0.8B,all
+final,Walker_2018,MAP,0.941789800705351,base 0.8B,all
+final,Walker_2018,R@10%,38.513513513513516,base 0.8B,all
+final,Walker_2018,TNR@95%,26.332928931741268,base 0.8B,all
+final,Walker_2018,WSS@95%,21.26509091680635,base 0.8B,all
+final,van_der_Waal_2022,MAP,4.461590978859042,base 0.8B,all
+final,van_der_Waal_2022,R@10%,33.33333333333333,base 0.8B,all
+final,van_der_Waal_2022,TNR@95%,22.60047281323877,base 0.8B,all
+final,van_der_Waal_2022,WSS@95%,17.29981378026071,base 0.8B,all
+abstract,Abgaz_2023,MAP,16.293248729056938,base 0.8B,no training papers
+abstract,Abgaz_2023,R@10%,16.470588235294116,base 0.8B,no training papers
+abstract,Abgaz_2023,TNR@95%,9.25925925925926,base 0.8B,no training papers
+abstract,Abgaz_2023,WSS@95%,3.7312414733969983,base 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,MAP,37.364920441330455,base 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,R@10%,34.95575221238938,base 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,TNR@95%,57.333333333333336,base 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,WSS@95%,46.255766273705795,base 0.8B,no training papers
+abstract,Chakraborty_2023,MAP,3.0850794729349493,base 0.8B,no training papers
+abstract,Chakraborty_2023,R@10%,19.0,base 0.8B,no training papers
+abstract,Chakraborty_2023,TNR@95%,22.826601078422097,base 0.8B,no training papers
+abstract,Chakraborty_2023,WSS@95%,17.49559001021261,base 0.8B,no training papers
+abstract,Chueca_2023,MAP,7.424597017643183,base 0.8B,no training papers
+abstract,Chueca_2023,R@10%,4.8979591836734695,base 0.8B,no training papers
+abstract,Chueca_2023,TNR@95%,2.2637013502779983,base 0.8B,no training papers
+abstract,Chueca_2023,WSS@95%,-2.5027144408251902,base 0.8B,no training papers
+abstract,Harms_2024,MAP,13.047253281396651,base 0.8B,no training papers
+abstract,Harms_2024,R@10%,14.788732394366196,base 0.8B,no training papers
+abstract,Harms_2024,TNR@95%,23.684210526315788,base 0.8B,no training papers
+abstract,Harms_2024,WSS@95%,16.963824289405682,base 0.8B,no training papers
+abstract,Lewowski_2021,MAP,30.156834938664375,base 0.8B,no training papers
+abstract,Lewowski_2021,R@10%,34.96932515337423,base 0.8B,no training papers
+abstract,Lewowski_2021,TNR@95%,46.58553076402975,base 0.8B,no training papers
+abstract,Lewowski_2021,WSS@95%,37.44823386114495,base 0.8B,no training papers
+abstract,Moran_2020,MAP,21.90531906235426,base 0.8B,no training papers
+abstract,Moran_2020,R@10%,21.647819063004846,base 0.8B,no training papers
+abstract,Moran_2020,TNR@95%,29.508909169926117,base 0.8B,no training papers
+abstract,Moran_2020,WSS@95%,21.58494541275618,base 0.8B,no training papers
+abstract,Roberts_2021,MAP,8.14500886788061,base 0.8B,no training papers
+abstract,Roberts_2021,R@10%,28.455284552845526,base 0.8B,no training papers
+abstract,Roberts_2021,TNR@95%,43.7619961612284,base 0.8B,no training papers
+abstract,Roberts_2021,WSS@95%,37.64740153810301,base 0.8B,no training papers
+abstract,Theobald_2021,MAP,72.86054790915692,base 0.8B,no training papers
+abstract,Theobald_2021,R@10%,16.304347826086957,base 0.8B,no training papers
+abstract,Theobald_2021,TNR@95%,28.74251497005988,base 0.8B,no training papers
+abstract,Theobald_2021,WSS@95%,11.23931623931624,base 0.8B,no training papers
+abstract,Toffalini_2021,MAP,54.856304574923996,base 0.8B,no training papers
+abstract,Toffalini_2021,R@10%,27.976190476190478,base 0.8B,no training papers
+abstract,Toffalini_2021,TNR@95%,34.48275862068966,base 0.8B,no training papers
+abstract,Toffalini_2021,WSS@95%,22.53824756606398,base 0.8B,no training papers
+abstract,Tumkaya_2018,MAP,30.673619838567877,base 0.8B,no training papers
+abstract,Tumkaya_2018,R@10%,19.852941176470587,base 0.8B,no training papers
+abstract,Tumkaya_2018,TNR@95%,23.076923076923077,base 0.8B,no training papers
+abstract,Tumkaya_2018,WSS@95%,14.556171983356448,base 0.8B,no training papers
+abstract,Walker_2018,MAP,2.33293554469336,base 0.8B,no training papers
+abstract,Walker_2018,R@10%,18.19371727748691,base 0.8B,no training papers
+abstract,Walker_2018,TNR@95%,10.956517952402727,base 0.8B,no training papers
+abstract,Walker_2018,WSS@95%,5.858623717632947,base 0.8B,no training papers
+final,Abgaz_2023,MAP,10.750703731256039,base 0.8B,no training papers
+final,Abgaz_2023,R@10%,24.242424242424242,base 0.8B,no training papers
+final,Abgaz_2023,TNR@95%,30.0,base 0.8B,no training papers
+final,Abgaz_2023,WSS@95%,23.785811732605733,base 0.8B,no training papers
+final,Attai_2022,MAP,9.463504595612166,base 0.8B,no training papers
+final,Attai_2022,R@10%,14.468085106382977,base 0.8B,no training papers
+final,Attai_2022,TNR@95%,36.04160809671071,base 0.8B,no training papers
+final,Attai_2022,WSS@95%,29.098101265822784,base 0.8B,no training papers
+final,Boersma-van_Dam_2024,MAP,25.30560639336345,base 0.8B,no training papers
+final,Boersma-van_Dam_2024,R@10%,50.0,base 0.8B,no training papers
+final,Boersma-van_Dam_2024,TNR@95%,59.707950243374796,base 0.8B,no training papers
+final,Boersma-van_Dam_2024,WSS@95%,51.84264479753972,base 0.8B,no training papers
+final,Bos_2018,MAP,8.506853127566869,base 0.8B,no training papers
+final,Bos_2018,R@10%,80.0,base 0.8B,no training papers
+final,Bos_2018,TNR@95%,69.27974532431357,base 0.8B,no training papers
+final,Bos_2018,WSS@95%,64.14217633042097,base 0.8B,no training papers
+final,Bosch_2021,MAP,2.393444199514501,base 0.8B,no training papers
+final,Bosch_2021,R@10%,30.0,base 0.8B,no training papers
+final,Bosch_2021,TNR@95%,22.26086956521739,base 0.8B,no training papers
+final,Bosch_2021,WSS@95%,17.06303724928367,base 0.8B,no training papers
+final,Chakraborty_2023,MAP,0.6357096158050342,base 0.8B,no training papers
+final,Chakraborty_2023,R@10%,25.0,base 0.8B,no training papers
+final,Chakraborty_2023,TNR@95%,24.201805827050173,base 0.8B,no training papers
+final,Chakraborty_2023,WSS@95%,19.148175656856374,base 0.8B,no training papers
+final,Chueca_2023,MAP,3.322336086552306,base 0.8B,no training papers
+final,Chueca_2023,R@10%,6.666666666666667,base 0.8B,no training papers
+final,Chueca_2023,TNR@95%,2.6936026936026933,base 0.8B,no training papers
+final,Chueca_2023,WSS@95%,-2.249366630474123,base 0.8B,no training papers
+final,Donners_2021,MAP,31.81910327504197,base 0.8B,no training papers
+final,Donners_2021,R@10%,66.66666666666666,base 0.8B,no training papers
+final,Donners_2021,TNR@95%,9.876543209876543,base 0.8B,no training papers
+final,Donners_2021,WSS@95%,4.411764705882352,base 0.8B,no training papers
+final,Eggmann_2023,MAP,10.658724356709493,base 0.8B,no training papers
+final,Eggmann_2023,R@10%,26.08695652173913,base 0.8B,no training papers
+final,Eggmann_2023,TNR@95%,24.84394506866417,base 0.8B,no training papers
+final,Eggmann_2023,WSS@95%,19.271844660194176,base 0.8B,no training papers
+final,Hall_2011,MAP,16.005071763755847,base 0.8B,no training papers
+final,Hall_2011,R@10%,55.769230769230774,base 0.8B,no training papers
+final,Hall_2011,TNR@95%,45.74964969640355,base 0.8B,no training papers
+final,Hall_2011,WSS@95%,40.25842178126442,base 0.8B,no training papers
+final,Harms_2024,MAP,8.076655486094058,base 0.8B,no training papers
+final,Harms_2024,R@10%,19.718309859154928,base 0.8B,no training papers
+final,Harms_2024,TNR@95%,22.81651997291808,base 0.8B,no training papers
+final,Harms_2024,WSS@95%,16.963824289405682,base 0.8B,no training papers
+final,Kerschbaumer_2024b,MAP,9.920775414935438,base 0.8B,no training papers
+final,Kerschbaumer_2024b,R@10%,38.095238095238095,base 0.8B,no training papers
+final,Kerschbaumer_2024b,TNR@95%,38.364401683704145,base 0.8B,no training papers
+final,Kerschbaumer_2024b,WSS@95%,32.94536817102138,base 0.8B,no training papers
+final,Lewowski_2021,MAP,11.513707796887404,base 0.8B,no training papers
+final,Lewowski_2021,R@10%,46.666666666666664,base 0.8B,no training papers
+final,Lewowski_2021,TNR@95%,47.589229805886035,base 0.8B,no training papers
+final,Lewowski_2021,WSS@95%,41.406820950060904,base 0.8B,no training papers
+final,Menon_2022,MAP,17.38906171543263,base 0.8B,no training papers
+final,Menon_2022,R@10%,27.027027027027028,base 0.8B,no training papers
+final,Menon_2022,TNR@95%,17.257142857142856,base 0.8B,no training papers
+final,Menon_2022,WSS@95%,11.227608008429925,base 0.8B,no training papers
+final,Moran_2020,MAP,5.8540267908617505,base 0.8B,no training papers
+final,Moran_2020,R@10%,28.169014084507044,base 0.8B,no training papers
+final,Moran_2020,TNR@95%,30.813152195314036,base 0.8B,no training papers
+final,Moran_2020,WSS@95%,25.109174487646047,base 0.8B,no training papers
+final,Parodis_2023b,MAP,4.576060322687357,base 0.8B,no training papers
+final,Parodis_2023b,R@10%,29.48717948717949,base 0.8B,no training papers
+final,Parodis_2023b,TNR@95%,18.453473132372213,base 0.8B,no training papers
+final,Parodis_2023b,WSS@95%,13.16080143847932,base 0.8B,no training papers
+final,Roberts_2021,MAP,2.2435611978359318,base 0.8B,no training papers
+final,Roberts_2021,R@10%,33.33333333333333,base 0.8B,no training papers
+final,Roberts_2021,TNR@95%,44.90274197328334,base 0.8B,no training papers
+final,Roberts_2021,WSS@95%,39.67490095548823,base 0.8B,no training papers
+final,Seghers_2022,MAP,2.4278639317677797,base 0.8B,no training papers
+final,Seghers_2022,R@10%,46.42857142857143,base 0.8B,no training papers
+final,Seghers_2022,TNR@95%,22.302320342419463,base 0.8B,no training papers
+final,Seghers_2022,WSS@95%,17.184911573763152,base 0.8B,no training papers
+final,Theobald_2021,MAP,19.685348704342264,base 0.8B,no training papers
+final,Theobald_2021,R@10%,25.71428571428571,base 0.8B,no training papers
+final,Theobald_2021,TNR@95%,22.78481012658228,base 0.8B,no training papers
+final,Theobald_2021,WSS@95%,15.7977207977208,base 0.8B,no training papers
+final,Toffalini_2021,MAP,25.31963132316319,base 0.8B,no training papers
+final,Toffalini_2021,R@10%,43.24324324324324,base 0.8B,no training papers
+final,Toffalini_2021,TNR@95%,39.14956011730205,base 0.8B,no training papers
+final,Toffalini_2021,WSS@95%,32.27399165507649,base 0.8B,no training papers
+final,Tumkaya_2018,MAP,15.871975463564059,base 0.8B,no training papers
+final,Tumkaya_2018,R@10%,26.923076923076923,base 0.8B,no training papers
+final,Tumkaya_2018,TNR@95%,28.84902840059791,base 0.8B,no training papers
+final,Tumkaya_2018,WSS@95%,22.045769764216367,base 0.8B,no training papers
+final,Walker_2018,MAP,0.9513280330032274,base 0.8B,no training papers
+final,Walker_2018,R@10%,38.513513513513516,base 0.8B,no training papers
+final,Walker_2018,TNR@95%,26.444363276969685,base 0.8B,no training papers
+final,Walker_2018,WSS@95%,21.375532757919085,base 0.8B,no training papers
+final,van_der_Waal_2022,MAP,4.701062786802511,base 0.8B,no training papers
+final,van_der_Waal_2022,R@10%,33.33333333333333,base 0.8B,no training papers
+final,van_der_Waal_2022,TNR@95%,22.857142857142858,base 0.8B,no training papers
+final,van_der_Waal_2022,WSS@95%,17.545281220209723,base 0.8B,no training papers
+abstract,Abgaz_2023,MAP,50.839404690316975,fine-tuned 0.8B,all
+abstract,Abgaz_2023,R@10%,47.05882352941177,fine-tuned 0.8B,all
+abstract,Abgaz_2023,TNR@95%,52.88065843621399,fine-tuned 0.8B,all
+abstract,Abgaz_2023,WSS@95%,42.29422464756708,fine-tuned 0.8B,all
+abstract,Boersma-van_Dam_2024,MAP,68.13417079050794,fine-tuned 0.8B,all
+abstract,Boersma-van_Dam_2024,R@10%,54.719764011799406,fine-tuned 0.8B,all
+abstract,Boersma-van_Dam_2024,TNR@95%,76.79154658981749,fine-tuned 0.8B,all
+abstract,Boersma-van_Dam_2024,WSS@95%,63.50246472887982,fine-tuned 0.8B,all
+abstract,Chakraborty_2023,MAP,3.836232281166378,fine-tuned 0.8B,all
+abstract,Chakraborty_2023,R@10%,21.166666666666668,fine-tuned 0.8B,all
+abstract,Chakraborty_2023,TNR@95%,42.58190647368587,fine-tuned 0.8B,all
+abstract,Chakraborty_2023,WSS@95%,36.88407142636091,fine-tuned 0.8B,all
+abstract,Chueca_2023,MAP,10.338930757671612,fine-tuned 0.8B,all
+abstract,Chueca_2023,R@10%,9.65986394557823,fine-tuned 0.8B,all
+abstract,Chueca_2023,TNR@95%,12.496690495101932,fine-tuned 0.8B,all
+abstract,Chueca_2023,WSS@95%,6.822897816383158,fine-tuned 0.8B,all
+abstract,Harms_2024,MAP,33.35519437268986,fine-tuned 0.8B,all
+abstract,Harms_2024,R@10%,38.028169014084504,fine-tuned 0.8B,all
+abstract,Harms_2024,TNR@95%,32.2664770033191,fine-tuned 0.8B,all
+abstract,Harms_2024,WSS@95%,24.7588285960379,fine-tuned 0.8B,all
+abstract,Lewowski_2021,MAP,61.52792639784792,fine-tuned 0.8B,all
+abstract,Lewowski_2021,R@10%,57.464212678936605,fine-tuned 0.8B,all
+abstract,Lewowski_2021,TNR@95%,75.18593644354293,fine-tuned 0.8B,all
+abstract,Lewowski_2021,WSS@95%,63.20950060901339,fine-tuned 0.8B,all
+abstract,Moran_2020,MAP,55.1209018198156,fine-tuned 0.8B,all
+abstract,Moran_2020,R@10%,47.442110931610124,fine-tuned 0.8B,all
+abstract,Moran_2020,TNR@95%,58.111711711711706,fine-tuned 0.8B,all
+abstract,Moran_2020,WSS@95%,46.82430714467328,fine-tuned 0.8B,all
+abstract,Roberts_2021,MAP,22.389102331546955,fine-tuned 0.8B,all
+abstract,Roberts_2021,R@10%,68.56368563685636,fine-tuned 0.8B,all
+abstract,Roberts_2021,TNR@95%,72.76568604002232,fine-tuned 0.8B,all
+abstract,Roberts_2021,WSS@95%,65.82558859975217,fine-tuned 0.8B,all
+abstract,Theobald_2021,MAP,83.74640719974725,fine-tuned 0.8B,all
+abstract,Theobald_2021,R@10%,18.29710144927536,fine-tuned 0.8B,all
+abstract,Theobald_2021,TNR@95%,51.896207584830336,fine-tuned 0.8B,all
+abstract,Theobald_2021,WSS@95%,22.255460588793923,fine-tuned 0.8B,all
+abstract,Toffalini_2021,MAP,76.60039952526304,fine-tuned 0.8B,all
+abstract,Toffalini_2021,R@10%,35.27131782945736,fine-tuned 0.8B,all
+abstract,Toffalini_2021,TNR@95%,69.01748040988548,fine-tuned 0.8B,all
+abstract,Toffalini_2021,WSS@95%,48.747126436781606,fine-tuned 0.8B,all
+abstract,Tumkaya_2018,MAP,46.063361199891325,fine-tuned 0.8B,all
+abstract,Tumkaya_2018,R@10%,25.73529411764706,fine-tuned 0.8B,all
+abstract,Tumkaya_2018,TNR@95%,44.10256410256411,fine-tuned 0.8B,all
+abstract,Tumkaya_2018,WSS@95%,31.615811373092928,fine-tuned 0.8B,all
+abstract,Walker_2018,MAP,14.351054636840729,fine-tuned 0.8B,all
+abstract,Walker_2018,R@10%,61.038394415357764,fine-tuned 0.8B,all
+abstract,Walker_2018,TNR@95%,66.15696508292535,fine-tuned 0.8B,all
+abstract,Walker_2018,WSS@95%,60.165177908383015,fine-tuned 0.8B,all
+final,Abgaz_2023,MAP,57.10867056271724,fine-tuned 0.8B,all
+final,Abgaz_2023,R@10%,85.85858585858585,fine-tuned 0.8B,all
+final,Abgaz_2023,TNR@95%,91.09523809523809,fine-tuned 0.8B,all
+final,Abgaz_2023,WSS@95%,82.13051386994088,fine-tuned 0.8B,all
+final,Attai_2022,MAP,26.55667154782833,fine-tuned 0.8B,all
+final,Attai_2022,R@10%,47.23404255319149,fine-tuned 0.8B,all
+final,Attai_2022,TNR@95%,50.34147254186547,fine-tuned 0.8B,all
+final,Attai_2022,WSS@95%,42.516236615762686,fine-tuned 0.8B,all
+final,Boersma-van_Dam_2024,MAP,58.619266009097124,fine-tuned 0.8B,all
+final,Boersma-van_Dam_2024,R@10%,77.12418300653594,fine-tuned 0.8B,all
+final,Boersma-van_Dam_2024,TNR@95%,85.26089295320065,fine-tuned 0.8B,all
+final,Boersma-van_Dam_2024,WSS@95%,76.08108108108108,fine-tuned 0.8B,all
+final,Bos_2018,MAP,23.66521365748115,fine-tuned 0.8B,all
+final,Bos_2018,R@10%,90.0,fine-tuned 0.8B,all
+final,Bos_2018,TNR@95%,78.3089687870407,fine-tuned 0.8B,all
+final,Bos_2018,WSS@95%,73.1545741324921,fine-tuned 0.8B,all
+final,Bosch_2021,MAP,3.361803768340687,fine-tuned 0.8B,all
+final,Bosch_2021,R@10%,28.71794871794872,fine-tuned 0.8B,all
+final,Bosch_2021,TNR@95%,42.96267991338683,fine-tuned 0.8B,all
+final,Bosch_2021,WSS@95%,37.492294143549096,fine-tuned 0.8B,all
+final,Chakraborty_2023,MAP,0.7767818201382702,fine-tuned 0.8B,all
+final,Chakraborty_2023,R@10%,30.952380952380953,fine-tuned 0.8B,all
+final,Chakraborty_2023,TNR@95%,50.59418536101027,fine-tuned 0.8B,all
+final,Chakraborty_2023,WSS@95%,45.47194627549283,fine-tuned 0.8B,all
+final,Chueca_2023,MAP,3.785756987262951,fine-tuned 0.8B,all
+final,Chueca_2023,R@10%,10.37037037037037,fine-tuned 0.8B,all
+final,Chueca_2023,TNR@95%,12.881905474498069,fine-tuned 0.8B,all
+final,Chueca_2023,WSS@95%,7.607069610326939,fine-tuned 0.8B,all
+final,Donners_2021,MAP,62.20989832023535,fine-tuned 0.8B,all
+final,Donners_2021,R@10%,84.44444444444444,fine-tuned 0.8B,all
+final,Donners_2021,TNR@95%,57.95918367346939,fine-tuned 0.8B,all
+final,Donners_2021,WSS@95%,49.61538461538461,fine-tuned 0.8B,all
+final,Eggmann_2023,MAP,28.162899904168487,fine-tuned 0.8B,all
+final,Eggmann_2023,R@10%,57.971014492753625,fine-tuned 0.8B,all
+final,Eggmann_2023,TNR@95%,39.21325051759835,fine-tuned 0.8B,all
+final,Eggmann_2023,WSS@95%,33.24476650563607,fine-tuned 0.8B,all
+final,Hall_2011,MAP,67.64044468465558,fine-tuned 0.8B,all
+final,Hall_2011,R@10%,100.0,fine-tuned 0.8B,all
+final,Hall_2011,TNR@95%,97.43140688849972,fine-tuned 0.8B,all
+final,Hall_2011,WSS@95%,91.32022147883261,fine-tuned 0.8B,all
+final,Harms_2024,MAP,31.775267433832582,fine-tuned 0.8B,all
+final,Harms_2024,R@10%,55.39906103286385,fine-tuned 0.8B,all
+final,Harms_2024,TNR@95%,61.34055517941774,fine-tuned 0.8B,all
+final,Harms_2024,WSS@95%,53.72093023255814,fine-tuned 0.8B,all
+final,Kerschbaumer_2024b,MAP,14.744983371200973,fine-tuned 0.8B,all
+final,Kerschbaumer_2024b,R@10%,74.6031746031746,fine-tuned 0.8B,all
+final,Kerschbaumer_2024b,TNR@95%,83.03393213572855,fine-tuned 0.8B,all
+final,Kerschbaumer_2024b,WSS@95%,77.06189631381825,fine-tuned 0.8B,all
+final,Lewowski_2021,MAP,42.77651385036353,fine-tuned 0.8B,all
+final,Lewowski_2021,R@10%,85.92592592592592,fine-tuned 0.8B,all
+final,Lewowski_2021,TNR@95%,84.40826549780839,fine-tuned 0.8B,all
+final,Lewowski_2021,WSS@95%,77.21680876979293,fine-tuned 0.8B,all
+final,Menon_2022,MAP,79.98648162214597,fine-tuned 0.8B,all
+final,Menon_2022,R@10%,81.08108108108108,fine-tuned 0.8B,all
+final,Menon_2022,TNR@95%,83.33333333333333,fine-tuned 0.8B,all
+final,Menon_2022,WSS@95%,72.1578947368421,fine-tuned 0.8B,all
+final,Moran_2020,MAP,18.90953083898816,fine-tuned 0.8B,all
+final,Moran_2020,R@10%,53.05164319248826,fine-tuned 0.8B,all
+final,Moran_2020,TNR@95%,53.79589703384294,fine-tuned 0.8B,all
+final,Moran_2020,WSS@95%,47.472667175184334,fine-tuned 0.8B,all
+final,Parodis_2023b,MAP,58.45125515608411,fine-tuned 0.8B,all
+final,Parodis_2023b,R@10%,91.88034188034187,fine-tuned 0.8B,all
+final,Parodis_2023b,TNR@95%,88.37451235370611,fine-tuned 0.8B,all
+final,Parodis_2023b,WSS@95%,81.69385674228907,fine-tuned 0.8B,all
+final,Roberts_2021,MAP,8.551457117174115,fine-tuned 0.8B,all
+final,Roberts_2021,R@10%,88.88888888888887,fine-tuned 0.8B,all
+final,Roberts_2021,TNR@95%,83.1386292834891,fine-tuned 0.8B,all
+final,Roberts_2021,WSS@95%,77.69826517967782,fine-tuned 0.8B,all
+final,Seghers_2022,MAP,26.30467704094741,fine-tuned 0.8B,all
+final,Seghers_2022,R@10%,85.71428571428571,fine-tuned 0.8B,all
+final,Seghers_2022,TNR@95%,40.16466399643969,fine-tuned 0.8B,all
+final,Seghers_2022,WSS@95%,34.93808049535604,fine-tuned 0.8B,all
+final,Theobald_2021,MAP,39.313692053030124,fine-tuned 0.8B,all
+final,Theobald_2021,R@10%,50.476190476190474,fine-tuned 0.8B,all
+final,Theobald_2021,TNR@95%,49.78902953586498,fine-tuned 0.8B,all
+final,Theobald_2021,WSS@95%,40.10921177587844,fine-tuned 0.8B,all
+final,Toffalini_2021,MAP,45.03345012063141,fine-tuned 0.8B,all
+final,Toffalini_2021,R@10%,67.56756756756756,fine-tuned 0.8B,all
+final,Toffalini_2021,TNR@95%,77.08333333333333,fine-tuned 0.8B,all
+final,Toffalini_2021,WSS@95%,68.28735632183908,fine-tuned 0.8B,all
+final,Tumkaya_2018,MAP,29.567908536779914,fine-tuned 0.8B,all
+final,Tumkaya_2018,R@10%,37.820512820512825,fine-tuned 0.8B,all
+final,Tumkaya_2018,TNR@95%,57.05032386646736,fine-tuned 0.8B,all
+final,Tumkaya_2018,WSS@95%,48.21312991215904,fine-tuned 0.8B,all
+final,Walker_2018,MAP,13.234288169734763,fine-tuned 0.8B,all
+final,Walker_2018,R@10%,91.89189189189189,fine-tuned 0.8B,all
+final,Walker_2018,TNR@95%,86.31207032330843,fine-tuned 0.8B,all
+final,Walker_2018,WSS@95%,81.05588678364558,fine-tuned 0.8B,all
+final,van_der_Waal_2022,MAP,37.54371823256005,fine-tuned 0.8B,all
+final,van_der_Waal_2022,R@10%,90.90909090909092,fine-tuned 0.8B,all
+final,van_der_Waal_2022,TNR@95%,89.62962962962963,fine-tuned 0.8B,all
+final,van_der_Waal_2022,WSS@95%,83.29919304779641,fine-tuned 0.8B,all
+abstract,Abgaz_2023,MAP,50.839404690316975,fine-tuned 0.8B,no training papers
+abstract,Abgaz_2023,R@10%,47.05882352941177,fine-tuned 0.8B,no training papers
+abstract,Abgaz_2023,TNR@95%,52.88065843621399,fine-tuned 0.8B,no training papers
+abstract,Abgaz_2023,WSS@95%,42.29422464756708,fine-tuned 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,MAP,68.21610596058709,fine-tuned 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,R@10%,54.719764011799406,fine-tuned 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,TNR@95%,76.73429951690822,fine-tuned 0.8B,no training papers
+abstract,Boersma-van_Dam_2024,WSS@95%,63.409362719972655,fine-tuned 0.8B,no training papers
+abstract,Chakraborty_2023,MAP,3.836232281166378,fine-tuned 0.8B,no training papers
+abstract,Chakraborty_2023,R@10%,21.166666666666668,fine-tuned 0.8B,no training papers
+abstract,Chakraborty_2023,TNR@95%,42.58190647368587,fine-tuned 0.8B,no training papers
+abstract,Chakraborty_2023,WSS@95%,36.88407142636091,fine-tuned 0.8B,no training papers
+abstract,Chueca_2023,MAP,10.338930757671612,fine-tuned 0.8B,no training papers
+abstract,Chueca_2023,R@10%,9.65986394557823,fine-tuned 0.8B,no training papers
+abstract,Chueca_2023,TNR@95%,12.496690495101932,fine-tuned 0.8B,no training papers
+abstract,Chueca_2023,WSS@95%,6.822897816383158,fine-tuned 0.8B,no training papers
+abstract,Harms_2024,MAP,33.35519437268986,fine-tuned 0.8B,no training papers
+abstract,Harms_2024,R@10%,38.028169014084504,fine-tuned 0.8B,no training papers
+abstract,Harms_2024,TNR@95%,32.2664770033191,fine-tuned 0.8B,no training papers
+abstract,Harms_2024,WSS@95%,24.7588285960379,fine-tuned 0.8B,no training papers
+abstract,Lewowski_2021,MAP,61.52792639784792,fine-tuned 0.8B,no training papers
+abstract,Lewowski_2021,R@10%,57.464212678936605,fine-tuned 0.8B,no training papers
+abstract,Lewowski_2021,TNR@95%,75.18593644354293,fine-tuned 0.8B,no training papers
+abstract,Lewowski_2021,WSS@95%,63.20950060901339,fine-tuned 0.8B,no training papers
+abstract,Moran_2020,MAP,55.19803271188164,fine-tuned 0.8B,no training papers
+abstract,Moran_2020,R@10%,47.33441033925686,fine-tuned 0.8B,no training papers
+abstract,Moran_2020,TNR@95%,57.99652325076054,fine-tuned 0.8B,no training papers
+abstract,Moran_2020,WSS@95%,46.695077571346495,fine-tuned 0.8B,no training papers
+abstract,Roberts_2021,MAP,22.409859971548144,fine-tuned 0.8B,no training papers
+abstract,Roberts_2021,R@10%,68.56368563685636,fine-tuned 0.8B,no training papers
+abstract,Roberts_2021,TNR@95%,72.87268074216252,fine-tuned 0.8B,no training papers
+abstract,Roberts_2021,WSS@95%,65.92363862347548,fine-tuned 0.8B,no training papers
+abstract,Theobald_2021,MAP,83.74640719974725,fine-tuned 0.8B,no training papers
+abstract,Theobald_2021,R@10%,18.29710144927536,fine-tuned 0.8B,no training papers
+abstract,Theobald_2021,TNR@95%,51.896207584830336,fine-tuned 0.8B,no training papers
+abstract,Theobald_2021,WSS@95%,22.255460588793923,fine-tuned 0.8B,no training papers
+abstract,Toffalini_2021,MAP,76.28250339232365,fine-tuned 0.8B,no training papers
+abstract,Toffalini_2021,R@10%,35.317460317460316,fine-tuned 0.8B,no training papers
+abstract,Toffalini_2021,TNR@95%,69.0865093768905,fine-tuned 0.8B,no training papers
+abstract,Toffalini_2021,WSS@95%,49.05656003708854,fine-tuned 0.8B,no training papers
+abstract,Tumkaya_2018,MAP,46.063361199891325,fine-tuned 0.8B,no training papers
+abstract,Tumkaya_2018,R@10%,25.73529411764706,fine-tuned 0.8B,no training papers
+abstract,Tumkaya_2018,TNR@95%,44.10256410256411,fine-tuned 0.8B,no training papers
+abstract,Tumkaya_2018,WSS@95%,31.615811373092928,fine-tuned 0.8B,no training papers
+abstract,Walker_2018,MAP,14.355328291529352,fine-tuned 0.8B,no training papers
+abstract,Walker_2018,R@10%,60.689354275741714,fine-tuned 0.8B,no training papers
+abstract,Walker_2018,TNR@95%,65.89732982051225,fine-tuned 0.8B,no training papers
+abstract,Walker_2018,WSS@95%,59.90044476808521,fine-tuned 0.8B,no training papers
+final,Abgaz_2023,MAP,57.10867056271724,fine-tuned 0.8B,no training papers
+final,Abgaz_2023,R@10%,85.85858585858585,fine-tuned 0.8B,no training papers
+final,Abgaz_2023,TNR@95%,91.09523809523809,fine-tuned 0.8B,no training papers
+final,Abgaz_2023,WSS@95%,82.13051386994088,fine-tuned 0.8B,no training papers
+final,Attai_2022,MAP,26.58559773883913,fine-tuned 0.8B,no training papers
+final,Attai_2022,R@10%,47.3758865248227,fine-tuned 0.8B,no training papers
+final,Attai_2022,TNR@95%,50.3420485427795,fine-tuned 0.8B,no training papers
+final,Attai_2022,WSS@95%,42.512306610407876,fine-tuned 0.8B,no training papers
+final,Boersma-van_Dam_2024,MAP,58.64904328817955,fine-tuned 0.8B,no training papers
+final,Boersma-van_Dam_2024,R@10%,77.12418300653594,fine-tuned 0.8B,no training papers
+final,Boersma-van_Dam_2024,TNR@95%,85.23526230394809,fine-tuned 0.8B,no training papers
+final,Boersma-van_Dam_2024,WSS@95%,76.03536647872886,fine-tuned 0.8B,no training papers
+final,Bos_2018,MAP,23.670247439941473,fine-tuned 0.8B,no training papers
+final,Bos_2018,R@10%,90.0,fine-tuned 0.8B,no training papers
+final,Bos_2018,TNR@95%,78.41225626740948,fine-tuned 0.8B,no training papers
+final,Bos_2018,WSS@95%,73.25655281969817,fine-tuned 0.8B,no training papers
+final,Bosch_2021,MAP,3.2216274381258163,fine-tuned 0.8B,no training papers
+final,Bosch_2021,R@10%,28.333333333333332,fine-tuned 0.8B,no training papers
+final,Bosch_2021,TNR@95%,42.91787439613527,fine-tuned 0.8B,no training papers
+final,Bosch_2021,WSS@95%,37.48328557784145,fine-tuned 0.8B,no training papers
+final,Chakraborty_2023,MAP,0.7767818201382702,fine-tuned 0.8B,no training papers
+final,Chakraborty_2023,R@10%,30.952380952380953,fine-tuned 0.8B,no training papers
+final,Chakraborty_2023,TNR@95%,50.59418536101027,fine-tuned 0.8B,no training papers
+final,Chakraborty_2023,WSS@95%,45.47194627549283,fine-tuned 0.8B,no training papers
+final,Chueca_2023,MAP,3.785756987262951,fine-tuned 0.8B,no training papers
+final,Chueca_2023,R@10%,10.37037037037037,fine-tuned 0.8B,no training papers
+final,Chueca_2023,TNR@95%,12.881905474498069,fine-tuned 0.8B,no training papers
+final,Chueca_2023,WSS@95%,7.607069610326939,fine-tuned 0.8B,no training papers
+final,Donners_2021,MAP,54.77855404159512,fine-tuned 0.8B,no training papers
+final,Donners_2021,R@10%,83.33333333333334,fine-tuned 0.8B,no training papers
+final,Donners_2021,TNR@95%,58.436213991769556,fine-tuned 0.8B,no training papers
+final,Donners_2021,WSS@95%,50.68627450980392,fine-tuned 0.8B,no training papers
+final,Eggmann_2023,MAP,28.164192816604285,fine-tuned 0.8B,no training papers
+final,Eggmann_2023,R@10%,57.971014492753625,fine-tuned 0.8B,no training papers
+final,Eggmann_2023,TNR@95%,38.99292550977944,fine-tuned 0.8B,no training papers
+final,Eggmann_2023,WSS@95%,33.025889967637546,fine-tuned 0.8B,no training papers
+final,Hall_2011,MAP,67.64044468465558,fine-tuned 0.8B,no training papers
+final,Hall_2011,R@10%,100.0,fine-tuned 0.8B,no training papers
+final,Hall_2011,TNR@95%,97.43110695936478,fine-tuned 0.8B,no training papers
+final,Hall_2011,WSS@95%,91.31979695431471,fine-tuned 0.8B,no training papers
+final,Harms_2024,MAP,31.775267433832582,fine-tuned 0.8B,no training papers
+final,Harms_2024,R@10%,55.39906103286385,fine-tuned 0.8B,no training papers
+final,Harms_2024,TNR@95%,61.34055517941774,fine-tuned 0.8B,no training papers
+final,Harms_2024,WSS@95%,53.72093023255814,fine-tuned 0.8B,no training papers
+final,Kerschbaumer_2024b,MAP,14.755884391693135,fine-tuned 0.8B,no training papers
+final,Kerschbaumer_2024b,R@10%,74.6031746031746,fine-tuned 0.8B,no training papers
+final,Kerschbaumer_2024b,TNR@95%,83.08278212066546,fine-tuned 0.8B,no training papers
+final,Kerschbaumer_2024b,WSS@95%,77.10609659540775,fine-tuned 0.8B,no training papers
+final,Lewowski_2021,MAP,42.77651385036353,fine-tuned 0.8B,no training papers
+final,Lewowski_2021,R@10%,85.92592592592592,fine-tuned 0.8B,no training papers
+final,Lewowski_2021,TNR@95%,84.40826549780839,fine-tuned 0.8B,no training papers
+final,Lewowski_2021,WSS@95%,77.21680876979293,fine-tuned 0.8B,no training papers
+final,Menon_2022,MAP,79.98648162214597,fine-tuned 0.8B,no training papers
+final,Menon_2022,R@10%,81.08108108108108,fine-tuned 0.8B,no training papers
+final,Menon_2022,TNR@95%,83.3142857142857,fine-tuned 0.8B,no training papers
+final,Menon_2022,WSS@95%,72.13382507903056,fine-tuned 0.8B,no training papers
+final,Moran_2020,MAP,18.928404425813124,fine-tuned 0.8B,no training papers
+final,Moran_2020,R@10%,53.05164319248826,fine-tuned 0.8B,no training papers
+final,Moran_2020,TNR@95%,53.67198267375468,fine-tuned 0.8B,no training papers
+final,Moran_2020,WSS@95%,47.346293813445705,fine-tuned 0.8B,no training papers
+final,Parodis_2023b,MAP,58.48165425211321,fine-tuned 0.8B,no training papers
+final,Parodis_2023b,R@10%,91.88034188034187,fine-tuned 0.8B,no training papers
+final,Parodis_2023b,TNR@95%,88.40541721275666,fine-tuned 0.8B,no training papers
+final,Parodis_2023b,WSS@95%,81.71119102662898,fine-tuned 0.8B,no training papers
+final,Roberts_2021,MAP,8.553809398295398,fine-tuned 0.8B,no training papers
+final,Roberts_2021,R@10%,88.88888888888887,fine-tuned 0.8B,no training papers
+final,Roberts_2021,TNR@95%,83.18881337395516,fine-tuned 0.8B,no training papers
+final,Roberts_2021,WSS@95%,77.74683445972188,fine-tuned 0.8B,no training papers
+final,Seghers_2022,MAP,26.409986998247266,fine-tuned 0.8B,no training papers
+final,Seghers_2022,R@10%,85.71428571428571,fine-tuned 0.8B,no training papers
+final,Seghers_2022,TNR@95%,40.249305399113915,fine-tuned 0.8B,no training papers
+final,Seghers_2022,WSS@95%,35.01940153719872,fine-tuned 0.8B,no training papers
+final,Theobald_2021,MAP,39.313692053030124,fine-tuned 0.8B,no training papers
+final,Theobald_2021,R@10%,50.476190476190474,fine-tuned 0.8B,no training papers
+final,Theobald_2021,TNR@95%,49.78902953586498,fine-tuned 0.8B,no training papers
+final,Theobald_2021,WSS@95%,40.10921177587844,fine-tuned 0.8B,no training papers
+final,Toffalini_2021,MAP,46.263071374081925,fine-tuned 0.8B,no training papers
+final,Toffalini_2021,R@10%,68.46846846846847,fine-tuned 0.8B,no training papers
+final,Toffalini_2021,TNR@95%,77.61485826001955,fine-tuned 0.8B,no training papers
+final,Toffalini_2021,WSS@95%,68.75985164580436,fine-tuned 0.8B,no training papers
+final,Tumkaya_2018,MAP,29.567908536779914,fine-tuned 0.8B,no training papers
+final,Tumkaya_2018,R@10%,37.820512820512825,fine-tuned 0.8B,no training papers
+final,Tumkaya_2018,TNR@95%,57.05032386646736,fine-tuned 0.8B,no training papers
+final,Tumkaya_2018,WSS@95%,48.21312991215904,fine-tuned 0.8B,no training papers
+final,Walker_2018,MAP,13.234681951440718,fine-tuned 0.8B,no training papers
+final,Walker_2018,R@10%,91.89189189189189,fine-tuned 0.8B,no training papers
+final,Walker_2018,TNR@95%,86.20129056284868,fine-tuned 0.8B,no training papers
+final,Walker_2018,WSS@95%,80.94304398420823,fine-tuned 0.8B,no training papers
+final,van_der_Waal_2022,MAP,38.686779671312244,fine-tuned 0.8B,no training papers
+final,van_der_Waal_2022,R@10%,91.91919191919192,fine-tuned 0.8B,no training papers
+final,van_der_Waal_2022,TNR@95%,89.92736077481841,fine-tuned 0.8B,no training papers
+final,van_der_Waal_2022,WSS@95%,83.56053384175405,fine-tuned 0.8B,no training papers
+abstract,Abgaz_2023,MAP,52.463288617091244,base 4B,all
+abstract,Abgaz_2023,R@10%,45.88235294117647,base 4B,all
+abstract,Abgaz_2023,TNR@95%,61.57407407407407,base 4B,all
+abstract,Abgaz_2023,WSS@95%,49.979536152796726,base 4B,all
+abstract,Boersma-van_Dam_2024,MAP,50.4485320709623,base 4B,all
+abstract,Boersma-van_Dam_2024,R@10%,48.67256637168141,base 4B,all
+abstract,Boersma-van_Dam_2024,TNR@95%,19.827089337175792,base 4B,all
+abstract,Boersma-van_Dam_2024,WSS@95%,13.103008669046407,base 4B,all
+abstract,Chakraborty_2023,MAP,4.215369761990677,base 4B,all
+abstract,Chakraborty_2023,R@10%,26.5,base 4B,all
+abstract,Chakraborty_2023,TNR@95%,24.74694920064327,base 4B,all
+abstract,Chakraborty_2023,WSS@95%,19.380280382508587,base 4B,all
+abstract,Chueca_2023,MAP,15.443640128152778,base 4B,all
+abstract,Chueca_2023,R@10%,15.510204081632653,base 4B,all
+abstract,Chueca_2023,TNR@95%,22.875297855440827,base 4B,all
+abstract,Chueca_2023,WSS@95%,16.281216069489684,base 4B,all
+abstract,Harms_2024,MAP,40.21646935390575,base 4B,all
+abstract,Harms_2024,R@10%,43.66197183098591,base 4B,all
+abstract,Harms_2024,TNR@95%,62.87339971550497,base 4B,all
+abstract,Harms_2024,WSS@95%,52.55813953488372,base 4B,all
+abstract,Lewowski_2021,MAP,70.36671467555061,base 4B,all
+abstract,Lewowski_2021,R@10%,63.80368098159509,base 4B,all
+abstract,Lewowski_2021,TNR@95%,76.26774847870182,base 4B,all
+abstract,Lewowski_2021,WSS@95%,64.18392204628502,base 4B,all
+abstract,Moran_2020,MAP,32.27301294317002,base 4B,all
+abstract,Moran_2020,R@10%,29.079159935379646,base 4B,all
+abstract,Moran_2020,TNR@95%,35.524324324324326,base 4B,all
+abstract,Moran_2020,WSS@95%,26.903127383676583,base 4B,all
+abstract,Roberts_2021,MAP,35.34693712328486,base 4B,all
+abstract,Roberts_2021,R@10%,69.10569105691057,base 4B,all
+abstract,Roberts_2021,TNR@95%,78.56972016264052,base 4B,all
+abstract,Roberts_2021,WSS@95%,71.46375464684014,base 4B,all
+abstract,Theobald_2021,MAP,80.38824843807117,base 4B,all
+abstract,Theobald_2021,R@10%,17.391304347826086,base 4B,all
+abstract,Theobald_2021,TNR@95%,31.736526946107784,base 4B,all
+abstract,Theobald_2021,WSS@95%,12.663817663817662,base 4B,all
+abstract,Toffalini_2021,MAP,76.82939919573546,base 4B,all
+abstract,Toffalini_2021,R@10%,36.04651162790697,base 4B,all
+abstract,Toffalini_2021,TNR@95%,52.07956600361664,base 4B,all
+abstract,Toffalini_2021,WSS@95%,35.827586206896555,base 4B,all
+abstract,Tumkaya_2018,MAP,57.02353761474816,base 4B,all
+abstract,Tumkaya_2018,R@10%,34.55882352941176,base 4B,all
+abstract,Tumkaya_2018,TNR@95%,48.376068376068375,base 4B,all
+abstract,Tumkaya_2018,WSS@95%,35.083217753120664,base 4B,all
+abstract,Walker_2018,MAP,13.900992605653508,base 4B,all
+abstract,Walker_2018,R@10%,63.61256544502618,base 4B,all
+abstract,Walker_2018,TNR@95%,53.79041128388725,base 4B,all
+abstract,Walker_2018,WSS@95%,47.99908764931786,base 4B,all
+final,Abgaz_2023,MAP,66.07276737583796,base 4B,all
+final,Abgaz_2023,R@10%,90.9090909090909,base 4B,all
+final,Abgaz_2023,TNR@95%,84.42857142857143,base 4B,all
+final,Abgaz_2023,WSS@95%,75.76398362892223,base 4B,all
+final,Attai_2022,MAP,42.74835406056938,base 4B,all
+final,Attai_2022,R@10%,62.97872340425532,base 4B,all
+final,Attai_2022,TNR@95%,60.95986528206567,base 4B,all
+final,Attai_2022,WSS@95%,52.47761979989468,base 4B,all
+final,Boersma-van_Dam_2024,MAP,47.80546167055071,base 4B,all
+final,Boersma-van_Dam_2024,R@10%,73.52941176470588,base 4B,all
+final,Boersma-van_Dam_2024,TNR@95%,78.21409359870898,base 4B,all
+final,Boersma-van_Dam_2024,WSS@95%,69.40081591024988,base 4B,all
+final,Bos_2018,MAP,39.96377310709558,base 4B,all
+final,Bos_2018,R@10%,90.0,base 4B,all
+final,Bos_2018,TNR@95%,75.93836428289214,base 4B,all
+final,Bos_2018,WSS@95%,70.78864353312302,base 4B,all
+final,Bosch_2021,MAP,5.360457645946634,base 4B,all
+final,Bosch_2021,R@10%,41.53846153846154,base 4B,all
+final,Bosch_2021,TNR@95%,49.63698891860909,base 4B,all
+final,Bosch_2021,WSS@95%,44.084732968484616,base 4B,all
+final,Chakraborty_2023,MAP,1.1790907726339053,base 4B,all
+final,Chakraborty_2023,R@10%,17.857142857142858,base 4B,all
+final,Chakraborty_2023,TNR@95%,24.8347761332961,base 4B,all
+final,Chakraborty_2023,WSS@95%,19.779500510630392,base 4B,all
+final,Chueca_2023,MAP,6.053814250394216,base 4B,all
+final,Chueca_2023,R@10%,18.88888888888889,base 4B,all
+final,Chueca_2023,TNR@95%,25.888514777403664,base 4B,all
+final,Chueca_2023,WSS@95%,20.1900108577633,base 4B,all
+final,Donners_2021,MAP,80.94776418532636,base 4B,all
+final,Donners_2021,R@10%,86.66666666666667,base 4B,all
+final,Donners_2021,TNR@95%,78.77551020408163,base 4B,all
+final,Donners_2021,WSS@95%,69.23076923076923,base 4B,all
+final,Eggmann_2023,MAP,30.370253037754768,base 4B,all
+final,Eggmann_2023,R@10%,47.82608695652174,base 4B,all
+final,Eggmann_2023,TNR@95%,58.38509316770186,base 4B,all
+final,Eggmann_2023,WSS@95%,51.884057971014485,base 4B,all
+final,Hall_2011,MAP,67.0621976932991,base 4B,all
+final,Hall_2011,R@10%,97.11538461538461,base 4B,all
+final,Hall_2011,TNR@95%,96.32224168126095,base 4B,all
+final,Hall_2011,WSS@95%,90.22436267158841,base 4B,all
+final,Harms_2024,MAP,34.43536944339226,base 4B,all
+final,Harms_2024,R@10%,60.56338028169014,base 4B,all
+final,Harms_2024,TNR@95%,71.22545700744752,base 4B,all
+final,Harms_2024,WSS@95%,63.15245478036176,base 4B,all
+final,Kerschbaumer_2024b,MAP,10.91415159527455,base 4B,all
+final,Kerschbaumer_2024b,R@10%,76.19047619047619,base 4B,all
+final,Kerschbaumer_2024b,TNR@95%,78.74251497005989,base 4B,all
+final,Kerschbaumer_2024b,WSS@95%,72.82377291543465,base 4B,all
+final,Lewowski_2021,MAP,70.16085267934365,base 4B,all
+final,Lewowski_2021,R@10%,93.33333333333333,base 4B,all
+final,Lewowski_2021,TNR@95%,92.04758922980588,base 4B,all
+final,Lewowski_2021,WSS@95%,84.64677222898904,base 4B,all
+final,Menon_2022,MAP,69.73810410258555,base 4B,all
+final,Menon_2022,R@10%,75.67567567567568,base 4B,all
+final,Menon_2022,TNR@95%,60.73059360730594,base 4B,all
+final,Menon_2022,WSS@95%,51.315789473684205,base 4B,all
+final,Moran_2020,MAP,16.822443914313276,base 4B,all
+final,Moran_2020,R@10%,47.88732394366197,base 4B,all
+final,Moran_2020,TNR@95%,59.447275578204625,base 4B,all
+final,Moran_2020,WSS@95%,52.97101449275362,base 4B,all
+final,Parodis_2023b,MAP,64.59365910281146,base 4B,all
+final,Parodis_2023b,R@10%,93.58974358974359,base 4B,all
+final,Parodis_2023b,TNR@95%,82.49674902470741,base 4B,all
+final,Parodis_2023b,WSS@95%,75.93295946979353,base 4B,all
+final,Roberts_2021,MAP,17.546519998310725,base 4B,all
+final,Roberts_2021,R@10%,83.33333333333334,base 4B,all
+final,Roberts_2021,TNR@95%,89.08878504672897,base 4B,all
+final,Roberts_2021,WSS@95%,83.61524163568774,base 4B,all
+final,Seghers_2022,MAP,22.528772868792295,base 4B,all
+final,Seghers_2022,R@10%,85.71428571428571,base 4B,all
+final,Seghers_2022,TNR@95%,56.720071206052516,base 4B,all
+final,Seghers_2022,WSS@95%,51.39097744360902,base 4B,all
+final,Theobald_2021,MAP,38.637633697501144,base 4B,all
+final,Theobald_2021,R@10%,45.714285714285715,base 4B,all
+final,Theobald_2021,TNR@95%,48.10126582278481,base 4B,all
+final,Theobald_2021,WSS@95%,38.58974358974359,base 4B,all
+final,Toffalini_2021,MAP,58.51233101349311,base 4B,all
+final,Toffalini_2021,R@10%,78.37837837837837,base 4B,all
+final,Toffalini_2021,TNR@95%,84.73837209302324,base 4B,all
+final,Toffalini_2021,WSS@95%,75.55172413793103,base 4B,all
+final,Tumkaya_2018,MAP,34.35143547865845,base 4B,all
+final,Tumkaya_2018,R@10%,46.15384615384615,base 4B,all
+final,Tumkaya_2018,TNR@95%,64.57399103139014,base 4B,all
+final,Tumkaya_2018,WSS@95%,55.194174757281544,base 4B,all
+final,Walker_2018,MAP,10.102180908905662,base 4B,all
+final,Walker_2018,R@10%,91.8918918918919,base 4B,all
+final,Walker_2018,TNR@95%,88.10846476385076,base 4B,all
+final,Walker_2018,WSS@95%,82.84664021556937,base 4B,all
+final,van_der_Waal_2022,MAP,20.126588912746374,base 4B,all
+final,van_der_Waal_2022,R@10%,63.63636363636363,base 4B,all
+final,van_der_Waal_2022,TNR@95%,54.84633569739953,base 4B,all
+final,van_der_Waal_2022,WSS@95%,49.05027932960894,base 4B,all
+abstract,Abgaz_2023,MAP,52.463288617091244,base 4B,no training papers
+abstract,Abgaz_2023,R@10%,45.88235294117647,base 4B,no training papers
+abstract,Abgaz_2023,TNR@95%,61.57407407407407,base 4B,no training papers
+abstract,Abgaz_2023,WSS@95%,49.979536152796726,base 4B,no training papers
+abstract,Boersma-van_Dam_2024,MAP,50.465055968946835,base 4B,no training papers
+abstract,Boersma-van_Dam_2024,R@10%,48.67256637168141,base 4B,no training papers
+abstract,Boersma-van_Dam_2024,TNR@95%,19.768115942028984,base 4B,no training papers
+abstract,Boersma-van_Dam_2024,WSS@95%,13.04202972834444,base 4B,no training papers
+abstract,Chakraborty_2023,MAP,4.215369761990677,base 4B,no training papers
+abstract,Chakraborty_2023,R@10%,26.5,base 4B,no training papers
+abstract,Chakraborty_2023,TNR@95%,24.74694920064327,base 4B,no training papers
+abstract,Chakraborty_2023,WSS@95%,19.380280382508587,base 4B,no training papers
+abstract,Chueca_2023,MAP,15.443640128152778,base 4B,no training papers
+abstract,Chueca_2023,R@10%,15.510204081632653,base 4B,no training papers
+abstract,Chueca_2023,TNR@95%,22.875297855440827,base 4B,no training papers
+abstract,Chueca_2023,WSS@95%,16.281216069489684,base 4B,no training papers
+abstract,Harms_2024,MAP,40.21646935390575,base 4B,no training papers
+abstract,Harms_2024,R@10%,43.66197183098591,base 4B,no training papers
+abstract,Harms_2024,TNR@95%,62.87339971550497,base 4B,no training papers
+abstract,Harms_2024,WSS@95%,52.55813953488372,base 4B,no training papers
+abstract,Lewowski_2021,MAP,70.36671467555061,base 4B,no training papers
+abstract,Lewowski_2021,R@10%,63.80368098159509,base 4B,no training papers
+abstract,Lewowski_2021,TNR@95%,76.26774847870182,base 4B,no training papers
+abstract,Lewowski_2021,WSS@95%,64.18392204628502,base 4B,no training papers
+abstract,Moran_2020,MAP,32.27622319375716,base 4B,no training papers
+abstract,Moran_2020,R@10%,28.91760904684976,base 4B,no training papers
+abstract,Moran_2020,TNR@95%,35.245545415036936,base 4B,no training papers
+abstract,Moran_2020,WSS@95%,26.641447998467726,base 4B,no training papers
+abstract,Roberts_2021,MAP,35.348584848024636,base 4B,no training papers
+abstract,Roberts_2021,R@10%,69.10569105691057,base 4B,no training papers
+abstract,Roberts_2021,TNR@95%,78.52687140115164,base 4B,no training papers
+abstract,Roberts_2021,WSS@95%,71.41575390351899,base 4B,no training papers
+abstract,Theobald_2021,MAP,80.38824843807117,base 4B,no training papers
+abstract,Theobald_2021,R@10%,17.391304347826086,base 4B,no training papers
+abstract,Theobald_2021,TNR@95%,31.736526946107784,base 4B,no training papers
+abstract,Theobald_2021,WSS@95%,12.663817663817662,base 4B,no training papers
+abstract,Toffalini_2021,MAP,77.28531140452249,base 4B,no training papers
+abstract,Toffalini_2021,R@10%,36.904761904761905,base 4B,no training papers
+abstract,Toffalini_2021,TNR@95%,52.08711433756806,base 4B,no training papers
+abstract,Toffalini_2021,WSS@95%,36.02920723226704,base 4B,no training papers
+abstract,Tumkaya_2018,MAP,57.02353761474816,base 4B,no training papers
+abstract,Tumkaya_2018,R@10%,34.55882352941176,base 4B,no training papers
+abstract,Tumkaya_2018,TNR@95%,48.376068376068375,base 4B,no training papers
+abstract,Tumkaya_2018,WSS@95%,35.083217753120664,base 4B,no training papers
+abstract,Walker_2018,MAP,13.914580690979014,base 4B,no training papers
+abstract,Walker_2018,R@10%,63.61256544502618,base 4B,no training papers
+abstract,Walker_2018,TNR@95%,53.77446817776036,base 4B,no training papers
+abstract,Walker_2018,WSS@95%,47.97594825555247,base 4B,no training papers
+final,Abgaz_2023,MAP,66.07276737583796,base 4B,no training papers
+final,Abgaz_2023,R@10%,90.9090909090909,base 4B,no training papers
+final,Abgaz_2023,TNR@95%,84.42857142857143,base 4B,no training papers
+final,Abgaz_2023,WSS@95%,75.76398362892223,base 4B,no training papers
+final,Attai_2022,MAP,42.7520849507328,base 4B,no training papers
+final,Attai_2022,R@10%,62.97872340425532,base 4B,no training papers
+final,Attai_2022,TNR@95%,61.03457970199606,base 4B,no training papers
+final,Attai_2022,WSS@95%,52.542194092826996,base 4B,no training papers
+final,Boersma-van_Dam_2024,MAP,47.80561465247437,base 4B,no training papers
+final,Boersma-van_Dam_2024,R@10%,73.52941176470588,base 4B,no training papers
+final,Boersma-van_Dam_2024,TNR@95%,78.09626825310978,base 4B,no training papers
+final,Boersma-van_Dam_2024,WSS@95%,69.26960533059969,base 4B,no training papers
+final,Bos_2018,MAP,39.96484813316496,base 4B,no training papers
+final,Bos_2018,R@10%,90.0,base 4B,no training papers
+final,Bos_2018,TNR@95%,76.08436132113012,base 4B,no training papers
+final,Bos_2018,WSS@95%,70.93328038125496,base 4B,no training papers
+final,Bosch_2021,MAP,4.952720307332315,base 4B,no training papers
+final,Bosch_2021,R@10%,41.66666666666667,base 4B,no training papers
+final,Bosch_2021,TNR@95%,49.95169082125604,base 4B,no training papers
+final,Bosch_2021,WSS@95%,44.43648519579752,base 4B,no training papers
+final,Chakraborty_2023,MAP,1.1790907726339053,base 4B,no training papers
+final,Chakraborty_2023,R@10%,17.857142857142858,base 4B,no training papers
+final,Chakraborty_2023,TNR@95%,24.8347761332961,base 4B,no training papers
+final,Chakraborty_2023,WSS@95%,19.779500510630392,base 4B,no training papers
+final,Chueca_2023,MAP,6.053814250394216,base 4B,no training papers
+final,Chueca_2023,R@10%,18.88888888888889,base 4B,no training papers
+final,Chueca_2023,TNR@95%,25.888514777403664,base 4B,no training papers
+final,Chueca_2023,WSS@95%,20.1900108577633,base 4B,no training papers
+final,Donners_2021,MAP,74.93453529743852,base 4B,no training papers
+final,Donners_2021,R@10%,91.66666666666666,base 4B,no training papers
+final,Donners_2021,TNR@95%,79.42386831275721,base 4B,no training papers
+final,Donners_2021,WSS@95%,70.68627450980391,base 4B,no training papers
+final,Eggmann_2023,MAP,30.410358937948264,base 4B,no training papers
+final,Eggmann_2023,R@10%,47.82608695652174,base 4B,no training papers
+final,Eggmann_2023,TNR@95%,58.30212234706617,base 4B,no training papers
+final,Eggmann_2023,WSS@95%,51.79611650485436,base 4B,no training papers
+final,Hall_2011,MAP,67.0621976932991,base 4B,no training papers
+final,Hall_2011,R@10%,97.11538461538461,base 4B,no training papers
+final,Hall_2011,TNR@95%,96.3218122372723,base 4B,no training papers
+final,Hall_2011,WSS@95%,90.22381172127365,base 4B,no training papers
+final,Harms_2024,MAP,34.43536944339226,base 4B,no training papers
+final,Harms_2024,R@10%,60.56338028169014,base 4B,no training papers
+final,Harms_2024,TNR@95%,71.22545700744752,base 4B,no training papers
+final,Harms_2024,WSS@95%,63.15245478036176,base 4B,no training papers
+final,Kerschbaumer_2024b,MAP,10.925627649993615,base 4B,no training papers
+final,Kerschbaumer_2024b,R@10%,76.19047619047619,base 4B,no training papers
+final,Kerschbaumer_2024b,TNR@95%,78.8334335538184,base 4B,no training papers
+final,Kerschbaumer_2024b,WSS@95%,72.90973871733966,base 4B,no training papers
+final,Lewowski_2021,MAP,70.16085267934365,base 4B,no training papers
+final,Lewowski_2021,R@10%,93.33333333333333,base 4B,no training papers
+final,Lewowski_2021,TNR@95%,92.04758922980588,base 4B,no training papers
+final,Lewowski_2021,WSS@95%,84.64677222898904,base 4B,no training papers
+final,Menon_2022,MAP,69.73918442391795,base 4B,no training papers
+final,Menon_2022,R@10%,75.67567567567568,base 4B,no training papers
+final,Menon_2022,TNR@95%,60.68571428571429,base 4B,no training papers
+final,Menon_2022,WSS@95%,51.26975763962065,base 4B,no training papers
+final,Moran_2020,MAP,16.822762569305468,base 4B,no training papers
+final,Moran_2020,R@10%,47.183098591549296,base 4B,no training papers
+final,Moran_2020,TNR@95%,59.28332348887576,base 4B,no training papers
+final,Moran_2020,WSS@95%,52.805018195747934,base 4B,no training papers
+final,Parodis_2023b,MAP,64.62980806330278,base 4B,no training papers
+final,Parodis_2023b,R@10%,93.58974358974359,base 4B,no training papers
+final,Parodis_2023b,TNR@95%,82.59501965923984,base 4B,no training papers
+final,Parodis_2023b,WSS@95%,76.01721037760082,base 4B,no training papers
+final,Roberts_2021,MAP,17.546722630092304,base 4B,no training papers
+final,Roberts_2021,R@10%,83.33333333333334,base 4B,no training papers
+final,Roberts_2021,TNR@95%,89.05554253573939,base 4B,no training papers
+final,Roberts_2021,WSS@95%,83.58075040783034,base 4B,no training papers
+final,Seghers_2022,MAP,22.53762431420109,base 4B,no training papers
+final,Seghers_2022,R@10%,82.14285714285714,base 4B,no training papers
+final,Seghers_2022,TNR@95%,56.994818652849744,base 4B,no training papers
+final,Seghers_2022,WSS@95%,51.65995074994403,base 4B,no training papers
+final,Theobald_2021,MAP,38.637633697501144,base 4B,no training papers
+final,Theobald_2021,R@10%,45.714285714285715,base 4B,no training papers
+final,Theobald_2021,TNR@95%,48.10126582278481,base 4B,no training papers
+final,Theobald_2021,WSS@95%,38.58974358974359,base 4B,no training papers
+final,Toffalini_2021,MAP,58.9961260522261,base 4B,no training papers
+final,Toffalini_2021,R@10%,78.37837837837837,base 4B,no training papers
+final,Toffalini_2021,TNR@95%,85.04398826979472,base 4B,no training papers
+final,Toffalini_2021,WSS@95%,75.80667593880389,base 4B,no training papers
+final,Tumkaya_2018,MAP,34.35143547865845,base 4B,no training papers
+final,Tumkaya_2018,R@10%,46.15384615384615,base 4B,no training papers
+final,Tumkaya_2018,TNR@95%,64.57399103139014,base 4B,no training papers
+final,Tumkaya_2018,WSS@95%,55.194174757281544,base 4B,no training papers
+final,Walker_2018,MAP,10.103914267688996,base 4B,no training papers
+final,Walker_2018,R@10%,91.8918918918919,base 4B,no training papers
+final,Walker_2018,TNR@95%,88.02397782695573,base 4B,no training papers
+final,Walker_2018,WSS@95%,82.75995373840782,base 4B,no training papers
+final,van_der_Waal_2022,MAP,23.148248734817134,base 4B,no training papers
+final,van_der_Waal_2022,R@10%,66.66666666666666,base 4B,no training papers
+final,van_der_Waal_2022,TNR@95%,55.690072639225185,base 4B,no training papers
+final,van_der_Waal_2022,WSS@95%,49.86177311725453,base 4B,no training papers
+abstract,Abgaz_2023,MAP,61.97401000038661,fine-tuned 4B,all
+abstract,Abgaz_2023,R@10%,51.76470588235295,fine-tuned 4B,all
+abstract,Abgaz_2023,TNR@95%,77.62345679012346,fine-tuned 4B,all
+abstract,Abgaz_2023,WSS@95%,64.16780354706685,fine-tuned 4B,all
+abstract,Boersma-van_Dam_2024,MAP,62.97725919047758,fine-tuned 4B,all
+abstract,Boersma-van_Dam_2024,R@10%,54.86725663716814,fine-tuned 4B,all
+abstract,Boersma-van_Dam_2024,TNR@95%,71.06628242074929,fine-tuned 4B,all
+abstract,Boersma-van_Dam_2024,WSS@95%,58.43702192758796,fine-tuned 4B,all
+abstract,Chakraborty_2023,MAP,3.79667878920208,fine-tuned 4B,all
+abstract,Chakraborty_2023,R@10%,19.0,fine-tuned 4B,all
+abstract,Chakraborty_2023,TNR@95%,45.426165925645634,fine-tuned 4B,all
+abstract,Chakraborty_2023,WSS@95%,39.67551759353821,fine-tuned 4B,all
+abstract,Chueca_2023,MAP,6.39452427588086,fine-tuned 4B,all
+abstract,Chueca_2023,R@10%,2.4489795918367347,fine-tuned 4B,all
+abstract,Chueca_2023,TNR@95%,9.571088165210483,fine-tuned 4B,all
+abstract,Chueca_2023,WSS@95%,4.156713716974303,fine-tuned 4B,all
+abstract,Harms_2024,MAP,58.01936902963074,fine-tuned 4B,all
+abstract,Harms_2024,R@10%,59.154929577464785,fine-tuned 4B,all
+abstract,Harms_2024,TNR@95%,72.40398293029871,fine-tuned 4B,all
+abstract,Harms_2024,WSS@95%,61.21447028423772,fine-tuned 4B,all
+abstract,Lewowski_2021,MAP,71.37691022604017,fine-tuned 4B,all
+abstract,Lewowski_2021,R@10%,64.41717791411043,fine-tuned 4B,all
+abstract,Lewowski_2021,TNR@95%,81.81203515889113,fine-tuned 4B,all
+abstract,Lewowski_2021,WSS@95%,69.17783191230207,fine-tuned 4B,all
+abstract,Moran_2020,MAP,63.37016569887209,fine-tuned 4B,all
+abstract,Moran_2020,R@10%,54.281098546042,fine-tuned 4B,all
+abstract,Moran_2020,TNR@95%,62.57297297297298,fine-tuned 4B,all
+abstract,Moran_2020,WSS@95%,50.75896262395118,fine-tuned 4B,all
+abstract,Roberts_2021,MAP,43.57166848485672,fine-tuned 4B,all
+abstract,Roberts_2021,R@10%,88.6178861788618,fine-tuned 4B,all
+abstract,Roberts_2021,TNR@95%,84.95575221238938,fine-tuned 4B,all
+abstract,Roberts_2021,WSS@95%,77.66728624535315,fine-tuned 4B,all
+abstract,Theobald_2021,MAP,84.83532256976292,fine-tuned 4B,all
+abstract,Theobald_2021,R@10%,17.391304347826086,fine-tuned 4B,all
+abstract,Theobald_2021,TNR@95%,48.50299401197605,fine-tuned 4B,all
+abstract,Theobald_2021,WSS@95%,20.64102564102564,fine-tuned 4B,all
+abstract,Toffalini_2021,MAP,82.1866676788116,fine-tuned 4B,all
+abstract,Toffalini_2021,R@10%,38.372093023255815,fine-tuned 4B,all
+abstract,Toffalini_2021,TNR@95%,79.92766726943941,fine-tuned 4B,all
+abstract,Toffalini_2021,WSS@95%,57.068965517241374,fine-tuned 4B,all
+abstract,Tumkaya_2018,MAP,69.15725099880525,fine-tuned 4B,all
+abstract,Tumkaya_2018,R@10%,39.705882352941174,fine-tuned 4B,all
+abstract,Tumkaya_2018,TNR@95%,55.72649572649573,fine-tuned 4B,all
+abstract,Tumkaya_2018,WSS@95%,41.04715672676838,fine-tuned 4B,all
+abstract,Walker_2018,MAP,22.032378913505656,fine-tuned 4B,all
+abstract,Walker_2018,R@10%,86.2565445026178,fine-tuned 4B,all
+abstract,Walker_2018,TNR@95%,82.87143873875816,fine-tuned 4B,all
+abstract,Walker_2018,WSS@95%,76.60870764465001,fine-tuned 4B,all
+final,Abgaz_2023,MAP,65.31510580524244,fine-tuned 4B,all
+final,Abgaz_2023,R@10%,93.93939393939394,fine-tuned 4B,all
+final,Abgaz_2023,TNR@95%,93.71428571428572,fine-tuned 4B,all
+final,Abgaz_2023,WSS@95%,84.63165075034105,fine-tuned 4B,all
+final,Attai_2022,MAP,45.66374143780877,fine-tuned 4B,all
+final,Attai_2022,R@10%,65.95744680851064,fine-tuned 4B,all
+final,Attai_2022,TNR@95%,56.160538871737295,fine-tuned 4B,all
+final,Attai_2022,WSS@95%,47.97525013164823,fine-tuned 4B,all
+final,Boersma-van_Dam_2024,MAP,63.12878583945258,fine-tuned 4B,all
+final,Boersma-van_Dam_2024,R@10%,84.31372549019608,fine-tuned 4B,all
+final,Boersma-van_Dam_2024,TNR@95%,87.57396449704143,fine-tuned 4B,all
+final,Boersma-van_Dam_2024,WSS@95%,78.27383987761345,fine-tuned 4B,all
+final,Bos_2018,MAP,52.74542661639436,fine-tuned 4B,all
+final,Bos_2018,R@10%,100.0,fine-tuned 4B,all
+final,Bos_2018,TNR@95%,96.52311339391545,fine-tuned 4B,all
+final,Bos_2018,WSS@95%,91.33280757097792,fine-tuned 4B,all
+final,Bosch_2021,MAP,24.584052840799753,fine-tuned 4B,all
+final,Bosch_2021,R@10%,93.84615384615384,fine-tuned 4B,all
+final,Bosch_2021,TNR@95%,90.90561711883836,fine-tuned 4B,all
+final,Bosch_2021,WSS@95%,84.84714096999434,fine-tuned 4B,all
+final,Chakraborty_2023,MAP,0.7728914400726603,fine-tuned 4B,all
+final,Chakraborty_2023,R@10%,35.714285714285715,fine-tuned 4B,all
+final,Chakraborty_2023,TNR@95%,61.22126035558038,fine-tuned 4B,all
+final,Chakraborty_2023,WSS@95%,56.07139541361062,fine-tuned 4B,all
+final,Chueca_2023,MAP,2.3421980763702197,fine-tuned 4B,all
+final,Chueca_2023,R@10%,1.1111111111111112,fine-tuned 4B,all
+final,Chueca_2023,TNR@95%,8.567153011597457,fine-tuned 4B,all
+final,Chueca_2023,WSS@95%,3.4328628302569664,fine-tuned 4B,all
+final,Donners_2021,MAP,72.3544626130833,fine-tuned 4B,all
+final,Donners_2021,R@10%,73.33333333333333,fine-tuned 4B,all
+final,Donners_2021,TNR@95%,88.16326530612245,fine-tuned 4B,all
+final,Donners_2021,WSS@95%,78.07692307692308,fine-tuned 4B,all
+final,Eggmann_2023,MAP,62.163165862066364,fine-tuned 4B,all
+final,Eggmann_2023,R@10%,82.6086956521739,fine-tuned 4B,all
+final,Eggmann_2023,TNR@95%,77.63975155279503,fine-tuned 4B,all
+final,Eggmann_2023,WSS@95%,70.60386473429952,fine-tuned 4B,all
+final,Hall_2011,MAP,69.6718704824315,fine-tuned 4B,all
+final,Hall_2011,R@10%,100.0,fine-tuned 4B,all
+final,Hall_2011,TNR@95%,99.01926444833626,fine-tuned 4B,all
+final,Hall_2011,WSS@95%,92.88902987657168,fine-tuned 4B,all
+final,Harms_2024,MAP,53.852454315631185,fine-tuned 4B,all
+final,Harms_2024,R@10%,76.05633802816901,fine-tuned 4B,all
+final,Harms_2024,TNR@95%,84.29248476641843,fine-tuned 4B,all
+final,Harms_2024,WSS@95%,75.62015503875969,fine-tuned 4B,all
+final,Kerschbaumer_2024b,MAP,14.829152648759592,fine-tuned 4B,all
+final,Kerschbaumer_2024b,R@10%,95.23809523809523,fine-tuned 4B,all
+final,Kerschbaumer_2024b,TNR@95%,91.1377245508982,fine-tuned 4B,all
+final,Kerschbaumer_2024b,WSS@95%,85.06505026611471,fine-tuned 4B,all
+final,Lewowski_2021,MAP,66.95971461266038,fine-tuned 4B,all
+final,Lewowski_2021,R@10%,93.33333333333333,fine-tuned 4B,all
+final,Lewowski_2021,TNR@95%,87.53913587977458,fine-tuned 4B,all
+final,Lewowski_2021,WSS@95%,80.26187576126674,fine-tuned 4B,all
+final,Menon_2022,MAP,88.01358933510794,fine-tuned 4B,all
+final,Menon_2022,R@10%,85.13513513513513,fine-tuned 4B,all
+final,Menon_2022,TNR@95%,84.81735159817352,fine-tuned 4B,all
+final,Menon_2022,WSS@95%,73.52631578947368,fine-tuned 4B,all
+final,Moran_2020,MAP,41.447473455301676,fine-tuned 4B,all
+final,Moran_2020,R@10%,71.83098591549296,fine-tuned 4B,all
+final,Moran_2020,TNR@95%,60.21168169345354,fine-tuned 4B,all
+final,Moran_2020,WSS@95%,53.71472158657513,fine-tuned 4B,all
+final,Parodis_2023b,MAP,58.19226455979538,fine-tuned 4B,all
+final,Parodis_2023b,R@10%,96.15384615384616,fine-tuned 4B,all
+final,Parodis_2023b,TNR@95%,95.47464239271781,fine-tuned 4B,all
+final,Parodis_2023b,WSS@95%,88.6528167218965,fine-tuned 4B,all
+final,Roberts_2021,MAP,19.088077970872956,fine-tuned 4B,all
+final,Roberts_2021,R@10%,95.83333333333334,fine-tuned 4B,all
+final,Roberts_2021,TNR@95%,92.17289719626169,fine-tuned 4B,all
+final,Roberts_2021,WSS@95%,86.682156133829,fine-tuned 4B,all
+final,Seghers_2022,MAP,25.2885493556802,fine-tuned 4B,all
+final,Seghers_2022,R@10%,89.28571428571429,fine-tuned 4B,all
+final,Seghers_2022,TNR@95%,67.02269692923899,fine-tuned 4B,all
+final,Seghers_2022,WSS@95%,61.629809818664306,fine-tuned 4B,all
+final,Theobald_2021,MAP,44.94400352764738,fine-tuned 4B,all
+final,Theobald_2021,R@10%,54.285714285714285,fine-tuned 4B,all
+final,Theobald_2021,TNR@95%,72.15189873417721,fine-tuned 4B,all
+final,Theobald_2021,WSS@95%,60.242165242165235,fine-tuned 4B,all
+final,Toffalini_2021,MAP,59.10500762519382,fine-tuned 4B,all
+final,Toffalini_2021,R@10%,81.08108108108108,fine-tuned 4B,all
+final,Toffalini_2021,TNR@95%,80.37790697674419,fine-tuned 4B,all
+final,Toffalini_2021,WSS@95%,71.41379310344827,fine-tuned 4B,all
+final,Tumkaya_2018,MAP,49.16903594378918,fine-tuned 4B,all
+final,Tumkaya_2018,R@10%,61.53846153846154,fine-tuned 4B,all
+final,Tumkaya_2018,TNR@95%,78.47533632286996,fine-tuned 4B,all
+final,Tumkaya_2018,WSS@95%,68.09292649098474,fine-tuned 4B,all
+final,Walker_2018,MAP,26.074424585217553,fine-tuned 4B,all
+final,Walker_2018,R@10%,95.94594594594594,fine-tuned 4B,all
+final,Walker_2018,TNR@95%,90.3965264031671,fine-tuned 4B,all
+final,Walker_2018,WSS@95%,85.12751692092253,fine-tuned 4B,all
+final,van_der_Waal_2022,MAP,57.26707062215767,fine-tuned 4B,all
+final,van_der_Waal_2022,R@10%,100.0,fine-tuned 4B,all
+final,van_der_Waal_2022,TNR@95%,95.08274231678487,fine-tuned 4B,all
+final,van_der_Waal_2022,WSS@95%,88.66852886405958,fine-tuned 4B,all
+abstract,Abgaz_2023,MAP,61.97401000038661,fine-tuned 4B,no training papers
+abstract,Abgaz_2023,R@10%,51.76470588235295,fine-tuned 4B,no training papers
+abstract,Abgaz_2023,TNR@95%,77.62345679012346,fine-tuned 4B,no training papers
+abstract,Abgaz_2023,WSS@95%,64.16780354706685,fine-tuned 4B,no training papers
+abstract,Boersma-van_Dam_2024,MAP,63.08338656825403,fine-tuned 4B,no training papers
+abstract,Boersma-van_Dam_2024,R@10%,54.86725663716814,fine-tuned 4B,no training papers
+abstract,Boersma-van_Dam_2024,TNR@95%,71.01449275362319,fine-tuned 4B,no training papers
+abstract,Boersma-van_Dam_2024,WSS@95%,58.35212711430036,fine-tuned 4B,no training papers
+abstract,Chakraborty_2023,MAP,3.79667878920208,fine-tuned 4B,no training papers
+abstract,Chakraborty_2023,R@10%,19.0,fine-tuned 4B,no training papers
+abstract,Chakraborty_2023,TNR@95%,45.426165925645634,fine-tuned 4B,no training papers
+abstract,Chakraborty_2023,WSS@95%,39.67551759353821,fine-tuned 4B,no training papers
+abstract,Chueca_2023,MAP,6.39452427588086,fine-tuned 4B,no training papers
+abstract,Chueca_2023,R@10%,2.4489795918367347,fine-tuned 4B,no training papers
+abstract,Chueca_2023,TNR@95%,9.571088165210483,fine-tuned 4B,no training papers
+abstract,Chueca_2023,WSS@95%,4.156713716974303,fine-tuned 4B,no training papers
+abstract,Harms_2024,MAP,58.01936902963074,fine-tuned 4B,no training papers
+abstract,Harms_2024,R@10%,59.154929577464785,fine-tuned 4B,no training papers
+abstract,Harms_2024,TNR@95%,72.40398293029871,fine-tuned 4B,no training papers
+abstract,Harms_2024,WSS@95%,61.21447028423772,fine-tuned 4B,no training papers
+abstract,Lewowski_2021,MAP,71.37691022604017,fine-tuned 4B,no training papers
+abstract,Lewowski_2021,R@10%,64.41717791411043,fine-tuned 4B,no training papers
+abstract,Lewowski_2021,TNR@95%,81.81203515889113,fine-tuned 4B,no training papers
+abstract,Lewowski_2021,WSS@95%,69.17783191230207,fine-tuned 4B,no training papers
+abstract,Moran_2020,MAP,63.42356558435647,fine-tuned 4B,no training papers
+abstract,Moran_2020,R@10%,54.281098546042,fine-tuned 4B,no training papers
+abstract,Moran_2020,TNR@95%,62.407648848326815,fine-tuned 4B,no training papers
+abstract,Moran_2020,WSS@95%,50.583221605056494,fine-tuned 4B,no training papers
+abstract,Roberts_2021,MAP,43.57342961542277,fine-tuned 4B,no training papers
+abstract,Roberts_2021,R@10%,88.6178861788618,fine-tuned 4B,no training papers
+abstract,Roberts_2021,TNR@95%,84.93282149712093,fine-tuned 4B,no training papers
+abstract,Roberts_2021,WSS@95%,77.63807970170123,fine-tuned 4B,no training papers
+abstract,Theobald_2021,MAP,84.83532256976292,fine-tuned 4B,no training papers
+abstract,Theobald_2021,R@10%,17.391304347826086,fine-tuned 4B,no training papers
+abstract,Theobald_2021,TNR@95%,48.50299401197605,fine-tuned 4B,no training papers
+abstract,Theobald_2021,WSS@95%,20.64102564102564,fine-tuned 4B,no training papers
+abstract,Toffalini_2021,MAP,82.25311197993483,fine-tuned 4B,no training papers
+abstract,Toffalini_2021,R@10%,38.69047619047619,fine-tuned 4B,no training papers
+abstract,Toffalini_2021,TNR@95%,80.03629764065336,fine-tuned 4B,no training papers
+abstract,Toffalini_2021,WSS@95%,57.44784422809457,fine-tuned 4B,no training papers
+abstract,Tumkaya_2018,MAP,69.15725099880525,fine-tuned 4B,no training papers
+abstract,Tumkaya_2018,R@10%,39.705882352941174,fine-tuned 4B,no training papers
+abstract,Tumkaya_2018,TNR@95%,55.72649572649573,fine-tuned 4B,no training papers
+abstract,Tumkaya_2018,WSS@95%,41.04715672676838,fine-tuned 4B,no training papers
+abstract,Walker_2018,MAP,22.039674473413008,fine-tuned 4B,no training papers
+abstract,Walker_2018,R@10%,85.99476439790575,fine-tuned 4B,no training papers
+abstract,Walker_2018,TNR@95%,82.73564569860866,fine-tuned 4B,no training papers
+abstract,Walker_2018,WSS@95%,76.46323702640765,fine-tuned 4B,no training papers
+final,Abgaz_2023,MAP,65.31510580524244,fine-tuned 4B,no training papers
+final,Abgaz_2023,R@10%,93.93939393939394,fine-tuned 4B,no training papers
+final,Abgaz_2023,TNR@95%,93.71428571428572,fine-tuned 4B,no training papers
+final,Abgaz_2023,WSS@95%,84.63165075034105,fine-tuned 4B,no training papers
+final,Attai_2022,MAP,45.665061740235316,fine-tuned 4B,no training papers
+final,Attai_2022,R@10%,65.95744680851064,fine-tuned 4B,no training papers
+final,Attai_2022,TNR@95%,56.14281698060163,fine-tuned 4B,no training papers
+final,Attai_2022,WSS@95%,47.95358649789029,fine-tuned 4B,no training papers
+final,Boersma-van_Dam_2024,MAP,63.188863431846606,fine-tuned 4B,no training papers
+final,Boersma-van_Dam_2024,R@10%,84.31372549019608,fine-tuned 4B,no training papers
+final,Boersma-van_Dam_2024,TNR@95%,87.56084369929692,fine-tuned 4B,no training papers
+final,Boersma-van_Dam_2024,WSS@95%,78.2393644284982,fine-tuned 4B,no training papers
+final,Bos_2018,MAP,52.754240295223894,fine-tuned 4B,no training papers
+final,Bos_2018,R@10%,100.0,fine-tuned 4B,no training papers
+final,Bos_2018,TNR@95%,96.55789892558695,fine-tuned 4B,no training papers
+final,Bos_2018,WSS@95%,91.36616362192215,fine-tuned 4B,no training papers
+final,Bosch_2021,MAP,25.94493594776026,fine-tuned 4B,no training papers
+final,Bosch_2021,R@10%,95.0,fine-tuned 4B,no training papers
+final,Bosch_2021,TNR@95%,90.9951690821256,fine-tuned 4B,no training papers
+final,Bosch_2021,WSS@95%,85.0095510983763,fine-tuned 4B,no training papers
+final,Chakraborty_2023,MAP,0.7728914400726603,fine-tuned 4B,no training papers
+final,Chakraborty_2023,R@10%,35.714285714285715,fine-tuned 4B,no training papers
+final,Chakraborty_2023,TNR@95%,61.22126035558038,fine-tuned 4B,no training papers
+final,Chakraborty_2023,WSS@95%,56.07139541361062,fine-tuned 4B,no training papers
+final,Chueca_2023,MAP,2.3421980763702197,fine-tuned 4B,no training papers
+final,Chueca_2023,R@10%,1.1111111111111112,fine-tuned 4B,no training papers
+final,Chueca_2023,TNR@95%,8.567153011597457,fine-tuned 4B,no training papers
+final,Chueca_2023,WSS@95%,3.4328628302569664,fine-tuned 4B,no training papers
+final,Donners_2021,MAP,71.96414696414696,fine-tuned 4B,no training papers
+final,Donners_2021,R@10%,83.33333333333334,fine-tuned 4B,no training papers
+final,Donners_2021,TNR@95%,88.88888888888889,fine-tuned 4B,no training papers
+final,Donners_2021,WSS@95%,79.70588235294117,fine-tuned 4B,no training papers
+final,Eggmann_2023,MAP,62.163165862066364,fine-tuned 4B,no training papers
+final,Eggmann_2023,R@10%,82.6086956521739,fine-tuned 4B,no training papers
+final,Eggmann_2023,TNR@95%,77.52808988764045,fine-tuned 4B,no training papers
+final,Eggmann_2023,WSS@95%,70.48543689320388,fine-tuned 4B,no training papers
+final,Hall_2011,MAP,69.6718704824315,fine-tuned 4B,no training papers
+final,Hall_2011,R@10%,100.0,fine-tuned 4B,no training papers
+final,Hall_2011,TNR@95%,99.01914992993927,fine-tuned 4B,no training papers
+final,Hall_2011,WSS@95%,92.88878634056299,fine-tuned 4B,no training papers
+final,Harms_2024,MAP,53.852454315631185,fine-tuned 4B,no training papers
+final,Harms_2024,R@10%,76.05633802816901,fine-tuned 4B,no training papers
+final,Harms_2024,TNR@95%,84.29248476641843,fine-tuned 4B,no training papers
+final,Harms_2024,WSS@95%,75.62015503875969,fine-tuned 4B,no training papers
+final,Kerschbaumer_2024b,MAP,14.831011678531953,fine-tuned 4B,no training papers
+final,Kerschbaumer_2024b,R@10%,95.23809523809523,fine-tuned 4B,no training papers
+final,Kerschbaumer_2024b,TNR@95%,91.10042092603729,fine-tuned 4B,no training papers
+final,Kerschbaumer_2024b,WSS@95%,85.02375296912113,fine-tuned 4B,no training papers
+final,Lewowski_2021,MAP,66.95971461266038,fine-tuned 4B,no training papers
+final,Lewowski_2021,R@10%,93.33333333333333,fine-tuned 4B,no training papers
+final,Lewowski_2021,TNR@95%,87.53913587977458,fine-tuned 4B,no training papers
+final,Lewowski_2021,WSS@95%,80.26187576126674,fine-tuned 4B,no training papers
+final,Menon_2022,MAP,88.01358933510794,fine-tuned 4B,no training papers
+final,Menon_2022,R@10%,85.13513513513513,fine-tuned 4B,no training papers
+final,Menon_2022,TNR@95%,84.8,fine-tuned 4B,no training papers
+final,Menon_2022,WSS@95%,73.50368809272918,fine-tuned 4B,no training papers
+final,Moran_2020,MAP,41.45748196253892,fine-tuned 4B,no training papers
+final,Moran_2020,R@10%,71.83098591549296,fine-tuned 4B,no training papers
+final,Moran_2020,TNR@95%,60.051191179366015,fine-tuned 4B,no training papers
+final,Moran_2020,WSS@95%,53.55200153227351,fine-tuned 4B,no training papers
+final,Parodis_2023b,MAP,58.249043997633734,fine-tuned 4B,no training papers
+final,Parodis_2023b,R@10%,96.15384615384616,fine-tuned 4B,no training papers
+final,Parodis_2023b,TNR@95%,95.51769331585845,fine-tuned 4B,no training papers
+final,Parodis_2023b,WSS@95%,88.6809658361161,fine-tuned 4B,no training papers
+final,Roberts_2021,MAP,19.088330324066487,fine-tuned 4B,no training papers
+final,Roberts_2021,R@10%,95.83333333333334,fine-tuned 4B,no training papers
+final,Roberts_2021,TNR@95%,92.14905085540192,fine-tuned 4B,no training papers
+final,Roberts_2021,WSS@95%,86.65695642041482,fine-tuned 4B,no training papers
+final,Seghers_2022,MAP,25.29344762780515,fine-tuned 4B,no training papers
+final,Seghers_2022,R@10%,89.28571428571429,fine-tuned 4B,no training papers
+final,Seghers_2022,TNR@95%,67.2448749718405,fine-tuned 4B,no training papers
+final,Seghers_2022,WSS@95%,61.845757779270194,fine-tuned 4B,no training papers
+final,Theobald_2021,MAP,44.94400352764738,fine-tuned 4B,no training papers
+final,Theobald_2021,R@10%,54.285714285714285,fine-tuned 4B,no training papers
+final,Theobald_2021,TNR@95%,72.15189873417721,fine-tuned 4B,no training papers
+final,Theobald_2021,WSS@95%,60.242165242165235,fine-tuned 4B,no training papers
+final,Toffalini_2021,MAP,61.56542601337759,fine-tuned 4B,no training papers
+final,Toffalini_2021,R@10%,81.08108108108108,fine-tuned 4B,no training papers
+final,Toffalini_2021,TNR@95%,80.64516129032258,fine-tuned 4B,no training papers
+final,Toffalini_2021,WSS@95%,71.63421418636995,fine-tuned 4B,no training papers
+final,Tumkaya_2018,MAP,49.16903594378918,fine-tuned 4B,no training papers
+final,Tumkaya_2018,R@10%,61.53846153846154,fine-tuned 4B,no training papers
+final,Tumkaya_2018,TNR@95%,78.47533632286996,fine-tuned 4B,no training papers
+final,Tumkaya_2018,WSS@95%,68.09292649098474,fine-tuned 4B,no training papers
+final,Walker_2018,MAP,26.07514072615471,fine-tuned 4B,no training papers
+final,Walker_2018,R@10%,95.27027027027027,fine-tuned 4B,no training papers
+final,Walker_2018,TNR@95%,90.31648153320585,fine-tuned 4B,no training papers
+final,Walker_2018,WSS@95%,85.04519072198067,fine-tuned 4B,no training papers
+final,van_der_Waal_2022,MAP,59.352405372683606,fine-tuned 4B,no training papers
+final,van_der_Waal_2022,R@10%,100.0,fine-tuned 4B,no training papers
+final,van_der_Waal_2022,TNR@95%,95.39951573849879,fine-tuned 4B,no training papers
+final,van_der_Waal_2022,WSS@95%,88.94661582459484,fine-tuned 4B,no training papers
+abstract,Abgaz_2023,MAP,57.04194660179554,base 9B,all
+abstract,Abgaz_2023,R@10%,51.76470588235295,base 9B,all
+abstract,Abgaz_2023,TNR@95%,64.6604938271605,base 9B,all
+abstract,Abgaz_2023,WSS@95%,52.70804911323328,base 9B,all
+abstract,Boersma-van_Dam_2024,MAP,51.38918002643331,base 9B,all
+abstract,Boersma-van_Dam_2024,R@10%,50.88495575221239,base 9B,all
+abstract,Boersma-van_Dam_2024,TNR@95%,25.763688760806918,base 9B,all
+abstract,Boersma-van_Dam_2024,WSS@95%,18.355430902600713,base 9B,all
+abstract,Chakraborty_2023,MAP,4.0407961446062775,base 9B,all
+abstract,Chakraborty_2023,R@10%,28.999999999999996,base 9B,all
+abstract,Chakraborty_2023,TNR@95%,34.679784315580356,base 9B,all
+abstract,Chakraborty_2023,WSS@95%,29.12867885990159,base 9B,all
+abstract,Chueca_2023,MAP,26.755074335137696,base 9B,all
+abstract,Chueca_2023,R@10%,33.87755102040816,base 9B,all
+abstract,Chueca_2023,TNR@95%,40.38919777601271,base 9B,all
+abstract,Chueca_2023,WSS@95%,32.24212812160695,base 9B,all
+abstract,Harms_2024,MAP,39.543284313425076,base 9B,all
+abstract,Harms_2024,R@10%,47.88732394366197,base 9B,all
+abstract,Harms_2024,TNR@95%,62.16216216216216,base 9B,all
+abstract,Harms_2024,WSS@95%,51.912144702842376,base 9B,all
+abstract,Lewowski_2021,MAP,74.87512488726871,base 9B,all
+abstract,Lewowski_2021,R@10%,65.6441717791411,base 9B,all
+abstract,Lewowski_2021,TNR@95%,79.85125084516565,base 9B,all
+abstract,Lewowski_2021,WSS@95%,67.41169305724726,base 9B,all
+abstract,Moran_2020,MAP,48.27627447566539,base 9B,all
+abstract,Moran_2020,R@10%,42.32633279483037,base 9B,all
+abstract,Moran_2020,TNR@95%,39.8054054054054,base 9B,all
+abstract,Moran_2020,WSS@95%,30.678871090770404,base 9B,all
+abstract,Roberts_2021,MAP,28.48903901580196,base 9B,all
+abstract,Roberts_2021,R@10%,69.91869918699187,base 9B,all
+abstract,Roberts_2021,TNR@95%,52.762497010284626,base 9B,all
+abstract,Roberts_2021,WSS@95%,46.394052044609666,base 9B,all
+abstract,Theobald_2021,MAP,80.20275563490296,base 9B,all
+abstract,Theobald_2021,R@10%,17.391304347826086,base 9B,all
+abstract,Theobald_2021,TNR@95%,29.34131736526946,base 9B,all
+abstract,Theobald_2021,WSS@95%,11.524216524216522,base 9B,all
+abstract,Toffalini_2021,MAP,82.50605924173175,base 9B,all
+abstract,Toffalini_2021,R@10%,38.372093023255815,base 9B,all
+abstract,Toffalini_2021,TNR@95%,67.08860759493672,base 9B,all
+abstract,Toffalini_2021,WSS@95%,47.275862068965516,base 9B,all
+abstract,Tumkaya_2018,MAP,61.161953731850225,base 9B,all
+abstract,Tumkaya_2018,R@10%,39.705882352941174,base 9B,all
+abstract,Tumkaya_2018,TNR@95%,57.09401709401709,base 9B,all
+abstract,Tumkaya_2018,WSS@95%,42.156726768377254,base 9B,all
+abstract,Walker_2018,MAP,14.412636479719684,base 9B,all
+abstract,Walker_2018,R@10%,59.554973821989535,base 9B,all
+abstract,Walker_2018,TNR@95%,41.21465697586646,base 9B,all
+abstract,Walker_2018,WSS@95%,35.62718805032781,base 9B,all
+final,Abgaz_2023,MAP,67.65438049164504,base 9B,all
+final,Abgaz_2023,R@10%,96.96969696969697,base 9B,all
+final,Abgaz_2023,TNR@95%,96.28571428571429,base 9B,all
+final,Abgaz_2023,WSS@95%,87.08731241473396,base 9B,all
+final,Attai_2022,MAP,46.46869058111343,base 9B,all
+final,Attai_2022,R@10%,64.68085106382979,base 9B,all
+final,Attai_2022,TNR@95%,77.49087847319674,base 9B,all
+final,Attai_2022,WSS@95%,67.98578199052132,base 9B,all
+final,Boersma-van_Dam_2024,MAP,49.94560139556052,base 9B,all
+final,Boersma-van_Dam_2024,R@10%,76.47058823529412,base 9B,all
+final,Boersma-van_Dam_2024,TNR@95%,87.57396449704143,base 9B,all
+final,Boersma-van_Dam_2024,WSS@95%,78.27383987761345,base 9B,all
+final,Bos_2018,MAP,39.27790243073262,base 9B,all
+final,Bos_2018,R@10%,90.0,base 9B,all
+final,Bos_2018,TNR@95%,85.57882259976294,base 9B,all
+final,Bos_2018,WSS@95%,80.41009463722398,base 9B,all
+final,Bosch_2021,MAP,3.2945724994824226,base 9B,all
+final,Bosch_2021,R@10%,27.692307692307693,base 9B,all
+final,Bosch_2021,TNR@95%,38.36453954910202,base 9B,all
+final,Bosch_2021,WSS@95%,32.95055670881298,base 9B,all
+final,Chakraborty_2023,MAP,0.4752165184112825,base 9B,all
+final,Chakraborty_2023,R@10%,14.285714285714285,base 9B,all
+final,Chakraborty_2023,TNR@95%,33.92907009215303,base 9B,all
+final,Chakraborty_2023,WSS@95%,28.85015318911893,base 9B,all
+final,Chueca_2023,MAP,13.662098001201558,base 9B,all
+final,Chueca_2023,R@10%,45.55555555555556,base 9B,all
+final,Chueca_2023,TNR@95%,48.372615039281705,base 9B,all
+final,Chueca_2023,WSS@95%,41.941730003619256,base 9B,all
+final,Donners_2021,MAP,71.4977007280396,base 9B,all
+final,Donners_2021,R@10%,73.33333333333333,base 9B,all
+final,Donners_2021,TNR@95%,80.0,base 9B,all
+final,Donners_2021,WSS@95%,70.38461538461537,base 9B,all
+final,Eggmann_2023,MAP,35.93822677894958,base 9B,all
+final,Eggmann_2023,R@10%,60.86956521739131,base 9B,all
+final,Eggmann_2023,TNR@95%,72.4223602484472,base 9B,all
+final,Eggmann_2023,WSS@95%,65.53140096618357,base 9B,all
+final,Hall_2011,MAP,71.24786811381495,base 9B,all
+final,Hall_2011,R@10%,98.07692307692307,base 9B,all
+final,Hall_2011,TNR@95%,98.9492119089317,base 9B,all
+final,Hall_2011,WSS@95%,92.81981774137732,base 9B,all
+final,Harms_2024,MAP,35.66067545917339,base 9B,all
+final,Harms_2024,R@10%,70.4225352112676,base 9B,all
+final,Harms_2024,TNR@95%,75.55856465809072,base 9B,all
+final,Harms_2024,WSS@95%,67.28682170542635,base 9B,all
+final,Kerschbaumer_2024b,MAP,14.515429020426312,base 9B,all
+final,Kerschbaumer_2024b,R@10%,85.71428571428571,base 9B,all
+final,Kerschbaumer_2024b,TNR@95%,88.1437125748503,base 9B,all
+final,Kerschbaumer_2024b,WSS@95%,82.10821998817266,base 9B,all
+final,Lewowski_2021,MAP,74.59763152310944,base 9B,all
+final,Lewowski_2021,R@10%,95.55555555555556,base 9B,all
+final,Lewowski_2021,TNR@95%,93.55040701314965,base 9B,all
+final,Lewowski_2021,WSS@95%,86.10840438489646,base 9B,all
+final,Menon_2022,MAP,72.33944575831288,base 9B,all
+final,Menon_2022,R@10%,70.27027027027027,base 9B,all
+final,Menon_2022,TNR@95%,62.10045662100456,base 9B,all
+final,Menon_2022,WSS@95%,52.57894736842105,base 9B,all
+final,Moran_2020,MAP,28.621121078942647,base 9B,all
+final,Moran_2020,R@10%,64.08450704225352,base 9B,all
+final,Moran_2020,TNR@95%,72.79498235985888,base 9B,all
+final,Moran_2020,WSS@95%,65.95728451563691,base 9B,all
+final,Parodis_2023b,MAP,58.38782951789497,base 9B,all
+final,Parodis_2023b,R@10%,88.46153846153845,base 9B,all
+final,Parodis_2023b,TNR@95%,90.6111833550065,base 9B,all
+final,Parodis_2023b,WSS@95%,83.88605658934488,base 9B,all
+final,Roberts_2021,MAP,15.572907767559837,base 9B,all
+final,Roberts_2021,R@10%,91.66666666666666,base 9B,all
+final,Roberts_2021,TNR@95%,90.35046728971963,base 9B,all
+final,Roberts_2021,WSS@95%,84.86988847583643,base 9B,all
+final,Seghers_2022,MAP,29.35486187200209,base 9B,all
+final,Seghers_2022,R@10%,89.28571428571429,base 9B,all
+final,Seghers_2022,TNR@95%,68.33555852247441,base 9B,all
+final,Seghers_2022,WSS@95%,62.93454223794781,base 9B,all
+final,Theobald_2021,MAP,41.402923162938926,base 9B,all
+final,Theobald_2021,R@10%,48.57142857142857,base 9B,all
+final,Theobald_2021,TNR@95%,59.17721518987342,base 9B,all
+final,Theobald_2021,WSS@95%,48.561253561253565,base 9B,all
+final,Toffalini_2021,MAP,60.18403714646243,base 9B,all
+final,Toffalini_2021,R@10%,78.37837837837837,base 9B,all
+final,Toffalini_2021,TNR@95%,83.86627906976744,base 9B,all
+final,Toffalini_2021,WSS@95%,74.72413793103448,base 9B,all
+final,Tumkaya_2018,MAP,39.2052380218683,base 9B,all
+final,Tumkaya_2018,R@10%,59.61538461538461,base 9B,all
+final,Tumkaya_2018,TNR@95%,74.43946188340807,base 9B,all
+final,Tumkaya_2018,WSS@95%,64.34812760055479,base 9B,all
+final,Walker_2018,MAP,17.03556624343141,base 9B,all
+final,Walker_2018,R@10%,93.24324324324324,base 9B,all
+final,Walker_2018,TNR@95%,86.69093076219058,base 9B,all
+final,Walker_2018,WSS@95%,81.43355753113661,base 9B,all
+final,van_der_Waal_2022,MAP,37.98149340698834,base 9B,all
+final,van_der_Waal_2022,R@10%,78.78787878787878,base 9B,all
+final,van_der_Waal_2022,TNR@95%,53.333333333333336,base 9B,all
+final,van_der_Waal_2022,WSS@95%,47.560521415270024,base 9B,all
+abstract,Abgaz_2023,MAP,57.04194660179554,base 9B,no training papers
+abstract,Abgaz_2023,R@10%,51.76470588235295,base 9B,no training papers
+abstract,Abgaz_2023,TNR@95%,64.6604938271605,base 9B,no training papers
+abstract,Abgaz_2023,WSS@95%,52.70804911323328,base 9B,no training papers
+abstract,Boersma-van_Dam_2024,MAP,51.41585424759783,base 9B,no training papers
+abstract,Boersma-van_Dam_2024,R@10%,50.88495575221239,base 9B,no training papers
+abstract,Boersma-van_Dam_2024,TNR@95%,25.73913043478261,base 9B,no training papers
+abstract,Boersma-van_Dam_2024,WSS@95%,18.32137365453613,base 9B,no training papers
+abstract,Chakraborty_2023,MAP,4.0407961446062775,base 9B,no training papers
+abstract,Chakraborty_2023,R@10%,28.999999999999996,base 9B,no training papers
+abstract,Chakraborty_2023,TNR@95%,34.679784315580356,base 9B,no training papers
+abstract,Chakraborty_2023,WSS@95%,29.12867885990159,base 9B,no training papers
+abstract,Chueca_2023,MAP,26.755074335137696,base 9B,no training papers
+abstract,Chueca_2023,R@10%,33.87755102040816,base 9B,no training papers
+abstract,Chueca_2023,TNR@95%,40.38919777601271,base 9B,no training papers
+abstract,Chueca_2023,WSS@95%,32.24212812160695,base 9B,no training papers
+abstract,Harms_2024,MAP,39.543284313425076,base 9B,no training papers
+abstract,Harms_2024,R@10%,47.88732394366197,base 9B,no training papers
+abstract,Harms_2024,TNR@95%,62.16216216216216,base 9B,no training papers
+abstract,Harms_2024,WSS@95%,51.912144702842376,base 9B,no training papers
+abstract,Lewowski_2021,MAP,74.87512488726871,base 9B,no training papers
+abstract,Lewowski_2021,R@10%,65.6441717791411,base 9B,no training papers
+abstract,Lewowski_2021,TNR@95%,79.85125084516565,base 9B,no training papers
+abstract,Lewowski_2021,WSS@95%,67.41169305724726,base 9B,no training papers
+abstract,Moran_2020,MAP,48.28280307009493,base 9B,no training papers
+abstract,Moran_2020,R@10%,42.16478190630048,base 9B,no training papers
+abstract,Moran_2020,TNR@95%,39.526292916123424,base 9B,no training papers
+abstract,Moran_2020,WSS@95%,30.414671518866122,base 9B,no training papers
+abstract,Roberts_2021,MAP,28.491910019900807,base 9B,no training papers
+abstract,Roberts_2021,R@10%,69.91869918699187,base 9B,no training papers
+abstract,Roberts_2021,TNR@95%,52.71113243761996,base 9B,no training papers
+abstract,Roberts_2021,WSS@95%,46.340013982754606,base 9B,no training papers
+abstract,Theobald_2021,MAP,80.20275563490296,base 9B,no training papers
+abstract,Theobald_2021,R@10%,17.391304347826086,base 9B,no training papers
+abstract,Theobald_2021,TNR@95%,29.34131736526946,base 9B,no training papers
+abstract,Theobald_2021,WSS@95%,11.524216524216522,base 9B,no training papers
+abstract,Toffalini_2021,MAP,83.19963837988773,base 9B,no training papers
+abstract,Toffalini_2021,R@10%,39.285714285714285,base 9B,no training papers
+abstract,Toffalini_2021,TNR@95%,67.15063520871144,base 9B,no training papers
+abstract,Toffalini_2021,WSS@95%,47.57301808066759,base 9B,no training papers
+abstract,Tumkaya_2018,MAP,61.161953731850225,base 9B,no training papers
+abstract,Tumkaya_2018,R@10%,39.705882352941174,base 9B,no training papers
+abstract,Tumkaya_2018,TNR@95%,57.09401709401709,base 9B,no training papers
+abstract,Tumkaya_2018,WSS@95%,42.156726768377254,base 9B,no training papers
+abstract,Walker_2018,MAP,14.420329829482611,base 9B,no training papers
+abstract,Walker_2018,R@10%,59.29319371727748,base 9B,no training papers
+abstract,Walker_2018,TNR@95%,41.089119689942734,base 9B,no training papers
+abstract,Walker_2018,WSS@95%,35.49816881197662,base 9B,no training papers
+final,Abgaz_2023,MAP,67.65438049164504,base 9B,no training papers
+final,Abgaz_2023,R@10%,96.96969696969697,base 9B,no training papers
+final,Abgaz_2023,TNR@95%,96.28571428571429,base 9B,no training papers
+final,Abgaz_2023,WSS@95%,87.08731241473396,base 9B,no training papers
+final,Attai_2022,MAP,46.4824997873054,base 9B,no training papers
+final,Attai_2022,R@10%,64.68085106382979,base 9B,no training papers
+final,Attai_2022,TNR@95%,77.48102333427045,base 9B,no training papers
+final,Attai_2022,WSS@95%,67.96940928270043,base 9B,no training papers
+final,Boersma-van_Dam_2024,MAP,49.95209849268607,base 9B,no training papers
+final,Boersma-van_Dam_2024,R@10%,76.47058823529412,base 9B,no training papers
+final,Boersma-van_Dam_2024,TNR@95%,87.56084369929692,base 9B,no training papers
+final,Boersma-van_Dam_2024,WSS@95%,78.2393644284982,base 9B,no training papers
+final,Bos_2018,MAP,39.279753596967346,base 9B,no training papers
+final,Bos_2018,R@10%,90.0,base 9B,no training papers
+final,Bos_2018,TNR@95%,85.67449263828094,base 9B,no training papers
+final,Bos_2018,WSS@95%,80.50436854646544,base 9B,no training papers
+final,Bosch_2021,MAP,3.329449625079987,base 9B,no training papers
+final,Bosch_2021,R@10%,28.333333333333332,base 9B,no training papers
+final,Bosch_2021,TNR@95%,38.41545893719807,base 9B,no training papers
+final,Bosch_2021,WSS@95%,33.03247373447947,base 9B,no training papers
+final,Chakraborty_2023,MAP,0.4752165184112825,base 9B,no training papers
+final,Chakraborty_2023,R@10%,14.285714285714285,base 9B,no training papers
+final,Chakraborty_2023,TNR@95%,33.92907009215303,base 9B,no training papers
+final,Chakraborty_2023,WSS@95%,28.85015318911893,base 9B,no training papers
+final,Chueca_2023,MAP,13.662098001201558,base 9B,no training papers
+final,Chueca_2023,R@10%,45.55555555555556,base 9B,no training papers
+final,Chueca_2023,TNR@95%,48.372615039281705,base 9B,no training papers
+final,Chueca_2023,WSS@95%,41.941730003619256,base 9B,no training papers
+final,Donners_2021,MAP,75.440289550701,base 9B,no training papers
+final,Donners_2021,R@10%,83.33333333333334,base 9B,no training papers
+final,Donners_2021,TNR@95%,85.59670781893004,base 9B,no training papers
+final,Donners_2021,WSS@95%,76.56862745098039,base 9B,no training papers
+final,Eggmann_2023,MAP,35.94904684691196,base 9B,no training papers
+final,Eggmann_2023,R@10%,60.86956521739131,base 9B,no training papers
+final,Eggmann_2023,TNR@95%,72.53433208489388,base 9B,no training papers
+final,Eggmann_2023,WSS@95%,65.63106796116504,base 9B,no training papers
+final,Hall_2011,MAP,71.24786811381495,base 9B,no training papers
+final,Hall_2011,R@10%,98.07692307692307,base 9B,no training papers
+final,Hall_2011,TNR@95%,98.94908921064923,base 9B,no training papers
+final,Hall_2011,WSS@95%,92.81956622058144,base 9B,no training papers
+final,Harms_2024,MAP,35.66067545917339,base 9B,no training papers
+final,Harms_2024,R@10%,70.4225352112676,base 9B,no training papers
+final,Harms_2024,TNR@95%,75.55856465809072,base 9B,no training papers
+final,Harms_2024,WSS@95%,67.28682170542635,base 9B,no training papers
+final,Kerschbaumer_2024b,MAP,14.548593970462168,base 9B,no training papers
+final,Kerschbaumer_2024b,R@10%,85.71428571428571,base 9B,no training papers
+final,Kerschbaumer_2024b,TNR@95%,88.27420324714372,base 9B,no training papers
+final,Kerschbaumer_2024b,WSS@95%,82.23277909738717,base 9B,no training papers
+final,Lewowski_2021,MAP,74.59763152310944,base 9B,no training papers
+final,Lewowski_2021,R@10%,95.55555555555556,base 9B,no training papers
+final,Lewowski_2021,TNR@95%,93.55040701314965,base 9B,no training papers
+final,Lewowski_2021,WSS@95%,86.10840438489646,base 9B,no training papers
+final,Menon_2022,MAP,72.33944575831288,base 9B,no training papers
+final,Menon_2022,R@10%,70.27027027027027,base 9B,no training papers
+final,Menon_2022,TNR@95%,62.05714285714286,base 9B,no training papers
+final,Menon_2022,WSS@95%,52.53424657534246,base 9B,no training papers
+final,Moran_2020,MAP,28.622085124102192,base 9B,no training papers
+final,Moran_2020,R@10%,64.08450704225352,base 9B,no training papers
+final,Moran_2020,TNR@95%,72.69147469974403,base 9B,no training papers
+final,Moran_2020,WSS@95%,65.8484964566175,base 9B,no training papers
+final,Parodis_2023b,MAP,58.40352135407492,base 9B,no training papers
+final,Parodis_2023b,R@10%,88.46153846153845,base 9B,no training papers
+final,Parodis_2023b,TNR@95%,90.56356487549148,base 9B,no training papers
+final,Parodis_2023b,WSS@95%,83.82609812483946,base 9B,no training papers
+final,Roberts_2021,MAP,15.573048651125207,base 9B,no training papers
+final,Roberts_2021,R@10%,91.66666666666666,base 9B,no training papers
+final,Roberts_2021,TNR@95%,90.32106866651043,base 9B,no training papers
+final,Roberts_2021,WSS@95%,84.83919832206944,base 9B,no training papers
+final,Seghers_2022,MAP,29.356610395708255,base 9B,no training papers
+final,Seghers_2022,R@10%,89.28571428571429,base 9B,no training papers
+final,Seghers_2022,TNR@95%,68.25861680558685,base 9B,no training papers
+final,Seghers_2022,WSS@95%,62.85314528766509,base 9B,no training papers
+final,Theobald_2021,MAP,41.402923162938926,base 9B,no training papers
+final,Theobald_2021,R@10%,48.57142857142857,base 9B,no training papers
+final,Theobald_2021,TNR@95%,59.17721518987342,base 9B,no training papers
+final,Theobald_2021,WSS@95%,48.561253561253565,base 9B,no training papers
+final,Toffalini_2021,MAP,60.4956668823341,base 9B,no training papers
+final,Toffalini_2021,R@10%,78.37837837837837,base 9B,no training papers
+final,Toffalini_2021,TNR@95%,84.01759530791789,base 9B,no training papers
+final,Toffalini_2021,WSS@95%,74.83310152990263,base 9B,no training papers
+final,Tumkaya_2018,MAP,39.2052380218683,base 9B,no training papers
+final,Tumkaya_2018,R@10%,59.61538461538461,base 9B,no training papers
+final,Tumkaya_2018,TNR@95%,74.43946188340807,base 9B,no training papers
+final,Tumkaya_2018,WSS@95%,64.34812760055479,base 9B,no training papers
+final,Walker_2018,MAP,17.03661575905124,base 9B,no training papers
+final,Walker_2018,R@10%,93.24324324324324,base 9B,no training papers
+final,Walker_2018,TNR@95%,86.58015168768665,base 9B,no training papers
+final,Walker_2018,WSS@95%,81.32070420423636,base 9B,no training papers
+final,van_der_Waal_2022,MAP,43.1792922922738,base 9B,no training papers
+final,van_der_Waal_2022,R@10%,78.78787878787878,base 9B,no training papers
+final,van_der_Waal_2022,TNR@95%,53.898305084745765,base 9B,no training papers
+final,van_der_Waal_2022,WSS@95%,48.098188751191614,base 9B,no training papers
+abstract,Abgaz_2023,MAP,61.16120023096229,fine-tuned 9B,all
+abstract,Abgaz_2023,R@10%,51.76470588235295,fine-tuned 9B,all
+abstract,Abgaz_2023,TNR@95%,74.69135802469135,fine-tuned 9B,all
+abstract,Abgaz_2023,WSS@95%,61.57571623465211,fine-tuned 9B,all
+abstract,Boersma-van_Dam_2024,MAP,62.748707672964564,fine-tuned 9B,all
+abstract,Boersma-van_Dam_2024,R@10%,53.53982300884957,fine-tuned 9B,all
+abstract,Boersma-van_Dam_2024,TNR@95%,68.81844380403457,fine-tuned 9B,all
+abstract,Boersma-van_Dam_2024,WSS@95%,56.44824069352371,fine-tuned 9B,all
+abstract,Chakraborty_2023,MAP,6.399610968664721,fine-tuned 9B,all
+abstract,Chakraborty_2023,R@10%,30.5,fine-tuned 9B,all
+abstract,Chakraborty_2023,TNR@95%,57.411786964336386,fine-tuned 9B,all
+abstract,Chakraborty_2023,WSS@95%,51.438585089592415,fine-tuned 9B,all
+abstract,Chueca_2023,MAP,24.21510501630405,fine-tuned 9B,all
+abstract,Chueca_2023,R@10%,35.91836734693877,fine-tuned 9B,all
+abstract,Chueca_2023,TNR@95%,33.161239078633834,fine-tuned 9B,all
+abstract,Chueca_2023,WSS@95%,25.655085052479194,fine-tuned 9B,all
+abstract,Harms_2024,MAP,52.34416216086834,fine-tuned 9B,all
+abstract,Harms_2024,R@10%,55.633802816901415,fine-tuned 9B,all
+abstract,Harms_2024,TNR@95%,64.50924608819346,fine-tuned 9B,all
+abstract,Harms_2024,WSS@95%,54.0439276485788,fine-tuned 9B,all
+abstract,Lewowski_2021,MAP,70.10972612449817,fine-tuned 9B,all
+abstract,Lewowski_2021,R@10%,64.41717791411043,fine-tuned 9B,all
+abstract,Lewowski_2021,TNR@95%,79.17511832319134,fine-tuned 9B,all
+abstract,Lewowski_2021,WSS@95%,66.80267965895248,fine-tuned 9B,all
+abstract,Moran_2020,MAP,66.20680017526759,fine-tuned 9B,all
+abstract,Moran_2020,R@10%,56.865912762520196,fine-tuned 9B,all
+abstract,Moran_2020,TNR@95%,68.64864864864865,fine-tuned 9B,all
+abstract,Moran_2020,WSS@95%,56.11746758199847,fine-tuned 9B,all
+abstract,Roberts_2021,MAP,46.44996166186558,fine-tuned 9B,all
+abstract,Roberts_2021,R@10%,87.8048780487805,fine-tuned 9B,all
+abstract,Roberts_2021,TNR@95%,85.76895479550348,fine-tuned 9B,all
+abstract,Roberts_2021,WSS@95%,78.45724907063196,fine-tuned 9B,all
+abstract,Theobald_2021,MAP,86.18563237134956,fine-tuned 9B,all
+abstract,Theobald_2021,R@10%,17.391304347826086,fine-tuned 9B,all
+abstract,Theobald_2021,TNR@95%,57.48502994011976,fine-tuned 9B,all
+abstract,Theobald_2021,WSS@95%,24.914529914529915,fine-tuned 9B,all
+abstract,Toffalini_2021,MAP,83.09143566728082,fine-tuned 9B,all
+abstract,Toffalini_2021,R@10%,37.7906976744186,fine-tuned 9B,all
+abstract,Toffalini_2021,TNR@95%,78.84267631103074,fine-tuned 9B,all
+abstract,Toffalini_2021,WSS@95%,56.24137931034482,fine-tuned 9B,all
+abstract,Tumkaya_2018,MAP,70.56968744905734,fine-tuned 9B,all
+abstract,Tumkaya_2018,R@10%,42.64705882352941,fine-tuned 9B,all
+abstract,Tumkaya_2018,TNR@95%,63.760683760683754,fine-tuned 9B,all
+abstract,Tumkaya_2018,WSS@95%,47.56588072122053,fine-tuned 9B,all
+abstract,Walker_2018,MAP,20.784434310458504,fine-tuned 9B,all
+abstract,Walker_2018,R@10%,84.55497382198953,fine-tuned 9B,all
+abstract,Walker_2018,TNR@95%,81.9224879763625,fine-tuned 9B,all
+abstract,Walker_2018,WSS@95%,75.67513950478453,fine-tuned 9B,all
+final,Abgaz_2023,MAP,65.46189928446414,fine-tuned 9B,all
+final,Abgaz_2023,R@10%,96.96969696969697,fine-tuned 9B,all
+final,Abgaz_2023,TNR@95%,94.57142857142857,fine-tuned 9B,all
+final,Abgaz_2023,WSS@95%,85.45020463847203,fine-tuned 9B,all
+final,Attai_2022,MAP,44.50354798502192,fine-tuned 9B,all
+final,Attai_2022,R@10%,68.93617021276596,fine-tuned 9B,all
+final,Attai_2022,TNR@95%,76.8172888015717,fine-tuned 9B,all
+final,Attai_2022,WSS@95%,67.35387045813586,fine-tuned 9B,all
+final,Boersma-van_Dam_2024,MAP,64.47613337462306,fine-tuned 9B,all
+final,Boersma-van_Dam_2024,R@10%,87.25490196078431,fine-tuned 9B,all
+final,Boersma-van_Dam_2024,TNR@95%,85.90640129101668,fine-tuned 9B,all
+final,Boersma-van_Dam_2024,WSS@95%,76.69301376848546,fine-tuned 9B,all
+final,Bos_2018,MAP,48.139907977256215,fine-tuned 9B,all
+final,Bos_2018,R@10%,100.0,fine-tuned 9B,all
+final,Bos_2018,TNR@95%,98.10351639668116,fine-tuned 9B,all
+final,Bos_2018,WSS@95%,92.91009463722398,fine-tuned 9B,all
+final,Bosch_2021,MAP,17.374332024447877,fine-tuned 9B,all
+final,Bosch_2021,R@10%,89.23076923076924,fine-tuned 9B,all
+final,Bosch_2021,TNR@95%,87.08444784103936,fine-tuned 9B,all
+final,Bosch_2021,WSS@95%,81.0728439328175,fine-tuned 9B,all
+final,Chakraborty_2023,MAP,1.3789795692878375,fine-tuned 9B,all
+final,Chakraborty_2023,R@10%,32.142857142857146,fine-tuned 9B,all
+final,Chakraborty_2023,TNR@95%,66.39672344782649,fine-tuned 9B,all
+final,Chakraborty_2023,WSS@95%,61.23340451211586,fine-tuned 9B,all
+final,Chueca_2023,MAP,10.873555033537972,fine-tuned 9B,all
+final,Chueca_2023,R@10%,43.333333333333336,fine-tuned 9B,all
+final,Chueca_2023,TNR@95%,46.315001870557424,fine-tuned 9B,all
+final,Chueca_2023,WSS@95%,39.95114006514658,fine-tuned 9B,all
+final,Donners_2021,MAP,77.9548542134749,fine-tuned 9B,all
+final,Donners_2021,R@10%,73.33333333333333,fine-tuned 9B,all
+final,Donners_2021,TNR@95%,91.83673469387756,fine-tuned 9B,all
+final,Donners_2021,WSS@95%,81.53846153846153,fine-tuned 9B,all
+final,Eggmann_2023,MAP,64.86959906864105,fine-tuned 9B,all
+final,Eggmann_2023,R@10%,78.26086956521739,fine-tuned 9B,all
+final,Eggmann_2023,TNR@95%,81.98757763975155,fine-tuned 9B,all
+final,Eggmann_2023,WSS@95%,74.83091787439614,fine-tuned 9B,all
+final,Hall_2011,MAP,72.324999222566,fine-tuned 9B,all
+final,Hall_2011,R@10%,100.0,fine-tuned 9B,all
+final,Hall_2011,TNR@95%,98.97256275539988,fine-tuned 9B,all
+final,Hall_2011,WSS@95%,92.84288845310877,fine-tuned 9B,all
+final,Harms_2024,MAP,51.35295470825491,fine-tuned 9B,all
+final,Harms_2024,R@10%,77.46478873239437,fine-tuned 9B,all
+final,Harms_2024,TNR@95%,87.20379146919431,fine-tuned 9B,all
+final,Harms_2024,WSS@95%,78.39793281653746,fine-tuned 9B,all
+final,Kerschbaumer_2024b,MAP,22.76078639275168,fine-tuned 9B,all
+final,Kerschbaumer_2024b,R@10%,95.23809523809523,fine-tuned 9B,all
+final,Kerschbaumer_2024b,TNR@95%,95.08982035928145,fine-tuned 9B,all
+final,Kerschbaumer_2024b,WSS@95%,88.96806623299823,fine-tuned 9B,all
+final,Lewowski_2021,MAP,66.94442119734202,fine-tuned 9B,all
+final,Lewowski_2021,R@10%,93.33333333333333,fine-tuned 9B,all
+final,Lewowski_2021,TNR@95%,92.29805886036318,fine-tuned 9B,all
+final,Lewowski_2021,WSS@95%,84.89037758830695,fine-tuned 9B,all
+final,Menon_2022,MAP,85.48672479795397,fine-tuned 9B,all
+final,Menon_2022,R@10%,83.78378378378379,fine-tuned 9B,all
+final,Menon_2022,TNR@95%,83.10502283105022,fine-tuned 9B,all
+final,Menon_2022,WSS@95%,71.94736842105263,fine-tuned 9B,all
+final,Moran_2020,MAP,30.412330088652865,fine-tuned 9B,all
+final,Moran_2020,R@10%,68.30985915492957,fine-tuned 9B,all
+final,Moran_2020,TNR@95%,67.62054096432772,fine-tuned 9B,all
+final,Moran_2020,WSS@95%,60.922959572845144,fine-tuned 9B,all
+final,Parodis_2023b,MAP,66.0931044935099,fine-tuned 9B,all
+final,Parodis_2023b,R@10%,93.58974358974359,fine-tuned 9B,all
+final,Parodis_2023b,TNR@95%,88.73862158647594,fine-tuned 9B,all
+final,Parodis_2023b,WSS@95%,82.05072648483304,fine-tuned 9B,all
+final,Roberts_2021,MAP,43.294965466938244,fine-tuned 9B,all
+final,Roberts_2021,R@10%,91.66666666666666,fine-tuned 9B,all
+final,Roberts_2021,TNR@95%,89.25233644859813,fine-tuned 9B,all
+final,Roberts_2021,WSS@95%,83.77788104089218,fine-tuned 9B,all
+final,Seghers_2022,MAP,30.9295971077068,fine-tuned 9B,all
+final,Seghers_2022,R@10%,89.28571428571429,fine-tuned 9B,all
+final,Seghers_2022,TNR@95%,62.416555407209614,fine-tuned 9B,all
+final,Seghers_2022,WSS@95%,57.05218929677134,fine-tuned 9B,all
+final,Theobald_2021,MAP,40.84651436952682,fine-tuned 9B,all
+final,Theobald_2021,R@10%,45.714285714285715,fine-tuned 9B,all
+final,Theobald_2021,TNR@95%,66.77215189873418,fine-tuned 9B,all
+final,Theobald_2021,WSS@95%,55.39886039886039,fine-tuned 9B,all
+final,Toffalini_2021,MAP,62.89691109788286,fine-tuned 9B,all
+final,Toffalini_2021,R@10%,86.48648648648648,fine-tuned 9B,all
+final,Toffalini_2021,TNR@95%,81.8313953488372,fine-tuned 9B,all
+final,Toffalini_2021,WSS@95%,72.79310344827586,fine-tuned 9B,all
+final,Tumkaya_2018,MAP,45.436074994797885,fine-tuned 9B,all
+final,Tumkaya_2018,R@10%,61.53846153846154,fine-tuned 9B,all
+final,Tumkaya_2018,TNR@95%,82.21225710014947,fine-tuned 9B,all
+final,Tumkaya_2018,WSS@95%,71.56033287101248,fine-tuned 9B,all
+final,Walker_2018,MAP,21.520041292927374,fine-tuned 9B,all
+final,Walker_2018,R@10%,97.2972972972973,fine-tuned 9B,all
+final,Walker_2018,TNR@95%,91.90132601153609,fine-tuned 9B,all
+final,Walker_2018,WSS@95%,86.62759118202456,fine-tuned 9B,all
+final,van_der_Waal_2022,MAP,58.78291843719765,fine-tuned 9B,all
+final,van_der_Waal_2022,R@10%,100.0,fine-tuned 9B,all
+final,van_der_Waal_2022,TNR@95%,95.83924349881798,fine-tuned 9B,all
+final,van_der_Waal_2022,WSS@95%,89.41340782122904,fine-tuned 9B,all
+abstract,Abgaz_2023,MAP,61.16120023096229,fine-tuned 9B,no training papers
+abstract,Abgaz_2023,R@10%,51.76470588235295,fine-tuned 9B,no training papers
+abstract,Abgaz_2023,TNR@95%,74.69135802469135,fine-tuned 9B,no training papers
+abstract,Abgaz_2023,WSS@95%,61.57571623465211,fine-tuned 9B,no training papers
+abstract,Boersma-van_Dam_2024,MAP,62.89206503778794,fine-tuned 9B,no training papers
+abstract,Boersma-van_Dam_2024,R@10%,53.53982300884957,fine-tuned 9B,no training papers
+abstract,Boersma-van_Dam_2024,TNR@95%,68.7536231884058,fine-tuned 9B,no training papers
+abstract,Boersma-van_Dam_2024,WSS@95%,56.35315222962583,fine-tuned 9B,no training papers
+abstract,Chakraborty_2023,MAP,6.399610968664721,fine-tuned 9B,no training papers
+abstract,Chakraborty_2023,R@10%,30.5,fine-tuned 9B,no training papers
+abstract,Chakraborty_2023,TNR@95%,57.411786964336386,fine-tuned 9B,no training papers
+abstract,Chakraborty_2023,WSS@95%,51.438585089592415,fine-tuned 9B,no training papers
+abstract,Chueca_2023,MAP,24.21510501630405,fine-tuned 9B,no training papers
+abstract,Chueca_2023,R@10%,35.91836734693877,fine-tuned 9B,no training papers
+abstract,Chueca_2023,TNR@95%,33.161239078633834,fine-tuned 9B,no training papers
+abstract,Chueca_2023,WSS@95%,25.655085052479194,fine-tuned 9B,no training papers
+abstract,Harms_2024,MAP,52.34416216086834,fine-tuned 9B,no training papers
+abstract,Harms_2024,R@10%,55.633802816901415,fine-tuned 9B,no training papers
+abstract,Harms_2024,TNR@95%,64.50924608819346,fine-tuned 9B,no training papers
+abstract,Harms_2024,WSS@95%,54.0439276485788,fine-tuned 9B,no training papers
+abstract,Lewowski_2021,MAP,70.10972612449817,fine-tuned 9B,no training papers
+abstract,Lewowski_2021,R@10%,64.41717791411043,fine-tuned 9B,no training papers
+abstract,Lewowski_2021,TNR@95%,79.17511832319134,fine-tuned 9B,no training papers
+abstract,Lewowski_2021,WSS@95%,66.80267965895248,fine-tuned 9B,no training papers
+abstract,Moran_2020,MAP,66.23542884097601,fine-tuned 9B,no training papers
+abstract,Moran_2020,R@10%,56.70436187399031,fine-tuned 9B,no training papers
+abstract,Moran_2020,TNR@95%,68.51368970013037,fine-tuned 9B,no training papers
+abstract,Moran_2020,WSS@95%,55.96533231181765,fine-tuned 9B,no training papers
+abstract,Roberts_2021,MAP,46.45162936911237,fine-tuned 9B,no training papers
+abstract,Roberts_2021,R@10%,87.8048780487805,fine-tuned 9B,no training papers
+abstract,Roberts_2021,TNR@95%,85.74856046065258,fine-tuned 9B,no training papers
+abstract,Roberts_2021,WSS@95%,78.43043579585178,fine-tuned 9B,no training papers
+abstract,Theobald_2021,MAP,86.18563237134956,fine-tuned 9B,no training papers
+abstract,Theobald_2021,R@10%,17.391304347826086,fine-tuned 9B,no training papers
+abstract,Theobald_2021,TNR@95%,57.48502994011976,fine-tuned 9B,no training papers
+abstract,Theobald_2021,WSS@95%,24.914529914529915,fine-tuned 9B,no training papers
+abstract,Toffalini_2021,MAP,83.3217800571843,fine-tuned 9B,no training papers
+abstract,Toffalini_2021,R@10%,38.69047619047619,fine-tuned 9B,no training papers
+abstract,Toffalini_2021,TNR@95%,78.94736842105263,fine-tuned 9B,no training papers
+abstract,Toffalini_2021,WSS@95%,56.61335187760778,fine-tuned 9B,no training papers
+abstract,Tumkaya_2018,MAP,70.56968744905734,fine-tuned 9B,no training papers
+abstract,Tumkaya_2018,R@10%,42.64705882352941,fine-tuned 9B,no training papers
+abstract,Tumkaya_2018,TNR@95%,63.760683760683754,fine-tuned 9B,no training papers
+abstract,Tumkaya_2018,WSS@95%,47.56588072122053,fine-tuned 9B,no training papers
+abstract,Walker_2018,MAP,20.79226390107124,fine-tuned 9B,no training papers
+abstract,Walker_2018,R@10%,84.55497382198953,fine-tuned 9B,no training papers
+abstract,Walker_2018,TNR@95%,81.7819583251682,fine-tuned 9B,no training papers
+abstract,Walker_2018,WSS@95%,75.52515474074232,fine-tuned 9B,no training papers
+final,Abgaz_2023,MAP,65.46189928446414,fine-tuned 9B,no training papers
+final,Abgaz_2023,R@10%,96.96969696969697,fine-tuned 9B,no training papers
+final,Abgaz_2023,TNR@95%,94.57142857142857,fine-tuned 9B,no training papers
+final,Abgaz_2023,WSS@95%,85.45020463847203,fine-tuned 9B,no training papers
+final,Attai_2022,MAP,44.503686976127156,fine-tuned 9B,no training papers
+final,Attai_2022,R@10%,68.93617021276596,fine-tuned 9B,no training papers
+final,Attai_2022,TNR@95%,76.77818386280573,fine-tuned 9B,no training papers
+final,Attai_2022,WSS@95%,67.31012658227847,fine-tuned 9B,no training papers
+final,Boersma-van_Dam_2024,MAP,64.5980086137616,fine-tuned 9B,no training papers
+final,Boersma-van_Dam_2024,R@10%,87.25490196078431,fine-tuned 9B,no training papers
+final,Boersma-van_Dam_2024,TNR@95%,85.8842617631152,fine-tuned 9B,no training papers
+final,Boersma-van_Dam_2024,WSS@95%,76.65043567401332,fine-tuned 9B,no training papers
+final,Bos_2018,MAP,48.139907977256215,fine-tuned 9B,no training papers
+final,Bos_2018,R@10%,100.0,fine-tuned 9B,no training papers
+final,Bos_2018,TNR@95%,98.0899323517708,fine-tuned 9B,no training papers
+final,Bos_2018,WSS@95%,92.89515488482922,fine-tuned 9B,no training papers
+final,Bosch_2021,MAP,17.25355677022014,fine-tuned 9B,no training papers
+final,Bosch_2021,R@10%,88.33333333333333,fine-tuned 9B,no training papers
+final,Bosch_2021,TNR@95%,87.18840579710145,fine-tuned 9B,no training papers
+final,Bosch_2021,WSS@95%,81.24641833810888,fine-tuned 9B,no training papers
+final,Chakraborty_2023,MAP,1.3789795692878375,fine-tuned 9B,no training papers
+final,Chakraborty_2023,R@10%,32.142857142857146,fine-tuned 9B,no training papers
+final,Chakraborty_2023,TNR@95%,66.39672344782649,fine-tuned 9B,no training papers
+final,Chakraborty_2023,WSS@95%,61.23340451211586,fine-tuned 9B,no training papers
+final,Chueca_2023,MAP,10.873555033537972,fine-tuned 9B,no training papers
+final,Chueca_2023,R@10%,43.333333333333336,fine-tuned 9B,no training papers
+final,Chueca_2023,TNR@95%,46.315001870557424,fine-tuned 9B,no training papers
+final,Chueca_2023,WSS@95%,39.95114006514658,fine-tuned 9B,no training papers
+final,Donners_2021,MAP,80.32610907610908,fine-tuned 9B,no training papers
+final,Donners_2021,R@10%,91.66666666666666,fine-tuned 9B,no training papers
+final,Donners_2021,TNR@95%,93.4156378600823,fine-tuned 9B,no training papers
+final,Donners_2021,WSS@95%,84.01960784313725,fine-tuned 9B,no training papers
+final,Eggmann_2023,MAP,64.86959906864105,fine-tuned 9B,no training papers
+final,Eggmann_2023,R@10%,78.26086956521739,fine-tuned 9B,no training papers
+final,Eggmann_2023,TNR@95%,81.8976279650437,fine-tuned 9B,no training papers
+final,Eggmann_2023,WSS@95%,74.73300970873787,fine-tuned 9B,no training papers
+final,Hall_2011,MAP,72.324999222566,fine-tuned 9B,no training papers
+final,Hall_2011,R@10%,100.0,fine-tuned 9B,no training papers
+final,Hall_2011,TNR@95%,98.97244278374592,fine-tuned 9B,no training papers
+final,Hall_2011,WSS@95%,92.84263959390863,fine-tuned 9B,no training papers
+final,Harms_2024,MAP,51.35295470825491,fine-tuned 9B,no training papers
+final,Harms_2024,R@10%,77.46478873239437,fine-tuned 9B,no training papers
+final,Harms_2024,TNR@95%,87.20379146919431,fine-tuned 9B,no training papers
+final,Harms_2024,WSS@95%,78.39793281653746,fine-tuned 9B,no training papers
+final,Kerschbaumer_2024b,MAP,22.763000937884108,fine-tuned 9B,no training papers
+final,Kerschbaumer_2024b,R@10%,95.23809523809523,fine-tuned 9B,no training papers
+final,Kerschbaumer_2024b,TNR@95%,95.06915213469634,fine-tuned 9B,no training papers
+final,Kerschbaumer_2024b,WSS@95%,88.94299287410927,fine-tuned 9B,no training papers
+final,Lewowski_2021,MAP,66.94442119734202,fine-tuned 9B,no training papers
+final,Lewowski_2021,R@10%,93.33333333333333,fine-tuned 9B,no training papers
+final,Lewowski_2021,TNR@95%,92.29805886036318,fine-tuned 9B,no training papers
+final,Lewowski_2021,WSS@95%,84.89037758830695,fine-tuned 9B,no training papers
+final,Menon_2022,MAP,85.48672479795397,fine-tuned 9B,no training papers
+final,Menon_2022,R@10%,83.78378378378379,fine-tuned 9B,no training papers
+final,Menon_2022,TNR@95%,83.08571428571429,fine-tuned 9B,no training papers
+final,Menon_2022,WSS@95%,71.92307692307692,fine-tuned 9B,no training papers
+final,Moran_2020,MAP,30.417814230451036,fine-tuned 9B,no training papers
+final,Moran_2020,R@10%,68.30985915492957,fine-tuned 9B,no training papers
+final,Moran_2020,TNR@95%,67.49360110257925,fine-tuned 9B,no training papers
+final,Moran_2020,WSS@95%,60.79199387090595,fine-tuned 9B,no training papers
+final,Parodis_2023b,MAP,66.09833325039425,fine-tuned 9B,no training papers
+final,Parodis_2023b,R@10%,93.58974358974359,fine-tuned 9B,no training papers
+final,Parodis_2023b,TNR@95%,88.67627785058978,fine-tuned 9B,no training papers
+final,Parodis_2023b,WSS@95%,81.97662471101978,fine-tuned 9B,no training papers
+final,Roberts_2021,MAP,43.294965466938244,fine-tuned 9B,no training papers
+final,Roberts_2021,R@10%,91.66666666666666,fine-tuned 9B,no training papers
+final,Roberts_2021,TNR@95%,89.21959221935786,fine-tuned 9B,no training papers
+final,Roberts_2021,WSS@95%,83.74388254486134,fine-tuned 9B,no training papers
+final,Seghers_2022,MAP,30.93271686029991,fine-tuned 9B,no training papers
+final,Seghers_2022,R@10%,89.28571428571429,fine-tuned 9B,no training papers
+final,Seghers_2022,TNR@95%,62.536607343996394,fine-tuned 9B,no training papers
+final,Seghers_2022,WSS@95%,57.16700246250279,fine-tuned 9B,no training papers
+final,Theobald_2021,MAP,40.84651436952682,fine-tuned 9B,no training papers
+final,Theobald_2021,R@10%,45.714285714285715,fine-tuned 9B,no training papers
+final,Theobald_2021,TNR@95%,66.77215189873418,fine-tuned 9B,no training papers
+final,Theobald_2021,WSS@95%,55.39886039886039,fine-tuned 9B,no training papers
+final,Toffalini_2021,MAP,64.6544367951758,fine-tuned 9B,no training papers
+final,Toffalini_2021,R@10%,86.48648648648648,fine-tuned 9B,no training papers
+final,Toffalini_2021,TNR@95%,82.11143695014663,fine-tuned 9B,no training papers
+final,Toffalini_2021,WSS@95%,73.0250347705146,fine-tuned 9B,no training papers
+final,Tumkaya_2018,MAP,45.436074994797885,fine-tuned 9B,no training papers
+final,Tumkaya_2018,R@10%,61.53846153846154,fine-tuned 9B,no training papers
+final,Tumkaya_2018,TNR@95%,82.21225710014947,fine-tuned 9B,no training papers
+final,Tumkaya_2018,WSS@95%,71.56033287101248,fine-tuned 9B,no training papers
+final,Walker_2018,MAP,21.520550961930553,fine-tuned 9B,no training papers
+final,Walker_2018,R@10%,97.2972972972973,fine-tuned 9B,no training papers
+final,Walker_2018,TNR@95%,91.83335839975936,fine-tuned 9B,no training papers
+final,Walker_2018,WSS@95%,86.557259429012,fine-tuned 9B,no training papers
+final,van_der_Waal_2022,MAP,60.05879533533112,fine-tuned 9B,no training papers
+final,van_der_Waal_2022,R@10%,100.0,fine-tuned 9B,no training papers
+final,van_der_Waal_2022,TNR@95%,95.9322033898305,fine-tuned 9B,no training papers
+final,van_der_Waal_2022,WSS@95%,89.47092469018112,fine-tuned 9B,no training papers

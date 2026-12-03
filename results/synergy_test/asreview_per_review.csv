@@ -1,0 +1,369 @@
+review_id,system,definition,value
+Abgaz_2023,ASReview ELAS-u4,published,72.60416666666667
+Abgaz_2023,ASReview ELAS-u4,standard,71.04166666666667
+Abgaz_2023,ASReview ELAS-u4,"standard, mean over seeds",71.28472222222221
+Abgaz_2023,ASReview ELAS-h3,published,86.14583333333331
+Abgaz_2023,ASReview ELAS-h3,standard,84.93055555555556
+Abgaz_2023,ASReview ELAS-h3,"standard, mean over seeds",84.82638888888889
+Abgaz_2023,ASReview ELAS-l2,published,85.625
+Abgaz_2023,ASReview ELAS-l2,standard,81.45833333333333
+Abgaz_2023,ASReview ELAS-l2,"standard, mean over seeds",81.77083333333334
+Abgaz_2023,untrained 0.8B,standard,36.31944444444444
+Abgaz_2023,fine-tuned 0.8B,standard,87.47685185185185
+Abgaz_2023,untrained 4B,standard,85.625
+Abgaz_2023,fine-tuned 4B,standard,87.01388888888889
+Abgaz_2023,untrained 9B,standard,87.70833333333333
+Abgaz_2023,fine-tuned 9B,standard,87.36111111111111
+Attai_2022,ASReview ELAS-u4,published,58.49942062572422
+Attai_2022,ASReview ELAS-u4,standard,55.77636152954808
+Attai_2022,ASReview ELAS-u4,"standard, mean over seeds",55.74159907300115
+Attai_2022,ASReview ELAS-h3,published,62.26535341830822
+Attai_2022,ASReview ELAS-h3,standard,61.54113557358052
+Attai_2022,ASReview ELAS-h3,"standard, mean over seeds",61.546929316338364
+Attai_2022,ASReview ELAS-l2,published,63.85863267670915
+Attai_2022,ASReview ELAS-l2,standard,58.03592120509848
+Attai_2022,ASReview ELAS-l2,"standard, mean over seeds",58.11703360370799
+Attai_2022,untrained 0.8B,standard,18.638470451911935
+Attai_2022,fine-tuned 0.8B,standard,36.966010042487454
+Attai_2022,untrained 4B,standard,40.07531865585168
+Attai_2022,fine-tuned 4B,standard,34.39745075318656
+Attai_2022,untrained 9B,standard,59.02085747392816
+Attai_2022,fine-tuned 9B,standard,57.74623406720741
+Boersma-van_Dam_2024,ASReview ELAS-u4,published,70.77854671280276
+Boersma-van_Dam_2024,ASReview ELAS-u4,standard,63.252595155709336
+Boersma-van_Dam_2024,ASReview ELAS-u4,"standard, mean over seeds",63.927335640138416
+Boersma-van_Dam_2024,ASReview ELAS-h3,published,80.6401384083045
+Boersma-van_Dam_2024,ASReview ELAS-h3,standard,78.73702422145328
+Boersma-van_Dam_2024,ASReview ELAS-h3,"standard, mean over seeds",78.87543252595155
+Boersma-van_Dam_2024,ASReview ELAS-l2,published,77.95847750865052
+Boersma-van_Dam_2024,ASReview ELAS-l2,standard,74.58477508650519
+Boersma-van_Dam_2024,ASReview ELAS-l2,"standard, mean over seeds",74.82698961937714
+Boersma-van_Dam_2024,untrained 0.8B,standard,63.685121107266426
+Boersma-van_Dam_2024,fine-tuned 0.8B,standard,81.4475201845444
+Boersma-van_Dam_2024,untrained 4B,standard,80.12110726643598
+Boersma-van_Dam_2024,fine-tuned 4B,standard,79.60207612456746
+Boersma-van_Dam_2024,untrained 9B,standard,82.37024221453287
+Boersma-van_Dam_2024,fine-tuned 9B,standard,80.12110726643598
+Bos_2018,ASReview ELAS-u4,published,90.85006693440428
+Bos_2018,ASReview ELAS-u4,standard,89.97991967871486
+Bos_2018,ASReview ELAS-u4,"standard, mean over seeds",90.29228023203926
+Bos_2018,ASReview ELAS-h3,published,92.43418116912092
+Bos_2018,ASReview ELAS-h3,standard,75.70058009817046
+Bos_2018,ASReview ELAS-h3,"standard, mean over seeds",76.81169120928158
+Bos_2018,ASReview ELAS-l2,published,92.12182061579652
+Bos_2018,ASReview ELAS-l2,standard,85.33913431503792
+Bos_2018,ASReview ELAS-l2,"standard, mean over seeds",85.76305220883533
+Bos_2018,untrained 0.8B,standard,55.37483266398928
+Bos_2018,fine-tuned 0.8B,standard,68.19648966235312
+Bos_2018,untrained 4B,standard,64.38866577420794
+Bos_2018,fine-tuned 4B,standard,90.49308344489066
+Bos_2018,untrained 9B,standard,75.32128514056224
+Bos_2018,fine-tuned 9B,standard,92.81347612672913
+Bosch_2021,ASReview ELAS-u4,published,87.27855477855478
+Bosch_2021,ASReview ELAS-u4,standard,86.92890442890442
+Bosch_2021,ASReview ELAS-u4,"standard, mean over seeds",87.15034965034964
+Bosch_2021,ASReview ELAS-h3,published,88.006993006993
+Bosch_2021,ASReview ELAS-h3,standard,86.43356643356643
+Bosch_2021,ASReview ELAS-h3,"standard, mean over seeds",86.40442890442891
+Bosch_2021,ASReview ELAS-l2,published,88.15268065268064
+Bosch_2021,ASReview ELAS-l2,standard,81.82983682983682
+Bosch_2021,ASReview ELAS-l2,"standard, mean over seeds",82.33682983682984
+Bosch_2021,untrained 0.8B,standard,14.114219114219113
+Bosch_2021,fine-tuned 0.8B,standard,49.27350427350427
+Bosch_2021,untrained 4B,standard,43.42657342657343
+Bosch_2021,fine-tuned 4B,standard,82.82051282051282
+Bosch_2021,untrained 9B,standard,35.73426573426573
+Bosch_2021,fine-tuned 9B,standard,82.7039627039627
+Chakraborty_2023,ASReview ELAS-u4,published,80.22167487684729
+Chakraborty_2023,ASReview ELAS-u4,standard,69.87684729064038
+Chakraborty_2023,ASReview ELAS-u4,"standard, mean over seeds",69.92163009404389
+Chakraborty_2023,ASReview ELAS-h3,published,88.05866547245857
+Chakraborty_2023,ASReview ELAS-h3,standard,86.31213613972234
+Chakraborty_2023,ASReview ELAS-h3,"standard, mean over seeds",86.14643976712942
+Chakraborty_2023,ASReview ELAS-l2,published,87.38692342140617
+Chakraborty_2023,ASReview ELAS-l2,standard,76.81818181818181
+Chakraborty_2023,ASReview ELAS-l2,"standard, mean over seeds",78.00492610837438
+Chakraborty_2023,untrained 0.8B,standard,49.54545454545454
+Chakraborty_2023,fine-tuned 0.8B,standard,61.02477981788326
+Chakraborty_2023,untrained 4B,standard,49.59023734885804
+Chakraborty_2023,fine-tuned 4B,standard,60.29332736229287
+Chakraborty_2023,untrained 9B,standard,57.02418271383788
+Chakraborty_2023,fine-tuned 9B,standard,80.04254366323332
+Chueca_2023,ASReview ELAS-u4,published,30.13957307060755
+Chueca_2023,ASReview ELAS-u4,standard,17.413793103448278
+Chueca_2023,ASReview ELAS-u4,"standard, mean over seeds",18.15270935960591
+Chueca_2023,ASReview ELAS-h3,published,62.159277504105084
+Chueca_2023,ASReview ELAS-h3,standard,60.353037766830866
+Chueca_2023,ASReview ELAS-h3,"standard, mean over seeds",60.27093596059112
+Chueca_2023,ASReview ELAS-l2,published,65.85385878489326
+Chueca_2023,ASReview ELAS-l2,standard,26.03448275862069
+Chueca_2023,ASReview ELAS-l2,"standard, mean over seeds",26.03448275862069
+Chueca_2023,untrained 0.8B,standard,19.95894909688013
+Chueca_2023,fine-tuned 0.8B,standard,29.15435139573071
+Chueca_2023,untrained 4B,standard,42.454844006568145
+Chueca_2023,fine-tuned 4B,standard,7.97208538587849
+Chueca_2023,untrained 9B,standard,45.41050903119869
+Chueca_2023,fine-tuned 9B,standard,45.57471264367817
+Donners_2021,ASReview ELAS-u4,published,75.67226890756302
+Donners_2021,ASReview ELAS-u4,standard,65.58823529411765
+Donners_2021,ASReview ELAS-u4,"standard, mean over seeds",66.26050420168067
+Donners_2021,ASReview ELAS-h3,published,72.3109243697479
+Donners_2021,ASReview ELAS-h3,standard,68.94957983193277
+Donners_2021,ASReview ELAS-h3,"standard, mean over seeds",68.8655462184874
+Donners_2021,ASReview ELAS-l2,published,72.73109243697479
+Donners_2021,ASReview ELAS-l2,standard,70.21008403361344
+Donners_2021,ASReview ELAS-l2,"standard, mean over seeds",70.21008403361344
+Donners_2021,untrained 0.8B,standard,59.705882352941174
+Donners_2021,fine-tuned 0.8B,standard,63.627450980392155
+Donners_2021,untrained 4B,standard,79.87394957983193
+Donners_2021,fine-tuned 4B,standard,77.35294117647058
+Donners_2021,untrained 9B,standard,70.63025210084032
+Donners_2021,fine-tuned 9B,standard,78.19327731092437
+Eggmann_2023,ASReview ELAS-u4,published,89.17293233082705
+Eggmann_2023,ASReview ELAS-u4,standard,86.72932330827066
+Eggmann_2023,ASReview ELAS-u4,"standard, mean over seeds",86.50375939849624
+Eggmann_2023,ASReview ELAS-h3,published,91.2406015037594
+Eggmann_2023,ASReview ELAS-h3,standard,89.36090225563909
+Eggmann_2023,ASReview ELAS-h3,"standard, mean over seeds",89.13533834586464
+Eggmann_2023,ASReview ELAS-l2,published,89.17293233082705
+Eggmann_2023,ASReview ELAS-l2,standard,83.7218045112782
+Eggmann_2023,ASReview ELAS-l2,"standard, mean over seeds",83.42105263157895
+Eggmann_2023,untrained 0.8B,standard,14.548872180451127
+Eggmann_2023,fine-tuned 0.8B,standard,35.476190476190474
+Eggmann_2023,untrained 4B,standard,36.72932330827068
+Eggmann_2023,fine-tuned 4B,standard,71.69172932330827
+Eggmann_2023,untrained 9B,standard,64.92481203007519
+Eggmann_2023,fine-tuned 9B,standard,74.69924812030074
+Hall_2011,ASReview ELAS-u4,published,93.82352941176471
+Hall_2011,ASReview ELAS-u4,standard,92.94117647058823
+Hall_2011,ASReview ELAS-u4,"standard, mean over seeds",92.73529411764706
+Hall_2011,ASReview ELAS-h3,published,93.97058823529412
+Hall_2011,ASReview ELAS-h3,standard,92.35294117647058
+Hall_2011,ASReview ELAS-h3,"standard, mean over seeds",92.55882352941175
+Hall_2011,ASReview ELAS-l2,published,93.52941176470588
+Hall_2011,ASReview ELAS-l2,standard,91.32352941176471
+Hall_2011,ASReview ELAS-l2,"standard, mean over seeds",91.70588235294117
+Hall_2011,untrained 0.8B,standard,41.1764705882353
+Hall_2011,fine-tuned 0.8B,standard,92.94117647058823
+Hall_2011,untrained 4B,standard,89.99999999999999
+Hall_2011,fine-tuned 4B,standard,93.23529411764704
+Hall_2011,untrained 9B,standard,92.94117647058823
+Hall_2011,fine-tuned 9B,standard,93.82352941176471
+Harms_2024,ASReview ELAS-u4,published,40.53571428571428
+Harms_2024,ASReview ELAS-u4,standard,35.41666666666667
+Harms_2024,ASReview ELAS-u4,"standard, mean over seeds",35.48809523809524
+Harms_2024,ASReview ELAS-h3,published,71.48809523809523
+Harms_2024,ASReview ELAS-h3,standard,62.202380952380956
+Harms_2024,ASReview ELAS-h3,"standard, mean over seeds",62.178571428571416
+Harms_2024,ASReview ELAS-l2,published,54.226190476190474
+Harms_2024,ASReview ELAS-l2,standard,49.88095238095238
+Harms_2024,ASReview ELAS-l2,"standard, mean over seeds",50.33333333333333
+Harms_2024,untrained 0.8B,standard,7.5
+Harms_2024,fine-tuned 0.8B,standard,57.57936507936508
+Harms_2024,untrained 4B,standard,57.49999999999999
+Harms_2024,fine-tuned 4B,standard,71.54761904761904
+Harms_2024,untrained 9B,standard,64.28571428571428
+Harms_2024,fine-tuned 9B,standard,79.76190476190476
+Kerschbaumer_2024b,ASReview ELAS-u4,published,78.63874345549738
+Kerschbaumer_2024b,ASReview ELAS-u4,standard,69.17102966841186
+Kerschbaumer_2024b,ASReview ELAS-u4,"standard, mean over seeds",71.12565445026178
+Kerschbaumer_2024b,ASReview ELAS-h3,published,61.40488656195462
+Kerschbaumer_2024b,ASReview ELAS-h3,standard,60.6631762652705
+Kerschbaumer_2024b,ASReview ELAS-h3,"standard, mean over seeds",60.71553228621291
+Kerschbaumer_2024b,ASReview ELAS-l2,published,74.93019197207678
+Kerschbaumer_2024b,ASReview ELAS-l2,standard,44.825479930191975
+Kerschbaumer_2024b,ASReview ELAS-l2,"standard, mean over seeds",44.79930191972077
+Kerschbaumer_2024b,untrained 0.8B,standard,5.994764397905759
+Kerschbaumer_2024b,fine-tuned 0.8B,standard,69.66550319953461
+Kerschbaumer_2024b,untrained 4B,standard,70.82897033158812
+Kerschbaumer_2024b,fine-tuned 4B,standard,72.66143106457243
+Kerschbaumer_2024b,untrained 9B,standard,73.88307155322862
+Kerschbaumer_2024b,fine-tuned 9B,standard,81.56195462478183
+Lewowski_2021,ASReview ELAS-u4,published,89.52887537993921
+Lewowski_2021,ASReview ELAS-u4,standard,85.27355623100303
+Lewowski_2021,ASReview ELAS-u4,"standard, mean over seeds",85.66869300911854
+Lewowski_2021,ASReview ELAS-h3,published,86.48936170212765
+Lewowski_2021,ASReview ELAS-h3,standard,80.71428571428571
+Lewowski_2021,ASReview ELAS-h3,"standard, mean over seeds",81.07902735562308
+Lewowski_2021,ASReview ELAS-l2,published,81.62613981762917
+Lewowski_2021,ASReview ELAS-l2,standard,80.71428571428571
+Lewowski_2021,ASReview ELAS-l2,"standard, mean over seeds",80.92705167173251
+Lewowski_2021,untrained 0.8B,standard,40.59270516717326
+Lewowski_2021,fine-tuned 0.8B,standard,70.6838905775076
+Lewowski_2021,untrained 4B,standard,81.01823708206688
+Lewowski_2021,fine-tuned 4B,standard,78.89057750759878
+Lewowski_2021,untrained 9B,standard,80.1063829787234
+Lewowski_2021,fine-tuned 9B,standard,83.75379939209726
+Menon_2022,ASReview ELAS-u4,published,66.1340206185567
+Menon_2022,ASReview ELAS-u4,standard,40.97938144329897
+Menon_2022,ASReview ELAS-u4,"standard, mean over seeds",40.876288659793815
+Menon_2022,ASReview ELAS-h3,published,62.01030927835052
+Menon_2022,ASReview ELAS-h3,standard,55.309278350515456
+Menon_2022,ASReview ELAS-h3,"standard, mean over seeds",55.37113402061855
+Menon_2022,ASReview ELAS-l2,published,65.10309278350515
+Menon_2022,ASReview ELAS-l2,standard,57.2680412371134
+Menon_2022,ASReview ELAS-l2,"standard, mean over seeds",57.47422680412371
+Menon_2022,untrained 0.8B,standard,11.70103092783505
+Menon_2022,fine-tuned 0.8B,standard,66.68384879725086
+Menon_2022,untrained 4B,standard,66.34020618556701
+Menon_2022,fine-tuned 4B,standard,73.76288659793813
+Menon_2022,untrained 9B,standard,58.91752577319587
+Menon_2022,fine-tuned 9B,standard,81.80412371134021
+Moran_2020,ASReview ELAS-u4,published,66.63654618473896
+Moran_2020,ASReview ELAS-u4,standard,60.18574297188755
+Moran_2020,ASReview ELAS-u4,"standard, mean over seeds",59.854417670682714
+Moran_2020,ASReview ELAS-h3,published,66.51104417670682
+Moran_2020,ASReview ELAS-h3,standard,66.05923694779115
+Moran_2020,ASReview ELAS-h3,"standard, mean over seeds",66.04919678714859
+Moran_2020,ASReview ELAS-l2,published,66.13453815261043
+Moran_2020,ASReview ELAS-l2,standard,53.58433734939758
+Moran_2020,ASReview ELAS-l2,"standard, mean over seeds",53.5793172690763
+Moran_2020,untrained 0.8B,standard,47.15863453815262
+Moran_2020,fine-tuned 0.8B,standard,48.84872824631861
+Moran_2020,untrained 4B,standard,62.118473895582326
+Moran_2020,fine-tuned 4B,standard,72.00803212851406
+Moran_2020,untrained 9B,standard,74.76907630522088
+Moran_2020,fine-tuned 9B,standard,71.40562248995982
+Parodis_2023b,ASReview ELAS-u4,published,81.89696247766527
+Parodis_2023b,ASReview ELAS-u4,standard,79.81238832638475
+Parodis_2023b,ASReview ELAS-u4,"standard, mean over seeds",79.81238832638475
+Parodis_2023b,ASReview ELAS-h3,published,84.87492555092317
+Parodis_2023b,ASReview ELAS-h3,standard,84.39845145920191
+Parodis_2023b,ASReview ELAS-h3,"standard, mean over seeds",84.59499702203692
+Parodis_2023b,ASReview ELAS-l2,published,83.8326384752829
+Parodis_2023b,ASReview ELAS-l2,standard,78.79988088147707
+Parodis_2023b,ASReview ELAS-l2,"standard, mean over seeds",79.17510422870757
+Parodis_2023b,untrained 0.8B,standard,24.243597379392494
+Parodis_2023b,fine-tuned 0.8B,standard,78.38296605122096
+Parodis_2023b,untrained 4B,standard,73.7969029184038
+Parodis_2023b,fine-tuned 4B,standard,83.20726622989875
+Parodis_2023b,untrained 9B,standard,79.8719475878499
+Parodis_2023b,fine-tuned 9B,standard,79.27635497319832
+Roberts_2021,ASReview ELAS-u4,published,93.18799546998868
+Roberts_2021,ASReview ELAS-u4,standard,91.88561721404302
+Roberts_2021,ASReview ELAS-u4,"standard, mean over seeds",91.79501698754245
+Roberts_2021,ASReview ELAS-h3,published,93.98074745186862
+Roberts_2021,ASReview ELAS-h3,standard,87.46885617214042
+Roberts_2021,ASReview ELAS-h3,"standard, mean over seeds",87.09513023782559
+Roberts_2021,ASReview ELAS-l2,published,94.20724801812004
+Roberts_2021,ASReview ELAS-l2,standard,83.16534541336354
+Roberts_2021,ASReview ELAS-l2,"standard, mean over seeds",83.57304643261607
+Roberts_2021,untrained 0.8B,standard,62.044167610419024
+Roberts_2021,fine-tuned 0.8B,standard,78.69195922989806
+Roberts_2021,untrained 4B,standard,87.41223103057757
+Roberts_2021,fine-tuned 4B,standard,88.43148357870895
+Roberts_2021,untrained 9B,standard,80.6172140430351
+Roberts_2021,fine-tuned 9B,standard,91.71574178935447
+Seghers_2022,ASReview ELAS-u4,published,76.09721432632178
+Seghers_2022,ASReview ELAS-u4,standard,75.18760659465606
+Seghers_2022,ASReview ELAS-u4,"standard, mean over seeds",74.53382603752131
+Seghers_2022,ASReview ELAS-h3,published,77.94485503126776
+Seghers_2022,ASReview ELAS-h3,standard,77.17737350767482
+Seghers_2022,ASReview ELAS-h3,"standard, mean over seeds",78.28027288231951
+Seghers_2022,ASReview ELAS-l2,published,83.48777714610574
+Seghers_2022,ASReview ELAS-l2,standard,62.59522455940875
+Seghers_2022,ASReview ELAS-l2,"standard, mean over seeds",68.03581580443434
+Seghers_2022,untrained 0.8B,standard,16.60318362706083
+Seghers_2022,fine-tuned 0.8B,standard,81.88648853515255
+Seghers_2022,untrained 4B,standard,62.02671972711767
+Seghers_2022,fine-tuned 4B,standard,80.33257532689028
+Seghers_2022,untrained 9B,standard,67.31381466742467
+Seghers_2022,fine-tuned 9B,standard,79.13871517907903
+Theobald_2021,ASReview ELAS-u4,published,51.42857142857142
+Theobald_2021,ASReview ELAS-u4,standard,12.142857142857142
+Theobald_2021,ASReview ELAS-u4,"standard, mean over seeds",17.57142857142857
+Theobald_2021,ASReview ELAS-h3,published,54.99999999999999
+Theobald_2021,ASReview ELAS-h3,standard,16.428571428571427
+Theobald_2021,ASReview ELAS-h3,"standard, mean over seeds",23.28571428571428
+Theobald_2021,ASReview ELAS-l2,published,49.285714285714285
+Theobald_2021,ASReview ELAS-l2,standard,27.857142857142858
+Theobald_2021,ASReview ELAS-l2,"standard, mean over seeds",28.28571428571428
+Theobald_2021,untrained 0.8B,standard,30.714285714285715
+Theobald_2021,fine-tuned 0.8B,standard,50.71428571428571
+Theobald_2021,untrained 4B,standard,36.42857142857143
+Theobald_2021,fine-tuned 4B,standard,73.57142857142857
+Theobald_2021,untrained 9B,standard,70.71428571428571
+Theobald_2021,fine-tuned 9B,standard,70.71428571428571
+Toffalini_2021,ASReview ELAS-u4,published,65.12195121951218
+Toffalini_2021,ASReview ELAS-u4,standard,64.51219512195121
+Toffalini_2021,ASReview ELAS-u4,"standard, mean over seeds",65.0
+Toffalini_2021,ASReview ELAS-h3,published,66.03658536585367
+Toffalini_2021,ASReview ELAS-h3,standard,60.853658536585364
+Toffalini_2021,ASReview ELAS-h3,"standard, mean over seeds",61.21951219512195
+Toffalini_2021,ASReview ELAS-l2,published,52.31707317073171
+Toffalini_2021,ASReview ELAS-l2,standard,43.170731707317074
+Toffalini_2021,ASReview ELAS-l2,"standard, mean over seeds",42.98780487804878
+Toffalini_2021,untrained 0.8B,standard,43.78048780487805
+Toffalini_2021,fine-tuned 0.8B,standard,63.1910569105691
+Toffalini_2021,untrained 4B,standard,72.1341463414634
+Toffalini_2021,fine-tuned 4B,standard,67.56097560975608
+Toffalini_2021,untrained 9B,standard,70.30487804878048
+Toffalini_2021,fine-tuned 9B,standard,68.17073170731706
+Tumkaya_2018,ASReview ELAS-u4,published,68.49272349272348
+Tumkaya_2018,ASReview ELAS-u4,standard,67.14137214137213
+Tumkaya_2018,ASReview ELAS-u4,"standard, mean over seeds",66.72557172557173
+Tumkaya_2018,ASReview ELAS-h3,published,65.89397089397089
+Tumkaya_2018,ASReview ELAS-h3,standard,63.81496881496881
+Tumkaya_2018,ASReview ELAS-h3,"standard, mean over seeds",63.50311850311849
+Tumkaya_2018,ASReview ELAS-l2,published,62.77546777546776
+Tumkaya_2018,ASReview ELAS-l2,standard,59.34511434511434
+Tumkaya_2018,ASReview ELAS-l2,"standard, mean over seeds",58.908523908523904
+Tumkaya_2018,untrained 0.8B,standard,19.74012474012474
+Tumkaya_2018,fine-tuned 0.8B,standard,39.76784476784477
+Tumkaya_2018,untrained 4B,standard,46.975051975051976
+Tumkaya_2018,fine-tuned 4B,standard,65.47817047817047
+Tumkaya_2018,untrained 9B,standard,60.904365904365896
+Tumkaya_2018,fine-tuned 9B,standard,69.01247401247402
+Walker_2018,ASReview ELAS-u4,published,86.47848317000427
+Walker_2018,ASReview ELAS-u4,standard,77.82062207072859
+Walker_2018,ASReview ELAS-u4,"standard, mean over seeds",80.31487004686835
+Walker_2018,ASReview ELAS-h3,published,86.47848317000427
+Walker_2018,ASReview ELAS-h3,standard,79.49510012782275
+Walker_2018,ASReview ELAS-h3,"standard, mean over seeds",79.75415423945462
+Walker_2018,ASReview ELAS-l2,published,86.47848317000427
+Walker_2018,ASReview ELAS-l2,standard,77.90583723902854
+Walker_2018,ASReview ELAS-l2,"standard, mean over seeds",78.58755858542821
+Walker_2018,untrained 0.8B,standard,39.22667234767789
+Walker_2018,fine-tuned 0.8B,standard,85.75131373384463
+Walker_2018,untrained 4B,standard,81.87686408180656
+Walker_2018,fine-tuned 4B,standard,83.16361312313592
+Walker_2018,untrained 9B,standard,85.49850873455475
+Walker_2018,fine-tuned 9B,standard,84.91052407328505
+van_der_Waal_2022,ASReview ELAS-u4,published,78.16062176165804
+van_der_Waal_2022,ASReview ELAS-u4,standard,41.50259067357513
+van_der_Waal_2022,ASReview ELAS-u4,"standard, mean over seeds",46.40759930915371
+van_der_Waal_2022,ASReview ELAS-h3,published,80.53540587219344
+van_der_Waal_2022,ASReview ELAS-h3,standard,78.4628670120898
+van_der_Waal_2022,ASReview ELAS-h3,"standard, mean over seeds",78.15198618307426
+van_der_Waal_2022,ASReview ELAS-l2,published,81.18307426597582
+van_der_Waal_2022,ASReview ELAS-l2,standard,53.54922279792746
+van_der_Waal_2022,ASReview ELAS-l2,"standard, mean over seeds",58.24697754749567
+van_der_Waal_2022,untrained 0.8B,standard,50.44041450777201
+van_der_Waal_2022,fine-tuned 0.8B,standard,82.56476683937825
+van_der_Waal_2022,untrained 4B,standard,48.108808290155444
+van_der_Waal_2022,fine-tuned 4B,standard,89.21416234887737
+van_der_Waal_2022,untrained 9B,standard,53.80829015544041
+van_der_Waal_2022,fine-tuned 9B,standard,88.69602763385146
+Abgaz_2023,ASReview best of three,published,86.14583333333331
+Attai_2022,ASReview best of three,published,63.85863267670915
+Boersma-van_Dam_2024,ASReview best of three,published,80.6401384083045
+Bos_2018,ASReview best of three,published,92.43418116912092
+Bosch_2021,ASReview best of three,published,88.15268065268064
+Chakraborty_2023,ASReview best of three,published,88.05866547245857
+Chueca_2023,ASReview best of three,published,65.85385878489326
+Donners_2021,ASReview best of three,published,75.67226890756302
+Eggmann_2023,ASReview best of three,published,91.2406015037594
+Hall_2011,ASReview best of three,published,93.97058823529412
+Harms_2024,ASReview best of three,published,71.48809523809523
+Kerschbaumer_2024b,ASReview best of three,published,78.63874345549738
+Lewowski_2021,ASReview best of three,published,89.52887537993921
+Menon_2022,ASReview best of three,published,66.1340206185567
+Moran_2020,ASReview best of three,published,66.63654618473896
+Parodis_2023b,ASReview best of three,published,84.87492555092317
+Roberts_2021,ASReview best of three,published,94.20724801812004
+Seghers_2022,ASReview best of three,published,83.48777714610574
+Theobald_2021,ASReview best of three,published,54.99999999999999
+Toffalini_2021,ASReview best of three,published,66.03658536585367
+Tumkaya_2018,ASReview best of three,published,68.49272349272348
+Walker_2018,ASReview best of three,published,86.47848317000427
+van_der_Waal_2022,ASReview best of three,published,81.18307426597582

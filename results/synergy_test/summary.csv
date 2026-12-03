@@ -1,0 +1,15 @@
+level,,abstract,abstract,abstract,abstract,final,final,final,final
+metric,,MAP,WSS@95%,TNR@95%,R@10%,MAP,WSS@95%,TNR@95%,R@10%
+records,system,,,,,,,,
+all,base 0.8B,24.9,19.4,27.7,21.5,11.0,24.8,30.7,35.4
+all,base 4B,44.1,37.1,47.4,41.2,37.2,60.9,68.0,68.2
+all,base 9B,47.4,38.8,49.6,45.5,40.2,67.3,74.7,72.3
+all,fine-tuned 0.8B,43.9,42.7,54.5,40.4,33.8,60.1,67.1,68.2
+all,fine-tuned 4B,52.5,51.7,64.4,48.0,46.2,72.5,79.9,79.4
+all,fine-tuned 9B,54.2,54.6,67.8,51.6,47.6,75.6,83.1,80.6
+no training papers,base 0.8B,24.8,19.4,27.7,21.5,10.8,24.9,30.7,35.5
+no training papers,base 4B,44.1,37.1,47.3,41.2,37.1,61.0,68.1,68.4
+no training papers,base 9B,47.5,38.8,49.5,45.6,40.6,67.6,75.0,72.7
+no training papers,fine-tuned 0.8B,43.8,42.7,54.5,40.3,33.6,60.1,67.2,68.2
+no training papers,fine-tuned 4B,52.5,51.7,64.3,48.0,46.5,72.6,80.0,79.9
+no training papers,fine-tuned 9B,54.2,54.6,67.8,51.6,47.8,75.7,83.2,81.3

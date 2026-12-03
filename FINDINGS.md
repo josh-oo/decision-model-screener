@@ -3,7 +3,7 @@
 Running record of the experiments: what was run, on which data, what came out, and what it means.
 Newest entry at the bottom. Numbers are computed from the response caches in `results/`.
 
-## Summary so far (2026-12-01)
+## Summary so far (2026-12-03)
 
 MAP, macro over reviews. "All 20" = full benchmark; "subset" = the 10 reviews with under 1,000
 records (3,637 records), used for cheap first tests. Abstract-level / content-level labels.
@@ -222,6 +222,14 @@ Main points:
     their questions, our fine-tuned models score above their GPT-3.5 system with re-ranking (MAP 39.6, WSS@95% 58.5) at
     every size, significantly only for the 9B on WSS@95% (+9.3, Holm .0025); 0.8B and 4B are on par. Their record sets
     apparently leave out records without an abstract.
+51. **SYNERGY+ test split (entry 57, 23 reviews, tested once, extra; split dropped as benchmark 2026-11-24):** the
+    fine-tuning transfers outside Cochrane: MAP abs (12 reviews) untrained → fine-tuned 24.9 → 43.9 (0.8B), 44.1 → 52.5
+    (4B), 47.4 → 54.2 (9B); final labels (23 reviews) 11.0 → 33.8, 37.2 → 46.2, 40.2 → 47.6, all CIs above 0. Lower than
+    on CLEF TAR test; 751 records (0.65%) are training papers, without them nothing changes.
+52. **SYNERGY+ test vs the dataset authors' ASReview simulations (entry 58, their records: 33,001, open access with
+    abstract):** WSS@95 (final labels, same definition for both) fine-tuned 9B 78.4 vs ELAS-u4 65.2 / h3 72.1 / l2 65.3,
+    all paired CIs above 0, zero-shot vs active learning; 4B 73.2 on par with h3; 0.8B 64.3 on par with u4 and l2.
+    Their published WSS@95 divides by the include count without the prior include (5–11 points more here).
 
 ## Common setup
 
@@ -3303,3 +3311,88 @@ sets differ slightly from ours (we keep every record, and records without abstra
 their GPT-3.5 system with embedding re-ranking, and the 9B is significantly better on WSS@95%. In the paper: app:qa
 text, Table tab:qa row "GPT-3.5, published" at abstract level only.
 
+
+## 57. SYNERGY+ test split, untrained vs fine-tuned, all three sizes (2026-12-03)
+
+**What.** The 23 reviews of the official SYNERGY+ test split (115,054 records; mixed domains, no Cochrane reviews)
+scored once with the frozen final models (`<size>_cochrane_lr0.0001_dta_cont_seed<s>`; 0.8B seeds 1–3, 4B and 9B
+seed 1) and their untrained bases (`base_<size>_seed0`), at the user's request (2026-12-03). The split was dropped
+as a benchmark on 2026-11-24 (paper/NOTES.md), so this result is extra and not in the main tables. Rows:
+[scripts/synergy_test_rows.py](scripts/synergy_test_rows.py) (release/screener/prompt.row, the review's criteria
+text as it is; no record dropped: 10,253 without abstract scored on the title, 3 with neither title nor abstract
+scored as an empty record). Scorer scripts/score_vllm.py unchanged ([runs/synergy-test.sh](runs/synergy-test.sh),
+GPU 0, size by size, 2026-12-03 11:49–15:36 UTC). Pilot: 500 records, untrained 0.8B. Metrics:
+[scripts/synergy_test_report.py](scripts/synergy_test_report.py) → `results/synergy_test/`.
+
+**Labels.** "abs" = title/abstract labels, only the 12 reviews that have them (3,059 includes); "final" =
+post-full-text labels, all 23 reviews (1,493 includes). Not CLEF TAR labels; most SYNERGY+ labels are final.
+
+**Leakage.** 751 records (0.65%) are papers the final models were trained on (PMID or normalized title in stage 1
+Cochrane or stage 2 DTA rows; no DOIs in the training rows), 328 of them as positives; 8 are SYNERGY+ final includes;
+440 are in Walker_2018 (`results/synergy_test/leakage.json`). The models are frozen, so the records stay in and
+metrics are also given without them.
+
+**Result (all records; without the 751 the numbers move by at most 0.4).**
+
+| System | MAP abs | WSS@95% abs | TNR@95% abs | MAP final | WSS@95% final | TNR@95% final | rec/s |
+|---|---|---|---|---|---|---|---|
+| untrained 0.8B | 24.9 | 19.4 | 27.7 | 11.0 | 24.8 | 30.7 | 292 |
+| untrained 4B | 44.1 | 37.1 | 47.4 | 37.2 | 60.9 | 68.0 | 57 |
+| untrained 9B | 47.4 | 38.8 | 49.6 | 40.2 | 67.3 | 74.7 | 31 |
+| fine-tuned 0.8B (3 seeds) | 43.9 | 42.7 | 54.5 | 33.8 | 60.1 | 67.1 | 292 |
+| fine-tuned 4B | 52.5 | 51.7 | 64.4 | 46.2 | 72.5 | 79.9 | 57 |
+| fine-tuned 9B | 54.2 | 54.6 | 67.8 | 47.6 | 75.6 | 83.1 | 31 |
+
+Fine-tuned minus untrained, MAP [95% bootstrap CI over reviews], reviews better: 0.8B abs +19.0 [12.7, 25.2] 12/12,
+final +22.8 [16.3, 30.1] 23/23; 4B abs +8.4 [3.2, 14.0] 10/12, final +9.0 [4.3, 14.1] 17/23; 9B abs +6.8 [2.9, 10.8]
+10/12, final +7.4 [3.7, 11.2] 18/23. TNR@95% gains: abs +26.8 / +17.0 / +18.3, final +36.5 / +11.9 / +8.5, all CIs
+above 0. 0.8B seeds (MAP final): 33.6, 33.2, 34.7.
+
+**Meaning.** The fine-tuning, done on Cochrane and CLEF DTA only, transfers to reviews outside Cochrane and partly
+outside medicine: every size improves on every metric, with the same pattern as on CLEF TAR test (largest gain at
+0.8B; fine-tuned 4B above untrained 9B). Absolute values are lower than on CLEF TAR test (fine-tuned MAP abs 43.9 /
+52.5 / 54.2 vs 59.8 / 66.6 / 68.5), and the abs column rests on 12 reviews. The 9B adds little over the 4B here
+(+1.7 MAP abs). Leakage does not explain the gains.
+
+## 58. SYNERGY+ test split: our models vs the published ASReview simulations, same records (2026-12-03)
+
+**What.** van der Kuil et al. (2026, SYNERGY+ preprint) report only ASReview LAB active-learning simulations
+(ELAS-u4 TF-IDF+SVM, ELAS-h3 mxbai+SVM, ELAS-l2 multilingual-e5+SVM; 1 random include + 1 random exclude as priors, 10
+seeds, all 114 reviews; Table 5: median WSS@95 0.781 / 0.801 / 0.779). Their per-review simulation output and metric
+notebook are on OSF (https://doi.org/10.17605/OSF.IO/F7EMH; downloaded 2026-12-03, 30 + 49 MB, rate-capped, to
+`data/raw/synergyplus_osf/`). [scripts/synergyplus_asreview_compare.py](scripts/synergyplus_asreview_compare.py)
+maps their record ids onto the 23 test reviews (synergy_dataset 2.2 filter: open access and an abstract of ≥ 20 words
+or ≥ 100 characters; every simulated label checked against the mapping) and restricts the entry-57 scores to the same
+records: **33,001 of 115,054 records, 597 final includes**. Frozen models, no new scoring. Labels: post-full-text.
+
+**Two WSS@95 definitions for theirs.** Their notebook reproduces their Table 5 exactly (0.781 / 0.801 / 0.779), but it
+divides the found includes (prior included) by the include count *without* the prior, so 95% recall is reached early
+on reviews with few includes. "Standard" = ours (metrics.ranked_metrics): both priors read and found, R = all includes,
+read until ceil(0.95 R). Per review: median over their 10 seeds (as they report). Ours: zero-shot, no label of the
+review; theirs uses 2 labels and then every label it screens.
+
+**Result (WSS@95, mean over the 23 reviews; median in brackets).**
+
+| System | WSS@95 standard | WSS@95 their definition |
+|---|---|---|
+| ASReview ELAS-u4 | 65.2 (69.2) | 73.5 (76.1) |
+| ASReview ELAS-h3 | 72.1 (77.2) | 77.2 (80.5) |
+| ASReview ELAS-l2 | 65.3 (70.2) | 76.2 (81.2) |
+| untrained 9B | 69.2 (70.6) | – |
+| fine-tuned 0.8B (3 seeds) | 64.3 (66.7) | – |
+| fine-tuned 4B | 73.2 (77.4) | – |
+| fine-tuned 9B | 78.4 (80.0) | – |
+
+Paired, ours − theirs, standard definition for both [95% bootstrap CI], reviews better, randomization p (unadjusted):
+fine-tuned 9B vs u4 +13.1 [6.3, 20.8] 18/23 p .0007; vs h3 +6.3 [1.0, 12.4] 17/23 p .037; vs l2 +13.1 [7.9, 18.6]
+21/23 p < .0001. Fine-tuned 4B: +8.0 / +1.2 / +7.9 (vs l2 p .033, others CI or p include 0). Fine-tuned 0.8B: −0.9 /
+−7.7 / −1.0 (on par with u4 and l2, below h3, p .06). Against their own (lenient) definition the 9B is still ahead of
+all three (+4.9 [0.8, 9.5] vs u4; +1.2 and +2.2 vs h3 and l2, CIs include 0); the 0.8B is 9–13 behind.
+Output: `results/synergy_test/asreview_{per_review,paired}.csv`.
+
+**Meaning.** On the records the dataset authors simulated, the fine-tuned 9B, zero-shot, saves more work at 95%
+recall than their active-learning baselines, which see labels from the review; the 4B is on par with the best of them
+(mxbai+SVM) and above TF-IDF and e5; the 0.8B is on par with TF-IDF and e5. Comparisons with their Table 5 numbers must
+note their recall denominator (inflates WSS@95 by 5–11 points here). Their simulations use only 29% of the records
+(open-access with abstract), so this is not the full test split of entry 57. Their per-review numbers are a copy of
+their run, so in the paper they belong in related work or an appendix, with the setting difference stated.
