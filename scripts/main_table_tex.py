@@ -23,9 +23,9 @@ N_REV = {"test": 20, "test_other": 11}
 sp = json.loads((ROOT / "results/base/speed.json").read_text())
 speed = {k: round(sum(sp[s][k] * n for s, n in N_REV.items()) / 31) for k in sp["test"]}   # review-weighted, as Figure 1
 
-GROUPS = [("Fine-tuned", [("0.8B", "fine-tuned 0.8B"), ("4B", "fine-tuned 4B"), ("9B", "fine-tuned 9B")]),
-          ("Untrained", [("0.8B", "untrained 0.8B"), ("4B", "untrained 4B"), ("9B", "untrained 9B")]),
-          ("Baselines", [("Jev", "Jev (API)"), ("LGAR", "LGAR (API)"), ("MedCPT", "MedCPT bi-encoder"), ("BM25", "BM25")])]
+GROUPS = [("PicoJev (fine-tuned)", [("0.8B", "fine-tuned 0.8B"), ("4B", "fine-tuned 4B"), ("9B", "fine-tuned 9B")]),
+          ("OneJev (untrained)", [("0.8B", "untrained 0.8B"), ("4B", "untrained 4B"), ("9B", "untrained 9B")]),
+          ("Baselines", [("Jev", "Jev (API)"), ("LGAR", "LGAR (API)"), ("monoT5-3B", "monoT5-3B"), ("MedCPT", "MedCPT bi-encoder"), ("BM25", "BM25")])]
 TYPES = ["Intervention", "DTA", "qualitative", "prognosis"]
 METRICS = ["MAP", "WSS@95%", "TNR@95%"]
 SPEED_KEY = {"fine-tuned 0.8B": "fine-tuned 0.8B", "fine-tuned 4B": "fine-tuned 4B", "fine-tuned 9B": "fine-tuned 9B",

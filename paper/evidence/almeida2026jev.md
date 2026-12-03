@@ -14,7 +14,7 @@ Source: Almeida, "Introducing System One Models & Jev", TypeSafe AI Blog, 15 Sep
 - introduction.tex: "Decision models offer a different trade-off: instead of generating text, they return a probability over caller-defined answer options from a single call~\citep{almeida2026jev}, in one forward pass~\citep{tang2026typed}."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "Decision models instead return a probability over caller-defined options from a single forward pass~\citep{almeida2026jev,tang2026typed}."
-
+- related_work.tex (2026-12-03): "Decision models (System One models in TypeSafe's terminology~\citep{almeida2026jev}) instead return a probability over caller-defined options from a single forward pass~\citep{almeida2026jev,tang2026typed}." The term: blog title "Introducing System One Models & Jev" (Source line) and the excerpt "Jev achieves similar levels of intelligence on System One tasks" below.
 
 ## Excerpts (verbatim)
 
