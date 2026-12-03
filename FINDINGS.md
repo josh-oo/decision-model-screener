@@ -209,6 +209,15 @@ Main points:
     queries on PubMed (98.7% of the CLEF Boolean sets retrieved) puts 193 of the 294 down to a concept block
     (condition/population 76, intervention 49, study design filter 68), 8 to several blocks, 1 to a NOT filter, 53 to
     MEDLINE indexing after the search date; 39 are retrieved by the replay without an explanation.
+49. **Qualitative error analysis of the fine-tuned models (entry 55, cached test scores, nothing chosen):** the 9B
+    loses 161 of 1,682 abstract-level includes at its val-fitted threshold, only 24 of them content-level. 60 of the
+    161 are studies the reviewers excluded after full text, and 47 come from one review (CD012069, harms of
+    methylphenidate in any study design). The 24 costly misses come from 4 reviews: an inclusion reason that
+    is only in the full text (CD012069 14, CD012661 2) or needs product knowledge (CD011977 7: blue-light-filtering
+    lenses that the abstract names only by model). Confident false positives (top 1% for all three sizes, 222) are mostly
+    on-topic studies that miss one specific criterion (no central venous catheter, healthy volunteers, staging instead
+    of resectability); 29 are on the included, awaiting or ongoing lists of the review version used by CLEF, 11 of them in
+    CD009069, where CLEF labels most included reports exclude. Jev fails on most of the same records.
 
 ## Common setup
 
@@ -2582,10 +2591,13 @@ includes are in its included list), and every missing report with a PubMed date 
   report in the Boolean set (55 included studies, 159 excluded, 7 awaiting/ongoing); 67 are further reports of studies
   already there. **55 included studies in 13 test reviews are absent from CLEF's Boolean set; the 0.8B keeps 52 of
   their 57 reports with all 3 seeds.**
-  - Caveat, review versions: our reference lists are the latest Cochrane versions. For 10 of these 13 reviews the
-    version is from 2017–2018, close to CLEF's; CD012069 (2021, 20 of the 55 studies), CD009642 (2020, 14) and CD012551
-    (2024, 1) are later updates, so their studies may have been added after CLEF's version, although every record has a
-    PubMed date before CLEF's search end. Robust count: about 20 new included studies in 10 reviews.
+  - Review versions (corrected 2026-12-03): our reference lists come from the version of each review that was current
+    for CLEF TAR 2019, and none of the 20 test reviews has a later update. The parsed pages
+    (`data/raw/cochrane_html/html/`) went online 2018-04-30 to 2018-06-04 (18 reviews) and 2019-03-03/05 (CD012164,
+    CD011571), and none links to a later version; Crossref has no DOI pubN+1 for any of them (checked 2026-12-03; the
+    lookup finds our own versions). The earlier caveat here (CD012069 2021, CD009642 2020, CD012551 2024 as later
+    updates; "robust count about 20 studies in 10 reviews") was wrong: those three are CD012069.pub2 (2018-05-10),
+    CD009642.pub3 (2018-06-04) and CD012551.pub3 (2018-05-12). So all 55 included studies in 13 reviews stand.
 
 **9B robustness row (pre-declared 2026-11-29 before scoring, paper/NOTES.md; test touched once).** Final 9B
 (`9B_cochrane_lr0.0001_dta_seed1`, one seed, last checkpoint) on the top **100k** of the 20 test reviews
@@ -3189,3 +3201,74 @@ app:cochrane-lists, user 2026-12-02): totals only, wording 202 / indexed after t
 three examples (CD012069 PMID 11104314, CD007867 22307571, CD010239 24991584); the concept split is by hand and stays
 out of the paper. Release: `release/boolean_replay.py` + `release/labels/cochrane_listed_candidates.tsv` reproduce
 it without the hand labels.
+
+## 55. Qualitative error analysis: missed includes and confident false positives, 31 test reviews (2026-12-03)
+
+**What.** Error analysis on the cached test scores of the frozen fine-tuned models (continued-adapter recipe: 0.8B
+seeds 1–3, 4B, 9B; `runs/final/*/vllm/{test,test_other}_scores.jsonl`) and Jev (`results/jev_release/*/scores.csv`).
+Nothing is re-scored and nothing is chosen from it: a post-hoc reading of test errors for the paper's appendix, not a
+development step. Anything it suggests must be tested on val. Script:
+[scripts/error_analysis.py](scripts/error_analysis.py) → `results/error_analysis/{records.csv,missed.jsonl,false_pos.jsonl,summary.md}`.
+Each record is matched by PMID to the reference lists of its Cochrane review
+(`data/processed/cochrane/references.jsonl`): the version current for CLEF TAR 2019 for 29 of the 31 test reviews; CD011686
+(pub3, 2024) and CD012768 (pub4, 2025) were updated later and their lists are not used (corrected 2026-12-03; the
+first version of this entry used them and counted 68 excluded-list misses, 8 of them CD011686).
+
+**Definitions.** Missed include: abstract-level include below the 9B's val-fitted threshold (0.3075,
+`results/test_all/fixed_threshold.csv`, rule of 2026-11-29). Shared miss: also below threshold for the 4B and for at least
+2 of 3 0.8B seeds. Confident false positive: abstract-level exclude in the top 1% of the ranking of all three sizes
+(0.8B = seed-mean p). The categories below were assigned by reading the records (one reader, not blinded); counts
+come from rules where possible.
+
+**Missed includes (9B): 161 of 1,682 (9.6%), 24 of them content-level includes (of 882).** 67 are shared by all three
+sizes (13 content-level). In mutually exclusive order:
+
+| Category | Misses | Content-level |
+|---|---|---|
+| On the Cochrane *excluded* list (passed T/A screening, excluded after full text) | 60 | 0 |
+| Title only, no abstract (rest) | 12 | 7 |
+| CD012069 (rest), see below | 47 | 7 |
+| Other | 42 | 10 |
+
+- Missed includes are concentrated: CD012069 56, CD009069 18, CD012551 16, CD012661 14, CD006468 13, CD011686 11;
+  20 of 31 reviews have 0 or 1 (12 have none).
+- Records without abstract: 19 of 161 misses (11.8%) vs 69 of 1,682 includes (4.1%).
+- **CD012069** (methylphenidate harms in children; non-randomised designs, case reports, cross-sectional, MPH arms of
+  RCTs; outcomes = any adverse event): includes are mechanism studies (EEG, TMS, fMRI before/on MPH), letters,
+  comments and case reports, often without an abstract. The abstract rarely mentions harms; the reviewers presumably
+  included them for adverse events in the full text. Jev ranks 45 of the 56 below its top 30% too.
+- **CD011977** (blue-light-filtering vs non-filtering intraocular lens): 7 content-level misses, 6 on the Cochrane
+  included list, p 0.003–0.16 for every size and Jev ≤ 0.05. The trials compare aspheric and spherical lenses; the
+  blue-light filter is never named, only implied by the product (AcrySof Natural SN60AT). Needs product knowledge.
+- **CD012661** (prognosis of intermediate hyperglycaemia): cohorts whose abstract reports another exposure (diet,
+  insulin resistance); the IH subgroup and T2DM follow-up are presumably in the full text.
+- Several "other" misses look defensible by the criteria: HPV vaccine trials in boys or men for CD009069
+  (participants: female only), surveys of practice patterns for CD011686 (accuracy studies of NEXUS/CCR).
+- The lost includes are not confidently rejected: under 0.5% of abstract-level includes score below 0.01
+  (0.8B 0.18%, 4B 0.48%, 9B 0.42%; content level 0.34 / 0.34 / 0.23%). This confirms the appendix claim marked
+  `%TODO check this claim` (paper/latex/sections/appendix.tex, Score distributions).
+
+**Confident false positives: 222** (CD010038 37, CD012567 30, CD011768 29, CD011686 23, CD012080 22, CD011558 13,
+CD009069 11, others ≤ 9). None is a content-level include.
+- **Label or version disagreement, 29:** on the included (17), awaiting (9) or ongoing (3) lists of the CLEF-era version.
+  11 are CD009069 HPV vaccine trials (e.g. Harper 2004, PMID 15541448, p 0.996 for every size, Jev 0.91),
+  label 0 in the raw qrels; entry 43 found that CLEF labels only 8 of this review's 53 included reports.
+  CD011768: 4 included (e.g. the rural China cluster RCT, PMID 19706219). 2 more are on an *excluded* list (e.g.
+  CD012455 PMID 25887528 below); such reports passed T/A screening, so CLEF's abstract-level 0 is doubtful there too.
+- **On topic, one criterion violated, which the model overlooks:** CD006468 (anticoagulation for cancer patients
+  *with a central venous catheter*): warfarin and LMWH RCTs in cancer without catheters (PMID 7908358, p 0.98/0.92/0.97,
+  Jev 0.29). CD012455 (melatonin in ICU patients): healthy volunteers in a simulated ICU (PMID 25887528, p 0.95,
+  Jev 0.11), and a trial protocol. CD012567 (PET-CT/MRI for *resectability* at debulking surgery): staging-accuracy
+  studies of FDG-PET/CT in ovarian cancer. CD010038 (face-to-face communication with parents about vaccination):
+  vaccination-uptake RCTs whose difference from the criteria is subtle; cannot be checked against Cochrane, since only 1 of 13
+  included reports has a PMID.
+- Jev places 48% of these 222 in its own top 1% too (median rank percentile 1.1%): mostly shared failures, but
+  in the participant-constraint examples above Jev scores clearly lower.
+
+**Meaning.** Few costly errors: most lost abstract-level includes are records the reviewers themselves excluded
+after full text, and the content-level losses concentrate in 4 reviews whose inclusion reason is not in the
+abstract or needs domain knowledge that no system here has (Jev ranks 23 of the 24 outside its top 10%). The confident false positives show the main weakness
+of one question for the whole conjunction: a record that matches intervention and design gets a high score even
+when one participant or target-condition criterion is clearly violated. A per-criterion check (Akinseloyin-style
+questions) could address this; untested, val first. Some top false positives are label errors (CD009069), which
+caps measured precision. Appendix draft: `app:errors` in paper/latex/sections/appendix.tex.
