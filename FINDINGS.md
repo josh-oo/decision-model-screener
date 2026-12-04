@@ -235,6 +235,8 @@ Main points:
     eligible from excluded patients, the 3-option decision model beats a reranker of the same size, untrained and
     trained with the same screening data, by 6 to 14 AUROC points at 4B and 9B (Holm p ≤ .0002); 0.8B small and not
     significant. On relevant vs not relevant the rerankers are equal or ahead.
+54. **Rerankers on the per-criterion questions (entry 60, 4B; 0.6B one-seed test):** fine-tuned reranker and
+    fine-tuned OneJev tie (4B MAP abs 45.8 vs 41.8, n.s.); the decision model is faster there (18 vs 14 rec/s).
 57. **Screening as a three-option question, frozen models, val (entry 63):** asking include / unclear / exclude
     instead of yes/no never improves ranking (fine-tuned: within ±1.7 at every size; untrained 0.8B/4B worse); the
     fine-tuned models hardly use "unclear" (mean P 0.06-0.10). Separating content-level from abstract-only includes
@@ -3465,6 +3467,40 @@ same screening data, at 4B and 9B (+6 to +14 AUROC points). A single relevance s
 excluded"; the rerankers are as good or better at the relevance distinction they are built for. At 0.8B the gap is
 small without in-domain data. This is the case for a decision model that Table tab:reranker (a tie on binary
 screening) cannot make. Speed (pairs/s, 2022): decision 204 / 39 / 21, reranker 290 / 48 / 27 (0.8B/0.6B, 4B, 9B/8B).
+
+## 60. Qwen3-Reranker on the per-criterion questions of Akinseloyin et al. (Table tab:qa protocol), 31 test reviews (2026-12-03)
+
+**What.** The question-level evaluation of entry 56 / Table tab:qa for the rerankers of entry 51 (user 2026-12-03: to
+show what the decision model adds). Each question of a review is the reranker's `<Query>`, the record the `<Document>`,
+instruction unchanged (the screening TASK the fine-tuned rerankers were trained with); score = mean of P(yes) over the
+review's questions. Frozen models, test + test_other scored once: Reranker-4B zero-shot and fine-tuned (seed 1);
+Reranker-0.6B zero-shot and fine-tuned seed 1 as a first test only (user: then only 4B, the comparable size; no 8B, no
+further 0.6B seeds). Pilot on CD012164 (answers reused). `scripts/critq_score_reranker.py`, `runs/critq-reranker.sh`,
+answers in `runs/critq/reranker-*`; analysis `scripts/akinseloyin_reranker.py` → `results/akinseloyin_reranker/`
+(OneJev answers from entry 56; Holm within each size group over 2 levels × 3 metrics). rec/s of the fine-tuned 0.6B
+lost (its test log was overwritten by a queue restart that rescored nothing; answers complete).
+
+**Result (their questions; abstract / content level, %).**
+
+| System | MAP | WSS@95% | TNR@95% | rec/s |
+|---|---|---|---|---|
+| Reranker-4B zero-shot | 36.9 / 33.1 | 61.6 / 72.2 | 69.6 / 79.1 | 14 |
+| Reranker-4B fine-tuned | 45.8 / 43.5 | 66.9 / 78.5 | 75.3 / 85.7 | 14 |
+| OneJev-4B untrained | 37.9 / 39.6 | 57.6 / 75.4 | 65.5 / 82.5 | 18 |
+| OneJev-4B fine-tuned | 41.8 / 42.4 | 64.0 / 77.8 | 72.3 / 85.0 | 18 |
+| Reranker-0.6B zero-shot (test) | 28.3 / 23.1 | 53.4 / 62.5 | 61.0 / 69.1 | 76 |
+| Reranker-0.6B fine-tuned s1 (test) | 37.2 / 34.8 | 59.0 / 71.4 | 66.9 / 78.2 | – |
+| OneJev-0.8B fine-tuned s1 | 40.7 / 43.6 | 58.8 / 76.6 | 66.4 / 83.6 | 72 |
+
+Fine-tuned OneJev − fine-tuned reranker, 4B: MAP −3.9 / −1.1, WSS@95% −3.0 / −0.7, TNR@95% −3.0 / −0.7 (11–14 reviews
+better; none significant, smallest Holm p .61). 0.6B/0.8B: abstract level equal (MAP +3.6), content level +8.8 MAP,
++5.2 WSS@95% (Holm .08 / .11). From the single question to their questions, abstract MAP falls by 16.8 (OneJev-4B) vs
+10.8 (reranker; difference Holm .15).
+
+**Meaning.** On yes/no questions per criterion the two trained families tie, as on the single question (entry 51): the
+reranker's screening training carries over to these questions as well as ours. No ranking advantage of the decision
+model on binary questions. With several questions per record the decision model is faster (record as the shared
+prefix; 18 vs 14 rec/s at 4B), the reranker reads the record once per question. Not in the paper so far.
 
 ## 63. Screening as a three-option question (include / unclear / exclude), frozen models, 17 val reviews (2026-12-03/04)
 
