@@ -158,7 +158,8 @@ def main():
         meta.insert(2, "p", p)
         meta.drop(columns="label_source").to_json(out_dir / f"{split}_scores.jsonl", orient="records", lines=True)
         tokens = sum(len(x["prompt_token_ids"]) for x in prompts)
-        meta_rev = json.loads((ROOT / "data/models/_meta" / f"{model.name}.json").read_text())
+        meta_file = model / "_meta.json"   # fine-tuned models (scripts/train_reranker.py) carry their own
+        meta_rev = json.loads((meta_file if meta_file.exists() else ROOT / "data/models/_meta" / f"{model.name}.json").read_text())
         rec = {"run": args.name, "kind": args.kind, "model": meta_rev["id"], "revision": meta_rev["sha"], "split": split,
                "records": len(rows), "reviews": int(meta.review_id.nunique()), "truncated": stats["truncated"],
                "distinct_p": int(len(np.unique(p))), "seconds": round(seconds, 1),
