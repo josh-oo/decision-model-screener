@@ -16,6 +16,13 @@ downloaded). Retrieved 2026-12-01.
   pairs are a subset of our judged pairs; their numbers go only in the related-work table (pooled over pairs, binary
   task, trained on TREC 2021; ours: per-topic mean, three-option task, no TREC training).
 
+- related_work.tex (Neural screening models, 2026-12-04, replaces the 2026-12-01 sentence): "In the second half of 2026, open decision models were fine-tuned for two medical tasks, both outside screening: MedJev extracts
+  clinical variables from free-text notes~\citep{ma2026medjev}, and TrialJev scores whether a patient is eligible for
+  a clinical trial~\citep{ibrahim2026trialjev}." Supported by the abstract ("an open-weight
+  eligibility scorer that uses LoRA-adapted Qwen models and a pointer head ... in a single forward pass") and the
+  Source line (arXiv v1, 6 Nov 2026). "a preprint" dropped from the text 2026-12-04 (other cited preprints are not
+  flagged either; the bib entry shows arXiv v1).
+
 ## Excerpts (verbatim)
 
 Abstract:
