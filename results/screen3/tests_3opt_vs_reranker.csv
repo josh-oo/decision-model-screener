@@ -1,0 +1,43 @@
+size,kind,level,metric,n,decision-reranker,decision>reranker,p,p Holm
+0.8B,untrained,abs-includes,AUROC content vs abstract-only,15,-2.6,6/15,0.874,0.874
+0.8B,untrained,abstract,MAP,17,6.2,13/17,0.0067,0.0457
+0.8B,untrained,abstract,TNR@95%,17,14.6,13/17,0.0057,0.0457
+0.8B,untrained,abstract,WSS@95%,17,13.8,13/17,0.0061,0.0457
+0.8B,untrained,final,MAP,16,8.8,14/16,0.0023,0.0206
+0.8B,untrained,final,TNR@95%,16,33.2,14/16,0.0008,0.0091
+0.8B,untrained,final,WSS@95%,16,32.3,14/16,0.0008,0.0091
+0.8B,fine-tuned,abs-includes,AUROC content vs abstract-only,15,13.0,10/15,0.0093,0.0464
+0.8B,fine-tuned,abstract,MAP,17,56.3,17/17,0.0,0.0013
+0.8B,fine-tuned,abstract,TNR@95%,17,80.5,17/17,0.0,0.0013
+0.8B,fine-tuned,abstract,WSS@95%,17,76.9,17/17,0.0,0.0013
+0.8B,fine-tuned,final,MAP,16,46.5,16/16,0.0,0.0013
+0.8B,fine-tuned,final,TNR@95%,16,35.4,16/16,0.0,0.0013
+0.8B,fine-tuned,final,WSS@95%,16,34.2,16/16,0.0,0.0013
+4B,untrained,abs-includes,AUROC content vs abstract-only,15,14.1,10/15,0.0112,0.0464
+4B,untrained,abstract,MAP,17,35.7,17/17,0.0,0.0013
+4B,untrained,abstract,TNR@95%,17,62.1,17/17,0.0,0.0013
+4B,untrained,abstract,WSS@95%,17,59.4,17/17,0.0,0.0013
+4B,untrained,final,MAP,16,31.8,16/16,0.0,0.0013
+4B,untrained,final,TNR@95%,16,42.9,15/16,0.0001,0.0017
+4B,untrained,final,WSS@95%,16,41.6,15/16,0.0001,0.0017
+4B,fine-tuned,abs-includes,AUROC content vs abstract-only,15,21.0,12/15,0.0007,0.0088
+4B,fine-tuned,abstract,MAP,17,63.0,17/17,0.0,0.0013
+4B,fine-tuned,abstract,TNR@95%,17,88.6,17/17,0.0,0.0013
+4B,fine-tuned,abstract,WSS@95%,17,84.5,17/17,0.0,0.0013
+4B,fine-tuned,final,MAP,16,34.7,15/16,0.0001,0.0013
+4B,fine-tuned,final,TNR@95%,16,7.9,16/16,0.0,0.0013
+4B,fine-tuned,final,WSS@95%,16,7.7,16/16,0.0,0.0013
+9B,untrained,abs-includes,AUROC content vs abstract-only,15,14.9,10/15,0.0669,0.1338
+9B,untrained,abstract,MAP,17,49.7,17/17,0.0,0.0013
+9B,untrained,abstract,TNR@95%,17,70.3,17/17,0.0,0.0013
+9B,untrained,abstract,WSS@95%,17,66.9,17/17,0.0,0.0013
+9B,untrained,final,MAP,16,31.6,14/16,0.0002,0.0037
+9B,untrained,final,TNR@95%,16,29.9,13/16,0.0004,0.006
+9B,untrained,final,WSS@95%,16,29.2,13/16,0.0004,0.006
+9B,fine-tuned,abs-includes,AUROC content vs abstract-only,15,16.4,10/15,0.0312,0.0938
+9B,fine-tuned,abstract,MAP,17,66.2,17/17,0.0,0.0013
+9B,fine-tuned,abstract,TNR@95%,17,82.4,17/17,0.0,0.0013
+9B,fine-tuned,abstract,WSS@95%,17,78.4,17/17,0.0,0.0013
+9B,fine-tuned,final,MAP,16,41.7,16/16,0.0,0.0013
+9B,fine-tuned,final,TNR@95%,16,14.9,15/16,0.0001,0.0017
+9B,fine-tuned,final,WSS@95%,16,14.3,15/16,0.0001,0.0017

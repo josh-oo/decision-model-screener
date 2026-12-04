@@ -1,0 +1,13 @@
+size,kind,format,n,decision,reranker,decision-reranker,decision>reranker,p,p Holm
+0.8B,untrained,binary,15,65.5,68.9,-3.4,7/15,0.6172,1.0
+0.8B,untrained,3-option (design),15,57.3,68.9,-11.6,5/15,0.1232,0.9023
+0.8B,fine-tuned,binary,15,71.9,77.4,-5.5,6/15,0.6792,1.0
+0.8B,fine-tuned,3-option (design),15,73.5,77.4,-3.9,6/15,0.7742,1.0
+4B,untrained,binary,15,76.2,72.4,3.8,10/15,0.1467,0.9023
+4B,untrained,3-option (design),15,79.7,72.4,7.3,7/15,0.4385,1.0
+4B,fine-tuned,binary,15,83.9,72.7,11.2,10/15,0.0728,0.6548
+4B,fine-tuned,3-option (design),15,85.1,72.7,12.4,9/15,0.0137,0.1641
+9B,untrained,binary,15,86.5,74.2,12.3,9/15,0.0137,0.1641
+9B,untrained,3-option (design),15,83.8,74.2,9.5,10/15,0.1128,0.9023
+9B,fine-tuned,binary,15,83.5,75.2,8.3,7/15,0.2688,1.0
+9B,fine-tuned,3-option (design),15,84.9,75.2,9.7,8/15,0.0503,0.5029

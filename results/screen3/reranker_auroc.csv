@@ -1,0 +1,7 @@
+size,reranker,kind,AUROC
+0.8B,qwen3-reranker-0.6b,untrained,68.9
+0.8B,qwen3-reranker-0.6b-ft-cont,fine-tuned,77.4
+4B,qwen3-reranker-4b,untrained,72.4
+4B,qwen3-reranker-4b-ft-cont,fine-tuned,72.7
+9B,qwen3-reranker-8b,untrained,74.2
+9B,qwen3-reranker-8b-ft-cont,fine-tuned,75.2

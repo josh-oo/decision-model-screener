@@ -1,0 +1,1675 @@
+level,review_id,metric,value,model,format
+abs-includes,CD005139,AUROC content vs abstract-only,64.90641711229947,untrained 0.8B,binary
+abs-includes,CD005253,AUROC content vs abstract-only,33.333333333333336,untrained 0.8B,binary
+abs-includes,CD006715,AUROC content vs abstract-only,61.111111111111114,untrained 0.8B,binary
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,untrained 0.8B,binary
+abs-includes,CD008018,AUROC content vs abstract-only,65.38461538461539,untrained 0.8B,binary
+abs-includes,CD008170,AUROC content vs abstract-only,73.72134038800705,untrained 0.8B,binary
+abs-includes,CD010355,AUROC content vs abstract-only,44.44444444444444,untrained 0.8B,binary
+abs-includes,CD010526,AUROC content vs abstract-only,90.38461538461539,untrained 0.8B,binary
+abs-includes,CD010778,AUROC content vs abstract-only,74.30555555555556,untrained 0.8B,binary
+abs-includes,CD011380,AUROC content vs abstract-only,81.25,untrained 0.8B,binary
+abs-includes,CD011436,AUROC content vs abstract-only,51.75438596491228,untrained 0.8B,binary
+abs-includes,CD012223,AUROC content vs abstract-only,51.42857142857143,untrained 0.8B,binary
+abs-includes,CD012347,AUROC content vs abstract-only,78.18181818181819,untrained 0.8B,binary
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,untrained 0.8B,binary
+abs-includes,CD012930,AUROC content vs abstract-only,45.50084889643463,untrained 0.8B,binary
+abstract,CD005139,MAP,12.260263096461026,untrained 0.8B,binary
+abstract,CD005139,TNR@95%,41.81818181818181,untrained 0.8B,binary
+abstract,CD005139,WSS@95%,36.04228486646884,untrained 0.8B,binary
+abstract,CD005253,MAP,1.1291556602651056,untrained 0.8B,binary
+abstract,CD005253,TNR@95%,81.89054726368158,untrained 0.8B,binary
+abstract,CD005253,WSS@95%,76.7279046673287,untrained 0.8B,binary
+abstract,CD006715,MAP,33.39495446074394,untrained 0.8B,binary
+abstract,CD006715,TNR@95%,50.73529411764706,untrained 0.8B,binary
+abstract,CD006715,WSS@95%,41.308724832214764,untrained 0.8B,binary
+abstract,CD007868,MAP,12.392262708052183,untrained 0.8B,binary
+abstract,CD007868,TNR@95%,88.8135593220339,untrained 0.8B,binary
+abstract,CD007868,WSS@95%,82.33333333333333,untrained 0.8B,binary
+abstract,CD008018,MAP,34.73915594674723,untrained 0.8B,binary
+abstract,CD008018,TNR@95%,78.1163434903047,untrained 0.8B,binary
+abstract,CD008018,WSS@95%,71.31935047361299,untrained 0.8B,binary
+abstract,CD008170,MAP,3.5569300136558075,untrained 0.8B,binary
+abstract,CD008170,TNR@95%,34.58960104643558,untrained 0.8B,binary
+abstract,CD008170,WSS@95%,29.375,untrained 0.8B,binary
+abstract,CD010019,MAP,1.4705882352941175,untrained 0.8B,binary
+abstract,CD010019,TNR@95%,90.78404401650619,untrained 0.8B,binary
+abstract,CD010019,WSS@95%,85.65934065934066,untrained 0.8B,binary
+abstract,CD010355,MAP,50.002405002405006,untrained 0.8B,binary
+abstract,CD010355,TNR@95%,44.11764705882353,untrained 0.8B,binary
+abstract,CD010355,WSS@95%,29.88372093023256,untrained 0.8B,binary
+abstract,CD010526,MAP,36.012954818050225,untrained 0.8B,binary
+abstract,CD010526,TNR@95%,70.04754358161648,untrained 0.8B,binary
+abstract,CD010526,WSS@95%,62.94478527607361,untrained 0.8B,binary
+abstract,CD010778,MAP,51.072695333151955,untrained 0.8B,binary
+abstract,CD010778,TNR@95%,66.77316293929712,untrained 0.8B,binary
+abstract,CD010778,WSS@95%,56.94690265486725,untrained 0.8B,binary
+abstract,CD011380,MAP,14.307493754760452,untrained 0.8B,binary
+abstract,CD011380,TNR@95%,29.310344827586203,untrained 0.8B,binary
+abstract,CD011380,WSS@95%,20.757575757575758,untrained 0.8B,binary
+abstract,CD011436,MAP,38.1189505283151,untrained 0.8B,binary
+abstract,CD011436,TNR@95%,74.71698113207546,untrained 0.8B,binary
+abstract,CD011436,WSS@95%,63.62068965517241,untrained 0.8B,binary
+abstract,CD012120,MAP,10.690958486748272,untrained 0.8B,binary
+abstract,CD012120,TNR@95%,51.85185185185185,untrained 0.8B,binary
+abstract,CD012120,WSS@95%,44.70414201183432,untrained 0.8B,binary
+abstract,CD012223,MAP,2.908298706728381,untrained 0.8B,binary
+abstract,CD012223,TNR@95%,78.06873977086744,untrained 0.8B,binary
+abstract,CD012223,WSS@95%,72.68729641693811,untrained 0.8B,binary
+abstract,CD012347,MAP,9.857168377654174,untrained 0.8B,binary
+abstract,CD012347,TNR@95%,44.91682070240296,untrained 0.8B,binary
+abstract,CD012347,WSS@95%,39.26229508196721,untrained 0.8B,binary
+abstract,CD012521,MAP,9.5679012345679,untrained 0.8B,binary
+abstract,CD012521,TNR@95%,78.82037533512064,untrained 0.8B,binary
+abstract,CD012521,WSS@95%,73.4,untrained 0.8B,binary
+abstract,CD012930,MAP,21.693200974641584,untrained 0.8B,binary
+abstract,CD012930,TNR@95%,26.811594202898554,untrained 0.8B,binary
+abstract,CD012930,WSS@95%,20.27027027027027,untrained 0.8B,binary
+final,CD005139,MAP,12.553204316445296,untrained 0.8B,binary
+final,CD005139,TNR@95%,54.301277235161535,untrained 0.8B,binary
+final,CD005139,WSS@95%,48.67210682492581,untrained 0.8B,binary
+final,CD005253,MAP,0.9384057971014492,untrained 0.8B,binary
+final,CD005253,TNR@95%,81.84982595723521,untrained 0.8B,binary
+final,CD005253,WSS@95%,76.7279046673287,untrained 0.8B,binary
+final,CD006715,MAP,31.785739601529073,untrained 0.8B,binary
+final,CD006715,TNR@95%,49.28571428571429,untrained 0.8B,binary
+final,CD006715,WSS@95%,41.308724832214764,untrained 0.8B,binary
+final,CD007868,MAP,9.64012595591543,untrained 0.8B,binary
+final,CD007868,TNR@95%,88.21548821548821,untrained 0.8B,binary
+final,CD007868,WSS@95%,82.33333333333333,untrained 0.8B,binary
+final,CD008018,MAP,36.95718678617531,untrained 0.8B,binary
+final,CD008018,TNR@95%,77.68595041322314,untrained 0.8B,binary
+final,CD008018,WSS@95%,71.31935047361299,untrained 0.8B,binary
+final,CD008170,MAP,3.6116677836165767,untrained 0.8B,binary
+final,CD008170,TNR@95%,52.05490644660512,untrained 0.8B,binary
+final,CD008170,WSS@95%,46.74512987012987,untrained 0.8B,binary
+final,CD010019,MAP,1.4705882352941175,untrained 0.8B,binary
+final,CD010019,TNR@95%,90.78404401650619,untrained 0.8B,binary
+final,CD010019,WSS@95%,85.65934065934066,untrained 0.8B,binary
+final,CD010355,MAP,34.63203463203463,untrained 0.8B,binary
+final,CD010355,TNR@95%,40.54054054054054,untrained 0.8B,binary
+final,CD010355,WSS@95%,29.88372093023256,untrained 0.8B,binary
+final,CD010526,MAP,51.34261893936816,untrained 0.8B,binary
+final,CD010526,TNR@95%,90.99378881987577,untrained 0.8B,binary
+final,CD010526,WSS@95%,84.87730061349693,untrained 0.8B,binary
+final,CD010778,MAP,54.06210731635728,untrained 0.8B,binary
+final,CD010778,TNR@95%,65.42056074766354,untrained 0.8B,binary
+final,CD010778,WSS@95%,56.94690265486725,untrained 0.8B,binary
+final,CD011380,MAP,9.490392648287385,untrained 0.8B,binary
+final,CD011380,TNR@95%,33.87096774193548,untrained 0.8B,binary
+final,CD011380,WSS@95%,26.81818181818182,untrained 0.8B,binary
+final,CD011436,MAP,31.753171572841687,untrained 0.8B,binary
+final,CD011436,TNR@95%,36.162361623616235,untrained 0.8B,binary
+final,CD011436,WSS@95%,28.793103448275865,untrained 0.8B,binary
+final,CD012223,MAP,1.3313556012748968,untrained 0.8B,binary
+final,CD012223,TNR@95%,87.18890248878009,untrained 0.8B,binary
+final,CD012223,WSS@95%,82.01140065146579,untrained 0.8B,binary
+final,CD012347,MAP,10.452722509167357,untrained 0.8B,binary
+final,CD012347,TNR@95%,44.710211591536336,untrained 0.8B,binary
+final,CD012347,WSS@95%,39.26229508196721,untrained 0.8B,binary
+final,CD012521,MAP,16.666666666666664,untrained 0.8B,binary
+final,CD012521,TNR@95%,98.66310160427807,untrained 0.8B,binary
+final,CD012521,WSS@95%,93.39999999999999,untrained 0.8B,binary
+final,CD012930,MAP,7.35068603415798,untrained 0.8B,binary
+final,CD012930,TNR@95%,6.657420249653259,untrained 0.8B,binary
+final,CD012930,WSS@95%,1.4864864864864866,untrained 0.8B,binary
+abs-includes,CD005139,AUROC content vs abstract-only,61.19652406417112,untrained 0.8B,3-option (design)
+abs-includes,CD005253,AUROC content vs abstract-only,0.0,untrained 0.8B,3-option (design)
+abs-includes,CD006715,AUROC content vs abstract-only,61.111111111111114,untrained 0.8B,3-option (design)
+abs-includes,CD007868,AUROC content vs abstract-only,100.0,untrained 0.8B,3-option (design)
+abs-includes,CD008018,AUROC content vs abstract-only,86.53846153846153,untrained 0.8B,3-option (design)
+abs-includes,CD008170,AUROC content vs abstract-only,57.142857142857146,untrained 0.8B,3-option (design)
+abs-includes,CD010355,AUROC content vs abstract-only,50.0,untrained 0.8B,3-option (design)
+abs-includes,CD010526,AUROC content vs abstract-only,48.07692307692308,untrained 0.8B,3-option (design)
+abs-includes,CD010778,AUROC content vs abstract-only,68.05555555555556,untrained 0.8B,3-option (design)
+abs-includes,CD011380,AUROC content vs abstract-only,56.25,untrained 0.8B,3-option (design)
+abs-includes,CD011436,AUROC content vs abstract-only,37.719298245614034,untrained 0.8B,3-option (design)
+abs-includes,CD012223,AUROC content vs abstract-only,31.428571428571427,untrained 0.8B,3-option (design)
+abs-includes,CD012347,AUROC content vs abstract-only,54.54545454545455,untrained 0.8B,3-option (design)
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,untrained 0.8B,3-option (design)
+abs-includes,CD012930,AUROC content vs abstract-only,47.70797962648557,untrained 0.8B,3-option (design)
+abstract,CD005139,MAP,3.561657827216585,untrained 0.8B,3-option (design)
+abstract,CD005139,TNR@95%,21.704545454545453,untrained 0.8B,3-option (design)
+abstract,CD005139,WSS@95%,16.346439169139465,untrained 0.8B,3-option (design)
+abstract,CD005253,MAP,0.37824690521507814,untrained 0.8B,3-option (design)
+abstract,CD005253,TNR@95%,20.398009950248756,untrained 0.8B,3-option (design)
+abstract,CD005253,WSS@95%,15.357497517378349,untrained 0.8B,3-option (design)
+abstract,CD006715,MAP,24.269743468110462,untrained 0.8B,3-option (design)
+abstract,CD006715,TNR@95%,41.911764705882355,untrained 0.8B,3-option (design)
+abstract,CD006715,WSS@95%,33.25503355704698,untrained 0.8B,3-option (design)
+abstract,CD007868,MAP,9.284632034632034,untrained 0.8B,3-option (design)
+abstract,CD007868,TNR@95%,77.96610169491525,untrained 0.8B,3-option (design)
+abstract,CD007868,WSS@95%,71.66666666666667,untrained 0.8B,3-option (design)
+abstract,CD008018,MAP,10.443376164096813,untrained 0.8B,3-option (design)
+abstract,CD008018,TNR@95%,23.26869806094183,untrained 0.8B,3-option (design)
+abstract,CD008018,WSS@95%,17.73342354533153,untrained 0.8B,3-option (design)
+abstract,CD008170,MAP,1.5048459186270084,untrained 0.8B,3-option (design)
+abstract,CD008170,TNR@95%,35.905820797907126,untrained 0.8B,3-option (design)
+abstract,CD008170,WSS@95%,30.681818181818183,untrained 0.8B,3-option (design)
+abstract,CD010019,MAP,1.1235955056179776,untrained 0.8B,3-option (design)
+abstract,CD010019,TNR@95%,87.89546079779917,untrained 0.8B,3-option (design)
+abstract,CD010019,WSS@95%,82.77472527472527,untrained 0.8B,3-option (design)
+abstract,CD010355,MAP,44.10880308460954,untrained 0.8B,3-option (design)
+abstract,CD010355,TNR@95%,35.294117647058826,untrained 0.8B,3-option (design)
+abstract,CD010355,WSS@95%,22.906976744186046,untrained 0.8B,3-option (design)
+abstract,CD010526,MAP,16.94464858299356,untrained 0.8B,3-option (design)
+abstract,CD010526,TNR@95%,77.17908082408876,untrained 0.8B,3-option (design)
+abstract,CD010526,WSS@95%,69.84662576687116,untrained 0.8B,3-option (design)
+abstract,CD010778,MAP,44.43193778539708,untrained 0.8B,3-option (design)
+abstract,CD010778,TNR@95%,47.284345047923324,untrained 0.8B,3-option (design)
+abstract,CD010778,WSS@95%,38.95280235988201,untrained 0.8B,3-option (design)
+abstract,CD011380,MAP,22.482872156831405,untrained 0.8B,3-option (design)
+abstract,CD011380,TNR@95%,22.413793103448278,untrained 0.8B,3-option (design)
+abstract,CD011380,WSS@95%,14.696969696969697,untrained 0.8B,3-option (design)
+abstract,CD011436,MAP,26.69865980200317,untrained 0.8B,3-option (design)
+abstract,CD011436,TNR@95%,26.79245283018868,untrained 0.8B,3-option (design)
+abstract,CD011436,WSS@95%,19.82758620689655,untrained 0.8B,3-option (design)
+abstract,CD012120,MAP,4.505933091074845,untrained 0.8B,3-option (design)
+abstract,CD012120,TNR@95%,38.88888888888889,untrained 0.8B,3-option (design)
+abstract,CD012120,WSS@95%,32.278106508875744,untrained 0.8B,3-option (design)
+abstract,CD012223,MAP,2.3235409479737124,untrained 0.8B,3-option (design)
+abstract,CD012223,TNR@95%,21.808510638297875,untrained 0.8B,3-option (design)
+abstract,CD012223,WSS@95%,16.701954397394136,untrained 0.8B,3-option (design)
+abstract,CD012347,MAP,4.650827453332988,untrained 0.8B,3-option (design)
+abstract,CD012347,TNR@95%,15.064695009242143,untrained 0.8B,3-option (design)
+abstract,CD012347,WSS@95%,9.845173041894352,untrained 0.8B,3-option (design)
+abstract,CD012521,MAP,2.5458570524984188,untrained 0.8B,3-option (design)
+abstract,CD012521,TNR@95%,75.60321715817693,untrained 0.8B,3-option (design)
+abstract,CD012521,WSS@95%,70.19999999999999,untrained 0.8B,3-option (design)
+abstract,CD012930,MAP,15.82407864192475,untrained 0.8B,3-option (design)
+abstract,CD012930,TNR@95%,25.072463768115945,untrained 0.8B,3-option (design)
+abstract,CD012930,WSS@95%,18.648648648648646,untrained 0.8B,3-option (design)
+final,CD005139,MAP,2.5962691296376423,untrained 0.8B,3-option (design)
+final,CD005139,TNR@95%,32.30653643876784,untrained 0.8B,3-option (design)
+final,CD005139,WSS@95%,26.954747774480715,untrained 0.8B,3-option (design)
+final,CD005253,MAP,0.2009237214958518,untrained 0.8B,3-option (design)
+final,CD005253,TNR@95%,33.16757831924416,untrained 0.8B,3-option (design)
+final,CD005253,WSS@95%,28.118172790466733,untrained 0.8B,3-option (design)
+final,CD006715,MAP,26.396729620211918,untrained 0.8B,3-option (design)
+final,CD006715,TNR@95%,51.42857142857142,untrained 0.8B,3-option (design)
+final,CD006715,WSS@95%,43.322147651006716,untrained 0.8B,3-option (design)
+final,CD007868,MAP,16.567460317460316,untrained 0.8B,3-option (design)
+final,CD007868,TNR@95%,95.62289562289563,untrained 0.8B,3-option (design)
+final,CD007868,WSS@95%,89.66666666666666,untrained 0.8B,3-option (design)
+final,CD008018,MAP,12.392022387628089,untrained 0.8B,3-option (design)
+final,CD008018,TNR@95%,45.04132231404959,untrained 0.8B,3-option (design)
+final,CD008018,WSS@95%,39.2489851150203,untrained 0.8B,3-option (design)
+final,CD008170,MAP,1.4412352343994441,untrained 0.8B,3-option (design)
+final,CD008170,TNR@95%,39.15352561483781,untrained 0.8B,3-option (design)
+final,CD008170,WSS@95%,33.92857142857143,untrained 0.8B,3-option (design)
+final,CD010019,MAP,0.628930817610063,untrained 0.8B,3-option (design)
+final,CD010019,TNR@95%,78.2668500687758,untrained 0.8B,3-option (design)
+final,CD010019,WSS@95%,73.15934065934066,untrained 0.8B,3-option (design)
+final,CD010355,MAP,28.61667162508677,untrained 0.8B,3-option (design)
+final,CD010355,TNR@95%,32.432432432432435,untrained 0.8B,3-option (design)
+final,CD010355,WSS@95%,22.906976744186046,untrained 0.8B,3-option (design)
+final,CD010526,MAP,11.673886129980508,untrained 0.8B,3-option (design)
+final,CD010526,TNR@95%,75.46583850931677,untrained 0.8B,3-option (design)
+final,CD010526,WSS@95%,69.5398773006135,untrained 0.8B,3-option (design)
+final,CD010778,MAP,48.0940667547567,untrained 0.8B,3-option (design)
+final,CD010778,TNR@95%,74.14330218068535,untrained 0.8B,3-option (design)
+final,CD010778,WSS@95%,65.20648967551622,untrained 0.8B,3-option (design)
+final,CD011380,MAP,13.155069720195772,untrained 0.8B,3-option (design)
+final,CD011380,TNR@95%,27.419354838709676,untrained 0.8B,3-option (design)
+final,CD011380,WSS@95%,20.757575757575758,untrained 0.8B,3-option (design)
+final,CD011436,MAP,20.785704823589057,untrained 0.8B,3-option (design)
+final,CD011436,TNR@95%,2.952029520295203,untrained 0.8B,3-option (design)
+final,CD011436,WSS@95%,-2.241379310344828,untrained 0.8B,3-option (design)
+final,CD012223,MAP,0.5208812065184224,untrained 0.8B,3-option (design)
+final,CD012223,TNR@95%,36.27090983272134,untrained 0.8B,3-option (design)
+final,CD012223,WSS@95%,31.197068403908794,untrained 0.8B,3-option (design)
+final,CD012347,MAP,5.240942347487323,untrained 0.8B,3-option (design)
+final,CD012347,TNR@95%,17.847286108555657,untrained 0.8B,3-option (design)
+final,CD012347,WSS@95%,12.66848816029144,untrained 0.8B,3-option (design)
+final,CD012521,MAP,2.083333333333333,untrained 0.8B,3-option (design)
+final,CD012521,TNR@95%,87.43315508021391,untrained 0.8B,3-option (design)
+final,CD012521,WSS@95%,82.19999999999999,untrained 0.8B,3-option (design)
+final,CD012930,MAP,9.302950700859004,untrained 0.8B,3-option (design)
+final,CD012930,TNR@95%,11.095700416088766,untrained 0.8B,3-option (design)
+final,CD012930,WSS@95%,5.810810810810811,untrained 0.8B,3-option (design)
+abstract,CD005139,MAP,3.5975338655743982,untrained 0.8B,3-option P(include)
+abstract,CD005139,TNR@95%,25.53030303030303,untrained 0.8B,3-option P(include)
+abstract,CD005139,WSS@95%,20.092729970326413,untrained 0.8B,3-option P(include)
+abstract,CD005253,MAP,0.2698649707853579,untrained 0.8B,3-option P(include)
+abstract,CD005253,TNR@95%,33.18407960199005,untrained 0.8B,3-option P(include)
+abstract,CD005253,WSS@95%,28.118172790466733,untrained 0.8B,3-option P(include)
+abstract,CD006715,MAP,25.87257487031952,untrained 0.8B,3-option P(include)
+abstract,CD006715,TNR@95%,52.94117647058824,untrained 0.8B,3-option P(include)
+abstract,CD006715,WSS@95%,43.322147651006716,untrained 0.8B,3-option P(include)
+abstract,CD007868,MAP,14.186974789915968,untrained 0.8B,3-option P(include)
+abstract,CD007868,TNR@95%,84.40677966101696,untrained 0.8B,3-option P(include)
+abstract,CD007868,WSS@95%,77.99999999999999,untrained 0.8B,3-option P(include)
+abstract,CD008018,MAP,11.483417243286732,untrained 0.8B,3-option P(include)
+abstract,CD008018,TNR@95%,45.29085872576177,untrained 0.8B,3-option P(include)
+abstract,CD008018,WSS@95%,39.2489851150203,untrained 0.8B,3-option P(include)
+abstract,CD008170,MAP,1.5201717611718497,untrained 0.8B,3-option P(include)
+abstract,CD008170,TNR@95%,38.513734466971876,untrained 0.8B,3-option P(include)
+abstract,CD008170,WSS@95%,33.271103896103895,untrained 0.8B,3-option P(include)
+abstract,CD010019,MAP,0.628930817610063,untrained 0.8B,3-option P(include)
+abstract,CD010019,TNR@95%,78.2668500687758,untrained 0.8B,3-option P(include)
+abstract,CD010019,WSS@95%,73.15934065934066,untrained 0.8B,3-option P(include)
+abstract,CD010355,MAP,40.29942699923175,untrained 0.8B,3-option P(include)
+abstract,CD010355,TNR@95%,35.294117647058826,untrained 0.8B,3-option P(include)
+abstract,CD010355,WSS@95%,22.906976744186046,untrained 0.8B,3-option P(include)
+abstract,CD010526,MAP,17.147228943858327,untrained 0.8B,3-option P(include)
+abstract,CD010526,TNR@95%,76.8621236133122,untrained 0.8B,3-option P(include)
+abstract,CD010526,WSS@95%,69.5398773006135,untrained 0.8B,3-option P(include)
+abstract,CD010778,MAP,48.87264907897465,untrained 0.8B,3-option P(include)
+abstract,CD010778,TNR@95%,50.47923322683706,untrained 0.8B,3-option P(include)
+abstract,CD010778,WSS@95%,41.902654867256636,untrained 0.8B,3-option P(include)
+abstract,CD011380,MAP,23.11290368538268,untrained 0.8B,3-option P(include)
+abstract,CD011380,TNR@95%,29.310344827586203,untrained 0.8B,3-option P(include)
+abstract,CD011380,WSS@95%,20.757575757575758,untrained 0.8B,3-option P(include)
+abstract,CD011436,MAP,25.692797537641198,untrained 0.8B,3-option P(include)
+abstract,CD011436,TNR@95%,29.81132075471698,untrained 0.8B,3-option P(include)
+abstract,CD011436,WSS@95%,22.586206896551726,untrained 0.8B,3-option P(include)
+abstract,CD012120,MAP,6.039140148646218,untrained 0.8B,3-option P(include)
+abstract,CD012120,TNR@95%,44.44444444444444,untrained 0.8B,3-option P(include)
+abstract,CD012120,WSS@95%,37.60355029585799,untrained 0.8B,3-option P(include)
+abstract,CD012223,MAP,1.9678566281423922,untrained 0.8B,3-option P(include)
+abstract,CD012223,TNR@95%,36.37479541734861,untrained 0.8B,3-option P(include)
+abstract,CD012223,WSS@95%,31.197068403908794,untrained 0.8B,3-option P(include)
+abstract,CD012347,MAP,6.474280741680261,untrained 0.8B,3-option P(include)
+abstract,CD012347,TNR@95%,17.929759704251385,untrained 0.8B,3-option P(include)
+abstract,CD012347,WSS@95%,12.66848816029144,untrained 0.8B,3-option P(include)
+abstract,CD012521,MAP,3.4722222222222223,untrained 0.8B,3-option P(include)
+abstract,CD012521,TNR@95%,87.66756032171583,untrained 0.8B,3-option P(include)
+abstract,CD012521,WSS@95%,82.19999999999999,untrained 0.8B,3-option P(include)
+abstract,CD012930,MAP,20.82575953992218,untrained 0.8B,3-option P(include)
+abstract,CD012930,TNR@95%,30.434782608695656,untrained 0.8B,3-option P(include)
+abstract,CD012930,WSS@95%,23.648648648648653,untrained 0.8B,3-option P(include)
+abs-includes,CD005139,AUROC content vs abstract-only,66.33244206773618,fine-tuned 0.8B,binary
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,fine-tuned 0.8B,binary
+abs-includes,CD006715,AUROC content vs abstract-only,90.74074074074075,fine-tuned 0.8B,binary
+abs-includes,CD007868,AUROC content vs abstract-only,77.77777777777777,fine-tuned 0.8B,binary
+abs-includes,CD008018,AUROC content vs abstract-only,75.64102564102564,fine-tuned 0.8B,binary
+abs-includes,CD008170,AUROC content vs abstract-only,49.20634920634921,fine-tuned 0.8B,binary
+abs-includes,CD010355,AUROC content vs abstract-only,53.7037037037037,fine-tuned 0.8B,binary
+abs-includes,CD010526,AUROC content vs abstract-only,90.06410256410255,fine-tuned 0.8B,binary
+abs-includes,CD010778,AUROC content vs abstract-only,83.56481481481481,fine-tuned 0.8B,binary
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,fine-tuned 0.8B,binary
+abs-includes,CD011436,AUROC content vs abstract-only,76.3157894736842,fine-tuned 0.8B,binary
+abs-includes,CD012223,AUROC content vs abstract-only,61.904761904761905,fine-tuned 0.8B,binary
+abs-includes,CD012347,AUROC content vs abstract-only,93.93939393939394,fine-tuned 0.8B,binary
+abs-includes,CD012521,AUROC content vs abstract-only,0.0,fine-tuned 0.8B,binary
+abs-includes,CD012930,AUROC content vs abstract-only,58.74363327674024,fine-tuned 0.8B,binary
+abstract,CD005139,MAP,48.67336847969241,fine-tuned 0.8B,binary
+abstract,CD005139,TNR@95%,87.51893939393939,fine-tuned 0.8B,binary
+abstract,CD005139,WSS@95%,80.79376854599406,fine-tuned 0.8B,binary
+abstract,CD005253,MAP,77.41918937571111,fine-tuned 0.8B,binary
+abstract,CD005253,TNR@95%,98.12603648424545,fine-tuned 0.8B,binary
+abstract,CD005253,WSS@95%,92.93114862628268,fine-tuned 0.8B,binary
+abstract,CD006715,MAP,76.76832071314603,fine-tuned 0.8B,binary
+abstract,CD006715,TNR@95%,59.068627450980394,fine-tuned 0.8B,binary
+abstract,CD006715,WSS@95%,48.91498881431767,fine-tuned 0.8B,binary
+abstract,CD007868,MAP,70.2063492063492,fine-tuned 0.8B,binary
+abstract,CD007868,TNR@95%,99.54802259887008,fine-tuned 0.8B,binary
+abstract,CD007868,WSS@95%,92.88888888888887,fine-tuned 0.8B,binary
+abstract,CD008018,MAP,79.88267734630976,fine-tuned 0.8B,binary
+abstract,CD008018,TNR@95%,87.44228993536473,fine-tuned 0.8B,binary
+abstract,CD008018,WSS@95%,80.43076229138474,fine-tuned 0.8B,binary
+abstract,CD008170,MAP,9.074625713962915,fine-tuned 0.8B,binary
+abstract,CD008170,TNR@95%,80.83442337039459,fine-tuned 0.8B,binary
+abstract,CD008170,WSS@95%,75.28950216450215,fine-tuned 0.8B,binary
+abstract,CD010019,MAP,50.0,fine-tuned 0.8B,binary
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 0.8B,binary
+abstract,CD010019,WSS@95%,94.7252747252747,fine-tuned 0.8B,binary
+abstract,CD010355,MAP,91.597923681257,fine-tuned 0.8B,binary
+abstract,CD010355,TNR@95%,82.3529411764706,fine-tuned 0.8B,binary
+abstract,CD010355,WSS@95%,60.11627906976744,fine-tuned 0.8B,binary
+abstract,CD010526,MAP,58.629529244502145,fine-tuned 0.8B,binary
+abstract,CD010526,TNR@95%,84.3634442683571,fine-tuned 0.8B,binary
+abstract,CD010526,WSS@95%,76.79959100204498,fine-tuned 0.8B,binary
+abstract,CD010778,MAP,78.5158243851434,fine-tuned 0.8B,binary
+abstract,CD010778,TNR@95%,93.1842385516507,fine-tuned 0.8B,binary
+abstract,CD010778,WSS@95%,81.33235004916419,fine-tuned 0.8B,binary
+abstract,CD011380,MAP,59.6669602184308,fine-tuned 0.8B,binary
+abstract,CD011380,TNR@95%,56.32183908045977,fine-tuned 0.8B,binary
+abstract,CD011380,WSS@95%,44.49494949494949,fine-tuned 0.8B,binary
+abstract,CD011436,MAP,69.116375866048,fine-tuned 0.8B,binary
+abstract,CD011436,TNR@95%,74.21383647798741,fine-tuned 0.8B,binary
+abstract,CD011436,WSS@95%,63.160919540229884,fine-tuned 0.8B,binary
+abstract,CD012120,MAP,65.50651434662933,fine-tuned 0.8B,binary
+abstract,CD012120,TNR@95%,85.59670781893004,fine-tuned 0.8B,binary
+abstract,CD012120,WSS@95%,77.05128205128206,fine-tuned 0.8B,binary
+abstract,CD012223,MAP,81.47978886078643,fine-tuned 0.8B,binary
+abstract,CD012223,TNR@95%,98.15875613747954,fine-tuned 0.8B,binary
+abstract,CD012223,WSS@95%,92.67915309446255,fine-tuned 0.8B,binary
+abstract,CD012347,MAP,45.43945225026827,fine-tuned 0.8B,binary
+abstract,CD012347,TNR@95%,92.08256315465188,fine-tuned 0.8B,binary
+abstract,CD012347,WSS@95%,85.74074074074075,fine-tuned 0.8B,binary
+abstract,CD012521,MAP,26.04649758454106,fine-tuned 0.8B,binary
+abstract,CD012521,TNR@95%,93.38695263628239,fine-tuned 0.8B,binary
+abstract,CD012521,WSS@95%,87.88888888888887,fine-tuned 0.8B,binary
+abstract,CD012930,MAP,35.29438531335257,fine-tuned 0.8B,binary
+abstract,CD012930,TNR@95%,77.72946859903381,fine-tuned 0.8B,binary
+abstract,CD012930,WSS@95%,67.74774774774774,fine-tuned 0.8B,binary
+final,CD005139,MAP,48.068006088467264,fine-tuned 0.8B,binary
+final,CD005139,TNR@95%,89.71324818432258,fine-tuned 0.8B,binary
+final,CD005139,WSS@95%,83.63748763600395,fine-tuned 0.8B,binary
+final,CD005253,MAP,100.0,fine-tuned 0.8B,binary
+final,CD005253,TNR@95%,100.0,fine-tuned 0.8B,binary
+final,CD005253,WSS@95%,94.85104270109235,fine-tuned 0.8B,binary
+final,CD006715,MAP,81.92066164288387,fine-tuned 0.8B,binary
+final,CD006715,TNR@95%,97.3809523809524,fine-tuned 0.8B,binary
+final,CD006715,WSS@95%,86.49888143176734,fine-tuned 0.8B,binary
+final,CD007868,MAP,57.03703703703704,fine-tuned 0.8B,binary
+final,CD007868,TNR@95%,99.32659932659935,fine-tuned 0.8B,binary
+final,CD007868,WSS@95%,93.33333333333333,fine-tuned 0.8B,binary
+final,CD008018,MAP,75.82433174272813,fine-tuned 0.8B,binary
+final,CD008018,TNR@95%,86.9605142332415,fine-tuned 0.8B,binary
+final,CD008018,WSS@95%,80.43076229138474,fine-tuned 0.8B,binary
+final,CD008170,MAP,8.181915866111117,fine-tuned 0.8B,binary
+final,CD008170,TNR@95%,81.78500422147779,fine-tuned 0.8B,binary
+final,CD008170,WSS@95%,76.2797619047619,fine-tuned 0.8B,binary
+final,CD010019,MAP,50.0,fine-tuned 0.8B,binary
+final,CD010019,TNR@95%,99.86244841815682,fine-tuned 0.8B,binary
+final,CD010019,WSS@95%,94.7252747252747,fine-tuned 0.8B,binary
+final,CD010355,MAP,67.26190476190476,fine-tuned 0.8B,binary
+final,CD010355,TNR@95%,80.18018018018017,fine-tuned 0.8B,binary
+final,CD010355,WSS@95%,63.9922480620155,fine-tuned 0.8B,binary
+final,CD010526,MAP,75.54068963443963,fine-tuned 0.8B,binary
+final,CD010526,TNR@95%,97.20496894409938,fine-tuned 0.8B,binary
+final,CD010526,WSS@95%,91.0122699386503,fine-tuned 0.8B,binary
+final,CD010778,MAP,77.72531406904422,fine-tuned 0.8B,binary
+final,CD010778,TNR@95%,91.79646936656282,fine-tuned 0.8B,binary
+final,CD010778,WSS@95%,81.92232055063913,fine-tuned 0.8B,binary
+final,CD011380,MAP,62.083333333333336,fine-tuned 0.8B,binary
+final,CD011380,TNR@95%,96.77419354838712,fine-tuned 0.8B,binary
+final,CD011380,WSS@95%,85.90909090909092,fine-tuned 0.8B,binary
+final,CD011436,MAP,63.38664819058321,fine-tuned 0.8B,binary
+final,CD011436,TNR@95%,83.64083640836408,fine-tuned 0.8B,binary
+final,CD011436,WSS@95%,73.16091954022987,fine-tuned 0.8B,binary
+final,CD012223,MAP,51.54075989370107,fine-tuned 0.8B,binary
+final,CD012223,TNR@95%,99.60560315517476,fine-tuned 0.8B,binary
+final,CD012223,WSS@95%,94.4028230184582,fine-tuned 0.8B,binary
+final,CD012347,MAP,52.667536895668256,fine-tuned 0.8B,binary
+final,CD012347,TNR@95%,96.9641214351426,fine-tuned 0.8B,binary
+final,CD012347,WSS@95%,90.9927140255009,fine-tuned 0.8B,binary
+final,CD012521,MAP,3.8242753623188404,fine-tuned 0.8B,binary
+final,CD012521,TNR@95%,93.13725490196077,fine-tuned 0.8B,binary
+final,CD012521,WSS@95%,87.88888888888887,fine-tuned 0.8B,binary
+final,CD012930,MAP,21.109339978449057,fine-tuned 0.8B,binary
+final,CD012930,TNR@95%,71.56726768377254,fine-tuned 0.8B,binary
+final,CD012930,WSS@95%,64.72972972972973,fine-tuned 0.8B,binary
+abs-includes,CD005139,AUROC content vs abstract-only,65.80882352941177,fine-tuned 0.8B,3-option (design)
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,fine-tuned 0.8B,3-option (design)
+abs-includes,CD006715,AUROC content vs abstract-only,90.74074074074075,fine-tuned 0.8B,3-option (design)
+abs-includes,CD007868,AUROC content vs abstract-only,94.44444444444444,fine-tuned 0.8B,3-option (design)
+abs-includes,CD008018,AUROC content vs abstract-only,74.35897435897436,fine-tuned 0.8B,3-option (design)
+abs-includes,CD008170,AUROC content vs abstract-only,50.79365079365079,fine-tuned 0.8B,3-option (design)
+abs-includes,CD010355,AUROC content vs abstract-only,62.96296296296297,fine-tuned 0.8B,3-option (design)
+abs-includes,CD010526,AUROC content vs abstract-only,92.3076923076923,fine-tuned 0.8B,3-option (design)
+abs-includes,CD010778,AUROC content vs abstract-only,84.72222222222223,fine-tuned 0.8B,3-option (design)
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,fine-tuned 0.8B,3-option (design)
+abs-includes,CD011436,AUROC content vs abstract-only,75.14619883040936,fine-tuned 0.8B,3-option (design)
+abs-includes,CD012223,AUROC content vs abstract-only,60.0,fine-tuned 0.8B,3-option (design)
+abs-includes,CD012347,AUROC content vs abstract-only,92.72727272727273,fine-tuned 0.8B,3-option (design)
+abs-includes,CD012521,AUROC content vs abstract-only,0.0,fine-tuned 0.8B,3-option (design)
+abs-includes,CD012930,AUROC content vs abstract-only,57.951329937747595,fine-tuned 0.8B,3-option (design)
+abstract,CD005139,MAP,48.22479898225698,fine-tuned 0.8B,3-option (design)
+abstract,CD005139,TNR@95%,85.16414141414141,fine-tuned 0.8B,3-option (design)
+abstract,CD005139,WSS@95%,78.48788328387734,fine-tuned 0.8B,3-option (design)
+abstract,CD005253,MAP,76.78322440087146,fine-tuned 0.8B,3-option (design)
+abstract,CD005253,TNR@95%,97.33001658374792,fine-tuned 0.8B,3-option (design)
+abstract,CD005253,WSS@95%,92.13670969877523,fine-tuned 0.8B,3-option (design)
+abstract,CD006715,MAP,76.89103992178114,fine-tuned 0.8B,3-option (design)
+abstract,CD006715,TNR@95%,60.29411764705882,fine-tuned 0.8B,3-option (design)
+abstract,CD006715,WSS@95%,50.033557046979865,fine-tuned 0.8B,3-option (design)
+abstract,CD007868,MAP,70.2063492063492,fine-tuned 0.8B,3-option (design)
+abstract,CD007868,TNR@95%,99.54802259887008,fine-tuned 0.8B,3-option (design)
+abstract,CD007868,WSS@95%,92.88888888888887,fine-tuned 0.8B,3-option (design)
+abstract,CD008018,MAP,76.06396227350017,fine-tuned 0.8B,3-option (design)
+abstract,CD008018,TNR@95%,90.16620498614958,fine-tuned 0.8B,3-option (design)
+abstract,CD008018,WSS@95%,83.09201623815967,fine-tuned 0.8B,3-option (design)
+abstract,CD008170,MAP,8.59404106383617,fine-tuned 0.8B,3-option (design)
+abstract,CD008170,TNR@95%,80.58371484630477,fine-tuned 0.8B,3-option (design)
+abstract,CD008170,WSS@95%,75.0405844155844,fine-tuned 0.8B,3-option (design)
+abstract,CD010019,MAP,50.0,fine-tuned 0.8B,3-option (design)
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 0.8B,3-option (design)
+abstract,CD010019,WSS@95%,94.7252747252747,fine-tuned 0.8B,3-option (design)
+abstract,CD010355,MAP,88.66328116328117,fine-tuned 0.8B,3-option (design)
+abstract,CD010355,TNR@95%,83.33333333333333,fine-tuned 0.8B,3-option (design)
+abstract,CD010355,WSS@95%,60.89147286821705,fine-tuned 0.8B,3-option (design)
+abstract,CD010526,MAP,58.15857495081912,fine-tuned 0.8B,3-option (design)
+abstract,CD010526,TNR@95%,83.94083465398838,fine-tuned 0.8B,3-option (design)
+abstract,CD010526,WSS@95%,76.39059304703476,fine-tuned 0.8B,3-option (design)
+abstract,CD010778,MAP,78.08638787043945,fine-tuned 0.8B,3-option (design)
+abstract,CD010778,TNR@95%,93.3972310969116,fine-tuned 0.8B,3-option (design)
+abstract,CD010778,WSS@95%,81.52900688298918,fine-tuned 0.8B,3-option (design)
+abstract,CD011380,MAP,59.50695967536575,fine-tuned 0.8B,3-option (design)
+abstract,CD011380,TNR@95%,58.045977011494244,fine-tuned 0.8B,3-option (design)
+abstract,CD011380,WSS@95%,46.01010101010101,fine-tuned 0.8B,3-option (design)
+abstract,CD011436,MAP,66.77437493092366,fine-tuned 0.8B,3-option (design)
+abstract,CD011436,TNR@95%,72.20125786163521,fine-tuned 0.8B,3-option (design)
+abstract,CD011436,WSS@95%,61.32183908045977,fine-tuned 0.8B,3-option (design)
+abstract,CD012120,MAP,69.0685370901997,fine-tuned 0.8B,3-option (design)
+abstract,CD012120,TNR@95%,70.16460905349794,fine-tuned 0.8B,3-option (design)
+abstract,CD012120,WSS@95%,62.25838264299802,fine-tuned 0.8B,3-option (design)
+abstract,CD012223,MAP,80.96195630278426,fine-tuned 0.8B,3-option (design)
+abstract,CD012223,TNR@95%,98.19967266775778,fine-tuned 0.8B,3-option (design)
+abstract,CD012223,WSS@95%,92.71986970684038,fine-tuned 0.8B,3-option (design)
+abstract,CD012347,MAP,40.348439441117335,fine-tuned 0.8B,3-option (design)
+abstract,CD012347,TNR@95%,93.31484904497843,fine-tuned 0.8B,3-option (design)
+abstract,CD012347,WSS@95%,86.95506982392227,fine-tuned 0.8B,3-option (design)
+abstract,CD012521,MAP,29.745903737839217,fine-tuned 0.8B,3-option (design)
+abstract,CD012521,TNR@95%,94.45933869526363,fine-tuned 0.8B,3-option (design)
+abstract,CD012521,WSS@95%,88.95555555555556,fine-tuned 0.8B,3-option (design)
+abstract,CD012930,MAP,37.57065221569746,fine-tuned 0.8B,3-option (design)
+abstract,CD012930,TNR@95%,77.43961352657004,fine-tuned 0.8B,3-option (design)
+abstract,CD012930,WSS@95%,67.47747747747748,fine-tuned 0.8B,3-option (design)
+final,CD005139,MAP,47.34823037532997,fine-tuned 0.8B,3-option (design)
+final,CD005139,TNR@95%,86.63285750062609,fine-tuned 0.8B,3-option (design)
+final,CD005139,WSS@95%,80.59594460929772,fine-tuned 0.8B,3-option (design)
+final,CD005253,MAP,100.0,fine-tuned 0.8B,3-option (design)
+final,CD005253,TNR@95%,100.0,fine-tuned 0.8B,3-option (design)
+final,CD005253,WSS@95%,94.85104270109235,fine-tuned 0.8B,3-option (design)
+final,CD006715,MAP,84.1008991008991,fine-tuned 0.8B,3-option (design)
+final,CD006715,TNR@95%,98.09523809523812,fine-tuned 0.8B,3-option (design)
+final,CD006715,WSS@95%,87.17002237136465,fine-tuned 0.8B,3-option (design)
+final,CD007868,MAP,58.88888888888889,fine-tuned 0.8B,3-option (design)
+final,CD007868,TNR@95%,99.32659932659935,fine-tuned 0.8B,3-option (design)
+final,CD007868,WSS@95%,93.33333333333333,fine-tuned 0.8B,3-option (design)
+final,CD008018,MAP,72.23338741067344,fine-tuned 0.8B,3-option (design)
+final,CD008018,TNR@95%,86.91460055096418,fine-tuned 0.8B,3-option (design)
+final,CD008018,WSS@95%,80.38565629228687,fine-tuned 0.8B,3-option (design)
+final,CD008170,MAP,8.4570512320236,fine-tuned 0.8B,3-option (design)
+final,CD008170,TNR@95%,82.1880872620312,fine-tuned 0.8B,3-option (design)
+final,CD008170,WSS@95%,76.6801948051948,fine-tuned 0.8B,3-option (design)
+final,CD010019,MAP,50.0,fine-tuned 0.8B,3-option (design)
+final,CD010019,TNR@95%,99.86244841815682,fine-tuned 0.8B,3-option (design)
+final,CD010019,WSS@95%,94.7252747252747,fine-tuned 0.8B,3-option (design)
+final,CD010355,MAP,65.97680097680097,fine-tuned 0.8B,3-option (design)
+final,CD010355,TNR@95%,77.47747747747748,fine-tuned 0.8B,3-option (design)
+final,CD010355,WSS@95%,61.666666666666664,fine-tuned 0.8B,3-option (design)
+final,CD010526,MAP,75.50653294074347,fine-tuned 0.8B,3-option (design)
+final,CD010526,TNR@95%,97.6190476190476,fine-tuned 0.8B,3-option (design)
+final,CD010526,WSS@95%,91.42126789366053,fine-tuned 0.8B,3-option (design)
+final,CD010778,MAP,78.22835845149888,fine-tuned 0.8B,3-option (design)
+final,CD010778,TNR@95%,92.31568016614744,fine-tuned 0.8B,3-option (design)
+final,CD010778,WSS@95%,82.41396263520157,fine-tuned 0.8B,3-option (design)
+final,CD011380,MAP,60.03968253968253,fine-tuned 0.8B,3-option (design)
+final,CD011380,TNR@95%,96.23655913978496,fine-tuned 0.8B,3-option (design)
+final,CD011380,WSS@95%,85.4040404040404,fine-tuned 0.8B,3-option (design)
+final,CD011436,MAP,63.85956016395181,fine-tuned 0.8B,3-option (design)
+final,CD011436,TNR@95%,83.64083640836408,fine-tuned 0.8B,3-option (design)
+final,CD011436,WSS@95%,73.16091954022988,fine-tuned 0.8B,3-option (design)
+final,CD012223,MAP,50.710614921141236,fine-tuned 0.8B,3-option (design)
+final,CD012223,TNR@95%,99.6736026111791,fine-tuned 0.8B,3-option (design)
+final,CD012223,WSS@95%,94.47068403908794,fine-tuned 0.8B,3-option (design)
+final,CD012347,MAP,52.00893349301237,fine-tuned 0.8B,3-option (design)
+final,CD012347,TNR@95%,96.99478687519166,fine-tuned 0.8B,3-option (design)
+final,CD012347,WSS@95%,91.02307225258045,fine-tuned 0.8B,3-option (design)
+final,CD012521,MAP,5.7936507936507935,fine-tuned 0.8B,3-option (design)
+final,CD012521,TNR@95%,95.18716577540107,fine-tuned 0.8B,3-option (design)
+final,CD012521,WSS@95%,89.93333333333332,fine-tuned 0.8B,3-option (design)
+final,CD012930,MAP,22.73583636460135,fine-tuned 0.8B,3-option (design)
+final,CD012930,TNR@95%,70.45769764216367,fine-tuned 0.8B,3-option (design)
+final,CD012930,WSS@95%,63.648648648648646,fine-tuned 0.8B,3-option (design)
+abstract,CD005139,MAP,48.25282257033033,fine-tuned 0.8B,3-option P(include)
+abstract,CD005139,TNR@95%,84.52651515151514,fine-tuned 0.8B,3-option P(include)
+abstract,CD005139,WSS@95%,77.86350148367951,fine-tuned 0.8B,3-option P(include)
+abstract,CD005253,MAP,77.2525043064196,fine-tuned 0.8B,3-option P(include)
+abstract,CD005253,TNR@95%,97.92703150912105,fine-tuned 0.8B,3-option P(include)
+abstract,CD005253,WSS@95%,92.73253889440582,fine-tuned 0.8B,3-option P(include)
+abstract,CD006715,MAP,76.84900005309436,fine-tuned 0.8B,3-option P(include)
+abstract,CD006715,TNR@95%,62.74509803921569,fine-tuned 0.8B,3-option P(include)
+abstract,CD006715,WSS@95%,52.27069351230424,fine-tuned 0.8B,3-option P(include)
+abstract,CD007868,MAP,70.2063492063492,fine-tuned 0.8B,3-option P(include)
+abstract,CD007868,TNR@95%,99.54802259887008,fine-tuned 0.8B,3-option P(include)
+abstract,CD007868,WSS@95%,92.88888888888887,fine-tuned 0.8B,3-option P(include)
+abstract,CD008018,MAP,76.7861926908145,fine-tuned 0.8B,3-option P(include)
+abstract,CD008018,TNR@95%,87.39612188365652,fine-tuned 0.8B,3-option P(include)
+abstract,CD008018,WSS@95%,80.38565629228687,fine-tuned 0.8B,3-option P(include)
+abstract,CD008170,MAP,9.197706107488814,fine-tuned 0.8B,3-option P(include)
+abstract,CD008170,TNR@95%,81.34129060388052,fine-tuned 0.8B,3-option P(include)
+abstract,CD008170,WSS@95%,75.79274891774891,fine-tuned 0.8B,3-option P(include)
+abstract,CD010019,MAP,50.0,fine-tuned 0.8B,3-option P(include)
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 0.8B,3-option P(include)
+abstract,CD010019,WSS@95%,94.7252747252747,fine-tuned 0.8B,3-option P(include)
+abstract,CD010355,MAP,88.56814995703884,fine-tuned 0.8B,3-option P(include)
+abstract,CD010355,TNR@95%,82.35294117647058,fine-tuned 0.8B,3-option P(include)
+abstract,CD010355,WSS@95%,60.116279069767444,fine-tuned 0.8B,3-option P(include)
+abstract,CD010526,MAP,57.669140623393105,fine-tuned 0.8B,3-option P(include)
+abstract,CD010526,TNR@95%,84.57474907554148,fine-tuned 0.8B,3-option P(include)
+abstract,CD010526,WSS@95%,77.0040899795501,fine-tuned 0.8B,3-option P(include)
+abstract,CD010778,MAP,77.64300069731627,fine-tuned 0.8B,3-option P(include)
+abstract,CD010778,TNR@95%,92.33226837060704,fine-tuned 0.8B,3-option P(include)
+abstract,CD010778,WSS@95%,80.5457227138643,fine-tuned 0.8B,3-option P(include)
+abstract,CD011380,MAP,55.52331349206349,fine-tuned 0.8B,3-option P(include)
+abstract,CD011380,TNR@95%,59.77011494252873,fine-tuned 0.8B,3-option P(include)
+abstract,CD011380,WSS@95%,47.52525252525252,fine-tuned 0.8B,3-option P(include)
+abstract,CD011436,MAP,70.12352378187573,fine-tuned 0.8B,3-option P(include)
+abstract,CD011436,TNR@95%,71.69811320754717,fine-tuned 0.8B,3-option P(include)
+abstract,CD011436,WSS@95%,60.86206896551724,fine-tuned 0.8B,3-option P(include)
+abstract,CD012120,MAP,68.75382332066268,fine-tuned 0.8B,3-option P(include)
+abstract,CD012120,TNR@95%,72.63374485596708,fine-tuned 0.8B,3-option P(include)
+abstract,CD012120,WSS@95%,64.62524654832346,fine-tuned 0.8B,3-option P(include)
+abstract,CD012223,MAP,80.72005135612538,fine-tuned 0.8B,3-option P(include)
+abstract,CD012223,TNR@95%,98.10420076377522,fine-tuned 0.8B,3-option P(include)
+abstract,CD012223,WSS@95%,92.62486427795875,fine-tuned 0.8B,3-option P(include)
+abstract,CD012347,MAP,44.4285922709801,fine-tuned 0.8B,3-option P(include)
+abstract,CD012347,TNR@95%,94.14664202094885,fine-tuned 0.8B,3-option P(include)
+abstract,CD012347,WSS@95%,87.77474195506983,fine-tuned 0.8B,3-option P(include)
+abstract,CD012521,MAP,30.793650793650794,fine-tuned 0.8B,3-option P(include)
+abstract,CD012521,TNR@95%,95.44235924932975,fine-tuned 0.8B,3-option P(include)
+abstract,CD012521,WSS@95%,89.93333333333332,fine-tuned 0.8B,3-option P(include)
+abstract,CD012930,MAP,37.54778526224353,fine-tuned 0.8B,3-option P(include)
+abstract,CD012930,TNR@95%,78.1159420289855,fine-tuned 0.8B,3-option P(include)
+abstract,CD012930,WSS@95%,68.10810810810811,fine-tuned 0.8B,3-option P(include)
+abs-includes,CD005139,AUROC content vs abstract-only,76.57085561497327,untrained 4B,binary
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,untrained 4B,binary
+abs-includes,CD006715,AUROC content vs abstract-only,86.11111111111111,untrained 4B,binary
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,untrained 4B,binary
+abs-includes,CD008018,AUROC content vs abstract-only,78.84615384615384,untrained 4B,binary
+abs-includes,CD008170,AUROC content vs abstract-only,79.18871252204586,untrained 4B,binary
+abs-includes,CD010355,AUROC content vs abstract-only,88.88888888888889,untrained 4B,binary
+abs-includes,CD010526,AUROC content vs abstract-only,83.65384615384616,untrained 4B,binary
+abs-includes,CD010778,AUROC content vs abstract-only,97.91666666666667,untrained 4B,binary
+abs-includes,CD011380,AUROC content vs abstract-only,81.25,untrained 4B,binary
+abs-includes,CD011436,AUROC content vs abstract-only,88.59649122807018,untrained 4B,binary
+abs-includes,CD012223,AUROC content vs abstract-only,57.142857142857146,untrained 4B,binary
+abs-includes,CD012347,AUROC content vs abstract-only,94.54545454545455,untrained 4B,binary
+abs-includes,CD012521,AUROC content vs abstract-only,0.0,untrained 4B,binary
+abs-includes,CD012930,AUROC content vs abstract-only,64.17657045840407,untrained 4B,binary
+abstract,CD005139,MAP,12.132465064805384,untrained 4B,binary
+abstract,CD005139,TNR@95%,62.46212121212121,untrained 4B,binary
+abstract,CD005139,WSS@95%,56.25741839762611,untrained 4B,binary
+abstract,CD005253,MAP,29.057692307692307,untrained 4B,binary
+abstract,CD005253,TNR@95%,84.02985074626865,untrained 4B,binary
+abstract,CD005253,WSS@95%,78.86295928500496,untrained 4B,binary
+abstract,CD006715,MAP,60.57809068346476,untrained 4B,binary
+abstract,CD006715,TNR@95%,55.88235294117647,untrained 4B,binary
+abstract,CD006715,WSS@95%,46.006711409395976,untrained 4B,binary
+abstract,CD007868,MAP,70.75757575757575,untrained 4B,binary
+abstract,CD007868,TNR@95%,97.96610169491525,untrained 4B,binary
+abstract,CD007868,WSS@95%,91.33333333333333,untrained 4B,binary
+abstract,CD008018,MAP,72.11482285630892,untrained 4B,binary
+abstract,CD008018,TNR@95%,85.87257617728532,untrained 4B,binary
+abstract,CD008018,WSS@95%,78.89715832205682,untrained 4B,binary
+abstract,CD008170,MAP,5.646494752505566,untrained 4B,binary
+abstract,CD008170,TNR@95%,72.62099411379987,untrained 4B,binary
+abstract,CD008170,WSS@95%,67.13474025974025,untrained 4B,binary
+abstract,CD010019,MAP,2.083333333333333,untrained 4B,binary
+abstract,CD010019,TNR@95%,93.53507565337001,untrained 4B,binary
+abstract,CD010019,WSS@95%,88.4065934065934,untrained 4B,binary
+abstract,CD010355,MAP,70.3028404344194,untrained 4B,binary
+abstract,CD010355,TNR@95%,70.58823529411765,untrained 4B,binary
+abstract,CD010355,WSS@95%,50.813953488372086,untrained 4B,binary
+abstract,CD010526,MAP,63.80204524937163,untrained 4B,binary
+abstract,CD010526,TNR@95%,93.50237717908082,untrained 4B,binary
+abstract,CD010526,WSS@95%,85.6441717791411,untrained 4B,binary
+abstract,CD010778,MAP,69.60545238270998,untrained 4B,binary
+abstract,CD010778,TNR@95%,88.81789137380191,untrained 4B,binary
+abstract,CD010778,WSS@95%,77.3008849557522,untrained 4B,binary
+abstract,CD011380,MAP,70.10281385281385,untrained 4B,binary
+abstract,CD011380,TNR@95%,94.82758620689656,untrained 4B,binary
+abstract,CD011380,WSS@95%,78.33333333333333,untrained 4B,binary
+abstract,CD011436,MAP,55.856317271379844,untrained 4B,binary
+abstract,CD011436,TNR@95%,77.35849056603774,untrained 4B,binary
+abstract,CD011436,WSS@95%,66.03448275862068,untrained 4B,binary
+abstract,CD012120,MAP,26.454792846245006,untrained 4B,binary
+abstract,CD012120,TNR@95%,50.617283950617285,untrained 4B,binary
+abstract,CD012120,WSS@95%,43.5207100591716,untrained 4B,binary
+abstract,CD012223,MAP,28.01420947874698,untrained 4B,binary
+abstract,CD012223,TNR@95%,82.24222585924713,untrained 4B,binary
+abstract,CD012223,WSS@95%,76.84039087947883,untrained 4B,binary
+abstract,CD012347,MAP,35.968582018026005,untrained 4B,binary
+abstract,CD012347,TNR@95%,87.89279112754159,untrained 4B,binary
+abstract,CD012347,WSS@95%,81.6120218579235,untrained 4B,binary
+abstract,CD012521,MAP,36.66666666666667,untrained 4B,binary
+abstract,CD012521,TNR@95%,99.19571045576407,untrained 4B,binary
+abstract,CD012521,WSS@95%,93.66666666666667,untrained 4B,binary
+abstract,CD012930,MAP,17.782650140370784,untrained 4B,binary
+abstract,CD012930,TNR@95%,42.89855072463768,untrained 4B,binary
+abstract,CD012930,WSS@95%,35.270270270270274,untrained 4B,binary
+final,CD005139,MAP,12.274833258472617,untrained 4B,binary
+final,CD005139,TNR@95%,75.69496619083395,untrained 4B,binary
+final,CD005139,WSS@95%,69.7959940652819,untrained 4B,binary
+final,CD005253,MAP,38.33333333333333,untrained 4B,binary
+final,CD005253,TNR@95%,99.55246146195923,untrained 4B,binary
+final,CD005253,WSS@95%,94.40417080436941,untrained 4B,binary
+final,CD006715,MAP,68.78205128205128,untrained 4B,binary
+final,CD006715,TNR@95%,93.57142857142857,untrained 4B,binary
+final,CD006715,WSS@95%,82.91946308724832,untrained 4B,binary
+final,CD007868,MAP,64.64646464646465,untrained 4B,binary
+final,CD007868,TNR@95%,97.3063973063973,untrained 4B,binary
+final,CD007868,WSS@95%,91.33333333333333,untrained 4B,binary
+final,CD008018,MAP,72.75164412470913,untrained 4B,binary
+final,CD008018,TNR@95%,85.39944903581267,untrained 4B,binary
+final,CD008018,WSS@95%,78.89715832205682,untrained 4B,binary
+final,CD008170,MAP,5.738781434058662,untrained 4B,binary
+final,CD008170,TNR@95%,75.90489419070185,untrained 4B,binary
+final,CD008170,WSS@95%,70.43831168831169,untrained 4B,binary
+final,CD010019,MAP,2.083333333333333,untrained 4B,binary
+final,CD010019,TNR@95%,93.53507565337001,untrained 4B,binary
+final,CD010019,WSS@95%,88.4065934065934,untrained 4B,binary
+final,CD010355,MAP,66.30952380952381,untrained 4B,binary
+final,CD010355,TNR@95%,78.37837837837837,untrained 4B,binary
+final,CD010355,WSS@95%,62.44186046511627,untrained 4B,binary
+final,CD010526,MAP,61.078446826397645,untrained 4B,binary
+final,CD010526,TNR@95%,91.77018633540372,untrained 4B,binary
+final,CD010526,WSS@95%,85.6441717791411,untrained 4B,binary
+final,CD010778,MAP,76.97181134616635,untrained 4B,binary
+final,CD010778,TNR@95%,97.19626168224299,untrained 4B,binary
+final,CD010778,WSS@95%,87.03539823008849,untrained 4B,binary
+final,CD011380,MAP,56.666666666666664,untrained 4B,binary
+final,CD011380,TNR@95%,93.54838709677419,untrained 4B,binary
+final,CD011380,WSS@95%,82.87878787878788,untrained 4B,binary
+final,CD011436,MAP,59.53893850510392,untrained 4B,binary
+final,CD011436,TNR@95%,76.01476014760148,untrained 4B,binary
+final,CD011436,WSS@95%,66.03448275862068,untrained 4B,binary
+final,CD012223,MAP,27.371794871794876,untrained 4B,binary
+final,CD012223,TNR@95%,92.24806201550388,untrained 4B,binary
+final,CD012223,WSS@95%,87.06026058631922,untrained 4B,binary
+final,CD012347,MAP,41.63009817848528,untrained 4B,binary
+final,CD012347,TNR@95%,96.41214351425943,untrained 4B,binary
+final,CD012347,WSS@95%,90.44626593806922,untrained 4B,binary
+final,CD012521,MAP,20.0,untrained 4B,binary
+final,CD012521,TNR@95%,98.93048128342245,untrained 4B,binary
+final,CD012521,WSS@95%,93.66666666666667,untrained 4B,binary
+final,CD012930,MAP,20.552796829800073,untrained 4B,binary
+final,CD012930,TNR@95%,39.528432732316226,untrained 4B,binary
+final,CD012930,WSS@95%,33.513513513513516,untrained 4B,binary
+abs-includes,CD005139,AUROC content vs abstract-only,73.83021390374331,untrained 4B,3-option (design)
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,untrained 4B,3-option (design)
+abs-includes,CD006715,AUROC content vs abstract-only,77.77777777777777,untrained 4B,3-option (design)
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,untrained 4B,3-option (design)
+abs-includes,CD008018,AUROC content vs abstract-only,67.3076923076923,untrained 4B,3-option (design)
+abs-includes,CD008170,AUROC content vs abstract-only,68.43033509700176,untrained 4B,3-option (design)
+abs-includes,CD010355,AUROC content vs abstract-only,88.88888888888889,untrained 4B,3-option (design)
+abs-includes,CD010526,AUROC content vs abstract-only,90.38461538461539,untrained 4B,3-option (design)
+abs-includes,CD010778,AUROC content vs abstract-only,90.97222222222223,untrained 4B,3-option (design)
+abs-includes,CD011380,AUROC content vs abstract-only,68.75,untrained 4B,3-option (design)
+abs-includes,CD011436,AUROC content vs abstract-only,69.29824561403508,untrained 4B,3-option (design)
+abs-includes,CD012223,AUROC content vs abstract-only,82.85714285714286,untrained 4B,3-option (design)
+abs-includes,CD012347,AUROC content vs abstract-only,89.0909090909091,untrained 4B,3-option (design)
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,untrained 4B,3-option (design)
+abs-includes,CD012930,AUROC content vs abstract-only,61.120543293718164,untrained 4B,3-option (design)
+abstract,CD005139,MAP,6.795807171737338,untrained 4B,3-option (design)
+abstract,CD005139,TNR@95%,26.49621212121212,untrained 4B,3-option (design)
+abstract,CD005139,WSS@95%,21.038575667655792,untrained 4B,3-option (design)
+abstract,CD005253,MAP,53.94193857965451,untrained 4B,3-option (design)
+abstract,CD005253,TNR@95%,74.27860696517413,untrained 4B,3-option (design)
+abstract,CD005253,WSS@95%,69.13108242303872,untrained 4B,3-option (design)
+abstract,CD006715,MAP,41.61562027985969,untrained 4B,3-option (design)
+abstract,CD006715,TNR@95%,59.55882352941176,untrained 4B,3-option (design)
+abstract,CD006715,WSS@95%,49.36241610738255,untrained 4B,3-option (design)
+abstract,CD007868,MAP,57.14285714285714,untrained 4B,3-option (design)
+abstract,CD007868,TNR@95%,96.94915254237289,untrained 4B,3-option (design)
+abstract,CD007868,WSS@95%,90.33333333333333,untrained 4B,3-option (design)
+abstract,CD008018,MAP,66.86826215132274,untrained 4B,3-option (design)
+abstract,CD008018,TNR@95%,69.94459833795014,untrained 4B,3-option (design)
+abstract,CD008018,WSS@95%,63.33558863328822,untrained 4B,3-option (design)
+abstract,CD008170,MAP,1.885248676150874,untrained 4B,3-option (design)
+abstract,CD008170,TNR@95%,46.304774362328324,untrained 4B,3-option (design)
+abstract,CD008170,WSS@95%,41.006493506493506,untrained 4B,3-option (design)
+abstract,CD010019,MAP,14.285714285714285,untrained 4B,3-option (design)
+abstract,CD010019,TNR@95%,99.17469050894086,untrained 4B,3-option (design)
+abstract,CD010019,WSS@95%,94.03846153846153,untrained 4B,3-option (design)
+abstract,CD010355,MAP,63.62822906940554,untrained 4B,3-option (design)
+abstract,CD010355,TNR@95%,55.88235294117647,untrained 4B,3-option (design)
+abstract,CD010355,WSS@95%,39.18604651162791,untrained 4B,3-option (design)
+abstract,CD010526,MAP,58.0203294166729,untrained 4B,3-option (design)
+abstract,CD010526,TNR@95%,91.28367670364501,untrained 4B,3-option (design)
+abstract,CD010526,WSS@95%,83.49693251533742,untrained 4B,3-option (design)
+abstract,CD010778,MAP,62.52758252662501,untrained 4B,3-option (design)
+abstract,CD010778,TNR@95%,79.2332268370607,untrained 4B,3-option (design)
+abstract,CD010778,WSS@95%,68.45132743362832,untrained 4B,3-option (design)
+abstract,CD011380,MAP,62.77597402597404,untrained 4B,3-option (design)
+abstract,CD011380,TNR@95%,89.65517241379311,untrained 4B,3-option (design)
+abstract,CD011380,WSS@95%,73.78787878787878,untrained 4B,3-option (design)
+abstract,CD011436,MAP,45.12441023274344,untrained 4B,3-option (design)
+abstract,CD011436,TNR@95%,61.50943396226415,untrained 4B,3-option (design)
+abstract,CD011436,WSS@95%,51.55172413793103,untrained 4B,3-option (design)
+abstract,CD012120,MAP,22.143412554951865,untrained 4B,3-option (design)
+abstract,CD012120,TNR@95%,8.641975308641975,untrained 4B,3-option (design)
+abstract,CD012120,WSS@95%,3.284023668639054,untrained 4B,3-option (design)
+abstract,CD012223,MAP,40.755853833758174,untrained 4B,3-option (design)
+abstract,CD012223,TNR@95%,83.55155482815057,untrained 4B,3-option (design)
+abstract,CD012223,WSS@95%,78.14332247557003,untrained 4B,3-option (design)
+abstract,CD012347,MAP,50.739897573799745,untrained 4B,3-option (design)
+abstract,CD012347,TNR@95%,85.30499075785582,untrained 4B,3-option (design)
+abstract,CD012347,WSS@95%,79.06193078324225,untrained 4B,3-option (design)
+abstract,CD012521,MAP,36.66666666666667,untrained 4B,3-option (design)
+abstract,CD012521,TNR@95%,99.19571045576407,untrained 4B,3-option (design)
+abstract,CD012521,WSS@95%,93.66666666666667,untrained 4B,3-option (design)
+abstract,CD012930,MAP,11.55445668090671,untrained 4B,3-option (design)
+abstract,CD012930,TNR@95%,29.855072463768117,untrained 4B,3-option (design)
+abstract,CD012930,WSS@95%,23.108108108108112,untrained 4B,3-option (design)
+final,CD005139,MAP,11.422512465995815,untrained 4B,3-option (design)
+final,CD005139,TNR@95%,60.31179564237416,untrained 4B,3-option (design)
+final,CD005139,WSS@95%,54.60682492581602,untrained 4B,3-option (design)
+final,CD005253,MAP,52.85714285714286,untrained 4B,3-option (design)
+final,CD005253,TNR@95%,99.65191447041273,untrained 4B,3-option (design)
+final,CD005253,WSS@95%,94.50347567030785,untrained 4B,3-option (design)
+final,CD006715,MAP,49.0653028888323,untrained 4B,3-option (design)
+final,CD006715,TNR@95%,91.42857142857143,untrained 4B,3-option (design)
+final,CD006715,WSS@95%,80.90604026845637,untrained 4B,3-option (design)
+final,CD007868,MAP,57.14285714285714,untrained 4B,3-option (design)
+final,CD007868,TNR@95%,96.29629629629629,untrained 4B,3-option (design)
+final,CD007868,WSS@95%,90.33333333333333,untrained 4B,3-option (design)
+final,CD008018,MAP,67.59250905093235,untrained 4B,3-option (design)
+final,CD008018,TNR@95%,78.099173553719,untrained 4B,3-option (design)
+final,CD008018,WSS@95%,71.7253044654939,untrained 4B,3-option (design)
+final,CD008170,MAP,3.4813238650898386,untrained 4B,3-option (design)
+final,CD008170,TNR@95%,57.45567448320942,untrained 4B,3-option (design)
+final,CD008170,WSS@95%,52.1103896103896,untrained 4B,3-option (design)
+final,CD010019,MAP,8.333333333333332,untrained 4B,3-option (design)
+final,CD010019,TNR@95%,98.4869325997249,untrained 4B,3-option (design)
+final,CD010019,WSS@95%,93.35164835164834,untrained 4B,3-option (design)
+final,CD010355,MAP,65.04901960784314,untrained 4B,3-option (design)
+final,CD010355,TNR@95%,70.27027027027027,untrained 4B,3-option (design)
+final,CD010355,WSS@95%,55.46511627906976,untrained 4B,3-option (design)
+final,CD010526,MAP,64.7123015873016,untrained 4B,3-option (design)
+final,CD010526,TNR@95%,97.98136645962732,untrained 4B,3-option (design)
+final,CD010526,WSS@95%,91.77914110429447,untrained 4B,3-option (design)
+final,CD010778,MAP,68.01860472991625,untrained 4B,3-option (design)
+final,CD010778,TNR@95%,91.90031152647975,untrained 4B,3-option (design)
+final,CD010778,WSS@95%,82.02064896755161,untrained 4B,3-option (design)
+final,CD011380,MAP,51.3095238095238,untrained 4B,3-option (design)
+final,CD011380,TNR@95%,83.87096774193549,untrained 4B,3-option (design)
+final,CD011380,WSS@95%,73.78787878787878,untrained 4B,3-option (design)
+final,CD011436,MAP,46.936767643463554,untrained 4B,3-option (design)
+final,CD011436,TNR@95%,73.43173431734317,untrained 4B,3-option (design)
+final,CD011436,WSS@95%,63.62068965517241,untrained 4B,3-option (design)
+final,CD012223,MAP,40.768398268398265,untrained 4B,3-option (design)
+final,CD012223,TNR@95%,98.8576091391269,untrained 4B,3-option (design)
+final,CD012223,WSS@95%,93.65635179153095,untrained 4B,3-option (design)
+final,CD012347,MAP,56.02446334153651,untrained 4B,3-option (design)
+final,CD012347,TNR@95%,89.69641214351427,untrained 4B,3-option (design)
+final,CD012347,WSS@95%,83.79781420765026,untrained 4B,3-option (design)
+final,CD012521,MAP,50.0,untrained 4B,3-option (design)
+final,CD012521,TNR@95%,99.73262032085562,untrained 4B,3-option (design)
+final,CD012521,WSS@95%,94.46666666666667,untrained 4B,3-option (design)
+final,CD012930,MAP,11.960121159797083,untrained 4B,3-option (design)
+final,CD012930,TNR@95%,28.01664355062413,untrained 4B,3-option (design)
+final,CD012930,WSS@95%,22.2972972972973,untrained 4B,3-option (design)
+abstract,CD005139,MAP,10.153096917562392,untrained 4B,3-option P(include)
+abstract,CD005139,TNR@95%,33.33333333333333,untrained 4B,3-option P(include)
+abstract,CD005139,WSS@95%,27.733679525222556,untrained 4B,3-option P(include)
+abstract,CD005253,MAP,39.880386834068545,untrained 4B,3-option P(include)
+abstract,CD005253,TNR@95%,79.25373134328359,untrained 4B,3-option P(include)
+abstract,CD005253,WSS@95%,74.09632571996028,untrained 4B,3-option P(include)
+abstract,CD006715,MAP,52.55947293048907,untrained 4B,3-option P(include)
+abstract,CD006715,TNR@95%,55.88235294117647,untrained 4B,3-option P(include)
+abstract,CD006715,WSS@95%,46.006711409395976,untrained 4B,3-option P(include)
+abstract,CD007868,MAP,56.03174603174603,untrained 4B,3-option P(include)
+abstract,CD007868,TNR@95%,96.94915254237289,untrained 4B,3-option P(include)
+abstract,CD007868,WSS@95%,90.33333333333333,untrained 4B,3-option P(include)
+abstract,CD008018,MAP,70.66203172192272,untrained 4B,3-option P(include)
+abstract,CD008018,TNR@95%,78.53185595567868,untrained 4B,3-option P(include)
+abstract,CD008018,WSS@95%,71.7253044654939,untrained 4B,3-option P(include)
+abstract,CD008170,MAP,3.4261954320718013,untrained 4B,3-option P(include)
+abstract,CD008170,TNR@95%,55.84532374100719,untrained 4B,3-option P(include)
+abstract,CD008170,WSS@95%,50.4788961038961,untrained 4B,3-option P(include)
+abstract,CD010019,MAP,8.333333333333332,untrained 4B,3-option P(include)
+abstract,CD010019,TNR@95%,98.4869325997249,untrained 4B,3-option P(include)
+abstract,CD010019,WSS@95%,93.35164835164834,untrained 4B,3-option P(include)
+abstract,CD010355,MAP,67.38444199228513,untrained 4B,3-option P(include)
+abstract,CD010355,TNR@95%,61.76470588235294,untrained 4B,3-option P(include)
+abstract,CD010355,WSS@95%,43.83720930232558,untrained 4B,3-option P(include)
+abstract,CD010526,MAP,61.92261392426003,untrained 4B,3-option P(include)
+abstract,CD010526,TNR@95%,93.50237717908082,untrained 4B,3-option P(include)
+abstract,CD010526,WSS@95%,85.6441717791411,untrained 4B,3-option P(include)
+abstract,CD010778,MAP,63.42100729140413,untrained 4B,3-option P(include)
+abstract,CD010778,TNR@95%,87.53993610223642,untrained 4B,3-option P(include)
+abstract,CD010778,WSS@95%,76.12094395280235,untrained 4B,3-option P(include)
+abstract,CD011380,MAP,64.39425770308122,untrained 4B,3-option P(include)
+abstract,CD011380,TNR@95%,84.48275862068965,untrained 4B,3-option P(include)
+abstract,CD011380,WSS@95%,69.24242424242424,untrained 4B,3-option P(include)
+abstract,CD011436,MAP,46.30204644611179,untrained 4B,3-option P(include)
+abstract,CD011436,TNR@95%,74.71698113207546,untrained 4B,3-option P(include)
+abstract,CD011436,WSS@95%,63.62068965517241,untrained 4B,3-option P(include)
+abstract,CD012120,MAP,15.306702718752282,untrained 4B,3-option P(include)
+abstract,CD012120,TNR@95%,20.98765432098765,untrained 4B,3-option P(include)
+abstract,CD012120,WSS@95%,15.11834319526627,untrained 4B,3-option P(include)
+abstract,CD012223,MAP,40.43799449213226,untrained 4B,3-option P(include)
+abstract,CD012223,TNR@95%,82.61047463175123,untrained 4B,3-option P(include)
+abstract,CD012223,WSS@95%,77.20684039087948,untrained 4B,3-option P(include)
+abstract,CD012347,MAP,45.62712172359175,untrained 4B,3-option P(include)
+abstract,CD012347,TNR@95%,83.54898336414048,untrained 4B,3-option P(include)
+abstract,CD012347,WSS@95%,77.33151183970855,untrained 4B,3-option P(include)
+abstract,CD012521,MAP,58.33333333333333,untrained 4B,3-option P(include)
+abstract,CD012521,TNR@95%,99.73190348525469,untrained 4B,3-option P(include)
+abstract,CD012521,WSS@95%,94.19999999999999,untrained 4B,3-option P(include)
+abstract,CD012930,MAP,14.94521837821148,untrained 4B,3-option P(include)
+abstract,CD012930,TNR@95%,29.855072463768117,untrained 4B,3-option P(include)
+abstract,CD012930,WSS@95%,23.108108108108112,untrained 4B,3-option P(include)
+abs-includes,CD005139,AUROC content vs abstract-only,73.66310160427807,fine-tuned 4B,binary
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,fine-tuned 4B,binary
+abs-includes,CD006715,AUROC content vs abstract-only,97.22222222222223,fine-tuned 4B,binary
+abs-includes,CD007868,AUROC content vs abstract-only,50.0,fine-tuned 4B,binary
+abs-includes,CD008018,AUROC content vs abstract-only,71.15384615384616,fine-tuned 4B,binary
+abs-includes,CD008170,AUROC content vs abstract-only,71.78130511463844,fine-tuned 4B,binary
+abs-includes,CD010355,AUROC content vs abstract-only,66.66666666666667,fine-tuned 4B,binary
+abs-includes,CD010526,AUROC content vs abstract-only,93.26923076923077,fine-tuned 4B,binary
+abs-includes,CD010778,AUROC content vs abstract-only,87.5,fine-tuned 4B,binary
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,fine-tuned 4B,binary
+abs-includes,CD011436,AUROC content vs abstract-only,99.12280701754386,fine-tuned 4B,binary
+abs-includes,CD012223,AUROC content vs abstract-only,71.42857142857143,fine-tuned 4B,binary
+abs-includes,CD012347,AUROC content vs abstract-only,85.45454545454545,fine-tuned 4B,binary
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,fine-tuned 4B,binary
+abs-includes,CD012930,AUROC content vs abstract-only,91.51103565365025,fine-tuned 4B,binary
+abstract,CD005139,MAP,60.943537575715034,fine-tuned 4B,binary
+abstract,CD005139,TNR@95%,89.4128787878788,fine-tuned 4B,binary
+abstract,CD005139,WSS@95%,82.64836795252225,fine-tuned 4B,binary
+abstract,CD005253,MAP,70.19927536231883,fine-tuned 4B,binary
+abstract,CD005253,TNR@95%,96.76616915422885,fine-tuned 4B,binary
+abstract,CD005253,WSS@95%,91.57398212512413,fine-tuned 4B,binary
+abstract,CD006715,MAP,91.52903626587836,fine-tuned 4B,binary
+abstract,CD006715,TNR@95%,89.70588235294117,fine-tuned 4B,binary
+abstract,CD006715,WSS@95%,76.87919463087248,fine-tuned 4B,binary
+abstract,CD007868,MAP,71.0,fine-tuned 4B,binary
+abstract,CD007868,TNR@95%,99.66101694915255,fine-tuned 4B,binary
+abstract,CD007868,WSS@95%,93.0,fine-tuned 4B,binary
+abstract,CD008018,MAP,86.20874086642748,fine-tuned 4B,binary
+abstract,CD008018,TNR@95%,95.56786703601108,fine-tuned 4B,binary
+abstract,CD008018,WSS@95%,88.36941813261163,fine-tuned 4B,binary
+abstract,CD008170,MAP,20.84694739964492,fine-tuned 4B,binary
+abstract,CD008170,TNR@95%,89.72367560497057,fine-tuned 4B,binary
+abstract,CD008170,WSS@95%,84.11525974025975,fine-tuned 4B,binary
+abstract,CD010019,MAP,50.0,fine-tuned 4B,binary
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 4B,binary
+abstract,CD010019,WSS@95%,94.72527472527472,fine-tuned 4B,binary
+abstract,CD010355,MAP,96.74523007856341,fine-tuned 4B,binary
+abstract,CD010355,TNR@95%,94.11764705882352,fine-tuned 4B,binary
+abstract,CD010355,WSS@95%,69.41860465116278,fine-tuned 4B,binary
+abstract,CD010526,MAP,57.90532424819427,fine-tuned 4B,binary
+abstract,CD010526,TNR@95%,61.96513470681458,fine-tuned 4B,binary
+abstract,CD010526,WSS@95%,55.12269938650306,fine-tuned 4B,binary
+abstract,CD010778,MAP,76.04492050798727,fine-tuned 4B,binary
+abstract,CD010778,TNR@95%,95.84664536741214,fine-tuned 4B,binary
+abstract,CD010778,WSS@95%,83.79056047197639,fine-tuned 4B,binary
+abstract,CD011380,MAP,64.55357142857143,fine-tuned 4B,binary
+abstract,CD011380,TNR@95%,87.93103448275862,fine-tuned 4B,binary
+abstract,CD011380,WSS@95%,72.27272727272727,fine-tuned 4B,binary
+abstract,CD011436,MAP,73.62610562374928,fine-tuned 4B,binary
+abstract,CD011436,TNR@95%,75.84905660377359,fine-tuned 4B,binary
+abstract,CD011436,WSS@95%,64.6551724137931,fine-tuned 4B,binary
+abstract,CD012120,MAP,65.37105751391465,fine-tuned 4B,binary
+abstract,CD012120,TNR@95%,87.03703703703704,fine-tuned 4B,binary
+abstract,CD012120,WSS@95%,78.4319526627219,fine-tuned 4B,binary
+abstract,CD012223,MAP,80.03914289730231,fine-tuned 4B,binary
+abstract,CD012223,TNR@95%,99.22258592471358,fine-tuned 4B,binary
+abstract,CD012223,WSS@95%,93.73778501628665,fine-tuned 4B,binary
+abstract,CD012347,MAP,57.51100356291733,fine-tuned 4B,binary
+abstract,CD012347,TNR@95%,96.39556377079482,fine-tuned 4B,binary
+abstract,CD012347,WSS@95%,89.99089253187613,fine-tuned 4B,binary
+abstract,CD012521,MAP,50.0,fine-tuned 4B,binary
+abstract,CD012521,TNR@95%,99.46380697050938,fine-tuned 4B,binary
+abstract,CD012521,WSS@95%,93.93333333333332,fine-tuned 4B,binary
+abstract,CD012930,MAP,65.9538586238212,fine-tuned 4B,binary
+abstract,CD012930,TNR@95%,83.6231884057971,fine-tuned 4B,binary
+abstract,CD012930,WSS@95%,73.24324324324324,fine-tuned 4B,binary
+final,CD005139,MAP,60.830616096041446,fine-tuned 4B,binary
+final,CD005139,TNR@95%,94.53418482344102,fine-tuned 4B,binary
+final,CD005139,WSS@95%,88.39762611275964,fine-tuned 4B,binary
+final,CD005253,MAP,91.66666666666666,fine-tuned 4B,binary
+final,CD005253,TNR@95%,99.95027349577325,fine-tuned 4B,binary
+final,CD005253,WSS@95%,94.80139026812313,fine-tuned 4B,binary
+final,CD006715,MAP,98.88888888888889,fine-tuned 4B,binary
+final,CD006715,TNR@95%,99.28571428571429,fine-tuned 4B,binary
+final,CD006715,WSS@95%,88.28859060402684,fine-tuned 4B,binary
+final,CD007868,MAP,50.0,fine-tuned 4B,binary
+final,CD007868,TNR@95%,98.98989898989899,fine-tuned 4B,binary
+final,CD007868,WSS@95%,93.0,fine-tuned 4B,binary
+final,CD008018,MAP,80.8399470600505,fine-tuned 4B,binary
+final,CD008018,TNR@95%,95.0413223140496,fine-tuned 4B,binary
+final,CD008018,WSS@95%,88.36941813261163,fine-tuned 4B,binary
+final,CD008170,MAP,21.175541479047062,fine-tuned 4B,binary
+final,CD008170,TNR@95%,89.86845330500857,fine-tuned 4B,binary
+final,CD008170,WSS@95%,84.31006493506493,fine-tuned 4B,binary
+final,CD010019,MAP,50.0,fine-tuned 4B,binary
+final,CD010019,TNR@95%,99.86244841815682,fine-tuned 4B,binary
+final,CD010019,WSS@95%,94.72527472527472,fine-tuned 4B,binary
+final,CD010355,MAP,82.14646464646465,fine-tuned 4B,binary
+final,CD010355,TNR@95%,86.48648648648648,fine-tuned 4B,binary
+final,CD010355,WSS@95%,69.41860465116278,fine-tuned 4B,binary
+final,CD010526,MAP,86.875,fine-tuned 4B,binary
+final,CD010526,TNR@95%,96.27329192546584,fine-tuned 4B,binary
+final,CD010526,WSS@95%,90.09202453987729,fine-tuned 4B,binary
+final,CD010778,MAP,75.83716622835558,fine-tuned 4B,binary
+final,CD010778,TNR@95%,94.70404984423676,fine-tuned 4B,binary
+final,CD010778,WSS@95%,84.67551622418878,fine-tuned 4B,binary
+final,CD011380,MAP,64.58333333333333,fine-tuned 4B,binary
+final,CD011380,TNR@95%,96.7741935483871,fine-tuned 4B,binary
+final,CD011380,WSS@95%,85.9090909090909,fine-tuned 4B,binary
+final,CD011436,MAP,81.78315261357535,fine-tuned 4B,binary
+final,CD011436,TNR@95%,96.6789667896679,fine-tuned 4B,binary
+final,CD011436,WSS@95%,85.34482758620689,fine-tuned 4B,binary
+final,CD012223,MAP,58.88888888888889,fine-tuned 4B,binary
+final,CD012223,TNR@95%,99.79600163198694,fine-tuned 4B,binary
+final,CD012223,WSS@95%,94.59283387622149,fine-tuned 4B,binary
+final,CD012347,MAP,66.59614894909012,fine-tuned 4B,binary
+final,CD012347,TNR@95%,96.32014719411224,fine-tuned 4B,binary
+final,CD012347,WSS@95%,90.3551912568306,fine-tuned 4B,binary
+final,CD012521,MAP,50.0,fine-tuned 4B,binary
+final,CD012521,TNR@95%,99.73262032085562,fine-tuned 4B,binary
+final,CD012521,WSS@95%,94.46666666666667,fine-tuned 4B,binary
+final,CD012930,MAP,80.29233911270525,fine-tuned 4B,binary
+final,CD012930,TNR@95%,88.2108183079057,fine-tuned 4B,binary
+final,CD012930,WSS@95%,80.94594594594594,fine-tuned 4B,binary
+abs-includes,CD005139,AUROC content vs abstract-only,69.78609625668449,fine-tuned 4B,3-option (design)
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,fine-tuned 4B,3-option (design)
+abs-includes,CD006715,AUROC content vs abstract-only,97.22222222222223,fine-tuned 4B,3-option (design)
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,fine-tuned 4B,3-option (design)
+abs-includes,CD008018,AUROC content vs abstract-only,71.15384615384616,fine-tuned 4B,3-option (design)
+abs-includes,CD008170,AUROC content vs abstract-only,71.25220458553792,fine-tuned 4B,3-option (design)
+abs-includes,CD010355,AUROC content vs abstract-only,66.66666666666667,fine-tuned 4B,3-option (design)
+abs-includes,CD010526,AUROC content vs abstract-only,93.26923076923077,fine-tuned 4B,3-option (design)
+abs-includes,CD010778,AUROC content vs abstract-only,93.75,fine-tuned 4B,3-option (design)
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,fine-tuned 4B,3-option (design)
+abs-includes,CD011436,AUROC content vs abstract-only,99.12280701754386,fine-tuned 4B,3-option (design)
+abs-includes,CD012223,AUROC content vs abstract-only,74.28571428571429,fine-tuned 4B,3-option (design)
+abs-includes,CD012347,AUROC content vs abstract-only,87.27272727272727,fine-tuned 4B,3-option (design)
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,fine-tuned 4B,3-option (design)
+abs-includes,CD012930,AUROC content vs abstract-only,86.24787775891342,fine-tuned 4B,3-option (design)
+abstract,CD005139,MAP,59.344870919593504,fine-tuned 4B,3-option (design)
+abstract,CD005139,TNR@95%,87.23484848484848,fine-tuned 4B,3-option (design)
+abstract,CD005139,WSS@95%,80.51557863501483,fine-tuned 4B,3-option (design)
+abstract,CD005253,MAP,70.33730158730158,fine-tuned 4B,3-option (design)
+abstract,CD005253,TNR@95%,97.06467661691542,fine-tuned 4B,3-option (design)
+abstract,CD005253,WSS@95%,91.87189672293941,fine-tuned 4B,3-option (design)
+abstract,CD006715,MAP,92.10060092413033,fine-tuned 4B,3-option (design)
+abstract,CD006715,TNR@95%,89.70588235294117,fine-tuned 4B,3-option (design)
+abstract,CD006715,WSS@95%,76.87919463087248,fine-tuned 4B,3-option (design)
+abstract,CD007868,MAP,71.0,fine-tuned 4B,3-option (design)
+abstract,CD007868,TNR@95%,99.66101694915255,fine-tuned 4B,3-option (design)
+abstract,CD007868,WSS@95%,93.0,fine-tuned 4B,3-option (design)
+abstract,CD008018,MAP,80.92918519389109,fine-tuned 4B,3-option (design)
+abstract,CD008018,TNR@95%,96.53739612188366,fine-tuned 4B,3-option (design)
+abstract,CD008018,WSS@95%,89.31664411366711,fine-tuned 4B,3-option (design)
+abstract,CD008170,MAP,19.896977721493617,fine-tuned 4B,3-option (design)
+abstract,CD008170,TNR@95%,87.85153695225638,fine-tuned 4B,3-option (design)
+abstract,CD008170,WSS@95%,82.2564935064935,fine-tuned 4B,3-option (design)
+abstract,CD010019,MAP,50.0,fine-tuned 4B,3-option (design)
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 4B,3-option (design)
+abstract,CD010019,WSS@95%,94.72527472527472,fine-tuned 4B,3-option (design)
+abstract,CD010355,MAP,96.74523007856341,fine-tuned 4B,3-option (design)
+abstract,CD010355,TNR@95%,94.11764705882352,fine-tuned 4B,3-option (design)
+abstract,CD010355,WSS@95%,69.41860465116278,fine-tuned 4B,3-option (design)
+abstract,CD010526,MAP,56.849473349395666,fine-tuned 4B,3-option (design)
+abstract,CD010526,TNR@95%,63.70839936608558,fine-tuned 4B,3-option (design)
+abstract,CD010526,WSS@95%,56.80981595092024,fine-tuned 4B,3-option (design)
+abstract,CD010778,MAP,79.2465699861955,fine-tuned 4B,3-option (design)
+abstract,CD010778,TNR@95%,95.52715654952077,fine-tuned 4B,3-option (design)
+abstract,CD010778,WSS@95%,83.49557522123894,fine-tuned 4B,3-option (design)
+abstract,CD011380,MAP,63.992673992673986,fine-tuned 4B,3-option (design)
+abstract,CD011380,TNR@95%,87.93103448275862,fine-tuned 4B,3-option (design)
+abstract,CD011380,WSS@95%,72.27272727272727,fine-tuned 4B,3-option (design)
+abstract,CD011436,MAP,78.01910859554218,fine-tuned 4B,3-option (design)
+abstract,CD011436,TNR@95%,75.47169811320755,fine-tuned 4B,3-option (design)
+abstract,CD011436,WSS@95%,64.3103448275862,fine-tuned 4B,3-option (design)
+abstract,CD012120,MAP,65.17061370002547,fine-tuned 4B,3-option (design)
+abstract,CD012120,TNR@95%,83.33333333333334,fine-tuned 4B,3-option (design)
+abstract,CD012120,WSS@95%,74.88165680473372,fine-tuned 4B,3-option (design)
+abstract,CD012223,MAP,81.93445443445442,fine-tuned 4B,3-option (design)
+abstract,CD012223,TNR@95%,99.14075286415712,fine-tuned 4B,3-option (design)
+abstract,CD012223,WSS@95%,93.65635179153095,fine-tuned 4B,3-option (design)
+abstract,CD012347,MAP,50.674125952504376,fine-tuned 4B,3-option (design)
+abstract,CD012347,TNR@95%,96.30314232902033,fine-tuned 4B,3-option (design)
+abstract,CD012347,WSS@95%,89.89981785063752,fine-tuned 4B,3-option (design)
+abstract,CD012521,MAP,45.0,fine-tuned 4B,3-option (design)
+abstract,CD012521,TNR@95%,99.19571045576407,fine-tuned 4B,3-option (design)
+abstract,CD012521,WSS@95%,93.66666666666667,fine-tuned 4B,3-option (design)
+abstract,CD012930,MAP,63.57648984443116,fine-tuned 4B,3-option (design)
+abstract,CD012930,TNR@95%,79.85507246376812,fine-tuned 4B,3-option (design)
+abstract,CD012930,WSS@95%,69.72972972972973,fine-tuned 4B,3-option (design)
+final,CD005139,MAP,60.181763828394,fine-tuned 4B,3-option (design)
+final,CD005139,TNR@95%,94.87227648384673,fine-tuned 4B,3-option (design)
+final,CD005139,WSS@95%,88.73145400593472,fine-tuned 4B,3-option (design)
+final,CD005253,MAP,86.66666666666667,fine-tuned 4B,3-option (design)
+final,CD005253,TNR@95%,99.90054699154649,fine-tuned 4B,3-option (design)
+final,CD005253,WSS@95%,94.75173783515392,fine-tuned 4B,3-option (design)
+final,CD006715,MAP,100.0,fine-tuned 4B,3-option (design)
+final,CD006715,TNR@95%,100.0,fine-tuned 4B,3-option (design)
+final,CD006715,WSS@95%,88.95973154362416,fine-tuned 4B,3-option (design)
+final,CD007868,MAP,55.55555555555555,fine-tuned 4B,3-option (design)
+final,CD007868,TNR@95%,98.98989898989899,fine-tuned 4B,3-option (design)
+final,CD007868,WSS@95%,93.0,fine-tuned 4B,3-option (design)
+final,CD008018,MAP,78.69133003748388,fine-tuned 4B,3-option (design)
+final,CD008018,TNR@95%,96.41873278236915,fine-tuned 4B,3-option (design)
+final,CD008018,WSS@95%,89.72259810554803,fine-tuned 4B,3-option (design)
+final,CD008170,MAP,21.51004666973943,fine-tuned 4B,3-option (design)
+final,CD008170,TNR@95%,90.7672195440804,fine-tuned 4B,3-option (design)
+final,CD008170,WSS@95%,85.20292207792207,fine-tuned 4B,3-option (design)
+final,CD010019,MAP,50.0,fine-tuned 4B,3-option (design)
+final,CD010019,TNR@95%,99.86244841815682,fine-tuned 4B,3-option (design)
+final,CD010019,WSS@95%,94.72527472527472,fine-tuned 4B,3-option (design)
+final,CD010355,MAP,81.38888888888887,fine-tuned 4B,3-option (design)
+final,CD010355,TNR@95%,83.78378378378379,fine-tuned 4B,3-option (design)
+final,CD010355,WSS@95%,67.09302325581395,fine-tuned 4B,3-option (design)
+final,CD010526,MAP,84.28030303030303,fine-tuned 4B,3-option (design)
+final,CD010526,TNR@95%,96.11801242236024,fine-tuned 4B,3-option (design)
+final,CD010526,WSS@95%,89.93865030674846,fine-tuned 4B,3-option (design)
+final,CD010778,MAP,82.21547427365282,fine-tuned 4B,3-option (design)
+final,CD010778,TNR@95%,95.32710280373831,fine-tuned 4B,3-option (design)
+final,CD010778,WSS@95%,85.2654867256637,fine-tuned 4B,3-option (design)
+final,CD011380,MAP,64.58333333333333,fine-tuned 4B,3-option (design)
+final,CD011380,TNR@95%,96.7741935483871,fine-tuned 4B,3-option (design)
+final,CD011380,WSS@95%,85.9090909090909,fine-tuned 4B,3-option (design)
+final,CD011436,MAP,88.09371604231936,fine-tuned 4B,3-option (design)
+final,CD011436,TNR@95%,95.5719557195572,fine-tuned 4B,3-option (design)
+final,CD011436,WSS@95%,84.3103448275862,fine-tuned 4B,3-option (design)
+final,CD012223,MAP,55.333333333333336,fine-tuned 4B,3-option (design)
+final,CD012223,TNR@95%,99.79600163198694,fine-tuned 4B,3-option (design)
+final,CD012223,WSS@95%,94.59283387622149,fine-tuned 4B,3-option (design)
+final,CD012347,MAP,57.24378839806143,fine-tuned 4B,3-option (design)
+final,CD012347,TNR@95%,96.13615455381785,fine-tuned 4B,3-option (design)
+final,CD012347,WSS@95%,90.17304189435336,fine-tuned 4B,3-option (design)
+final,CD012521,MAP,50.0,fine-tuned 4B,3-option (design)
+final,CD012521,TNR@95%,99.73262032085562,fine-tuned 4B,3-option (design)
+final,CD012521,WSS@95%,94.46666666666667,fine-tuned 4B,3-option (design)
+final,CD012930,MAP,77.87440154959067,fine-tuned 4B,3-option (design)
+final,CD012930,TNR@95%,86.54646324549236,fine-tuned 4B,3-option (design)
+final,CD012930,WSS@95%,79.32432432432432,fine-tuned 4B,3-option (design)
+abstract,CD005139,MAP,60.45849516423017,fine-tuned 4B,3-option P(include)
+abstract,CD005139,TNR@95%,88.33333333333333,fine-tuned 4B,3-option P(include)
+abstract,CD005139,WSS@95%,81.59124629080118,fine-tuned 4B,3-option P(include)
+abstract,CD005253,MAP,66.75438596491229,fine-tuned 4B,3-option P(include)
+abstract,CD005253,TNR@95%,97.363184079602,fine-tuned 4B,3-option P(include)
+abstract,CD005253,WSS@95%,92.16981132075472,fine-tuned 4B,3-option P(include)
+abstract,CD006715,MAP,91.7989417989418,fine-tuned 4B,3-option P(include)
+abstract,CD006715,TNR@95%,89.70588235294117,fine-tuned 4B,3-option P(include)
+abstract,CD006715,WSS@95%,76.87919463087248,fine-tuned 4B,3-option P(include)
+abstract,CD007868,MAP,71.0,fine-tuned 4B,3-option P(include)
+abstract,CD007868,TNR@95%,99.66101694915255,fine-tuned 4B,3-option P(include)
+abstract,CD007868,WSS@95%,93.0,fine-tuned 4B,3-option P(include)
+abstract,CD008018,MAP,82.99390248352186,fine-tuned 4B,3-option P(include)
+abstract,CD008018,TNR@95%,96.95290858725761,fine-tuned 4B,3-option P(include)
+abstract,CD008018,WSS@95%,89.72259810554803,fine-tuned 4B,3-option P(include)
+abstract,CD008170,MAP,21.12158402587311,fine-tuned 4B,3-option P(include)
+abstract,CD008170,TNR@95%,88.33387835186396,fine-tuned 4B,3-option P(include)
+abstract,CD008170,WSS@95%,82.7353896103896,fine-tuned 4B,3-option P(include)
+abstract,CD010019,MAP,50.0,fine-tuned 4B,3-option P(include)
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 4B,3-option P(include)
+abstract,CD010019,WSS@95%,94.72527472527472,fine-tuned 4B,3-option P(include)
+abstract,CD010355,MAP,95.98765432098766,fine-tuned 4B,3-option P(include)
+abstract,CD010355,TNR@95%,91.17647058823529,fine-tuned 4B,3-option P(include)
+abstract,CD010355,WSS@95%,67.09302325581395,fine-tuned 4B,3-option P(include)
+abstract,CD010526,MAP,55.53285452784156,fine-tuned 4B,3-option P(include)
+abstract,CD010526,TNR@95%,62.59904912836767,fine-tuned 4B,3-option P(include)
+abstract,CD010526,WSS@95%,55.736196319018404,fine-tuned 4B,3-option P(include)
+abstract,CD010778,MAP,78.87329488999531,fine-tuned 4B,3-option P(include)
+abstract,CD010778,TNR@95%,93.61022364217251,fine-tuned 4B,3-option P(include)
+abstract,CD010778,WSS@95%,81.72566371681415,fine-tuned 4B,3-option P(include)
+abstract,CD011380,MAP,64.55357142857143,fine-tuned 4B,3-option P(include)
+abstract,CD011380,TNR@95%,87.93103448275862,fine-tuned 4B,3-option P(include)
+abstract,CD011380,WSS@95%,72.27272727272727,fine-tuned 4B,3-option P(include)
+abstract,CD011436,MAP,78.1353641474081,fine-tuned 4B,3-option P(include)
+abstract,CD011436,TNR@95%,77.35849056603774,fine-tuned 4B,3-option P(include)
+abstract,CD011436,WSS@95%,66.03448275862068,fine-tuned 4B,3-option P(include)
+abstract,CD012120,MAP,65.67771309150619,fine-tuned 4B,3-option P(include)
+abstract,CD012120,TNR@95%,86.41975308641975,fine-tuned 4B,3-option P(include)
+abstract,CD012120,WSS@95%,77.84023668639053,fine-tuned 4B,3-option P(include)
+abstract,CD012223,MAP,81.4721749903975,fine-tuned 4B,3-option P(include)
+abstract,CD012223,TNR@95%,99.05891980360066,fine-tuned 4B,3-option P(include)
+abstract,CD012223,WSS@95%,93.57491856677524,fine-tuned 4B,3-option P(include)
+abstract,CD012347,MAP,50.946030414870215,fine-tuned 4B,3-option P(include)
+abstract,CD012347,TNR@95%,96.39556377079482,fine-tuned 4B,3-option P(include)
+abstract,CD012347,WSS@95%,89.99089253187613,fine-tuned 4B,3-option P(include)
+abstract,CD012521,MAP,50.0,fine-tuned 4B,3-option P(include)
+abstract,CD012521,TNR@95%,99.46380697050938,fine-tuned 4B,3-option P(include)
+abstract,CD012521,WSS@95%,93.93333333333332,fine-tuned 4B,3-option P(include)
+abstract,CD012930,MAP,63.772280260571904,fine-tuned 4B,3-option P(include)
+abstract,CD012930,TNR@95%,83.91304347826087,fine-tuned 4B,3-option P(include)
+abstract,CD012930,WSS@95%,73.5135135135135,fine-tuned 4B,3-option P(include)
+abs-includes,CD005139,AUROC content vs abstract-only,78.37566844919786,untrained 9B,binary
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,untrained 9B,binary
+abs-includes,CD006715,AUROC content vs abstract-only,100.0,untrained 9B,binary
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,untrained 9B,binary
+abs-includes,CD008018,AUROC content vs abstract-only,80.76923076923077,untrained 9B,binary
+abs-includes,CD008170,AUROC content vs abstract-only,67.90123456790124,untrained 9B,binary
+abs-includes,CD010355,AUROC content vs abstract-only,77.77777777777777,untrained 9B,binary
+abs-includes,CD010526,AUROC content vs abstract-only,95.1923076923077,untrained 9B,binary
+abs-includes,CD010778,AUROC content vs abstract-only,99.30555555555556,untrained 9B,binary
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,untrained 9B,binary
+abs-includes,CD011436,AUROC content vs abstract-only,90.35087719298245,untrained 9B,binary
+abs-includes,CD012223,AUROC content vs abstract-only,60.0,untrained 9B,binary
+abs-includes,CD012347,AUROC content vs abstract-only,98.18181818181819,untrained 9B,binary
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,untrained 9B,binary
+abs-includes,CD012930,AUROC content vs abstract-only,83.70118845500849,untrained 9B,binary
+abstract,CD005139,MAP,20.581567927511323,untrained 9B,binary
+abstract,CD005139,TNR@95%,70.60606060606061,untrained 9B,binary
+abstract,CD005139,WSS@95%,64.23219584569733,untrained 9B,binary
+abstract,CD005253,MAP,72.32142857142857,untrained 9B,binary
+abstract,CD005253,TNR@95%,98.80597014925372,untrained 9B,binary
+abstract,CD005253,WSS@95%,93.60973187686196,untrained 9B,binary
+abstract,CD006715,MAP,81.85780885780886,untrained 9B,binary
+abstract,CD006715,TNR@95%,71.32352941176471,untrained 9B,binary
+abstract,CD006715,WSS@95%,60.10067114093959,untrained 9B,binary
+abstract,CD007868,MAP,74.53968253968253,untrained 9B,binary
+abstract,CD007868,TNR@95%,98.64406779661017,untrained 9B,binary
+abstract,CD007868,WSS@95%,92.0,untrained 9B,binary
+abstract,CD008018,MAP,79.6530131631744,untrained 9B,binary
+abstract,CD008018,TNR@95%,94.18282548476455,untrained 9B,binary
+abstract,CD008018,WSS@95%,87.01623815967523,untrained 9B,binary
+abstract,CD008170,MAP,10.26013265078278,untrained 9B,binary
+abstract,CD008170,TNR@95%,79.49640287769785,untrained 9B,binary
+abstract,CD008170,WSS@95%,73.96103896103897,untrained 9B,binary
+abstract,CD010019,MAP,50.0,untrained 9B,binary
+abstract,CD010019,TNR@95%,99.86244841815682,untrained 9B,binary
+abstract,CD010019,WSS@95%,94.72527472527472,untrained 9B,binary
+abstract,CD010355,MAP,79.57992624659292,untrained 9B,binary
+abstract,CD010355,TNR@95%,91.17647058823529,untrained 9B,binary
+abstract,CD010355,WSS@95%,67.09302325581395,untrained 9B,binary
+abstract,CD010526,MAP,66.64201592446271,untrained 9B,binary
+abstract,CD010526,TNR@95%,94.13629160063391,untrained 9B,binary
+abstract,CD010526,WSS@95%,86.25766871165644,untrained 9B,binary
+abstract,CD010778,MAP,72.0394599365158,untrained 9B,binary
+abstract,CD010778,TNR@95%,91.05431309904152,untrained 9B,binary
+abstract,CD010778,WSS@95%,79.36578171091445,untrained 9B,binary
+abstract,CD011380,MAP,68.73538011695905,untrained 9B,binary
+abstract,CD011380,TNR@95%,81.03448275862068,untrained 9B,binary
+abstract,CD011380,WSS@95%,66.21212121212122,untrained 9B,binary
+abstract,CD011436,MAP,60.85267765359119,untrained 9B,binary
+abstract,CD011436,TNR@95%,64.52830188679245,untrained 9B,binary
+abstract,CD011436,WSS@95%,54.3103448275862,untrained 9B,binary
+abstract,CD012120,MAP,31.989946041468286,untrained 9B,binary
+abstract,CD012120,TNR@95%,66.66666666666666,untrained 9B,binary
+abstract,CD012120,WSS@95%,58.905325443786985,untrained 9B,binary
+abstract,CD012223,MAP,61.883271955891274,untrained 9B,binary
+abstract,CD012223,TNR@95%,83.59247135842881,untrained 9B,binary
+abstract,CD012223,WSS@95%,78.18403908794788,untrained 9B,binary
+abstract,CD012347,MAP,35.76987547879038,untrained 9B,binary
+abstract,CD012347,TNR@95%,90.66543438077635,untrained 9B,binary
+abstract,CD012347,WSS@95%,84.34426229508196,untrained 9B,binary
+abstract,CD012521,MAP,32.5,untrained 9B,binary
+abstract,CD012521,TNR@95%,99.19571045576407,untrained 9B,binary
+abstract,CD012521,WSS@95%,93.66666666666667,untrained 9B,binary
+abstract,CD012930,MAP,31.374440558619888,untrained 9B,binary
+abstract,CD012930,TNR@95%,54.927536231884055,untrained 9B,binary
+abstract,CD012930,WSS@95%,46.486486486486484,untrained 9B,binary
+final,CD005139,MAP,22.083671285410407,untrained 9B,binary
+final,CD005139,TNR@95%,86.57024793388429,untrained 9B,binary
+final,CD005139,WSS@95%,80.53412462908011,untrained 9B,binary
+final,CD005253,MAP,91.66666666666666,untrained 9B,binary
+final,CD005253,TNR@95%,99.95027349577325,untrained 9B,binary
+final,CD005253,WSS@95%,94.80139026812313,untrained 9B,binary
+final,CD006715,MAP,97.97979797979798,untrained 9B,binary
+final,CD006715,TNR@95%,98.57142857142858,untrained 9B,binary
+final,CD006715,WSS@95%,87.61744966442953,untrained 9B,binary
+final,CD007868,MAP,77.77777777777777,untrained 9B,binary
+final,CD007868,TNR@95%,97.97979797979798,untrained 9B,binary
+final,CD007868,WSS@95%,92.0,untrained 9B,binary
+final,CD008018,MAP,80.107652265655,untrained 9B,binary
+final,CD008018,TNR@95%,95.86776859504133,untrained 9B,binary
+final,CD008018,WSS@95%,89.18132611637347,untrained 9B,binary
+final,CD008170,MAP,10.330874299375445,untrained 9B,binary
+final,CD008170,TNR@95%,80.70103766647601,untrained 9B,binary
+final,CD008170,WSS@95%,75.20292207792207,untrained 9B,binary
+final,CD010019,MAP,50.0,untrained 9B,binary
+final,CD010019,TNR@95%,99.86244841815682,untrained 9B,binary
+final,CD010019,WSS@95%,94.72527472527472,untrained 9B,binary
+final,CD010355,MAP,71.96127946127945,untrained 9B,binary
+final,CD010355,TNR@95%,86.48648648648648,untrained 9B,binary
+final,CD010355,WSS@95%,69.41860465116278,untrained 9B,binary
+final,CD010526,MAP,76.75595238095238,untrained 9B,binary
+final,CD010526,TNR@95%,98.91304347826086,untrained 9B,binary
+final,CD010526,WSS@95%,92.69938650306749,untrained 9B,binary
+final,CD010778,MAP,80.96950205589579,untrained 9B,binary
+final,CD010778,TNR@95%,96.57320872274143,untrained 9B,binary
+final,CD010778,WSS@95%,86.44542772861357,untrained 9B,binary
+final,CD011380,MAP,67.91666666666667,untrained 9B,binary
+final,CD011380,TNR@95%,98.38709677419355,untrained 9B,binary
+final,CD011380,WSS@95%,87.42424242424242,untrained 9B,binary
+final,CD011436,MAP,66.16432279954485,untrained 9B,binary
+final,CD011436,TNR@95%,79.33579335793358,untrained 9B,binary
+final,CD011436,WSS@95%,69.13793103448276,untrained 9B,binary
+final,CD012223,MAP,33.064393939393945,untrained 9B,binary
+final,CD012223,TNR@95%,98.8984088127295,untrained 9B,binary
+final,CD012223,WSS@95%,93.69706840390879,untrained 9B,binary
+final,CD012347,MAP,39.55518387336569,untrained 9B,binary
+final,CD012347,TNR@95%,97.79208831646734,untrained 9B,binary
+final,CD012347,WSS@95%,91.81238615664846,untrained 9B,binary
+final,CD012521,MAP,25.0,untrained 9B,binary
+final,CD012521,TNR@95%,99.19786096256684,untrained 9B,binary
+final,CD012521,WSS@95%,93.93333333333332,untrained 9B,binary
+final,CD012930,MAP,38.73937522146141,untrained 9B,binary
+final,CD012930,TNR@95%,58.66851595006934,untrained 9B,binary
+final,CD012930,WSS@95%,52.16216216216216,untrained 9B,binary
+abs-includes,CD005139,AUROC content vs abstract-only,74.69919786096257,untrained 9B,3-option (design)
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,untrained 9B,3-option (design)
+abs-includes,CD006715,AUROC content vs abstract-only,100.0,untrained 9B,3-option (design)
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,untrained 9B,3-option (design)
+abs-includes,CD008018,AUROC content vs abstract-only,73.07692307692308,untrained 9B,3-option (design)
+abs-includes,CD008170,AUROC content vs abstract-only,65.07936507936508,untrained 9B,3-option (design)
+abs-includes,CD010355,AUROC content vs abstract-only,72.22222222222223,untrained 9B,3-option (design)
+abs-includes,CD010526,AUROC content vs abstract-only,96.15384615384616,untrained 9B,3-option (design)
+abs-includes,CD010778,AUROC content vs abstract-only,90.27777777777777,untrained 9B,3-option (design)
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,untrained 9B,3-option (design)
+abs-includes,CD011436,AUROC content vs abstract-only,86.84210526315789,untrained 9B,3-option (design)
+abs-includes,CD012223,AUROC content vs abstract-only,65.71428571428571,untrained 9B,3-option (design)
+abs-includes,CD012347,AUROC content vs abstract-only,90.9090909090909,untrained 9B,3-option (design)
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,untrained 9B,3-option (design)
+abs-includes,CD012930,AUROC content vs abstract-only,75.04244482173175,untrained 9B,3-option (design)
+abstract,CD005139,MAP,12.317968020341418,untrained 9B,3-option (design)
+abstract,CD005139,TNR@95%,42.84090909090909,untrained 9B,3-option (design)
+abstract,CD005139,WSS@95%,37.04376854599406,untrained 9B,3-option (design)
+abstract,CD005253,MAP,61.0536093418259,untrained 9B,3-option (design)
+abstract,CD005253,TNR@95%,92.38805970149254,untrained 9B,3-option (design)
+abstract,CD005253,WSS@95%,87.20456802383316,untrained 9B,3-option (design)
+abstract,CD006715,MAP,82.01602072592806,untrained 9B,3-option (design)
+abstract,CD006715,TNR@95%,64.70588235294117,untrained 9B,3-option (design)
+abstract,CD006715,WSS@95%,54.060402684563755,untrained 9B,3-option (design)
+abstract,CD007868,MAP,75.92857142857142,untrained 9B,3-option (design)
+abstract,CD007868,TNR@95%,98.98305084745763,untrained 9B,3-option (design)
+abstract,CD007868,WSS@95%,92.33333333333333,untrained 9B,3-option (design)
+abstract,CD008018,MAP,68.71025699841287,untrained 9B,3-option (design)
+abstract,CD008018,TNR@95%,87.81163434903047,untrained 9B,3-option (design)
+abstract,CD008018,WSS@95%,80.79161028416779,untrained 9B,3-option (design)
+abstract,CD008170,MAP,6.804450309676168,untrained 9B,3-option (design)
+abstract,CD008170,TNR@95%,70.96141268803139,untrained 9B,3-option (design)
+abstract,CD008170,WSS@95%,65.48701298701299,untrained 9B,3-option (design)
+abstract,CD010019,MAP,50.0,untrained 9B,3-option (design)
+abstract,CD010019,TNR@95%,99.86244841815682,untrained 9B,3-option (design)
+abstract,CD010019,WSS@95%,94.72527472527472,untrained 9B,3-option (design)
+abstract,CD010355,MAP,80.01914751914751,untrained 9B,3-option (design)
+abstract,CD010355,TNR@95%,88.23529411764706,untrained 9B,3-option (design)
+abstract,CD010355,WSS@95%,64.76744186046511,untrained 9B,3-option (design)
+abstract,CD010526,MAP,67.01313470854416,untrained 9B,3-option (design)
+abstract,CD010526,TNR@95%,94.29477020602218,untrained 9B,3-option (design)
+abstract,CD010526,WSS@95%,86.41104294478528,untrained 9B,3-option (design)
+abstract,CD010778,MAP,78.05732877633773,untrained 9B,3-option (design)
+abstract,CD010778,TNR@95%,85.62300319488818,untrained 9B,3-option (design)
+abstract,CD010778,WSS@95%,74.35103244837758,untrained 9B,3-option (design)
+abstract,CD011380,MAP,67.53968253968254,untrained 9B,3-option (design)
+abstract,CD011380,TNR@95%,82.75862068965517,untrained 9B,3-option (design)
+abstract,CD011380,WSS@95%,67.72727272727272,untrained 9B,3-option (design)
+abstract,CD011436,MAP,56.09391917836567,untrained 9B,3-option (design)
+abstract,CD011436,TNR@95%,49.056603773584904,untrained 9B,3-option (design)
+abstract,CD011436,WSS@95%,40.17241379310345,untrained 9B,3-option (design)
+abstract,CD012120,MAP,37.18439099777842,untrained 9B,3-option (design)
+abstract,CD012120,TNR@95%,68.51851851851852,untrained 9B,3-option (design)
+abstract,CD012120,WSS@95%,60.680473372781066,untrained 9B,3-option (design)
+abstract,CD012223,MAP,69.36359388318904,untrained 9B,3-option (design)
+abstract,CD012223,TNR@95%,86.21112929623568,untrained 9B,3-option (design)
+abstract,CD012223,WSS@95%,80.78990228013029,untrained 9B,3-option (design)
+abstract,CD012347,MAP,39.419828734214214,untrained 9B,3-option (design)
+abstract,CD012347,TNR@95%,89.74121996303143,untrained 9B,3-option (design)
+abstract,CD012347,WSS@95%,83.43351548269581,untrained 9B,3-option (design)
+abstract,CD012521,MAP,27.77777777777778,untrained 9B,3-option (design)
+abstract,CD012521,TNR@95%,98.12332439678283,untrained 9B,3-option (design)
+abstract,CD012521,WSS@95%,92.6,untrained 9B,3-option (design)
+abstract,CD012930,MAP,25.95055075828949,untrained 9B,3-option (design)
+abstract,CD012930,TNR@95%,38.550724637681164,untrained 9B,3-option (design)
+abstract,CD012930,WSS@95%,31.216216216216218,untrained 9B,3-option (design)
+final,CD005139,MAP,22.573539123736808,untrained 9B,3-option (design)
+final,CD005139,TNR@95%,82.60706235912848,untrained 9B,3-option (design)
+final,CD005139,WSS@95%,76.62091988130564,untrained 9B,3-option (design)
+final,CD005253,MAP,80.55555555555554,untrained 9B,3-option (design)
+final,CD005253,TNR@95%,99.95027349577325,untrained 9B,3-option (design)
+final,CD005253,WSS@95%,94.80139026812313,untrained 9B,3-option (design)
+final,CD006715,MAP,97.6543209876543,untrained 9B,3-option (design)
+final,CD006715,TNR@95%,99.28571428571429,untrained 9B,3-option (design)
+final,CD006715,WSS@95%,88.28859060402684,untrained 9B,3-option (design)
+final,CD007868,MAP,79.16666666666666,untrained 9B,3-option (design)
+final,CD007868,TNR@95%,98.31649831649831,untrained 9B,3-option (design)
+final,CD007868,WSS@95%,92.33333333333333,untrained 9B,3-option (design)
+final,CD008018,MAP,73.4668840754573,untrained 9B,3-option (design)
+final,CD008018,TNR@95%,95.31680440771349,untrained 9B,3-option (design)
+final,CD008018,WSS@95%,88.64005412719891,untrained 9B,3-option (design)
+final,CD008170,MAP,11.112946308670347,untrained 9B,3-option (design)
+final,CD008170,TNR@95%,84.74548574229921,untrained 9B,3-option (design)
+final,CD008170,WSS@95%,79.2207792207792,untrained 9B,3-option (design)
+final,CD010019,MAP,50.0,untrained 9B,3-option (design)
+final,CD010019,TNR@95%,99.86244841815682,untrained 9B,3-option (design)
+final,CD010019,WSS@95%,94.72527472527472,untrained 9B,3-option (design)
+final,CD010355,MAP,70.13888888888889,untrained 9B,3-option (design)
+final,CD010355,TNR@95%,83.78378378378379,untrained 9B,3-option (design)
+final,CD010355,WSS@95%,67.09302325581395,untrained 9B,3-option (design)
+final,CD010526,MAP,77.23214285714286,untrained 9B,3-option (design)
+final,CD010526,TNR@95%,99.06832298136646,untrained 9B,3-option (design)
+final,CD010526,WSS@95%,92.85276073619632,untrained 9B,3-option (design)
+final,CD010778,MAP,87.02116402116401,untrained 9B,3-option (design)
+final,CD010778,TNR@95%,95.6386292834891,untrained 9B,3-option (design)
+final,CD010778,WSS@95%,85.56047197640117,untrained 9B,3-option (design)
+final,CD011380,MAP,67.91666666666667,untrained 9B,3-option (design)
+final,CD011380,TNR@95%,98.38709677419355,untrained 9B,3-option (design)
+final,CD011380,WSS@95%,87.42424242424242,untrained 9B,3-option (design)
+final,CD011436,MAP,61.11240616968171,untrained 9B,3-option (design)
+final,CD011436,TNR@95%,79.33579335793358,untrained 9B,3-option (design)
+final,CD011436,WSS@95%,69.13793103448276,untrained 9B,3-option (design)
+final,CD012223,MAP,43.55555555555556,untrained 9B,3-option (design)
+final,CD012223,TNR@95%,99.59200326397388,untrained 9B,3-option (design)
+final,CD012223,WSS@95%,94.38925081433224,untrained 9B,3-option (design)
+final,CD012347,MAP,38.28310578310579,untrained 9B,3-option (design)
+final,CD012347,TNR@95%,96.8721251149954,untrained 9B,3-option (design)
+final,CD012347,WSS@95%,90.90163934426229,untrained 9B,3-option (design)
+final,CD012521,MAP,33.33333333333333,untrained 9B,3-option (design)
+final,CD012521,TNR@95%,99.46524064171123,untrained 9B,3-option (design)
+final,CD012521,WSS@95%,94.19999999999999,untrained 9B,3-option (design)
+final,CD012930,MAP,36.27052319660062,untrained 9B,3-option (design)
+final,CD012930,TNR@95%,59.36199722607489,untrained 9B,3-option (design)
+final,CD012930,WSS@95%,52.83783783783783,untrained 9B,3-option (design)
+abstract,CD005139,MAP,19.86965026072496,untrained 9B,3-option P(include)
+abstract,CD005139,TNR@95%,65.11363636363636,untrained 9B,3-option P(include)
+abstract,CD005139,WSS@95%,58.853857566765576,untrained 9B,3-option P(include)
+abstract,CD005253,MAP,61.78652968036529,untrained 9B,3-option P(include)
+abstract,CD005253,TNR@95%,96.56716417910448,untrained 9B,3-option P(include)
+abstract,CD005253,WSS@95%,91.37537239324726,untrained 9B,3-option P(include)
+abstract,CD006715,MAP,80.03133403262687,untrained 9B,3-option P(include)
+abstract,CD006715,TNR@95%,72.05882352941177,untrained 9B,3-option P(include)
+abstract,CD006715,WSS@95%,60.77181208053691,untrained 9B,3-option P(include)
+abstract,CD007868,MAP,73.92857142857142,untrained 9B,3-option P(include)
+abstract,CD007868,TNR@95%,98.98305084745763,untrained 9B,3-option P(include)
+abstract,CD007868,WSS@95%,92.33333333333333,untrained 9B,3-option P(include)
+abstract,CD008018,MAP,71.90199085486194,untrained 9B,3-option P(include)
+abstract,CD008018,TNR@95%,92.10526315789474,untrained 9B,3-option P(include)
+abstract,CD008018,WSS@95%,84.98646820027062,untrained 9B,3-option P(include)
+abstract,CD008170,MAP,11.123877027335913,untrained 9B,3-option P(include)
+abstract,CD008170,TNR@95%,84.48332243296271,untrained 9B,3-option P(include)
+abstract,CD008170,WSS@95%,78.91233766233766,untrained 9B,3-option P(include)
+abstract,CD010019,MAP,50.0,untrained 9B,3-option P(include)
+abstract,CD010019,TNR@95%,99.86244841815682,untrained 9B,3-option P(include)
+abstract,CD010019,WSS@95%,94.72527472527472,untrained 9B,3-option P(include)
+abstract,CD010355,MAP,80.66017316017316,untrained 9B,3-option P(include)
+abstract,CD010355,TNR@95%,91.17647058823529,untrained 9B,3-option P(include)
+abstract,CD010355,WSS@95%,67.09302325581395,untrained 9B,3-option P(include)
+abstract,CD010526,MAP,68.13916871096264,untrained 9B,3-option P(include)
+abstract,CD010526,TNR@95%,92.39302694136292,untrained 9B,3-option P(include)
+abstract,CD010526,WSS@95%,84.57055214723927,untrained 9B,3-option P(include)
+abstract,CD010778,MAP,79.05492686150062,untrained 9B,3-option P(include)
+abstract,CD010778,TNR@95%,86.5814696485623,untrained 9B,3-option P(include)
+abstract,CD010778,WSS@95%,75.23598820058996,untrained 9B,3-option P(include)
+abstract,CD011380,MAP,69.02777777777777,untrained 9B,3-option P(include)
+abstract,CD011380,TNR@95%,82.75862068965517,untrained 9B,3-option P(include)
+abstract,CD011380,WSS@95%,67.72727272727272,untrained 9B,3-option P(include)
+abstract,CD011436,MAP,56.755987074301785,untrained 9B,3-option P(include)
+abstract,CD011436,TNR@95%,68.30188679245282,untrained 9B,3-option P(include)
+abstract,CD011436,WSS@95%,57.758620689655174,untrained 9B,3-option P(include)
+abstract,CD012120,MAP,42.55215683787113,untrained 9B,3-option P(include)
+abstract,CD012120,TNR@95%,72.22222222222221,untrained 9B,3-option P(include)
+abstract,CD012120,WSS@95%,64.23076923076923,untrained 9B,3-option P(include)
+abstract,CD012223,MAP,73.44610560725017,untrained 9B,3-option P(include)
+abstract,CD012223,TNR@95%,93.6988543371522,untrained 9B,3-option P(include)
+abstract,CD012223,WSS@95%,88.24104234527687,untrained 9B,3-option P(include)
+abstract,CD012347,MAP,34.07874691120275,untrained 9B,3-option P(include)
+abstract,CD012347,TNR@95%,90.20332717190388,untrained 9B,3-option P(include)
+abstract,CD012347,WSS@95%,83.88888888888889,untrained 9B,3-option P(include)
+abstract,CD012521,MAP,41.666666666666664,untrained 9B,3-option P(include)
+abstract,CD012521,TNR@95%,99.46380697050938,untrained 9B,3-option P(include)
+abstract,CD012521,WSS@95%,93.93333333333332,untrained 9B,3-option P(include)
+abstract,CD012930,MAP,34.059520894257204,untrained 9B,3-option P(include)
+abstract,CD012930,TNR@95%,61.73913043478261,untrained 9B,3-option P(include)
+abstract,CD012930,WSS@95%,52.83783783783783,untrained 9B,3-option P(include)
+abs-includes,CD005139,AUROC content vs abstract-only,70.32085561497327,fine-tuned 9B,binary
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,fine-tuned 9B,binary
+abs-includes,CD006715,AUROC content vs abstract-only,97.22222222222223,fine-tuned 9B,binary
+abs-includes,CD007868,AUROC content vs abstract-only,50.0,fine-tuned 9B,binary
+abs-includes,CD008018,AUROC content vs abstract-only,80.76923076923077,fine-tuned 9B,binary
+abs-includes,CD008170,AUROC content vs abstract-only,71.78130511463844,fine-tuned 9B,binary
+abs-includes,CD010355,AUROC content vs abstract-only,72.22222222222223,fine-tuned 9B,binary
+abs-includes,CD010526,AUROC content vs abstract-only,92.3076923076923,fine-tuned 9B,binary
+abs-includes,CD010778,AUROC content vs abstract-only,88.88888888888889,fine-tuned 9B,binary
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,fine-tuned 9B,binary
+abs-includes,CD011436,AUROC content vs abstract-only,100.0,fine-tuned 9B,binary
+abs-includes,CD012223,AUROC content vs abstract-only,60.0,fine-tuned 9B,binary
+abs-includes,CD012347,AUROC content vs abstract-only,81.81818181818181,fine-tuned 9B,binary
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,fine-tuned 9B,binary
+abs-includes,CD012930,AUROC content vs abstract-only,86.92699490662139,fine-tuned 9B,binary
+abstract,CD005139,MAP,60.31994752681709,fine-tuned 9B,binary
+abstract,CD005139,TNR@95%,91.19318181818183,fine-tuned 9B,binary
+abstract,CD005139,WSS@95%,84.39169139465875,fine-tuned 9B,binary
+abstract,CD005253,MAP,76.35135135135135,fine-tuned 9B,binary
+abstract,CD005253,TNR@95%,96.51741293532339,fine-tuned 9B,binary
+abstract,CD005253,WSS@95%,91.32571996027805,fine-tuned 9B,binary
+abstract,CD006715,MAP,91.4453305891433,fine-tuned 9B,binary
+abstract,CD006715,TNR@95%,91.17647058823529,fine-tuned 9B,binary
+abstract,CD006715,WSS@95%,78.2214765100671,fine-tuned 9B,binary
+abstract,CD007868,MAP,71.0,fine-tuned 9B,binary
+abstract,CD007868,TNR@95%,99.66101694915255,fine-tuned 9B,binary
+abstract,CD007868,WSS@95%,93.0,fine-tuned 9B,binary
+abstract,CD008018,MAP,76.2629799533666,fine-tuned 9B,binary
+abstract,CD008018,TNR@95%,86.42659279778393,fine-tuned 9B,binary
+abstract,CD008018,WSS@95%,79.43843031123139,fine-tuned 9B,binary
+abstract,CD008170,MAP,24.11279572825486,fine-tuned 9B,binary
+abstract,CD008170,TNR@95%,91.59581425768476,fine-tuned 9B,binary
+abstract,CD008170,WSS@95%,85.97402597402596,fine-tuned 9B,binary
+abstract,CD010019,MAP,50.0,fine-tuned 9B,binary
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 9B,binary
+abstract,CD010019,WSS@95%,94.72527472527472,fine-tuned 9B,binary
+abstract,CD010355,MAP,97.6543209876543,fine-tuned 9B,binary
+abstract,CD010355,TNR@95%,97.05882352941177,fine-tuned 9B,binary
+abstract,CD010355,WSS@95%,71.74418604651163,fine-tuned 9B,binary
+abstract,CD010526,MAP,73.11527593838994,fine-tuned 9B,binary
+abstract,CD010526,TNR@95%,80.82408874801902,fine-tuned 9B,binary
+abstract,CD010526,WSS@95%,73.37423312883435,fine-tuned 9B,binary
+abstract,CD010778,MAP,80.33819749870356,fine-tuned 9B,binary
+abstract,CD010778,TNR@95%,95.2076677316294,fine-tuned 9B,binary
+abstract,CD010778,WSS@95%,83.20058997050147,fine-tuned 9B,binary
+abstract,CD011380,MAP,63.095238095238095,fine-tuned 9B,binary
+abstract,CD011380,TNR@95%,86.20689655172413,fine-tuned 9B,binary
+abstract,CD011380,WSS@95%,70.75757575757575,fine-tuned 9B,binary
+abstract,CD011436,MAP,76.22924290828378,fine-tuned 9B,binary
+abstract,CD011436,TNR@95%,88.67924528301887,fine-tuned 9B,binary
+abstract,CD011436,WSS@95%,76.37931034482757,fine-tuned 9B,binary
+abstract,CD012120,MAP,77.75974025974025,fine-tuned 9B,binary
+abstract,CD012120,TNR@95%,90.74074074074075,fine-tuned 9B,binary
+abstract,CD012120,WSS@95%,81.98224852071006,fine-tuned 9B,binary
+abstract,CD012223,MAP,84.50613454645713,fine-tuned 9B,binary
+abstract,CD012223,TNR@95%,98.64975450081833,fine-tuned 9B,binary
+abstract,CD012223,WSS@95%,93.16775244299674,fine-tuned 9B,binary
+abstract,CD012347,MAP,57.85586058639927,fine-tuned 9B,binary
+abstract,CD012347,TNR@95%,95.4713493530499,fine-tuned 9B,binary
+abstract,CD012347,WSS@95%,89.08014571948998,fine-tuned 9B,binary
+abstract,CD012521,MAP,50.0,fine-tuned 9B,binary
+abstract,CD012521,TNR@95%,99.46380697050938,fine-tuned 9B,binary
+abstract,CD012521,WSS@95%,93.93333333333332,fine-tuned 9B,binary
+abstract,CD012930,MAP,65.5744675583105,fine-tuned 9B,binary
+abstract,CD012930,TNR@95%,87.2463768115942,fine-tuned 9B,binary
+abstract,CD012930,WSS@95%,76.62162162162161,fine-tuned 9B,binary
+final,CD005139,MAP,55.623836938753335,fine-tuned 9B,binary
+final,CD005139,TNR@95%,94.21487603305785,fine-tuned 9B,binary
+final,CD005139,WSS@95%,88.08234421364985,fine-tuned 9B,binary
+final,CD005253,MAP,100.0,fine-tuned 9B,binary
+final,CD005253,TNR@95%,100.0,fine-tuned 9B,binary
+final,CD005253,WSS@95%,94.85104270109235,fine-tuned 9B,binary
+final,CD006715,MAP,98.88888888888889,fine-tuned 9B,binary
+final,CD006715,TNR@95%,99.28571428571429,fine-tuned 9B,binary
+final,CD006715,WSS@95%,88.28859060402684,fine-tuned 9B,binary
+final,CD007868,MAP,50.0,fine-tuned 9B,binary
+final,CD007868,TNR@95%,98.98989898989899,fine-tuned 9B,binary
+final,CD007868,WSS@95%,93.0,fine-tuned 9B,binary
+final,CD008018,MAP,74.64313464313464,fine-tuned 9B,binary
+final,CD008018,TNR@95%,89.6694214876033,fine-tuned 9B,binary
+final,CD008018,WSS@95%,83.09201623815967,fine-tuned 9B,binary
+final,CD008170,MAP,24.511527176745968,fine-tuned 9B,binary
+final,CD008170,TNR@95%,92.95694092654628,fine-tuned 9B,binary
+final,CD008170,WSS@95%,87.37824675324674,fine-tuned 9B,binary
+final,CD010019,MAP,50.0,fine-tuned 9B,binary
+final,CD010019,TNR@95%,99.86244841815682,fine-tuned 9B,binary
+final,CD010019,WSS@95%,94.72527472527472,fine-tuned 9B,binary
+final,CD010355,MAP,84.16666666666667,fine-tuned 9B,binary
+final,CD010355,TNR@95%,91.8918918918919,fine-tuned 9B,binary
+final,CD010355,WSS@95%,74.06976744186046,fine-tuned 9B,binary
+final,CD010526,MAP,90.28532608695652,fine-tuned 9B,binary
+final,CD010526,TNR@95%,97.67080745341616,fine-tuned 9B,binary
+final,CD010526,WSS@95%,91.47239263803681,fine-tuned 9B,binary
+final,CD010778,MAP,80.44414502229064,fine-tuned 9B,binary
+final,CD010778,TNR@95%,95.95015576323988,fine-tuned 9B,binary
+final,CD010778,WSS@95%,85.85545722713864,fine-tuned 9B,binary
+final,CD011380,MAP,64.58333333333333,fine-tuned 9B,binary
+final,CD011380,TNR@95%,96.7741935483871,fine-tuned 9B,binary
+final,CD011380,WSS@95%,85.9090909090909,fine-tuned 9B,binary
+final,CD011436,MAP,84.68143999103752,fine-tuned 9B,binary
+final,CD011436,TNR@95%,96.6789667896679,fine-tuned 9B,binary
+final,CD011436,WSS@95%,85.34482758620689,fine-tuned 9B,binary
+final,CD012223,MAP,46.42857142857142,fine-tuned 9B,binary
+final,CD012223,TNR@95%,99.71440228478173,fine-tuned 9B,binary
+final,CD012223,WSS@95%,94.51140065146579,fine-tuned 9B,binary
+final,CD012347,MAP,64.84803921568627,fine-tuned 9B,binary
+final,CD012347,TNR@95%,96.32014719411224,fine-tuned 9B,binary
+final,CD012347,WSS@95%,90.3551912568306,fine-tuned 9B,binary
+final,CD012521,MAP,50.0,fine-tuned 9B,binary
+final,CD012521,TNR@95%,99.73262032085562,fine-tuned 9B,binary
+final,CD012521,WSS@95%,94.46666666666667,fine-tuned 9B,binary
+final,CD012930,MAP,72.37974879217649,fine-tuned 9B,binary
+final,CD012930,TNR@95%,88.90429958391124,fine-tuned 9B,binary
+final,CD012930,WSS@95%,81.62162162162161,fine-tuned 9B,binary
+abs-includes,CD005139,AUROC content vs abstract-only,70.6216577540107,fine-tuned 9B,3-option (design)
+abs-includes,CD005253,AUROC content vs abstract-only,100.0,fine-tuned 9B,3-option (design)
+abs-includes,CD006715,AUROC content vs abstract-only,91.66666666666667,fine-tuned 9B,3-option (design)
+abs-includes,CD007868,AUROC content vs abstract-only,66.66666666666667,fine-tuned 9B,3-option (design)
+abs-includes,CD008018,AUROC content vs abstract-only,76.92307692307692,fine-tuned 9B,3-option (design)
+abs-includes,CD008170,AUROC content vs abstract-only,75.30864197530865,fine-tuned 9B,3-option (design)
+abs-includes,CD010355,AUROC content vs abstract-only,83.33333333333333,fine-tuned 9B,3-option (design)
+abs-includes,CD010526,AUROC content vs abstract-only,92.3076923076923,fine-tuned 9B,3-option (design)
+abs-includes,CD010778,AUROC content vs abstract-only,90.27777777777777,fine-tuned 9B,3-option (design)
+abs-includes,CD011380,AUROC content vs abstract-only,100.0,fine-tuned 9B,3-option (design)
+abs-includes,CD011436,AUROC content vs abstract-only,98.24561403508773,fine-tuned 9B,3-option (design)
+abs-includes,CD012223,AUROC content vs abstract-only,68.57142857142857,fine-tuned 9B,3-option (design)
+abs-includes,CD012347,AUROC content vs abstract-only,81.81818181818181,fine-tuned 9B,3-option (design)
+abs-includes,CD012521,AUROC content vs abstract-only,100.0,fine-tuned 9B,3-option (design)
+abs-includes,CD012930,AUROC content vs abstract-only,78.43803056027164,fine-tuned 9B,3-option (design)
+abstract,CD005139,MAP,59.68102908198218,fine-tuned 9B,3-option (design)
+abstract,CD005139,TNR@95%,90.6439393939394,fine-tuned 9B,3-option (design)
+abstract,CD005139,WSS@95%,83.85385756676558,fine-tuned 9B,3-option (design)
+abstract,CD005253,MAP,76.17647058823529,fine-tuned 9B,3-option (design)
+abstract,CD005253,TNR@95%,95.97014925373134,fine-tuned 9B,3-option (design)
+abstract,CD005253,WSS@95%,90.77954319761668,fine-tuned 9B,3-option (design)
+abstract,CD006715,MAP,91.12426035502959,fine-tuned 9B,3-option (design)
+abstract,CD006715,TNR@95%,90.44117647058823,fine-tuned 9B,3-option (design)
+abstract,CD006715,WSS@95%,77.5503355704698,fine-tuned 9B,3-option (design)
+abstract,CD007868,MAP,71.0,fine-tuned 9B,3-option (design)
+abstract,CD007868,TNR@95%,99.66101694915255,fine-tuned 9B,3-option (design)
+abstract,CD007868,WSS@95%,93.0,fine-tuned 9B,3-option (design)
+abstract,CD008018,MAP,79.31332463249666,fine-tuned 9B,3-option (design)
+abstract,CD008018,TNR@95%,85.18005540166205,fine-tuned 9B,3-option (design)
+abstract,CD008018,WSS@95%,78.22056833558862,fine-tuned 9B,3-option (design)
+abstract,CD008170,MAP,24.937518140813868,fine-tuned 9B,3-option (design)
+abstract,CD008170,TNR@95%,91.24427730542838,fine-tuned 9B,3-option (design)
+abstract,CD008170,WSS@95%,85.625,fine-tuned 9B,3-option (design)
+abstract,CD010019,MAP,50.0,fine-tuned 9B,3-option (design)
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 9B,3-option (design)
+abstract,CD010019,WSS@95%,94.72527472527472,fine-tuned 9B,3-option (design)
+abstract,CD010355,MAP,97.6543209876543,fine-tuned 9B,3-option (design)
+abstract,CD010355,TNR@95%,97.05882352941177,fine-tuned 9B,3-option (design)
+abstract,CD010355,WSS@95%,71.74418604651163,fine-tuned 9B,3-option (design)
+abstract,CD010526,MAP,73.84587604022632,fine-tuned 9B,3-option (design)
+abstract,CD010526,TNR@95%,83.04278922345483,fine-tuned 9B,3-option (design)
+abstract,CD010526,WSS@95%,75.52147239263803,fine-tuned 9B,3-option (design)
+abstract,CD010778,MAP,79.85503603744709,fine-tuned 9B,3-option (design)
+abstract,CD010778,TNR@95%,94.24920127795528,fine-tuned 9B,3-option (design)
+abstract,CD010778,WSS@95%,82.31563421828908,fine-tuned 9B,3-option (design)
+abstract,CD011380,MAP,62.727591036414566,fine-tuned 9B,3-option (design)
+abstract,CD011380,TNR@95%,84.48275862068965,fine-tuned 9B,3-option (design)
+abstract,CD011380,WSS@95%,69.24242424242424,fine-tuned 9B,3-option (design)
+abstract,CD011436,MAP,77.98455632062164,fine-tuned 9B,3-option (design)
+abstract,CD011436,TNR@95%,86.79245283018868,fine-tuned 9B,3-option (design)
+abstract,CD011436,WSS@95%,74.6551724137931,fine-tuned 9B,3-option (design)
+abstract,CD012120,MAP,79.53823953823954,fine-tuned 9B,3-option (design)
+abstract,CD012120,TNR@95%,95.06172839506173,fine-tuned 9B,3-option (design)
+abstract,CD012120,WSS@95%,86.12426035502958,fine-tuned 9B,3-option (design)
+abstract,CD012223,MAP,83.26986123038755,fine-tuned 9B,3-option (design)
+abstract,CD012223,TNR@95%,98.15875613747954,fine-tuned 9B,3-option (design)
+abstract,CD012223,WSS@95%,92.67915309446254,fine-tuned 9B,3-option (design)
+abstract,CD012347,MAP,52.31318714916705,fine-tuned 9B,3-option (design)
+abstract,CD012347,TNR@95%,95.93345656192237,fine-tuned 9B,3-option (design)
+abstract,CD012347,WSS@95%,89.53551912568307,fine-tuned 9B,3-option (design)
+abstract,CD012521,MAP,58.33333333333333,fine-tuned 9B,3-option (design)
+abstract,CD012521,TNR@95%,99.73190348525469,fine-tuned 9B,3-option (design)
+abstract,CD012521,WSS@95%,94.19999999999999,fine-tuned 9B,3-option (design)
+abstract,CD012930,MAP,66.3651179011006,fine-tuned 9B,3-option (design)
+abstract,CD012930,TNR@95%,83.18840579710145,fine-tuned 9B,3-option (design)
+abstract,CD012930,WSS@95%,72.83783783783784,fine-tuned 9B,3-option (design)
+final,CD005139,MAP,59.031538023688356,fine-tuned 9B,3-option (design)
+final,CD005139,TNR@95%,94.30879038317055,fine-tuned 9B,3-option (design)
+final,CD005139,WSS@95%,88.17507418397625,fine-tuned 9B,3-option (design)
+final,CD005253,MAP,91.66666666666666,fine-tuned 9B,3-option (design)
+final,CD005253,TNR@95%,99.95027349577325,fine-tuned 9B,3-option (design)
+final,CD005253,WSS@95%,94.80139026812313,fine-tuned 9B,3-option (design)
+final,CD006715,MAP,97.97979797979798,fine-tuned 9B,3-option (design)
+final,CD006715,TNR@95%,98.57142857142858,fine-tuned 9B,3-option (design)
+final,CD006715,WSS@95%,87.61744966442953,fine-tuned 9B,3-option (design)
+final,CD007868,MAP,72.22222222222221,fine-tuned 9B,3-option (design)
+final,CD007868,TNR@95%,98.98989898989899,fine-tuned 9B,3-option (design)
+final,CD007868,WSS@95%,93.0,fine-tuned 9B,3-option (design)
+final,CD008018,MAP,85.2510915577011,fine-tuned 9B,3-option (design)
+final,CD008018,TNR@95%,95.86776859504133,fine-tuned 9B,3-option (design)
+final,CD008018,WSS@95%,89.18132611637347,fine-tuned 9B,3-option (design)
+final,CD008170,MAP,27.45777805299915,fine-tuned 9B,3-option (design)
+final,CD008170,TNR@95%,93.42266525042896,fine-tuned 9B,3-option (design)
+final,CD008170,WSS@95%,87.8409090909091,fine-tuned 9B,3-option (design)
+final,CD010019,MAP,50.0,fine-tuned 9B,3-option (design)
+final,CD010019,TNR@95%,99.86244841815682,fine-tuned 9B,3-option (design)
+final,CD010019,WSS@95%,94.72527472527472,fine-tuned 9B,3-option (design)
+final,CD010355,MAP,88.33333333333333,fine-tuned 9B,3-option (design)
+final,CD010355,TNR@95%,91.8918918918919,fine-tuned 9B,3-option (design)
+final,CD010355,WSS@95%,74.06976744186046,fine-tuned 9B,3-option (design)
+final,CD010526,MAP,89.26767676767678,fine-tuned 9B,3-option (design)
+final,CD010526,TNR@95%,97.82608695652173,fine-tuned 9B,3-option (design)
+final,CD010526,WSS@95%,91.62576687116564,fine-tuned 9B,3-option (design)
+final,CD010778,MAP,79.55121889697912,fine-tuned 9B,3-option (design)
+final,CD010778,TNR@95%,95.6386292834891,fine-tuned 9B,3-option (design)
+final,CD010778,WSS@95%,85.56047197640117,fine-tuned 9B,3-option (design)
+final,CD011380,MAP,64.58333333333333,fine-tuned 9B,3-option (design)
+final,CD011380,TNR@95%,96.7741935483871,fine-tuned 9B,3-option (design)
+final,CD011380,WSS@95%,85.9090909090909,fine-tuned 9B,3-option (design)
+final,CD011436,MAP,83.99859075800089,fine-tuned 9B,3-option (design)
+final,CD011436,TNR@95%,93.72693726937268,fine-tuned 9B,3-option (design)
+final,CD011436,WSS@95%,82.58620689655172,fine-tuned 9B,3-option (design)
+final,CD012223,MAP,54.761904761904766,fine-tuned 9B,3-option (design)
+final,CD012223,TNR@95%,99.79600163198694,fine-tuned 9B,3-option (design)
+final,CD012223,WSS@95%,94.59283387622149,fine-tuned 9B,3-option (design)
+final,CD012347,MAP,58.218607630339136,fine-tuned 9B,3-option (design)
+final,CD012347,TNR@95%,96.13615455381785,fine-tuned 9B,3-option (design)
+final,CD012347,WSS@95%,90.17304189435336,fine-tuned 9B,3-option (design)
+final,CD012521,MAP,50.0,fine-tuned 9B,3-option (design)
+final,CD012521,TNR@95%,99.73262032085562,fine-tuned 9B,3-option (design)
+final,CD012521,WSS@95%,94.46666666666667,fine-tuned 9B,3-option (design)
+final,CD012930,MAP,67.13794327802566,fine-tuned 9B,3-option (design)
+final,CD012930,TNR@95%,85.71428571428571,fine-tuned 9B,3-option (design)
+final,CD012930,WSS@95%,78.51351351351352,fine-tuned 9B,3-option (design)
+abstract,CD005139,MAP,61.891591584604186,fine-tuned 9B,3-option P(include)
+abstract,CD005139,TNR@95%,90.53030303030303,fine-tuned 9B,3-option P(include)
+abstract,CD005139,WSS@95%,83.74258160237387,fine-tuned 9B,3-option P(include)
+abstract,CD005253,MAP,70.50438596491229,fine-tuned 9B,3-option P(include)
+abstract,CD005253,TNR@95%,97.363184079602,fine-tuned 9B,3-option P(include)
+abstract,CD005253,WSS@95%,92.16981132075472,fine-tuned 9B,3-option P(include)
+abstract,CD006715,MAP,90.57880580957504,fine-tuned 9B,3-option P(include)
+abstract,CD006715,TNR@95%,91.17647058823529,fine-tuned 9B,3-option P(include)
+abstract,CD006715,WSS@95%,78.2214765100671,fine-tuned 9B,3-option P(include)
+abstract,CD007868,MAP,81.0,fine-tuned 9B,3-option P(include)
+abstract,CD007868,TNR@95%,99.66101694915255,fine-tuned 9B,3-option P(include)
+abstract,CD007868,WSS@95%,93.0,fine-tuned 9B,3-option P(include)
+abstract,CD008018,MAP,84.74207553110452,fine-tuned 9B,3-option P(include)
+abstract,CD008018,TNR@95%,85.73407202216067,fine-tuned 9B,3-option P(include)
+abstract,CD008018,WSS@95%,78.76184032476318,fine-tuned 9B,3-option P(include)
+abstract,CD008170,MAP,26.94446436151247,fine-tuned 9B,3-option P(include)
+abstract,CD008170,TNR@95%,91.08894702419882,fine-tuned 9B,3-option P(include)
+abstract,CD008170,WSS@95%,85.4707792207792,fine-tuned 9B,3-option P(include)
+abstract,CD010019,MAP,50.0,fine-tuned 9B,3-option P(include)
+abstract,CD010019,TNR@95%,99.86244841815682,fine-tuned 9B,3-option P(include)
+abstract,CD010019,WSS@95%,94.72527472527472,fine-tuned 9B,3-option P(include)
+abstract,CD010355,MAP,97.6543209876543,fine-tuned 9B,3-option P(include)
+abstract,CD010355,TNR@95%,97.05882352941177,fine-tuned 9B,3-option P(include)
+abstract,CD010355,WSS@95%,71.74418604651163,fine-tuned 9B,3-option P(include)
+abstract,CD010526,MAP,72.71024558460118,fine-tuned 9B,3-option P(include)
+abstract,CD010526,TNR@95%,80.98256735340729,fine-tuned 9B,3-option P(include)
+abstract,CD010526,WSS@95%,73.52760736196319,fine-tuned 9B,3-option P(include)
+abstract,CD010778,MAP,78.25603904236384,fine-tuned 9B,3-option P(include)
+abstract,CD010778,TNR@95%,93.61022364217251,fine-tuned 9B,3-option P(include)
+abstract,CD010778,WSS@95%,81.72566371681415,fine-tuned 9B,3-option P(include)
+abstract,CD011380,MAP,63.20836026718379,fine-tuned 9B,3-option P(include)
+abstract,CD011380,TNR@95%,84.48275862068965,fine-tuned 9B,3-option P(include)
+abstract,CD011380,WSS@95%,69.24242424242424,fine-tuned 9B,3-option P(include)
+abstract,CD011436,MAP,74.87464777719897,fine-tuned 9B,3-option P(include)
+abstract,CD011436,TNR@95%,88.30188679245283,fine-tuned 9B,3-option P(include)
+abstract,CD011436,WSS@95%,76.03448275862068,fine-tuned 9B,3-option P(include)
+abstract,CD012120,MAP,79.74598930481284,fine-tuned 9B,3-option P(include)
+abstract,CD012120,TNR@95%,93.82716049382715,fine-tuned 9B,3-option P(include)
+abstract,CD012120,WSS@95%,84.94082840236686,fine-tuned 9B,3-option P(include)
+abstract,CD012223,MAP,82.50152625152624,fine-tuned 9B,3-option P(include)
+abstract,CD012223,TNR@95%,98.64975450081833,fine-tuned 9B,3-option P(include)
+abstract,CD012223,WSS@95%,93.16775244299674,fine-tuned 9B,3-option P(include)
+abstract,CD012347,MAP,52.61976452131305,fine-tuned 9B,3-option P(include)
+abstract,CD012347,TNR@95%,95.6561922365989,fine-tuned 9B,3-option P(include)
+abstract,CD012347,WSS@95%,89.26229508196721,fine-tuned 9B,3-option P(include)
+abstract,CD012521,MAP,58.33333333333333,fine-tuned 9B,3-option P(include)
+abstract,CD012521,TNR@95%,99.73190348525469,fine-tuned 9B,3-option P(include)
+abstract,CD012521,WSS@95%,94.19999999999999,fine-tuned 9B,3-option P(include)
+abstract,CD012930,MAP,66.56341054455746,fine-tuned 9B,3-option P(include)
+abstract,CD012930,TNR@95%,86.95652173913044,fine-tuned 9B,3-option P(include)
+abstract,CD012930,WSS@95%,76.35135135135135,fine-tuned 9B,3-option P(include)

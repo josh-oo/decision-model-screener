@@ -231,6 +231,14 @@ Main points:
     72.1 / l2 65.3 and vs the per-review best of the three 74.4 (+3.9, Holm .28); 4B 73.2 on par (−1.2); 0.8B 64.3
     (−10.1, Holm .03); zero-shot vs active learning. Their published WSS@95 code divides by the include count without
     the start include (5–11 points more here; no reason given, their text cites Cohen 2006).
+57. **Screening as a three-option question, frozen models, val (entry 63):** asking include / unclear / exclude
+    instead of yes/no never improves ranking (fine-tuned: within ±1.7 at every size; untrained 0.8B/4B worse); the
+    fine-tuned models hardly use "unclear" (mean P 0.06-0.10). Separating content-level from abstract-only includes
+    (TREC's eligible vs excluded): the 4B/9B decision models beat the same-size rerankers by +8 to +12 AUROC (both
+    question formats), the 0.6B reranker beats the 0.8B; no comparison significant after Holm (15 reviews).
+    Both asked the three options (reranker once per option, softmax): the decision model is ahead in 41 of 42 tests (39 significant after
+    Holm) at every size (e.g. fine-tuned 4B abstract MAP 66.2 vs 3.1, include split 85.1 vs 64.1); the reranker gives
+    all three statements the same P(yes), so it cannot represent the options.
 
 ## Common setup
 
@@ -3408,3 +3416,91 @@ per-review best of their three configurations (standard definition: mean 74.4, m
 three [95% CI], reviews better, Holm over 3 sizes: 0.8B −10.1 [−17.5, −3.1] 8/23 .032; 4B −1.2 [−8.5, +5.8] 14/23
 .76; 9B +3.9 [−0.7, +9.1] 15/23 .28. Sensitivity: start records removed from N, R and the order (asreview-insights
 style) changes their means by ≤ 0.4. `results/synergy_test/asreview_strict.csv`.
+
+## 63. Screening as a three-option question (include / unclear / exclude), frozen models, 17 val reviews (2026-12-03/04)
+
+**What.** Design fixed before scoring (paper/NOTES.md 2026-12-03): the existing untrained and fine-tuned decision
+models (0.8B seeds 1-3, 4B, 9B seed 1), no training, asked one Choice per record instead of the binary question:
+include ("meets all inclusion criteria and none of the exclusion criteria") / unclear ("may meet the criteria, but its
+title and abstract do not give enough information to decide; the full text is needed") / exclude; state, record and
+readout as the binary rows (`scripts/screen3_score.py`, `runs/screen3-val.sh`, GPU 1, 2026-12-03 23:20 to 12-04 00:31
+UTC). Ranking: abstract level by 1 - P(exclude), content level by P(include). Include split: AUROC content-level vs
+abstract-only includes among the abstract-level includes, per review (15 val reviews with both), by P(include) /
+(P(include) + P(unclear)) vs the binary P(yes). Added after the 0.8B and 4B results were seen (user: show a decision-model
+benefit as on TREC, entry 59): the same AUROC from the rerankers' existing val P(yes) (Table tab:reranker instruction),
+decision vs reranker of the same size, untrained vs zero-shot and fine-tuned vs fine-tuned, Holm over these 12.
+`scripts/screen3_report.py` -> `results/screen3/{summary.csv, tests.csv, tests_reranker.csv, reranker_auroc.csv,
+per_review.csv}`.
+
+**Result (val, %).** Three-option minus binary on MAP / WSS@95% / TNR@95%: fine-tuned models within ±1.7 at every size
+and level (none significant); untrained 0.8B much worse (abstract WSS@95% -19.1, Holm .009), untrained 4B/9B worse at
+the abstract level (WSS@95% -10.2 / -5.1, n.s. after Holm). Mean P(include / unclear / exclude): fine-tuned 0.8B
+.16/.10/.74, 4B .12/.07/.81, 9B .10/.06/.84; untrained .22/.28/.50, .12/.21/.67, .11/.15/.74.
+
+Include split (AUROC content-level vs abstract-only includes):
+
+| Size | Reranker zero-shot | Reranker fine-tuned | Decision untrained binary / 3-option | Decision fine-tuned binary / 3-option |
+|---|---|---|---|---|
+| 0.6B / 0.8B | 68.9 | 77.4 (3 seeds) | 65.5 / 57.3 | 71.9 / 73.5 (3 seeds) |
+| 4B | 72.4 | 72.7 | 76.2 / 79.7 | 83.9 / 85.1 |
+| 8B / 9B | 74.2 | 75.2 | 86.5 / 83.8 | 83.5 / 84.9 |
+
+Decision - reranker: 4B fine-tuned +11.2 / +12.4 (p .07 / .014), 9B fine-tuned +8.3 / +9.7 (.27 / .050), 9B untrained
++12.3 / +9.5 (.014 / .11), 4B untrained +3.8 / +7.3; 0.8B -3.4 to -11.6. After Holm over 12 none below .16.
+
+**Meaning.** The frozen models gain nothing from being asked with a middle option: trained on the binary question,
+they put little mass on "unclear", and screening ranks are unchanged. In the direction of TREC (entry 59), the 4B/9B
+decision models separate records that survive full text from those excluded after full text 8-12 AUROC points better
+than same-size rerankers, but this comes from the decision models in either question format, not from the three
+options, and 15 val reviews do not make it significant. Test not scored (no frozen configuration chosen for it).
+
+**Update 2026-12-04: both asked the three options (design paper/NOTES.md 2026-12-04, fixed before scoring).** The
+rerankers (same training data as the decision models) asked once per option with the decision model's option texts as
+instruction, softmax over the per-option log-odds (`scripts/screen3_score_reranker.py`, `runs/screen3-rr-val.sh`, both
+GPUs, 2026-12-04 08:57-10:20 UTC; 0.6B 134 rec/s, 4B 24, 8B 13 for three prompts per record). Same rankings and metrics
+as the decision models' 3-option rows; Holm over all 42 tests (`results/screen3/{tests_3opt_vs_reranker.csv,
+summary_3opt_reranker.csv}`).
+
+| Size, fine-tuned (untrained vs zero-shot) | Decision | Reranker | Holm p |
+|---|---|---|---|
+| Abstract MAP (by 1 - P(exclude)), 0.8B / 0.6B | 59.7 (13.8) | 3.4 (7.6) | .001 (.046) |
+| 4B | 66.2 (41.0) | 3.1 (5.3) | .001 (.001) |
+| 9B / 8B | 69.7 (53.3) | 3.4 (3.6) | .001 (.001) |
+| Content MAP (by P(include)), 0.8B / 0.6B | 56.0 (12.5) | 9.5 (3.7) | .001 (.021) |
+| 4B | 68.4 (44.0) | 33.6 (12.2) | .001 (.001) |
+| 9B / 8B | 70.0 (58.1) | 28.3 (26.5) | .001 (.004) |
+| AUROC content vs abstract-only includes, 0.8B / 0.6B | 73.5 (57.3) | 60.5 (59.9) | .046 (.87) |
+| 4B | 85.1 (79.7) | 64.1 (65.6) | .009 (.046) |
+| 9B / 8B | 84.9 (83.8) | 68.5 (68.8) | .094 (.13) |
+
+The decision model is ahead in 41 of the 42 comparisons (39 significant after Holm); every WSS@95% / TNR@95% follows MAP. Why: the
+reranker gives the same P(yes) to all three statements (fine-tuned 4B, abstract-level includes .86 / .86 / .86 for
+include / unclear / exclude, excludes .12 / .13 / .12; ranking by any single statement's P(yes) gives MAP abs 67), so
+it scores topical relevance and ignores what the statement says, including its negation; the softmax over three nearly
+equal scores leaves noise, and 1 - P(exclude) ranks at or below chance. Fair-play caveats: the reranker was never
+trained on option statements (neither was the decision model on these options), and one instruction wording was
+tried (fixed before scoring, not tuned). Meaning: on the three-option task, with the same options, records and training
+data, the decision model is far better at every size; a reranker cannot be asked a question with more than two
+answers, which is the screening counterpart of the TREC result (entry 59).
+
+
+**Per-statement view (2026-12-04, chosen after the reranker scores were seen: exploratory, val only, test not scored).**
+Does each score follow the statement? AUROC of abstract-level includes vs all other records by the score for each
+statement (decision: P(option) from one softmax; reranker: P(yes) for that statement alone), per review, mean over 17
+val reviews (`results/screen3/statement_auroc.csv`, per review in `statement_auroc_per_review.csv`):
+
+| Model (untrained / fine-tuned) | Include | Unclear | Exclude |
+|---|---|---|---|
+| Reranker-0.6B (ft: 3 seeds) | 86.8 / 95.6 | 87.4 / 95.4 | 87.0 / 95.6 |
+| Decision 0.8B (ft: 3 seeds) | 77.4 / 96.5 | 48.1 / 56.7 | 25.2 / 3.6 |
+| Reranker-4B | 92.6 / 98.0 | 92.4 / 98.0 | 93.1 / 98.0 |
+| Decision 4B | 90.7 / 97.7 | 54.2 / 57.5 | 10.7 / 2.4 |
+| Reranker-8B | 94.0 / 98.0 | 93.7 / 97.9 | 94.1 / 97.9 |
+| Decision 9B | 95.5 / 98.2 | 70.3 / 59.5 | 5.8 / 1.8 |
+
+Reranker: the three statements differ by at most 5.4 points in any review (fine-tuned at most 1.5); the "unclear"
+statement has no negation and gets the same ranking, so the reranker ignores the statement as a whole, not only negation.
+Decision model: include - exclude at least 5.2 points in every review (untrained 0.8B), at least 82 after fine-tuning.
+Time for the three statements: reranker 2.9-3.1x its binary time, decision model 1.00-1.06x. In the paper in Appendix
+app:reranker (Table tab:screen3, merged with the binary reranker comparison). Open: statement in the Query instead of the Instruct (one wording tried); test once
+after the metric is fixed in NOTES.
