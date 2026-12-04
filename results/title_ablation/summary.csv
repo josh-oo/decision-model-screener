@@ -1,0 +1,20 @@
+split,size,input,seeds,MAP abs,TNR@95% abs,WSS@95% abs,MAP content,TNR@95% content,WSS@95% content
+val,0.8B,criteria (paper),3,60.2,85.3,76.6,56.0,91.6,84.0
+val,0.8B,title + criteria,3,64.4,87.7,78.7,61.2,92.8,85.1
+val,0.8B,"title model, criteria only",3,62.3,86.6,77.8,59.3,92.0,84.4
+val,0.8B,"title model, title only",1,42.7,75.8,67.4,41.3,82.3,74.9
+val,0.8B,"paper model, title as text",3,63.0,87.0,78.2,59.1,92.4,84.8
+val,4B,criteria (paper),1,67.0,90.7,81.5,68.8,95.8,88.0
+val,4B,title + criteria,1,70.2,89.4,80.3,69.8,95.4,87.6
+val,4B,"title model, criteria only",1,67.6,90.3,81.1,65.5,95.1,87.3
+val,4B,"title model, title only",1,52.0,80.4,71.7,51.5,88.4,80.8
+val,9B,criteria (paper),1,69.2,92.7,83.4,68.2,96.2,88.3
+val,9B,title + criteria,1,69.8,90.2,81.0,68.4,96.0,88.1
+val,9B,"title model, criteria only",1,69.1,91.4,82.2,68.5,96.0,88.1
+val,9B,"title model, title only",1,53.8,80.7,71.9,53.5,88.0,80.4
+test,0.8B,criteria (paper),3,53.6,81.9,73.2,50.4,89.3,82.0
+test,0.8B,title + criteria,3,55.2,82.5,73.7,53.2,90.9,83.5
+test,4B,criteria (paper),1,58.6,85.5,76.5,58.5,91.3,84.0
+test,4B,title + criteria,1,60.3,86.1,77.1,59.4,91.0,83.7
+test,9B,criteria (paper),1,60.7,85.5,76.6,59.4,92.0,84.6
+test,9B,title + criteria,1,60.4,86.1,77.1,61.0,92.0,84.6

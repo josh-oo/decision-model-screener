@@ -3,24 +3,27 @@
   "base 0.8B": 258.8,
   "base 4B": 51.6,
   "base 9B": 26.9,
-  "fine-tuned 0.8B": 258.1,
-  "fine-tuned 4B": 51.4,
-  "fine-tuned 9B": 26.9
+  "fine-tuned 0.8B": 252.5,
+  "fine-tuned 4B": 51.6,
+  "fine-tuned 9B": 26.9,
+  "fine-tuned 0.8B + review title": 257.9
  },
  "test": {
   "base 0.8B": 275.7,
   "base 4B": 54.7,
   "base 9B": 28.6,
-  "fine-tuned 0.8B": 271.4,
-  "fine-tuned 4B": 54.6,
-  "fine-tuned 9B": 28.6
+  "fine-tuned 0.8B": 279.1,
+  "fine-tuned 4B": 54.8,
+  "fine-tuned 9B": 30.2,
+  "fine-tuned 0.8B + review title": 211.8
  },
  "test_other": {
   "base 0.8B": 308.1,
   "base 4B": 62.0,
   "base 9B": 32.6,
-  "fine-tuned 0.8B": 304.2,
-  "fine-tuned 4B": 61.8,
-  "fine-tuned 9B": 32.6
+  "fine-tuned 0.8B": 312.7,
+  "fine-tuned 4B": 62.1,
+  "fine-tuned 9B": 34.4,
+  "fine-tuned 0.8B + review title": 231.8
  }
 }

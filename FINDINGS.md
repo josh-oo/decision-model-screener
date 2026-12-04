@@ -237,6 +237,10 @@ Main points:
     significant. On relevant vs not relevant the rerankers are equal or ahead.
 54. **Rerankers on the per-criterion questions (entry 60, 4B; 0.6B one-seed test):** fine-tuned reranker and
     fine-tuned OneJev tie (4B MAP abs 45.8 vs 41.8, n.s.); the decision model is faster there (18 vs 14 rec/s).
+55. **Review title before the criteria (entry 61, val chooses, test once):** helps the 0.8B on val (MAP abs +4.2
+    [+1.0, +8.1], content +5.2 [+1.7, +9.7]), not the 4B/9B (MAP +3.3 / +0.6, CIs include 0; abstract WSS@95% −1.2 /
+    −2.4). Test 0.8B: +1.6 [−0.5, +4.2] abs, +2.8 [+0.2, +5.7] content. Extra 0.8B row in tab:main, all sizes in
+    app:title (user). The criteria-only 0.8B gets +2.8 from the title as a text line without retraining.
 57. **Screening as a three-option question, frozen models, val (entry 63):** asking include / unclear / exclude
     instead of yes/no never improves ranking (fine-tuned: within ±1.7 at every size; untrained 0.8B/4B worse); the
     fine-tuned models hardly use "unclear" (mean P 0.06-0.10). Separating content-level from abstract-only includes
@@ -3501,6 +3505,50 @@ better; none significant, smallest Holm p .61). 0.6B/0.8B: abstract level equal 
 reranker's screening training carries over to these questions as well as ours. No ranking advantage of the decision
 model on binary questions. With several questions per record the decision model is faster (record as the shared
 prefix; 18 vs 14 rec/s at 4B), the reranker reads the record once per question. Not in the paper so far.
+
+## 61. Review title before the criteria, all sizes, val + test (2026-12-01 to 2026-12-03, written up 2026-12-03)
+
+**Question** (user, 2026-12-01): does the review title in the state help? One factor: `state.review` changes from
+`{"criteria": c}` to `{"title": t, "criteria": c}` (scripts/add_review_title.py → `data/release_title`; Cochrane page
+title in stage 1, CLEF TAR topic "Title:" otherwise), in both training stages and at scoring. Everything else as the
+paper models (continued adapter, same seeds and row order, last step): 0.8B seeds 1–3 (runs/title-ablation.sh,
+title-seed.sh), 4B and 9B seed 1 (title-4b.sh, title-9b.sh). Runs in `runs/title/` (same names as runs/final). Val in
+vLLM; then the title models served with criteria only / title only (val; title-4b-inputs.sh, title-9b.sh; 0.8B title
+only: seed 1). Test + test_other scored once per frozen model after the val runs (title-test.sh 2026-12-02,
+title-test-9b.sh 2026-12-03); test not used for any choice. Also, no retraining: the criteria-only 0.8B with the title
+as a first text line of the criteria (runs/abbrev-diag.sh, val). Analysis: `scripts/title_ablation_report.py` →
+`results/title_ablation/` (paired bootstrap as base_report.py).
+
+**Result** (macro %, abstract / content; 0.8B mean of 3 seeds):
+
+| Size | Input | Val MAP | Val WSS@95% | Test MAP | Test WSS@95% |
+|---|---|---|---|---|---|
+| 0.8B | criteria (paper) | 60.2 / 56.0 | 76.6 / 84.0 | 53.6 / 50.4 | 73.2 / 82.0 |
+| 0.8B | title + criteria | 64.4 / 61.2 | 78.7 / 85.1 | 55.2 / 53.2 | 73.7 / 83.5 |
+| 0.8B | title model, criteria only | 62.3 / 59.3 | 77.8 / 84.4 | | |
+| 0.8B | title model, title only (s1) | 42.7 / 41.3 | 67.4 / 74.9 | | |
+| 0.8B | criteria model, title as text | 63.0 / 59.1 | 78.2 / 84.8 | | |
+| 4B | criteria (paper) | 67.0 / 68.8 | 81.5 / 88.0 | 58.6 / 58.5 | 76.5 / 84.0 |
+| 4B | title + criteria | 70.2 / 69.8 | 80.3 / 87.6 | 60.3 / 59.4 | 77.1 / 83.7 |
+| 9B | criteria (paper) | 69.2 / 68.2 | 83.4 / 88.3 | 60.7 / 59.4 | 76.6 / 84.6 |
+| 9B | title + criteria | 69.8 / 68.4 | 81.0 / 88.1 | 60.4 / 61.0 | 77.1 / 84.6 |
+
+Title minus criteria, 95% bootstrap CI: val 0.8B MAP abs +4.2 [+1.0, +8.1] (10/17), content +5.2 [+1.7, +9.7]
+(10/16); 4B +3.3 [−0.4, +7.1], WSS@95% abs −1.2 [−3.1, +0.8]; 9B +0.6 [−1.8, +2.9], WSS@95% abs −2.4 [−5.2, −0.0].
+Test (31 / 28): 0.8B MAP +1.6 [−0.5, +4.2] (19/31), content +2.8 [+0.2, +5.7] (20/28), WSS@95% content +1.5
+[+0.1, +3.1]; 4B +1.7 [−0.4, +4.3] / +0.8 [−0.8, +2.8]; 9B −0.4 [−2.1, +1.3] / +1.6 [−0.9, +5.2]. Title only: −15 to
+−17.5 MAP abs at every size. Criteria model + title as text: +2.8 [+0.6, +5.2] abs, +3.1 [+0.7, +5.7] content.
+
+Speed: the 2026-12-02 test timings of the title models are not usable (0.8B seed 1: 110 rec/s on test vs 253 on val;
+it ran next to the 4B scoring). Clean back-to-back timing of both 0.8B variants: runs/timing-title.sh (2026-12-03
+night, `vllm_timing/`); result: to be added.
+
+**Meaning:** on val the title helps only the 0.8B (MAP at both levels, CIs exclude 0); at 4B/9B no MAP gain and lower
+abstract-level WSS@95%. Decision (user, 2026-12-03): the 0.8B title model as an extra row of tab:main (chosen on val,
+not part of the significance tests), all sizes in appendix `app:title`. On test the 0.8B gain is smaller than on val
+(+1.6 abs, CI includes 0; +2.8 content, CI excludes 0). The criteria carry most of the signal (title only −15 MAP); the
+criteria-only 0.8B gets most of the gain from the title as text without retraining, so the small model mainly lacks
+the topic named in one line.
 
 ## 63. Screening as a three-option question (include / unclear / exclude), frozen models, 17 val reviews (2026-12-03/04)
 

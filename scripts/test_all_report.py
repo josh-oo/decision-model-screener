@@ -65,7 +65,7 @@ cnt = per.groupby(["system", "level", "metric"]).review_id.nunique()
 assert set(cnt.xs("abstract", level=1)) == {31} and set(cnt.xs("content", level=1)) == {28}, cnt
 per.to_csv(OUT / "per_review.csv", index=False)
 
-ORDER = ["fine-tuned 0.8B", "fine-tuned 4B", "fine-tuned 9B", "untrained 0.8B", "untrained 4B", "untrained 9B",
+ORDER = ["fine-tuned 0.8B", "fine-tuned 0.8B + review title", "fine-tuned 4B", "fine-tuned 9B", "untrained 0.8B", "untrained 4B", "untrained 9B",
          "Jev (API)", "LGAR (API)", "monoT5-3B", "MedCPT bi-encoder", "BM25"]
 summ = per.pivot_table(index="system", columns=["level", "metric"], values="value").loc[ORDER].round(1)
 speed = json.loads((ROOT / "results/base/speed.json").read_text())

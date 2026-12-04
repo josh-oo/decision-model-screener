@@ -2,6 +2,7 @@ level,abstract,abstract,abstract,abstract,content,content,content,content,
 metric,MAP,R@10%,TNR@95%,WSS@95%,MAP,R@10%,TNR@95%,WSS@95%,rec/s
 system,,,,,,,,,
 fine-tuned 0.8B,53.6,76.9,81.9,73.2,50.4,87.6,89.3,82.0,291.0
+fine-tuned 0.8B + review title,55.2,78.1,82.5,73.7,53.2,88.8,90.9,83.5,219.0
 fine-tuned 4B,58.6,80.4,85.5,76.5,58.5,91.3,91.3,84.0,57.0
 fine-tuned 9B,60.7,78.9,85.5,76.6,59.4,91.1,92.0,84.6,32.0
 untrained 0.8B,20.1,46.6,52.5,45.5,14.7,53.3,60.3,53.9,287.0

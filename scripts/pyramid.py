@@ -35,8 +35,9 @@ from screener.metrics import ranked_metrics  # noqa: E402
 
 RUNS = ROOT / "runs/final"
 OUT = ROOT / "results/pyramid"
-MODELS = {"0.8B": "0.8B_cochrane_lr0.0001_dta_seed{s}", "4B": "4B_cochrane_lr0.0001_dta_seed1",
-          "9B": "9B_cochrane_lr0.0001_dta_seed1"}
+# Continued-adapter recipe since 2026-11-30 (user, FINDINGS 45/46); before: <size>_cochrane_lr0.0001_dta_seed<s>
+MODELS = {"0.8B": "0.8B_cochrane_lr0.0001_dta_cont_seed{s}", "4B": "4B_cochrane_lr0.0001_dta_cont_seed1",
+          "9B": "9B_cochrane_lr0.0001_dta_cont_seed1"}
 SEEDS = (1, 2, 3)
 TAUS = (0.9, 0.95, 0.98, 0.99, 1.0)
 # Fixed cutoffs on the predicted probability (user, 2026-11-28): no labels needed. Given on the prior-corrected scale

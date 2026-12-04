@@ -28,14 +28,14 @@ GROUPS = [("PicoJev (fine-tuned)", [("0.8B", "fine-tuned 0.8B"), ("4B", "fine-tu
           ("Baselines", [("Jev", "Jev (API)"), ("LGAR", "LGAR (API)"), ("monoT5-3B", "monoT5-3B"), ("MedCPT", "MedCPT bi-encoder"), ("BM25", "BM25")])]
 TYPES = ["Intervention", "DTA", "qualitative", "prognosis"]
 METRICS = ["MAP", "WSS@95%", "TNR@95%"]
-SPEED_KEY = {"fine-tuned 0.8B": "fine-tuned 0.8B", "fine-tuned 4B": "fine-tuned 4B", "fine-tuned 9B": "fine-tuned 9B",
+SPEED_KEY = {"fine-tuned 0.8B": "fine-tuned 0.8B", "fine-tuned 0.8B + review title": "fine-tuned 0.8B + review title", "fine-tuned 4B": "fine-tuned 4B", "fine-tuned 9B": "fine-tuned 9B",
              "untrained 0.8B": "base 0.8B", "untrained 4B": "base 4B", "untrained 9B": "base 9B"}
 
 
 def marker(level, system, metric, group):
     """\\sigup / \\sigdown / '' for a fine-tuned system's cell against both API baselines."""
-    if not system.startswith("fine-tuned"):
-        return ""
+    if system not in ("fine-tuned 0.8B", "fine-tuned 4B", "fine-tuned 9B"):   # the 36 tests per group; the title row
+        return ""                                                             # (input ablation, 2026-12-03) has none
     r = mk[(mk.group == group) & (mk.level == level) & (mk.metric == metric) & (mk.system == system)]
     assert len(r) == 2, (group, level, system, metric)
     sig = r["p Holm"] < ALPHA

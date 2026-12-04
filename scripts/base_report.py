@@ -21,16 +21,29 @@ OUT = ROOT / "results/base"
 OUT.mkdir(parents=True, exist_ok=True)
 SPLITS = ("val", "test", "test_other")
 SYSTEMS = {f"base {s}": [f"base_{s}_seed0"] for s in ("0.8B", "4B", "9B")}
-SYSTEMS |= {"fine-tuned 0.8B": [f"0.8B_cochrane_lr0.0001_dta_seed{i}" for i in (1, 2, 3)],
-            "fine-tuned 4B": ["4B_cochrane_lr0.0001_dta_seed1"], "fine-tuned 9B": ["9B_cochrane_lr0.0001_dta_seed1"]}
+# Continued-adapter recipe since 2026-11-30 (user, FINDINGS 45/46); before: <size>_cochrane_lr0.0001_dta_seed<s>
+SYSTEMS |= {"fine-tuned 0.8B": [f"0.8B_cochrane_lr0.0001_dta_cont_seed{i}" for i in (1, 2, 3)],
+            "fine-tuned 4B": ["4B_cochrane_lr0.0001_dta_cont_seed1"], "fine-tuned 9B": ["9B_cochrane_lr0.0001_dta_cont_seed1"]}
+# Review title + criteria as input, 0.8B (user, 2026-12-03: extra row of the main table; title ablation of all sizes in
+# the appendix). Same recipe and seeds, trained and scored on data/release_title; runs in runs/title.
+TITLE = "fine-tuned 0.8B + review title"
+SYSTEMS[TITLE] = [f"0.8B_cochrane_lr0.0001_dta_cont_seed{i}" for i in (1, 2, 3)]
+ROOTS = {TITLE: ROOT / "runs/title"}
+# Speed of the title row from the clean back-to-back timing (runs/timing-title.sh, vllm_timing/), once all 3 seeds have it:
+# its 2026-12-02 test timings ran next to the 4B scoring (FINDINGS 61). Scores always from vllm/.
+SPEED_SUB = {TITLE: "vllm_timing"}
 
 per, speed = [], {}
 for name, runs in SYSTEMS.items():
     for split in SPLITS:
-        frames = [per_review(pd.read_json(RUNS / r / "vllm" / f"{split}_scores.jsonl", lines=True)) for r in runs]
+        rdir = ROOTS.get(name, RUNS)
+        frames = [per_review(pd.read_json(rdir / r / "vllm" / f"{split}_scores.jsonl", lines=True)) for r in runs]
         pr = pd.concat(frames).groupby(["level", "review_id", "metric"], as_index=False).value.mean()
         per.append(pr.assign(system=name, split=split))
-        sp = pd.concat([pd.read_json(RUNS / r / "vllm" / "speed_reviews.jsonl", lines=True) for r in runs])
+        sub = SPEED_SUB.get(name, "vllm")
+        if not all((rdir / r / sub / f"{split}_scores.jsonl").exists() for r in runs):   # timing run: test splits only
+            sub = "vllm"
+        sp = pd.concat([pd.read_json(rdir / r / sub / "speed_reviews.jsonl", lines=True) for r in runs])
         speed.setdefault(split, {})[name] = round(float(sp[sp.split == split].records_per_s.mean()), 1)
 per = pd.concat(per)
 per.to_csv(OUT / "per_review.csv", index=False)
