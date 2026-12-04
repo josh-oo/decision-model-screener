@@ -1,6 +1,0 @@
-# Track only the build scripts and the dated final reports (data, figures and CSVs stay local).
-*
-!.gitignore
-!make_figures.py
-!make_pdf.py
-!REGISTER_CHECK_*.pdf

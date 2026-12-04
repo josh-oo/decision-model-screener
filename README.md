@@ -86,9 +86,13 @@ Outputs are in `data/processed/training/` (`reviews.jsonl`, `records.jsonl`, `su
 
 ## Where data and models are stored
 
+Archived 2026-12-04 (not part of the paper): `reports/`, `slides/`, the readout probes, the pyramid cost knob and the
+test results of the Jev input variants of FINDINGS entries 4–8. They are kept at git tag `archive-2026-12-04`:
+`git checkout archive-2026-12-04 -- <path>`.
+
 | What | Where | Not here |
 |---|---|---|
-| Code, docs, small result files (`results/`, `bench/*.txt`, `slides/`), run scripts (`runs/*.sh`) | This git repo | Data, abstracts, full texts, weights |
+| Code, docs, small result files (`results/`, `bench/*.txt`), run scripts (`runs/*.sh`) | This git repo | Data, abstracts, full texts, weights |
 | LoRA adapters of the models we report (with `args.json`, `run_config.json`, `val_metrics.jsonl`) | Private HF model repo [`josh-oo/decision-model-screener-adapters`](https://huggingface.co/josh-oo/decision-model-screener-adapters), one folder per run, same names as `runs/` | Merged models, old superseded runs |
 | Everything else in the working tree: `data/`, `synergy_cache.sqlite`, `external/`, `runs/` without weights (scores, logs, configs) | LRZ Sync+Share (50 GB quota): `dms-2026-11-23.tar.zst.part-00..02` + `SHA256SUMS`, 11.7 GB | Never on a public service: Cochrane HTML, full texts and abstracts may not be redistributed |
 | Base models (`OmniJev/OneJev-*`, `unsloth/Qwen3.5-*`) | Hugging Face Hub, pinned revisions (see the run scripts) | — |

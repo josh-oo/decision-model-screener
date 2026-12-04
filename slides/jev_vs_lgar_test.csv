@@ -1,6 +1,0 @@
-system,input,MAP_abs,MAP_content,WSS95_abs,WSS95_content,TNR95_abs,TNR95_content,usd_full_benchmark,source
-BM25 (review title),-,22.3,17.0,33.3,43.6,39.5,49.5,0.0,FINDINGS entry 1
-Fine-tuned BioBERT,LGAR paper,45.9,,,,,,,"LGAR paper, same 20 reviews"
-LGAR (LLM-based ranking),LGAR criteria,56.8,,,,,,,"LGAR paper, same 20 reviews; their labels/records may differ slightly"
-Jev zero-shot,LGAR input: title + research questions + criteria,57.9,60.7,66.3,81.0,74.7,88.3,1.8,FINDINGS entry 1
-Jev zero-shot,Review title + review abstract without results (best),61.2,70.6,68.1,82.9,76.8,90.4,2.06,FINDINGS entry 3

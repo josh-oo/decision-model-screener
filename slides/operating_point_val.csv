@@ -1,6 +1,0 @@
-model,threshold,flagged_pct,sens_pooled_abs,spec_pooled_abs,sens_macro_abs,spec_macro_abs,sens_pooled_content,spec_pooled_content,sens_macro_content,spec_macro_content,offtopic_spec_pct_4b
-Laya multilingual fine-tuned (entry 9),0.08,57.37,95.19,43.2,93.52,36.85,96.65,43.01,99.26,36.25,
-"Qwen3.5-0.8B fine-tuned, labels only (entry 13, seed 1, step 844)",0.15,33.81,95.19,67.12,93.84,72.53,97.03,66.8,97.85,71.44,
-"Qwen3.5-0.8B distilled from 4B (entry 15, seed 1, step 844)",0.28,29.61,95.19,71.38,95.63,75.35,96.28,71.04,97.68,74.14,
-"Qwen3.5-4B fine-tuned (entry 10, step 844)",0.22,30.7,95.19,70.27,95.29,81.56,98.14,69.95,98.56,80.17,99.595
-Jev zero-shot (typesafe/jev-1.14),0.06,31.81,95.19,69.15,97.18,73.1,99.26,68.85,99.82,71.79,
