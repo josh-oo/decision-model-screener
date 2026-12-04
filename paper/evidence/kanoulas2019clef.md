@@ -21,6 +21,10 @@ Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2019 TAR overview, CEUR-WS Vol-23
 
 - method.tex: "CLEF TAR provides them for its benchmark reviews: besides its test reviews, CLEF TAR 2019 Task~2 gives participants a development set of 72 diagnostic test accuracy reviews from the 2017 and 2018 editions and 20 intervention reviews~\citep{kanoulas2019clef}." (excerpt: Section 2.2, Topics)
 
+- methods.tex (2026-12-04): "Besides its 31 test reviews, CLEF TAR 2019 Task~2 releases a development set of 92 reviews with abstract-level and content-level decisions~\citep{kanoulas2019clef}." Cited once per section (user); it also covers "The CLEF TAR reviews are themselves Cochrane reviews" two sentences later in the same subsection (citation removed there).
+- intro.tex (2026-12-04, no citation of its own): "We call these \emph{abstract-level} decisions, and the decisions made after reading the full text \emph{content-level} decisions, following CLEF TAR." Covered by the citation of CLEF TAR 2019 later in the same paragraph; see the excerpt on Included/Excluded references.
+- (2026-12-04, duplicate citations removed, user) evaluation.tex: citation kept only in the Benchmark paragraph; removed as duplicates from "a metric of the CLEF TAR evaluation" (MAP) and "the official CLEF TAR 2019 runs".
+
 ## Evaluation datasets and metrics (verbatim)
 
 Abstract (p. 1):

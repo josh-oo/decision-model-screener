@@ -22,7 +22,7 @@ Source: Chan et al., Research Synthesis Methods 16(2) 2025, abstract (Crossref).
 - related_work.tex: "Collections with more reviews take their labels from the reference lists of Cochrane reviews: \citet{scells2017collection} derive 94 topics this way, and \citet{chan2025comprehensive} more than 8,600 reviews."
 - related_work.tex: "These lists hold the studies included and excluded after reading the full text, so they only approximate the decisions made at the title and abstract stage~\citep{chan2025comprehensive}."
 - related_work.tex: "Few studies train screening models on other reviews: Bio-SIEVE instruction-tunes 7B models on Cochrane decisions~\citep{robinson2023biosieve}, \citet{chan2025comprehensive} train a small model on Cochrane reference lists, and CARF learns from expert feedback~\citep{agarwal2026carf}."
-
+- (2026-12-04, duplicate citations removed, user) intro.tex: "Cochrane reviews list the studies they included for thousands of reviews, but these are content-level decisions, so they only approximate abstract-level ones~\citep{chan2025comprehensive}." (kusa2023csmed dropped from this citation as a duplicate in the paragraph; chan excerpt "only approximate").
 
 ## Excerpts (verbatim)
 

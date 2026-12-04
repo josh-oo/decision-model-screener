@@ -10,11 +10,16 @@ boxes 3.2.a, 3.2.b). Retrieved 2026-11-30. Read verbatim up to the start of Sect
 ## Supports (our text)
 
 - methods.tex: "A review fixes them in its protocol, before any record is screened~\citep{mckenzie2024criteria}, whereas its abstract is written once the included studies are known and does not exist for a new review."
+  - OBSOLETE 2026-12-04: sentence removed or rewritten; current text below.
   - Note: the source supports "fixes them in its protocol" / pre-specified; "before any record is screened" follows from
     pre-specification. The clause about the abstract is our own reasoning, not from this source.
 - methods.tex: "The criteria are meant to state everything needed to decide whether a study is included~\citep{cumpston2026reporting,mckenzie2024criteria}, which is the question the model answers."
+  - OBSOLETE 2026-12-04: sentence removed or rewritten; current text below.
 - intro.tex (2026-12-03): "and call them PicoJev (PicoJev-0.8B, -4B and -9B), after PICO (population, intervention, comparator, outcome), the scheme on which Cochrane reviews of interventions base their selection criteria~\citep{mckenzie2024criteria}." Supported by the Key Points (acronym) and Section 3.1 ("Eligibility criteria are based on the PICO elements") excerpts below.
 - methods.tex (2026-12-03): "These follow PICO: a Cochrane review of interventions bases its eligibility criteria on the population, interventions, comparators and outcomes of its question, plus the types of studies that address it~\citep{mckenzie2024criteria}." Same excerpts. Caveat: the chapter also says outcomes are rarely eligibility criteria (excerpt below); our fourth section (outcome measures) is the review's own section, not a claim that outcomes decide eligibility.
+  - OBSOLETE 2026-12-04: sentence removed or rewritten; current text below.
+- methods.tex (2026-12-04): "A review fixes them in its protocol, before any record is screened, and they are meant to state everything needed to decide whether a study is included~\citep{cumpston2026reporting,mckenzie2024criteria}." One citation for both claims (user: no double citation); the protocol claim rests on the excerpts of the protocol sentence above, the "everything needed" claim on the excerpts of the criteria sentence.
+
 
 ## Excerpts (verbatim)
 

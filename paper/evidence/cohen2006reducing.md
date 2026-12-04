@@ -17,7 +17,7 @@ Source: Cohen, Hersh, Peterson, Yen, JAMIA 13(2):206-219, 2006, full text (PMC14
 - evaluation.tex (2026-12-01, R@10% dropped): "work saved over sampling (WSS@95\%)~\citep{cohen2006reducing} is the share of records left unread, minus the 5\% that random reading would also save" (excerpts: "work saved over and above the work saved by simple sampling", recall fixed at 0.95).
 
 - appendix.tex (app:synergy, 2026-12-03): "We compute WSS@95\% for every system as \citet{cohen2006reducing} define it and as in the rest of this paper: the share of all records left unread once 95\% of all includes are found, minus 5\%." and "Their paper cites \citet{cohen2006reducing} for the measure" (excerpts: "work saved over and above the work saved by simple sampling", "N is the total number of samples in the test set", recall fixed at 0.95; recall over TP and FN, i.e. all positives; the equations themselves are images in the PMC version)
-
+- (2026-12-04, duplicate citations removed, user) appendix.tex (SYNERGY+): second citation replaced: "Their paper cites the same source for the measure".
 
 ## Excerpts (verbatim)
 

@@ -11,7 +11,7 @@ arXiv:2511.12635v3 (arXiv API; journal_ref = the journal version). Retrieved 202
 - (planned) evaluation-landscape table in the paper
 - discussion.tex: "It cannot fail to answer, as some generative models do~\citep{delgado2025transforming}, and evaluation guidelines then ask to count such records as includes~\citep{madeyski2026llm4screenlit}."
 - discussion.tex: "Recommendations for evaluating LLM screening ask for designs that guard against leakage and for non-LLM baselines~\citep{madeyski2026llm4screenlit}."
-
+- (2026-12-04, duplicate citations removed, user) discussion.tex: citation kept in "Probabilities and stopping"; "Comparing screening systems" now says "The same guidelines ask for designs that guard against leakage and for non-LLM baselines." (no second citation).
 
 ## Excerpts (verbatim)
 

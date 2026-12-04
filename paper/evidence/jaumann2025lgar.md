@@ -40,7 +40,7 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - related_work.tex (2026-12-01, same rewording): "On CLEF TAR, LGAR, which reports the highest MAP among the zero-shot systems it compares with, uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}".
 - results.tex (Speed and cost, 2026-12-03): "LGAR (\$0.64 per 1{,}000), whose 70B LLM generates a graded judgement for every record, and LGAR additionally runs monoT5-3B on a GPU to break ties." Supported by the Abstract ("LLM-based graded relevance scorer and a dense re-ranker"), Introduction ("A dense ranker (Nogueira et al., 2020) then re-ranks the sets of abstracts with the same score") and Table 2 caption ("All LLM-based models use Llama3.3-70B"); the cost is ours (FINDINGS 28, 42).
 - discussion.tex (2026-12-03): "LGAR generates text with a 70B model for every record" (same support).
-
+- (2026-12-04, duplicate citations removed, user) evaluation.tex: citation kept at the first mention ("As LGAR~\citep{jaumann2025lgar} does on this benchmark"); removed as a duplicate from "the LGAR pipeline, which reports the highest MAP among the zero-shot systems it compares with" in Baselines.
 
 ## Excerpts (verbatim)
 

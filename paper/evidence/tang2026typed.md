@@ -19,6 +19,8 @@ Source: Tang & Zheng, arXiv:2609.32160v1 (26 Sep 2026), abstract (arXiv API) and
 - related_work.tex: "We do not claim a better readout, which has not shown an accuracy advantage over label probabilities~\citep{tang2026typed,dinzinger2026systemone}; our case rests on cost and adaptation to the domain."
 - discussion.tex: "Whether a reranker trained on the same data would screen better we did not test; we chose decision models because they return a probability that can be thresholded and because their serving with a shared question prefix is cheap, not because of a better readout~\citep{tang2026typed}."
 - methods.tex: "First, they share one interface: a request holds a state and questions with options declared by the caller, and the answer is a probability for each option~\citep{tang2026typed}."
+  - OBSOLETE 2026-12-04: paragraph commented out by the user; current text below.
+- methods.tex: "As is common for decision models~\citep{tang2026typed}, a OneJev request holds a \emph{state} and a \emph{question} with answer options declared by the caller; the model renders them into a fixed prompt and reads the answer from the logits of the option letters at the last token, without generating text." (excerpt Section 2.1: "A typed decision model takes a state s ... and a set of questions ... Each question carries an instruction and a finite option set declared by the caller at request time")
 
 
 ## Excerpts (verbatim)

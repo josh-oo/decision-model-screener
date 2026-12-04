@@ -23,6 +23,7 @@ Source: Akinseloyin, Jiang, Palade, JAMIA 31(9) 2024, open-access full text PMC1
 
 - appendix.tex (app:qa, text and caption, 2026-12-03): "Their supplement also gives the results per review. Their recall values match our abstract-level labels once the records without an abstract are left out, so we compare at the abstract level only, on record sets that differ slightly from ours (we keep every record). Our fine-tuned models score higher than their system on average at every size, but only the 9B is significantly better and only on WSS@95\% ..."; caption "abstract level only (see text)".
   - Supported by Appendix C of the supplement (Tables 9–12, per-review scores; excerpt below), parsed by scripts/akinseloyin_appendix_c.py; their per-review means of GPT QA Soft Composite ReRank equal Table 3 (0.396, 0.585). The label level is our inference, not their statement: their per-review recall values fit our abstract-level include counts in 23/31 reviews when includes without an abstract are removed (13/31 with all), content level in 0/28. The comparison and its p values are ours (results/akinseloyin_ablation/vs_published.csv).
+- (2026-12-04, duplicate citations removed, user) appendix.tex tab:qa caption: second citation replaced: "GPT-3.5: their best system with the same questions".
 
 ## Excerpts (verbatim)
 

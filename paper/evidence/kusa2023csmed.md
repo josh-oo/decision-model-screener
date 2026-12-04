@@ -18,6 +18,7 @@ Source: Kusa et al., NeurIPS 2023 Datasets and Benchmarks, arXiv:2311.12474 PDF 
 - introduction.tex: "Title and abstract decisions, the task we model, are published for few reviews~\citep{kusa2023csmed}."
 - introduction.tex: "Cochrane reviews list the studies they included for thousands of reviews, but these are decisions made after reading the full text, so they only approximate the task~\citep{kusa2023csmed,chan2025comprehensive}."
 - related_work.tex: "CSMeD consolidates nine collections into 325 reviews and finds many existing datasets too small or affected by data leakage~\citep{kusa2023csmed}."
+- (2026-12-04, duplicate citations removed, user) intro.tex: second citation in the paragraph removed; "so they only approximate abstract-level ones~\citep{chan2025comprehensive}" now rests on chan2025comprehensive alone, kusa2023csmed stays on "are scarce" in the same paragraph.
 
 ## Excerpts (verbatim)
 
