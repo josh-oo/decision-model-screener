@@ -19,7 +19,7 @@ Source: OneJev repository, github.com/OmniJev/OneJev at commit 9bacd38: README.m
 - related_work.tex: "We combine the two lines: we fine-tune open decision models~\citep{onejev2026} of three sizes, pretrain them on Cochrane inclusion lists and then train them on abstract-level decisions of reviews that share no review or paper with the test set."
 - methods.tex: "Open decision models accept the same requests as the proprietary Jev~\citep{onejev2026}, so we send the same request to our models and to Jev."
 - methods.tex: "We start from OneJev 1.0~\citep{onejev2026} because it provides open decision models of several sizes with one prompt format, released training code and a permissive license."
-
+- evaluation.tex (2026-12-04, user: say we used their code instead of describing the randomisation): "We train with the released OneJev training code~\citep{onejev2026}; settings not given below are its defaults." (excerpts: train/sft.py docstring for the loss; render_example docstring for the default augmentation, option permutation and state serialization; our runs call train/sft.py with --augment at its default.)
 
 ## Excerpts (verbatim)
 
