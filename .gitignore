@@ -24,3 +24,6 @@ external/
 bench/*.log
 
 # code release: its own data, runs and OneJev checkout
+
+# error analysis: record text (titles, abstracts) stays local; ids and scores are committed
+results/error_analysis/text/

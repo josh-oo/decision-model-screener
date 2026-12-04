@@ -11,7 +11,9 @@ Error sets (abstract-level labels unless stated):
 - false_pos: abstract-level exclude in the top 1% of every fine-tuned model's ranking (score >= p of the 9B's top 1%).
 
   .venv/bin/python scripts/error_analysis.py
-  -> results/error_analysis/{records.csv,missed.jsonl,false_pos.jsonl,summary.md}
+  -> results/error_analysis/{records.csv,missed.csv,false_pos.csv,summary.md}: ids, labels, scores (committed)
+  -> results/error_analysis/text/{missed,false_pos}.jsonl: the same rows with title, criteria and record text, for reading
+     the errors (not committed: abstracts are downloaded data)
 """
 import json
 from pathlib import Path
@@ -82,14 +84,19 @@ missed["shared"] = missed["below 0.8B"] & missed["below 4B"]
 missed["content"] = missed.label_final == 1
 fp = df[(df.label_abstract == 0) & (df[["pct 0.8B", "pct 4B", "pct 9B"]].max(axis=1) <= 0.01)].copy()
 
-cols = ["split", "review_id", "record_id", "label_abstract", "label_final", "cochrane_list", "has_abstract", "title"] + \
+cols = ["split", "review_id", "record_id", "label_abstract", "label_final", "cochrane_list", "has_abstract"] + \
        [f"p {m}" for m in models] + [f"pct {m}" for m in models] + [f"below {m}" for m in models]
 df[cols].to_csv(OUT / "records.csv", index=False)
-keep = cols + ["criteria", "record"]
-missed.sort_values(["content", "p 9B"], ascending=[False, True])[keep + ["shared", "content"]] \
-    .to_json(OUT / "missed.jsonl", orient="records", lines=True, force_ascii=False)
-fp.sort_values("p 9B", ascending=False)[keep].to_json(OUT / "false_pos.jsonl", orient="records", lines=True,
-                                                      force_ascii=False)
+missed = missed.sort_values(["content", "p 9B"], ascending=[False, True])
+fp = fp.sort_values("p 9B", ascending=False)
+missed[cols + ["shared", "content"]].to_csv(OUT / "missed.csv", index=False)
+fp[cols].to_csv(OUT / "false_pos.csv", index=False)
+TEXT = OUT / "text"
+TEXT.mkdir(exist_ok=True)
+text_cols = ["title", "criteria", "record"]
+missed[cols + ["shared", "content"] + text_cols].to_json(TEXT / "missed.jsonl", orient="records", lines=True,
+                                                          force_ascii=False)
+fp[cols + text_cols].to_json(TEXT / "false_pos.jsonl", orient="records", lines=True, force_ascii=False)
 
 n_inc, n_fin = len(inc), int(inc.label_final.sum())
 with open(OUT / "summary.md", "w") as f:

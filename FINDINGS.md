@@ -3242,7 +3242,8 @@ it without the hand labels.
 seeds 1–3, 4B, 9B; `runs/final/*/vllm/{test,test_other}_scores.jsonl`) and Jev (`results/jev_release/*/scores.csv`).
 Nothing is re-scored and nothing is chosen from it: a post-hoc reading of test errors for the paper's appendix, not a
 development step. Anything it suggests must be tested on val. Script:
-[scripts/error_analysis.py](scripts/error_analysis.py) → `results/error_analysis/{records.csv,missed.jsonl,false_pos.jsonl,summary.md}`.
+[scripts/error_analysis.py](scripts/error_analysis.py) → `results/error_analysis/{records.csv,missed.csv,false_pos.csv,summary.md}` (ids, labels, scores); the same
+missed and false-positive rows with title, criteria and abstract in `results/error_analysis/text/` (not committed).
 Each record is matched by PMID to the reference lists of its Cochrane review
 (`data/processed/cochrane/references.jsonl`): the version current for CLEF TAR 2019 for 29 of the 31 test reviews; CD011686
 (pub3, 2024) and CD012768 (pub4, 2025) were updated later and their lists are not used (corrected 2026-12-03; the
