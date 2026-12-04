@@ -241,6 +241,9 @@ Main points:
     [+1.0, +8.1], content +5.2 [+1.7, +9.7]), not the 4B/9B (MAP +3.3 / +0.6, CIs include 0; abstract WSS@95% −1.2 /
     −2.4). Test 0.8B: +1.6 [−0.5, +4.2] abs, +2.8 [+0.2, +5.7] content. Extra 0.8B row in tab:main, all sizes in
     app:title (user). The criteria-only 0.8B gets +2.8 from the title as a text line without retraining.
+56. **The HF adapters are the reported models (entry 62):** byte-identical weights; rescoring 6 test reviews shifts
+    some whole reviews by vLLM run-to-run noise (|dp| ≤ 0.036, one review ±1.5 MAP), sample means within 0.25.
+
 57. **Screening as a three-option question, frozen models, val (entry 63):** asking include / unclear / exclude
     instead of yes/no never improves ranking (fine-tuned: within ±1.7 at every size; untrained 0.8B/4B worse); the
     fine-tuned models hardly use "unclear" (mean P 0.06-0.10). Separating content-level from abstract-only includes
@@ -3549,6 +3552,29 @@ not part of the significance tests), all sizes in appendix `app:title`. On test 
 (+1.6 abs, CI includes 0; +2.8 content, CI excludes 0). The criteria carry most of the signal (title only −15 MAP); the
 criteria-only 0.8B gets most of the gain from the title as text without retraining, so the small model mainly lacks
 the topic named in one line.
+
+## 62. Uploaded adapters (josh-oo/screener-*) reproduce the reported scores; title adapters uploaded (2026-12-03 night)
+
+**What** (user, 2026-12-03): fresh download of `josh-oo/screener-{0.8B,4B,9B}` (own cache, force_download; commits
+3029884, 45c116a, 3c1fbcc), merge onto the pinned OneJev base, vLLM scoring with scripts/score_vllm.py (same settings,
+vLLM 0.34.0) of a sample of 6 test reviews (numpy default_rng(0): test CD010753, CD011571, CD012069; test_other
+CD012080, CD012233, CD012567; 20,014 records), compared with `runs/final/<run>/vllm` (the source of the paper tables).
+Seed 1 at every size (0.8B: seed 1 of the 3 the paper averages). `scripts/hf_verify.py`, `runs/hf-verify.sh` →
+`runs/hf_verify/report.md`, `per_review.csv`.
+
+**Result:** adapter files and merged weights byte-identical to runs/final (SHA-256) at all sizes. Scores: 12 of 18
+(size, review) pairs identical; in the other 6 every record moves by up to 0.036 (mean |dp| ≤ 0.0016, Spearman ≥
+0.99995). Per-review metrics within 0.5 points except 9B CD010753 (MAP abs 62.2 vs 63.7, content 50.0 vs 51.2); sample
+means within 0.25 points. Since the weights are identical, the differences are vLLM run-to-run variation (bf16 kernels,
+whole reviews shifted), not the upload.
+
+Also: `josh-oo/screener-0.8B` is public, 4B and 9B private (user, 2026-12-03: leave it public). Title adapters
+(entry 61, seed 1) uploaded to private repos `josh-oo/screener-{0.8B,4B,9B}-title` (`scripts/hf_upload_adapters.py
+--title`, `runs/hf-upload-title.sh`).
+
+**Meaning:** the public/private adapters are the reported models. Re-running vLLM can shift a single review's scores
+slightly, so single-review metrics in the paper carry about ±1.5 points of serving noise; macro means are unaffected at
+the reported precision on this sample.
 
 ## 63. Screening as a three-option question (include / unclear / exclude), frozen models, 17 val reviews (2026-12-03/04)
 
