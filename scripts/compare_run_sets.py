@@ -27,8 +27,11 @@ NAMES = {"MAP": "MAP", "WSS@95%": "WSS@95%", "TNR@95%": "TNR@95%"}
 
 
 def per_review(run, sdir, step):
-    files = sorted((ROOT / "runs" / run / sdir).glob("step-*.jsonl"))
-    f = files[-1] if step == "last" else ROOT / "runs" / run / sdir / f"step-{int(step):06d}.jsonl"
+    if sdir.startswith("vllm"):   # vLLM scores of the final weights (scripts/score_vllm.py), as the paper tables
+        f = ROOT / "runs" / run / sdir / "val_scores.jsonl"
+    else:
+        files = sorted((ROOT / "runs" / run / sdir).glob("step-*.jsonl"))
+        f = files[-1] if step == "last" else ROOT / "runs" / run / sdir / f"step-{int(step):06d}.jsonl"
     df = pd.read_json(f, lines=True)
     rows = []
     for level in ("abstract", "final"):

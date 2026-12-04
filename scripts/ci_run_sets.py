@@ -16,12 +16,15 @@ from screening import metrics  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("runs", nargs="+")
 ap.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3])
+ap.add_argument("--vllm", action="store_true", help="read runs/<run>/vllm/val_scores.jsonl (as the paper tables)")
 args = ap.parse_args()
 NAMES = ("MAP", "WSS@95%", "TNR@95%")
 
 
 def per_review(run):
-    df = pd.read_json(sorted((ROOT / "runs" / run / "val_scores").glob("step-*.jsonl"))[-1], lines=True)
+    f = (ROOT / "runs" / run / "vllm" / "val_scores.jsonl" if args.vllm
+         else sorted((ROOT / "runs" / run / "val_scores").glob("step-*.jsonl"))[-1])
+    df = pd.read_json(f, lines=True)
     rows = []
     for level in ("abstract", "final"):
         for rid, g in df.groupby("review_id"):

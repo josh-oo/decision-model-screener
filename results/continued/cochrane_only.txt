@@ -1,0 +1,29 @@
+== final/0.8B_cochrane_lr0.0001_seed{s} seeds [1, 2, 3]
+abstract MAP       56.0 [ 45.3,  66.7]  n=17
+abstract WSS@95%   60.1 [ 48.0,  71.3]  n=17
+abstract TNR@95%   67.9 [ 55.7,  79.0]  n=17
+final    MAP       57.1 [ 43.3,  70.2]  n=16
+final    WSS@95%   78.7 [ 72.3,  85.2]  n=16
+final    TNR@95%   86.3 [ 79.9,  92.5]  n=16
+
+== Cochrane only vs ours (continued)
+A = final/0.8B_cochrane_lr0.0001_seed{s} [val_scores]
+B = final/0.8B_cochrane_lr0.0001_dta_cont_seed{s} [val_scores]
+seeds [1, 2, 3]; mean over seeds per review, then over reviews
+abstract MAP      A  56.0  B  60.2  A-B  -4.1 [-11.8,  +3.9]  A>B in 5/17 reviews
+abstract WSS@95%  A  60.1  B  76.8  A-B -16.7 [-25.2,  -8.8]  A>B in 3/17 reviews
+abstract TNR@95%  A  67.9  B  85.5  A-B -17.5 [-26.5,  -9.2]  A>B in 3/17 reviews
+final    MAP      A  57.1  B  56.2  A-B  +1.0 [ -5.2,  +7.7]  A>B in 7/16 reviews
+final    WSS@95%  A  78.7  B  84.0  A-B  -5.3 [-11.0,  -0.1]  A>B in 7/16 reviews
+final    TNR@95%  A  86.3  B  91.6  A-B  -5.4 [-11.2,  -0.1]  A>B in 7/16 reviews
+
+== Cochrane only vs CLEF TAR only, 1 epoch
+A = final/0.8B_cochrane_lr0.0001_seed{s} [val_scores]
+B = final/0.8B_base_dta_seed{s} [val_scores]
+seeds [1, 2, 3]; mean over seeds per review, then over reviews
+abstract MAP      A  56.0  B  44.7  A-B +11.3 [ +1.3, +22.4]  A>B in 12/17 reviews
+abstract WSS@95%  A  60.1  B  70.2  A-B -10.1 [-20.8,  +0.5]  A>B in 7/17 reviews
+abstract TNR@95%  A  67.9  B  78.7  A-B -10.7 [-22.4,  +0.4]  A>B in 7/17 reviews
+final    MAP      A  57.1  B  39.5  A-B +17.6 [ +6.0, +29.4]  A>B in 12/16 reviews
+final    WSS@95%  A  78.7  B  75.4  A-B  +3.4 [ -5.6, +12.4]  A>B in 11/16 reviews
+final    TNR@95%  A  86.3  B  82.8  A-B  +3.5 [ -5.8, +12.6]  A>B in 11/16 reviews

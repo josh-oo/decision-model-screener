@@ -1,0 +1,50 @@
+Test, all 31 reviews (content level: 28), vLLM, last step; macro mean in %; cols abs MAP/WSS/TNR | content MAP/WSS/TNR
+0.8B continued (3 seeds)                        53.6   73.2   81.9   50.4   82.0   89.3
+0.8B old merge+new (3 seeds)                    53.2   72.7   81.4   50.9   81.6   88.8
+4B continued                                    58.6   76.5   85.5   58.5   84.0   91.3
+4B old                                          58.1   76.6   85.7   58.4   84.3   91.7
+9B continued                                    60.7   76.6   85.5   59.4   84.6   92.0
+9B old                                          60.2   77.2   86.1   59.0   84.6   91.9
+Reranker-0.6B fine-tuned, continued (3 seeds)   49.6   71.6   80.3   46.6   80.5   87.8
+Reranker-0.6B zero-shot                         28.0   58.8   66.3   21.8   67.1   73.8
+Reranker-4B zero-shot                           43.5   68.0   76.4   39.3   76.8   83.9
+
+0.8B: continued - old
+  abstract MAP       +0.4 [ -0.2,  +1.0]  better 18/31
+  abstract WSS@95%   +0.4 [ -0.2,  +1.1]  better 16/31
+  abstract TNR@95%   +0.5 [ -0.2,  +1.2]  better 16/31
+  final    MAP       -0.5 [ -1.5,  +0.7]  better 11/28
+  final    WSS@95%   +0.5 [ +0.0,  +1.1]  better 14/28
+  final    TNR@95%   +0.5 [ +0.0,  +1.2]  better 14/28
+
+4B: continued - old (1 seed)
+  abstract MAP       +0.5 [ -0.4,  +1.5]  better 20/31
+  abstract WSS@95%   -0.1 [ -1.0,  +0.6]  better 19/31
+  abstract TNR@95%   -0.2 [ -1.2,  +0.7]  better 19/31
+  final    MAP       +0.1 [ -1.0,  +1.0]  better 16/28
+  final    WSS@95%   -0.3 [ -0.7,  +0.1]  better 12/28
+  final    TNR@95%   -0.3 [ -0.7,  +0.1]  better 12/28
+
+9B: continued - old (1 seed)
+  abstract MAP       +0.5 [ -0.1,  +1.2]  better 18/31
+  abstract WSS@95%   -0.6 [ -1.4,  +0.1]  better 12/31
+  abstract TNR@95%   -0.6 [ -1.5,  +0.1]  better 12/31
+  final    MAP       +0.4 [ -0.8,  +1.8]  better 13/28
+  final    WSS@95%   +0.1 [ -0.5,  +0.6]  better 11/28
+  final    TNR@95%   +0.1 [ -0.5,  +0.7]  better 11/28
+
+Reranker-0.6B fine-tuned - our 0.8B (both continued, 3 seeds)
+  abstract MAP       -4.1 [ -6.7,  -1.7]  better 9/31
+  abstract WSS@95%   -1.6 [ -3.4,  +0.4]  better 7/31
+  abstract TNR@95%   -1.6 [ -3.5,  +0.6]  better 7/31
+  final    MAP       -3.9 [ -7.5,  -0.0]  better 6/28
+  final    WSS@95%   -1.5 [ -3.0,  -0.1]  better 9/28
+  final    TNR@95%   -1.5 [ -3.1,  -0.0]  better 8/28
+
+By split: Reranker-0.6B fine-tuned (continued) - our 0.8B (continued), 3 seeds each
+  val (17)                 MAP abstract reranker  60.2  ours  60.2  diff  -0.0 [ -2.7,  +2.8]  reranker better 8/17
+  val (17)                 MAP final    reranker  59.2  ours  56.0  diff  +3.2 [ -1.5, +10.0]  reranker better 6/16
+  test Intervention (20)   MAP abstract reranker  56.1  ours  59.8  diff  -3.7 [ -6.7,  -0.8]  reranker better 6/20
+  test Intervention (20)   MAP final    reranker  53.5  ours  58.3  diff  -4.8 [ -8.8,  -0.6]  reranker better 4/18
+  test other types (11)    MAP abstract reranker  37.7  ours  42.4  diff  -4.8 [ -9.9,  -0.8]  reranker better 3/11
+  test other types (11)    MAP final    reranker  34.1  ours  36.3  diff  -2.2 [ -8.9,  +5.7]  reranker better 2/10
