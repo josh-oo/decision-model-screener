@@ -11,7 +11,13 @@ model repo createdAt 2026-09-22T02:51:43Z (revision e2eb4054, the one we pin); G
 
 ## Supports (our text)
 
-- related_work.tex (Neural screening models, 2026-12-04): "In the second half of 2026, open decision models
+- (superseded 2026-12-04, same day: citation replaced by zhang2026medjev, user: cite the one with a paper; Ma's
+  release is no longer cited in the paper) related_work.tex (Neural screening models, rewritten 2026-12-04): "Open decision
+  models have recently been fine-tuned for medical tasks, but neither of them matches screening. MedJev extracts
+  predefined clinical variables from free-text clinical notes~\citep{ma2026medjev}: it reads a patient's note, not a
+  study record." Supported by the tagline ("extraction of predefined clinical variables from free-text clinical
+  notes") and the training table ("23,719 notes"). "recently": released September 2026 (dates above).
+- (superseded 2026-12-04) related_work.tex: "In the second half of 2026, open decision models
   were fine-tuned for two medical tasks, both outside screening: MedJev extracts clinical variables from free-text
   notes~\citep{ma2026medjev}, and TrialJev scores whether a patient is eligible for a clinical trial~\citep{ibrahim2026trialjev}."
   "second half of 2026": MedJev released September 2026 (dates above), TrialJev arXiv v1 (6 Nov 2026,
