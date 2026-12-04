@@ -231,6 +231,10 @@ Main points:
     72.1 / l2 65.3 and vs the per-review best of the three 74.4 (+3.9, Holm .28); 4B 73.2 on par (−1.2); 0.8B 64.3
     (−10.1, Holm .03); zero-shot vs active learning. Their published WSS@95 code divides by the include count without
     the start include (5–11 points more here; no reason given, their text cites Cohen 2006).
+53. **Where a decision model does better: TREC CT 2022 (entry 59, test year once, no TREC training):** separating
+    eligible from excluded patients, the 3-option decision model beats a reranker of the same size, untrained and
+    trained with the same screening data, by 6 to 14 AUROC points at 4B and 9B (Holm p ≤ .0002); 0.8B small and not
+    significant. On relevant vs not relevant the rerankers are equal or ahead.
 57. **Screening as a three-option question, frozen models, val (entry 63):** asking include / unclear / exclude
     instead of yes/no never improves ranking (fine-tuned: within ±1.7 at every size; untrained 0.8B/4B worse); the
     fine-tuned models hardly use "unclear" (mean P 0.06-0.10). Separating content-level from abstract-only includes
@@ -3416,6 +3420,51 @@ per-review best of their three configurations (standard definition: mean 74.4, m
 three [95% CI], reviews better, Holm over 3 sizes: 0.8B −10.1 [−17.5, −3.1] 8/23 .032; 4B −1.2 [−8.5, +5.8] 14/23
 .76; 9B +3.9 [−0.7, +9.1] 15/23 .28. Sensitivity: start records removed from N, R and the order (asreview-insights
 style) changes their means by ≤ 0.4. `results/synergy_test/asreview_strict.csv`.
+
+## 59. Decision models vs rerankers on patient–trial matching, TREC Clinical Trials 2022 (2026-12-01/02, written up 2026-12-03)
+
+**What.** Design fixed before scoring (paper/NOTES.md 2026-12-01, two entries): every judged (patient, trial) pair of
+TREC CT 2022 (50 topics, 35,394 pairs: 3,939 eligible / 3,036 excluded / 28,419 not relevant; the track overview
+reports 35,394 judged pairs with 3,949 / 3,047 / 28,481, which do not add up to 35,394, so our counts are the qrels
+file's), trials from the 2021-04-27 ClinicalTrials.gov snapshot. No TREC training for the main rows; 2022 scored once
+per frozen model; nothing chosen on 2021. Trial = criteria side (state / Query), patient = record side (instructions /
+Document). Decision models (untrained and fine-tuned screening models, 0.8B seeds 1–3, 4B, 9B): one 3-option Choice
+(eligible / excluded / not relevant, option texts from the TREC 2021 assessor instructions). Rerankers (Qwen3-Reranker
+0.6B / 4B / 8B zero-shot and fine-tuned with our screening recipe, entry 51): one relevance score, two fixed
+instructions (relevance; eligibility), both reported, eligibility = main row (fixed by argument before scoring). No
+prompt truncated. Scripts: `scripts/trec_ct_rows.py`, `scripts/score_trec_ct.py`, `scripts/trec_ct_report.py` →
+`results/trec_ct/{report_2022.md, summary_2022.csv, paired_2022.csv, paper_tests_2022.csv, paper_rows_2022.tex}`.
+Main metric: per topic AUROC eligible vs excluded among the relevant pairs (decision: p_el / (p_el + p_ex)), mean over
+the 50 topics; paired randomization test over topics, Holm over the 12 main-metric comparisons (3 sizes × untrained /
+fine-tuned × 2 instructions).
+
+**Result (mean over topics, %; reranker [eligibility instruction]).**
+
+| Size | Reranker zero-shot | Reranker fine-tuned | OneJev untrained | OneJev fine-tuned |
+|---|---|---|---|---|
+| AUROC eligible vs excluded, 0.6B / 0.8B | 60.8 | 65.2 | 66.2 | 67.8 |
+| 4B | 71.5 | 76.5 | 83.1 | 82.7 |
+| 8B / 9B | 76.7 | 77.6 | 84.3 | 85.6 |
+| AUROC relevant vs not, 0.6B / 0.8B | 86.4 | 85.2 | 83.0 | 86.8 |
+| 4B | 89.6 | 89.4 | 85.3 | 87.6 |
+| 8B / 9B | 89.4 | 89.2 | 84.2 | 88.3 |
+| NDCG@10 (gains 2/1/0), 4B | 76.0 | 76.5 | 74.8 | 78.2 |
+| 8B / 9B | 78.2 | 77.3 | 77.4 | 80.6 |
+
+Decision − reranker on the main metric (both instructions; Holm over 12): fine-tuned 4B +6.3 / +8.2 (39, 43 of 50
+topics; Holm p ≤ .0002), fine-tuned 9B vs 8B +8.0 / +9.2 (44, 43; ≤ .0001), untrained 4B +11.6 / +13.8, untrained 9B
++7.6 / +10.3 (all ≤ .0001); 0.8B vs 0.6B fine-tuned +2.6 / +3.7 (Holm .13 / .07), untrained +5.5 / +6.2 (.059 / .022).
+On relevant vs not relevant the rerankers are equal or ahead (fine-tuned 4B −1.8 / −2.1, bootstrap CIs below 0).
+Training-data ablation (0.8B, 3 seeds, stage 2 = DTA + 14,238 TREC CT 2021 rows): eligible vs excluded 67.8 → 79.7
+(+11.9 [+8.7, +14.9]); the equal-data Reranker-0.6B + TREC 73.7 / 75.1; screening val unchanged for both (MAP abs
++0.2 / +0.7).
+
+**Meaning.** Where the question has more than two answers, here whether a relevant patient is eligible or excluded, the
+decision model separates the classes clearly better than a reranker of the same size, untrained or trained with the
+same screening data, at 4B and 9B (+6 to +14 AUROC points). A single relevance score cannot express "relevant but
+excluded"; the rerankers are as good or better at the relevance distinction they are built for. At 0.8B the gap is
+small without in-domain data. This is the case for a decision model that Table tab:reranker (a tie on binary
+screening) cannot make. Speed (pairs/s, 2022): decision 204 / 39 / 21, reranker 290 / 48 / 27 (0.8B/0.6B, 4B, 9B/8B).
 
 ## 63. Screening as a three-option question (include / unclear / exclude), frozen models, 17 val reviews (2026-12-03/04)
 

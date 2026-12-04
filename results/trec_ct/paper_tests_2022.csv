@@ -1,0 +1,13 @@
+A,B,A-B,A>B,p,p Holm
+untrained 0.8B,reranker zero-shot 0.6B [relevant],6.2,32/50,0.0055,0.022
+untrained 0.8B,reranker zero-shot 0.6B [eligible],5.5,28/50,0.0198,0.0594
+untrained 4B,reranker zero-shot 4B [relevant],13.8,46/50,0.0,0.0001
+untrained 4B,reranker zero-shot 4B [eligible],11.6,45/50,0.0,0.0001
+untrained 9B,reranker zero-shot 8B [relevant],10.3,46/50,0.0,0.0001
+untrained 9B,reranker zero-shot 8B [eligible],7.6,42/50,0.0,0.0001
+fine-tuned 0.8B,reranker fine-tuned 0.6B [relevant],3.7,33/50,0.035,0.0701
+fine-tuned 0.8B,reranker fine-tuned 0.6B [eligible],2.6,32/50,0.1325,0.1325
+fine-tuned 4B,reranker fine-tuned 4B [relevant],8.2,43/50,0.0,0.0001
+fine-tuned 4B,reranker fine-tuned 4B [eligible],6.3,39/50,0.0,0.0002
+fine-tuned 9B,reranker fine-tuned 8B [relevant],9.2,43/50,0.0,0.0001
+fine-tuned 9B,reranker fine-tuned 8B [eligible],8.0,44/50,0.0,0.0001
