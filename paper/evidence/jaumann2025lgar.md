@@ -42,6 +42,7 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - results.tex (Speed and cost, 2026-12-03): "LGAR (\$0.64 per 1{,}000), whose 70B LLM generates a graded judgement for every record, and LGAR additionally runs monoT5-3B on a GPU to break ties." Supported by the Abstract ("LLM-based graded relevance scorer and a dense re-ranker"), Introduction ("A dense ranker (Nogueira et al., 2020) then re-ranks the sets of abstracts with the same score") and Table 2 caption ("All LLM-based models use Llama3.3-70B"); the cost is ours (FINDINGS 28, 42).
 - discussion.tex (2026-12-03): "LGAR generates text with a 70B model for every record" (same support).
 - (2026-12-04, duplicate citations removed, user) evaluation.tex: citation kept at the first mention ("As LGAR~\citep{jaumann2025lgar} does on this benchmark"); removed as a duplicate from "the LGAR pipeline, which reports the highest MAP among the zero-shot systems it compares with" in Baselines.
+- results.tex (2026-12-08, no \cite: LGAR cited earlier): "Our models see a review only through its selection criteria, while LGAR also uses the review title." Supported by the code excerpts "LGAR inputs" below (system message with title and research questions; re-ranker query = title + research questions in that configuration) and the Table 2 row "LGAR (T+R, monoT5)"; criteria in the user message: FINDINGS "Where the LGAR criteria and research questions come from".
 
 ## Excerpts (verbatim)
 
@@ -178,3 +179,26 @@ Appendix A.2:
 Limitations (label level):
 
 > Hence, strictly speaking, both datasets that we use in this study provide relevance labels that correspond to the full text screening stage.
+
+LGAR inputs:
+
+Code (released implementation, commit 49e94170dd0ff9388d0dfefecf8eec4692e8f05d, our copy in `external/lgar`, read 2026-12-08), `implementation/src/prompts/system_message_templates.py`, lines 1-3:
+
+> ```
+> system_message_rq = """
+> You are a researcher conducting a systematic literature review (SLR) with the title '{title}'. The review aims to answer the following research questions: '{research_questions}'\nYour task is to decide how relevant the provided paper is to the review, given a list of criteria. A paper is relevant if all inclusion criteria but none of the exclusion criteria are met.
+> """
+> ```
+
+`implementation/src/utils/data_utils.py`, lines 26-33:
+
+> ```
+>     query = slr_infos_df["title"]
+>     if config.llm_client_config.system_message_type == "system_message_rq":
+>         print("Using title and research questions as query.")
+>         research_questions = slr_infos_df["research_questions"].replace("\n", "")
+>         research_questions = research_questions.replace("- ", "")
+>         query = slr_infos_df["title"] + " " + research_questions
+>     else:
+>         print("Using only title as query.")
+> ```
