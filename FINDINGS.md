@@ -174,9 +174,10 @@ Main points:
     / 4B / 9B are within ±0.6 of the old models on test (MAP abs 53.6 / 58.6 / 60.7). Qwen3-Reranker-0.6B fine-tuned
     with the same recipe (3 seeds) ties our 0.8B on val but is **4.1 MAP abs below on test** [−6.7, −1.7] (22/31
     reviews), at 1.45× the speed (423 vs 290 rec/s). Zero-shot Reranker-4B: 43.5.
-43. **Threshold fixed in advance on val, test once (entry 47):** the 0.8B keeps 97.8% of the content-level and 93.2%
-    of the abstract-level includes per review while removing 77.8% of the records (4B/9B: ~99% content, 81–82%
-    removed); 13 of 31 reviews fall below 95% at the abstract level at every size.
+43. **Threshold fixed in advance on val, test once (entries 47, 65):** the 0.8B keeps 97.7% of the content-level and
+    93.2% of the abstract-level includes per review while removing 77.8% of the records (4B/9B: ~99% content, 81–82%
+    removed); 13 of 31 reviews fall below 95% at the abstract level at every size. Specificity 81–85%, precision
+    22–27% (abstract level; base rate 5.6%); the sizes' CIs overlap on every metric.
 41. **Stage 2 with the continued stage-1 adapter, now the recipe (entry 45):** continuing the stage-1 adapter
     instead is level at the abstract level (MAP 60.2 vs 60.2) and slightly worse at the content level (MAP −1.2,
     WSS@95% −0.5, CIs exclude 0, 2/16 reviews better); 0.8B, 3 seeds, val. Adopted anyway as cleaner (user).
@@ -3733,3 +3734,25 @@ published review's criteria, evaluation.tex), which may carry more information t
 (3) PubMed 2026 vs 2019 baseline; (4) review set: their Table 3 mixes 4 review types, Table 4's intervention row has
 no stated split; (5) no per-review scores or runs of theirs, so no paired test. Usable in related work / results as
 "on the same reviews and labels, in their metrics", with these caveats.
+
+## 65. Specificity and precision at the fixed threshold, 31 test reviews (2026-12-08)
+
+**Run** ([scripts/fixed_threshold_metrics.py](scripts/fixed_threshold_metrics.py); outputs
+`results/test_all/fixed_threshold_metrics.csv`, `fixed_threshold_per_review.csv`): no new scoring. Same thresholds and
+models as entry 47 (frozen continued-adapter models; 0.8B: per-review mean over seeds 1–3). Per review and label level:
+sensitivity, specificity, precision, F1, records removed; macro over 31 reviews (content level: 28 with a content-level
+include), 95% bootstrap CI over reviews (10,000, seed 0). Sensitivity and removed checked against entry 47.
+
+| Model | Sens abs | Spec abs | Prec abs | Sens content | Spec content | Prec content | Removed |
+|---|---|---|---|---|---|---|---|
+| 0.8B (3 seeds) | 93.2 [89.9, 96.0] | 81.0 [74.7, 86.3] | 22.3 [16.1, 29.5] | 97.7 | 78.5 | 13.0 | 77.8 |
+| 4B | 92.9 [89.2, 96.1] | 84.5 [78.6, 89.5] | 26.8 [19.7, 34.2] | 98.8 | 82.0 | 15.3 | 81.0 |
+| 9B | 92.7 [89.5, 95.7] | 85.2 [79.5, 89.8] | 26.5 [19.8, 33.6] | 99.0 | 82.8 | 15.4 | 81.8 |
+
+Base rate: 5.6% abstract-level and 3.2% content-level includes per review (macro). Entry 47's 0.8B content sensitivity
+97.8 was the mean of the rounded seed values; unrounded it is 97.7 (paper corrected).
+
+**Meaning:** larger models are 3–4 points more specific at the same sensitivity, but the CIs over reviews overlap on
+every metric. Precision is low because includes are rare and the threshold targets 95% sensitivity. In the paper as
+Table tab:threshold (a table, since whiskers of the three sizes would overlap).
+
