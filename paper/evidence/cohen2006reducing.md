@@ -5,6 +5,7 @@ Source: Cohen, Hersh, Peterson, Yen, JAMIA 13(2):206-219, 2006, full text (PMC14
 ## Supports (our text)
 
 - evaluation.tex: "work saved over sampling at 95\% recall (WSS@95\%)~\citep{cohen2006reducing}"
+- evaluation.tex (2026-12-08): "We compute three metrics per review and macro-average them over reviews: MAP and work saved over sampling (WSS@95\%)~\citep{cohen2006reducing}, both official measures of CLEF TAR 2019, and TNR@95\%, which LGAR~\citep{jaumann2025lgar} adds on this benchmark." WSS as defined by Cohen et al.
 - (planned) evaluation-landscape table in the paper
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning~\citep{cormack2014evaluation,vandeschoot2021asreview} and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
