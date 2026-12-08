@@ -26,6 +26,10 @@ Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2019 TAR overview, CEUR-WS Vol-23
 - (2026-12-04, duplicate citations removed, user) evaluation.tex: citation kept only in the Benchmark paragraph; removed as duplicates from "a metric of the CLEF TAR evaluation" (MAP) and "the official CLEF TAR 2019 runs".
 - evaluation.tex (2026-12-04, user asked to check the claim): "Two of them, mean average precision (MAP) and work saved over sampling (WSS@95\%)~\citep{cohen2006reducing}, are among the official measures of CLEF TAR 2019." Supported by Section 4 (Subtask 2 list: Average Precision; WSS @r) and the WSS95 column of the results tables (excerpts below). No citation of kanoulas2019clef at this sentence: cited once in the Benchmark paragraph of the same section. TNR@95% is not a CLEF TAR measure.
 
+- latex/sections/related_work.tex (2026-12-08): "CLEF TAR 2019 also posed the search without a Boolean query as its Subtask~1: given the review's title and parts of its protocol, systems rank all of PubMed. It received no runs~\citep{kanoulas2019clef}." Supported by Section 3.1 (input: title, parts of the protocol, the PubMed database; output: a ranked list of PubMed articles) and Section 5 ("For Subtask 1, we received no runs."); excerpts at the end of this file.
+
+- latex/sections/evaluation.tex (2026-12-08, no citation of its own, refers to the related-work paragraph): "We test this on the 20 intervention test reviews, in the setting of CLEF TAR 2019 Subtask~1 (No Boolean Search), which received no runs at the lab (\S\ref{sec:related})." Same excerpts (Sections 3.1 and 5).
+
 ## Evaluation datasets and metrics (verbatim)
 
 Abstract (p. 1):
@@ -115,3 +119,19 @@ Section 2.3, Relevance Labels (p. 6) (two label levels):
 Section 3.2, Subtask 2: Title and Abstract Screening (p. 8) (ranking):
 
 > Given the results of the Boolean Search from the first stage of the systematic review process as the starting point, participants are asked to rank the set of abstracts.
+
+Section 3.1, Subtask 1: No Boolean Search (pp. 7-8) (search without a Boolean query; added 2026-12-08, text extracted from the PDF):
+
+> Prior to constructing a Boolean Query researchers have to design and write a systematic review protocol that in detail defines what constitutes a relevant study for their review. In this experimental task of the TAR lab, participants are provided with the relevant pieces of a protocol, in an attempt to complete search effectively and efficiently by-passing the construction of the Boolean query.
+>
+> In particular, for each systematic review that needs to be conducted (also referred to as topic in the IR terminology), participants are provided with the following input data:
+> 1. topic ID;
+> 2. the title of the review written by Cochrane experts;
+> 3. parts of the protocol;
+> 4. the PubMed database, provided by the National Center for Biotechnology Information (NCBI), part of the U.S. National Library of Medicine (NLM).
+>
+> For each one of these topics participants are asked to submit: (a) a ranked linked of PubMed articles, and (b) a threshold over this ranked list.
+
+Section 5, Results (p. 10) (no Subtask 1 runs):
+
+> The 2019 task received submissions from 3 teams, all from Europe, including one team from The Netherlands (UvA), one team from the UK (Sheffield), and one team from Italy (UNIPD). For Subtask 1, we received no runs. For Subtask 2, we received 36 runs from the three teams.

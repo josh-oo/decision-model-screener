@@ -253,6 +253,13 @@ Main points:
     Holm) at every size (e.g. fine-tuned 4B abstract MAP 66.2 vs 3.1, include split 85.1 vs 64.1); the reranker gives
     all three statements the same P(yes), so it cannot represent the options.
 
+58. **Search without a Boolean query in the metrics of Lagopoulos & Tsoumakas 2020 (entry 64, frozen scores, no
+    re-scoring):** CLEF TAR 2019 Subtask 1 got no runs at the lab, but L&T ran a Boolean-free search on the 2019
+    reviews. On their 16 intervention test reviews and their updated labels, recall@5000 is 98.1 (0.8B, 3 seeds) / 98.9
+    (9B) and MAP 0.54 / 0.68. They report 72.4 / 0.099 on 26 reviews of 4 types (Table 3) and 82.3 / 0.092 for their
+    intervention row (Table 4, split not stated), with a stage that uses the review's own labels. Inputs, PubMed
+    snapshot, date limit and review set differ, so this is a related-work comparison, not a same-records one.
+
 ## Common setup
 
 Applies to every entry unless the entry says otherwise.
@@ -3664,3 +3671,65 @@ Decision model: include - exclude at least 5.2 points in every review (untrained
 Time for the three statements: reranker 2.9-3.1x its binary time, decision model 1.00-1.06x. In the paper in Appendix
 app:reranker (Table tab:screen3, merged with the binary reranker comparison). Open: statement in the Query instead of the Instruct (one wording tried); test once
 after the metric is fixed in NOTES.
+
+## 64. Search without a Boolean query in the metrics of Lagopoulos & Tsoumakas 2020 (2026-12-08)
+
+**Why.** CLEF TAR 2019 defined the search without a Boolean query as Subtask 1 and received no runs (overview §5).
+Lagopoulos & Tsoumakas 2020 ("From Protocol to Screening", arXiv 2011.09752, no venue found) later ran a Boolean-free
+search on the CLEF TAR 2019 reviews: Elasticsearch over the PubMed 2019 baseline with the review title and objective
+as queries, then an inter-review learning-to-rank stage and an intra-review relevance-feedback stage (uses the
+review's own labels). So "first results on Subtask 1" does not hold. Question: how do our frozen dense-search rankings
+(entry 50) compare in their metrics?
+
+Citation sweep (2026-12-08): all 95 papers citing the 2019 overview on Semantic Scholar (titles, abstracts, citation
+contexts; candidates read). Only two run Subtask 1: L&T 2020 (above) and Clipa & Di Nunzio 2020 (Information 11(2):103):
+"We chose subtask1 (T1) of the 2018 and 2019 tracks [...] T1 uses as dataset all the articles present on PUBMED"
+(Terrier lexical models, query expansion + pseudo-relevance feedback, rank fusion; 2018 and 2019 T1 topics merged, so
+no 2019-only number; P@k, NDCG@k, R@R in image tables). The rest rank the Boolean set (Subtask 2), build Boolean
+queries, or only cite the collection; FASS-BSLR (IEEE Access 2024, own dataset) could not be read. Not covered: work
+that uses the 2019 Task 1 files without citing the overview, and papers Semantic Scholar does not index.
+
+**Data.** Their fork of the CLEF-TAR repo (github.com/sakrifor/tar, commit in
+`data/raw/sakrifor_tar_2019task1/COMMIT`) has the 2019 Task 1 files that the official repo lacks: topics, protocols,
+official Task 1 qrels (abstract, content) and their updated content-level qrels (`task1.test.new.*.2020.qrels`,
+Cochrane included studies scraped; 708 relevant over 18 intervention reviews, 623 `EXISTS` + 85 `NEW`). Their test set:
+16 intervention reviews, all among our 20 (missing: CD011140, CD011571, CD012164, CD012342). The official Task 1
+abstract qrels contain our Boolean-set abstract-level includes (checked) but more records (1,315 vs 937 over the 20
+reviews), so they are not identical to the Task 2 labels we report elsewhere; not investigated.
+
+**Method.** `scripts/dense_lagopoulos_compare.py`, from the frozen score files of runs/dense-cont.sh and
+runs/dense-9b-cont.sh (no model run; test already scored once per frozen model in entry 50). Rankings of the top
+K = 50,000 of the HyDE-Llama MedCPT search: MedCPT order, and P(include) of 0.8B seeds 1-3 (mean over seeds) and 9B.
+Every relevant PMID is in the denominator, also outside the top 50k or the date range. Macro over reviews; AP over the
+50k list (AP@5000 over the top 5000, the CLEF run cap, is the same to 0.001); last_rel = rank of the last relevant found.
+Outputs: `results/dense_search/lagopoulos_compare.md`, `lagopoulos_per_review.csv`.
+
+**Result, their 16 intervention test reviews** (recall in %):
+
+| Labels | Ranking | R@100 | R@1000 | R@5000 | R@50k | MAP | last_rel |
+|---|---|---|---|---|---|---|---|
+| CLEF Task 1 abs | MedCPT | 33.9 | 63.8 | 83.8 | 92.8 | 0.161 | 20,997 |
+| | 0.8B (3 seeds) | 55.5 | 79.2 | 89.7 | 92.8 | 0.427 | 10,164 |
+| | 9B | 59.6 | 83.6 | 91.1 | 92.8 | 0.504 | 7,512 |
+| CLEF Task 1 content | MedCPT | 51.7 | 78.9 | 91.5 | 96.6 | 0.162 | 8,873 |
+| | 0.8B (3 seeds) | 75.4 | 89.7 | 95.1 | 96.6 | 0.464 | 5,984 |
+| | 9B | 84.2 | 92.8 | 95.9 | 96.6 | 0.597 | 4,344 |
+| L&T 2020 | MedCPT | 52.6 | 81.8 | 93.7 | 99.1 | 0.187 | 8,976 |
+| | 0.8B (3 seeds) | 79.0 | 92.7 | 98.1 | 99.1 | 0.536 | 3,077 |
+| | 9B | 87.6 | 95.8 | 98.9 | 99.1 | 0.677 | 2,227 |
+
+Their numbers (L&T 2020 labels): test set, 26 reviews of 4 types (Table 3): initial retrieval R@5000 50.6, MAP 0.041,
+last_rel 50,218; inter-review 55.7 / 0.049; intra-review (uses labels) 72.4 / 0.099 / 5,638; Table 8: hybrid 73.3 /
+0.097 (R@100 18.8), AUTO-TAR 70.4 / 0.093, PubMed 31.4 / 0.016. Intervention row of Table 4 (train/test split not
+stated): primary 64.0 / 0.042, inter 64.6 / 0.048, intra 82.3 / 0.092. All 20 of our reviews: same picture (L&T labels:
+0.8B 98.3 / 0.570, 9B 99.0 / 0.713).
+
+**Meaning.** On their reviews and labels, our zero-shot pipeline finds almost all relevant studies within 5,000 records
+(98-99% vs their 72-82%) and has 5-7x their MAP; even our first stage alone (MedCPT, 93.7 R@5000) is above their
+full pipeline, which uses the review's labels. Not a same-records comparison: (1) inputs: they query with title +
+objective, our HyDE query comes from the selection criteria of the published review (CLEF's protocol files hold the
+published review's criteria, evaluation.tex), which may carry more information than the protocol objective;
+(2) we restrict candidates to the review's search date range (from the Subtask 2 topic file), they state no date limit;
+(3) PubMed 2026 vs 2019 baseline; (4) review set: their Table 3 mixes 4 review types, Table 4's intervention row has
+no stated split; (5) no per-review scores or runs of theirs, so no paired test. Usable in related work / results as
+"on the same reviews and labels, in their metrics", with these caveats.
