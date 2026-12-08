@@ -1,9 +1,9 @@
 r"""LaTeX rows of the paper's main table (tab:main): all 31 test reviews and per review type, abstract and content level,
 MAP / WSS@95% / TNR@95%, records per second. Bold = best value of the column within its level (ties all bold).
 Markers, fine-tuned rows, every column (results/test_all/markers.csv: paired randomization test over the reviews of
-the column group, Holm over the 36 comparisons of the fine-tuned models with Jev and LGAR in that group):
-\sigup = significantly better than both Jev and LGAR, \sigdown = significantly worse than at least one of them
-(p Holm < 0.05). The macros are defined in acl_latex.tex.
+the column group, Holm over the 90 comparisons of the fine-tuned models with the five baselines in that group; until
+2026-12-08 Jev and LGAR only, 36 comparisons, same markers): \sigup = significantly better than every baseline,
+\sigdown = significantly worse than at least one of them (p Holm < 0.05). The macros are defined in acl_latex.tex.
 From results/test_all/{summary.csv,by_type.csv,markers.csv} and the speeds printed by scripts/test_all_report.py (run it first).
 
   .venv/bin/python scripts/main_table_tex.py   -> results/test_all/main_table_rows.tex (paste into paper/latex/sections/results.tex)
@@ -33,11 +33,11 @@ SPEED_KEY = {"fine-tuned 0.8B": "fine-tuned 0.8B", "fine-tuned 0.8B + review tit
 
 
 def marker(level, system, metric, group):
-    """\\sigup / \\sigdown / '' for a fine-tuned system's cell against both API baselines."""
-    if system not in ("fine-tuned 0.8B", "fine-tuned 4B", "fine-tuned 9B"):   # the 36 tests per group; the title row
+    """\\sigup / \\sigdown / '' for a fine-tuned system's cell against the five baselines."""
+    if system not in ("fine-tuned 0.8B", "fine-tuned 4B", "fine-tuned 9B"):   # the 90 tests per group; the title row
         return ""                                                             # (input ablation, 2026-12-03) has none
     r = mk[(mk.group == group) & (mk.level == level) & (mk.metric == metric) & (mk.system == system)]
-    assert len(r) == 2, (group, level, system, metric)
+    assert len(r) == 5, (group, level, system, metric)
     sig = r["p Holm"] < ALPHA
     if (sig & (r["A-B"] < 0)).any():
         return "\\sigdown"

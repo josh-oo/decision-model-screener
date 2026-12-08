@@ -100,15 +100,16 @@ assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18})).al
 pairs.to_csv(OUT / "paired.csv", index=False)
 
 
-# Markers of Table tab:main (2026-11-30, NOTES Decisions): every column group (All 31 and each review type), each
-# fine-tuned size vs Jev and vs LGAR, paired randomization test over the reviews of the group, Holm over the 36
-# comparisons of each column group (3 sizes x 3 metrics x 2 levels x 2 baselines).
+# Markers of Table tab:main (2026-11-30, NOTES Decisions; all five baselines since 2026-12-08): every column group (All
+# 31 and each review type), each fine-tuned size vs every baseline of the table, paired randomization test over the
+# reviews of the group, Holm over the 90 comparisons of each column group (3 sizes x 3 metrics x 2 levels x 5 baselines).
 GROUPS = {"All": None, **{t: t for t in TYPES}}
+BASELINES = ("Jev (API)", "LGAR (API)", "monoT5-3B", "MedCPT bi-encoder", "BM25")
 mk = []
 for g, t in GROUPS.items():
     sub = per if t is None else per[per.type == t]
     for size in ("0.8B", "4B", "9B"):
-        for other in ("Jev (API)", "LGAR (API)"):
+        for other in BASELINES:
             for (lvl, m), ga in sub[sub.system == f"fine-tuned {size}"].groupby(["level", "metric"]):
                 if m not in TABLE_METRICS:
                     continue
@@ -120,7 +121,7 @@ for g, t in GROUPS.items():
 mk = pd.DataFrame(mk)
 mk["p Holm"] = pd.concat([holm(x.p) for _, x in mk.groupby("group")])
 mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
-assert (mk.groupby("group").size() == 36).all()
+assert (mk.groupby("group").size() == 90).all()
 mk.to_csv(OUT / "markers.csv", index=False)
 
 md = ["# All 31 CLEF TAR 2019 Task 2 test reviews", "", "Written by scripts/test_all_report.py. Macro over reviews; "
