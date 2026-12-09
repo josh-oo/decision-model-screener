@@ -179,7 +179,7 @@ Main points:
     removed); 13 of 31 reviews fall below 95% at the abstract level at every size. Specificity 81–85%, precision
     22–27% (abstract level; base rate 5.6%); the sizes' CIs overlap on every metric. BM25 with a share of every review
     fixed on val the same way (top 84.5%) removes only 15.4% at 6.2% precision (entry 66). The per-review score at 95%
-    recall spans 0.02–0.96 (9B), 13/31 reviews below the fixed threshold (entry 66).
+    recall spans 0.05–0.98 on val (9B; 6/17 reviews below the fixed threshold, 13/31 on test; entry 66).
 41. **Stage 2 with the continued stage-1 adapter, now the recipe (entry 45):** continuing the stage-1 adapter
     instead is level at the abstract level (MAP 60.2 vs 60.2) and slightly worse at the content level (MAP −1.2,
     WSS@95% −0.5, CIs exclude 0, 2/16 reviews better); 0.8B, 3 seeds, val. Adopted anyway as cleaner (user).
@@ -3782,15 +3782,19 @@ above chance, against 78–82% removed by PicoJev at a similar sensitivity. The 
 the appendix (ROC-AUC section); BM25 numbers in the main text.
 
 **Figure replaced (2026-12-09, user):** the sensitivity/specificity/precision boxplots are out of the paper. Instead,
-[scripts/plot_threshold95.py](scripts/plot_threshold95.py) (`results/test_all/threshold95_per_review.csv`,
-`paper/latex/figures/threshold95_test.tex`, Figure fig:threshold95): per test review, the score at which it reaches 95%
-abstract-level recall, against the fixed val threshold. It depends heavily on the review:
+[scripts/plot_threshold95.py](scripts/plot_threshold95.py) (`results/test_all/threshold95_per_review.csv`, val and test,
+`paper/latex/figures/threshold95_test.tex`, Figure fig:threshold95): per review, the score at which it reaches 95%
+abstract-level recall, against the threshold fixed on the pooled val includes. The figure shows the 17 val reviews,
+the scores the threshold is fixed from (user); test only in the text. It depends heavily on the review:
 
 | | Fixed (val) | Min | Q1 | Median | Q3 | Max | Reviews below fixed | Content-level median |
 |---|---|---|---|---|---|---|---|---|
-| 0.8B (seed mean) | 0.304 | 0.020 | 0.166 | 0.418 | 0.690 | 0.881 | 14/31 | 0.842 |
-| 4B | 0.336 | 0.034 | 0.168 | 0.614 | 0.846 | 0.958 | 13/31 | 0.941 |
-| 9B | 0.308 | 0.017 | 0.124 | 0.504 | 0.798 | 0.962 | 13/31 | 0.924 |
+| val 0.8B (seed mean) | 0.304 | 0.031 | 0.228 | 0.619 | 0.777 | 0.979 | 7/17 | 0.863 |
+| val 4B | 0.336 | 0.018 | 0.164 | 0.785 | 0.879 | 0.967 | 6/17 | 0.918 |
+| val 9B | 0.308 | 0.054 | 0.196 | 0.686 | 0.915 | 0.977 | 6/17 | 0.939 |
+| test 0.8B (seed mean) | 0.304 | 0.020 | 0.166 | 0.418 | 0.690 | 0.881 | 14/31 | 0.842 |
+| test 4B | 0.336 | 0.034 | 0.168 | 0.614 | 0.846 | 0.958 | 13/31 | 0.941 |
+| test 9B | 0.308 | 0.017 | 0.124 | 0.504 | 0.798 | 0.962 | 13/31 | 0.924 |
 
 Reviews below the fixed threshold are those that lose more than 5% of their includes at it; the wide spread is why a
 single threshold misses the 95% target on many reviews while removing less than it could on the rest.
