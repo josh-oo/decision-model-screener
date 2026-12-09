@@ -177,7 +177,9 @@ Main points:
 43. **Threshold fixed in advance on val, test once (entries 47, 65):** the 0.8B keeps 97.7% of the content-level and
     93.2% of the abstract-level includes per review while removing 77.8% of the records (4B/9B: ~99% content, 81–82%
     removed); 13 of 31 reviews fall below 95% at the abstract level at every size. Specificity 81–85%, precision
-    22–27% (abstract level; base rate 5.6%); the sizes' CIs overlap on every metric.
+    22–27% (abstract level; base rate 5.6%); the sizes' CIs overlap on every metric. BM25 with a share of every review
+    fixed on val the same way (top 84.5%) removes only 15.4% at 6.2% precision (entry 66). The per-review score at 95%
+    recall spans 0.02–0.96 (9B), 13/31 reviews below the fixed threshold (entry 66).
 41. **Stage 2 with the continued stage-1 adapter, now the recipe (entry 45):** continuing the stage-1 adapter
     instead is level at the abstract level (MAP 60.2 vs 60.2) and slightly worse at the content level (MAP −1.2,
     WSS@95% −0.5, CIs exclude 0, 2/16 reviews better); 0.8B, 3 seeds, val. Adopted anyway as cleaner (user).
@@ -3756,3 +3758,39 @@ Base rate: 5.6% abstract-level and 3.2% content-level includes per review (macro
 every metric. Precision is low because includes are rare and the threshold targets 95% sensitivity. In the paper as
 Table tab:threshold (a table, since whiskers of the three sizes would overlap).
 
+## 66. BM25 with a cutoff fixed in advance; boxplots per review (2026-12-08)
+
+**Run** ([scripts/fixed_cutoff_bm25.py](scripts/fixed_cutoff_bm25.py); outputs `results/test_all/fixed_cutoff_bm25.csv`,
+`fixed_cutoff_per_review.csv`, `paper/latex/figures/fixed_cutoff_test.tex`): BM25 (query = review title, the BM25 row
+of the main table; scores recomputed on CPU with the same code, test TNR@95% matches the main table for every review).
+BM25 scores are not comparable across reviews, so the ranker's analogue of the fixed threshold is a fixed share q of
+every review: q = smallest value (0.1-point steps) that keeps 95% of the pooled abstract-level includes of the 17 val
+reviews; q = 84.5% (val recall 95.2%). Applied once to the 31 test reviews (BM25 is not trained, so frozen). Jev and
+LGAR were left out: they have no val scores, and a val run of LGAR would cost about US$18 (user, 2026-12-08: BM25
+only).
+
+| | Sens abs | Spec abs | Prec abs | Sens content | Spec content | Prec content | Removed |
+|---|---|---|---|---|---|---|---|
+| BM25, top 84.5% | 96.4 [94.7, 98.0] | 16.0 [15.7, 16.4] | 6.2 [3.7, 9.4] | 98.3 | 15.7 | 3.5 | 15.4 |
+| Random (expected) | 95.0 | 5.0 | 5.6 | 95.0 | 5.0 | 3.2 | 5.0 |
+
+PicoJev rows: entry 65. Random: keep each record with probability 0.95; precision = share of includes per review.
+
+**Meaning:** a fixed share is the simplest way to cut a ranker without labels of the review, and for BM25 it buys
+little: the share needed for 95% val recall is so large that BM25 removes 15% of the records, at precision barely
+above chance, against 78–82% removed by PicoJev at a similar sensitivity. The table, with BM25 and random rows, is in
+the appendix (ROC-AUC section); BM25 numbers in the main text.
+
+**Figure replaced (2026-12-09, user):** the sensitivity/specificity/precision boxplots are out of the paper. Instead,
+[scripts/plot_threshold95.py](scripts/plot_threshold95.py) (`results/test_all/threshold95_per_review.csv`,
+`paper/latex/figures/threshold95_test.tex`, Figure fig:threshold95): per test review, the score at which it reaches 95%
+abstract-level recall, against the fixed val threshold. It depends heavily on the review:
+
+| | Fixed (val) | Min | Q1 | Median | Q3 | Max | Reviews below fixed | Content-level median |
+|---|---|---|---|---|---|---|---|---|
+| 0.8B (seed mean) | 0.304 | 0.020 | 0.166 | 0.418 | 0.690 | 0.881 | 14/31 | 0.842 |
+| 4B | 0.336 | 0.034 | 0.168 | 0.614 | 0.846 | 0.958 | 13/31 | 0.941 |
+| 9B | 0.308 | 0.017 | 0.124 | 0.504 | 0.798 | 0.962 | 13/31 | 0.924 |
+
+Reviews below the fixed threshold are those that lose more than 5% of their includes at it; the wide spread is why a
+single threshold misses the 95% target on many reviews while removing less than it could on the rest.
