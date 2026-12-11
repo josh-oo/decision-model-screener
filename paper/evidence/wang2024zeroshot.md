@@ -18,7 +18,7 @@ Source: Wang et al., ECIR 2024, arXiv:2401.06320v2 (HTML), Sections 2 and 6, foo
   - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
 - related_work.tex: "The Cochrane labels come from full-text screening, and Bio-SIEVE was trained on most CLEF TAR topics~\citep{wang2024zeroshot}, including at least 14 of our 31 test reviews."
-
+- (2026-12-11) latex/sections/related_work.tex: "Bio-SIEVE's training reviews include most CLEF TAR topics~\citep{wang2024zeroshot}." (same claim as the Baselines sentence above).
 
 ## Excerpts (verbatim)
 

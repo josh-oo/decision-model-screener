@@ -20,6 +20,8 @@ the one with a paper).
   "maps medical images, questions and candidate answers to a decision": abstract; "image classification and visual
   question answering": abstract ("four medical image classification and visual question answering benchmarks");
   "recently": arXiv v1, 16 Nov 2026.
+- (2026-12-11) latex/sections/related_work.tex, lead-in reworded, the MedJev sentence itself unchanged: "Open decision models have recently been fine-tuned for two other medical tasks, neither of which is screening. MedJev maps medical images, questions and candidate answers to a decision for image classification and visual question answering~\citep{zhang2026medjev}."
+
 
 ## Excerpts (verbatim)
 

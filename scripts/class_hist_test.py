@@ -4,8 +4,8 @@ fine-tuned model per size (appendix figure, user 2026-11-30). Abstract-level lab
 Systems: untrained OneJev base 0.8B/4B/9B (one run), fine-tuned continued-adapter 0.8B (seeds 1-3 pooled), 4B, 9B.
 Histogram: 40 bins even in logit(p) over p in [1e-4, 1-1e-4] (scores outside clipped into the end bins), each class
 normalised to its own total, records of all 31 reviews pooled.
-Threshold (summary.csv only; not drawn in the figure since 2026-12-01): per model (per seed for the 0.8B) the score keeping 95% of the pooled abstract-level includes of the 17
-val reviews (paper/NOTES.md 2026-11-29, as scripts/fixed_threshold_test.py); for the base models the same rule on
+Threshold (summary.csv only; not drawn in the figure since 2026-12-01): per model (per seed for the 0.8B) the highest score at which the 17 val reviews keep on average 95% of
+their abstract-level includes (paper/NOTES.md 2026-12-09, as scripts/fixed_threshold_test.py); for the base models the same rule on
 their own val scores. Per panel: macro over reviews of abstract-level sensitivity and share of records below the
 threshold (0.8B: mean over seeds); fine-tuned numbers asserted equal to results/test_all/fixed_threshold.csv.
   .venv/bin/python scripts/class_hist_test.py
@@ -13,6 +13,7 @@ threshold (0.8B: mean over seeds); fine-tuned numbers asserted equal to results/
 """
 import math
 from pathlib import Path
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); from threshold_rule import macro_threshold_df  # noqa: E402
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -41,8 +42,7 @@ for (kind, size), runs in SYSTEMS.items():
     thr, sens, rem, frames = [], [], [], []
     for run in runs:
         v = scores(run, ["val"])
-        ps = np.sort(v[v.label_abstract == 1].p.values)[::-1]
-        t_ = ps[math.ceil(.95 * len(ps)) - 1]
+        t_ = macro_threshold_df(v[v.label_abstract == 1])
         t = scores(run, ["test", "test_other"])
         assert len(t) == 82_421 and t.review_id.nunique() == 31, run
         per = [((d.p >= t_)[d.label_abstract == 1].mean(), (d.p < t_).mean()) for _, d in t.groupby("review_id")]
@@ -113,7 +113,7 @@ for i, key in enumerate(order):
     tex.append(f"\\addplot[{c}, line width=1pt] coordinates {{{steps(d['inc'])}}};")
     # panel name inside the top left corner (empty in every panel: all bars there are below 0.2)
     tex.append(f"\\node[anchor=north west, font=\\scriptsize, inner sep=1pt] at (rel axis cs:0.02,0.98) "
-               f"{{{key[0].capitalize()} {key[1]}}};")
+               f"{{{dict(untrained='Base').get(key[0], key[0].capitalize())} {key[1]}}};")  # paper label: "Base" (2026-12-11)
 tex.append("\\end{groupplot}")
 # no key (user 2026-12-02): the caption says gray = excludes, size color = includes
 tex.append("\\end{tikzpicture}")

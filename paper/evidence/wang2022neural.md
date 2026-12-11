@@ -9,6 +9,8 @@ Source: Wang, Scells, Koopman, Zuccon, ADCS 2022, arXiv:2212.09017 PDF (arxiv.or
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning, first evaluated for legal e-discovery~\citep{cormack2014evaluation} and then for systematic reviews~\citep{vandeschoot2021asreview}, and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
+- (2026-12-11) latex/sections/related_work.tex, "Trained screening models": "On CLEF TAR, \citet{wang2022neural} fine-tune BERT-based rankers on the training reviews and rank the records of a test review with its title as the query"
+  (excerpts: Section 3, "In the fine-tuned setting, we further fine-tune the BERT model using the training portion in our dataset and then apply the resulting ranker ... on the test portion"; Section 4.1, "We use the title of the review for each topic as the query to rank documents.")
 
 
 ## Excerpts (verbatim)

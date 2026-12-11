@@ -19,6 +19,8 @@ Source: van de Schoot et al., Nature Machine Intelligence 3, 2021, abstract (via
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 
 - appendix.tex (app:synergy, 2026-12-03): "ASReview LAB~\citep{vandeschoot2021asreview} with a support vector machine on three text representations (...), started from one random included and one random excluded record and retrained on every label it reveals" (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
+- (2026-12-11) latex/sections/related_work.tex, "Trained screening models": "Active learning trains a model on the labels that the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}, a different setting from ours (Appendix~\ref{app:synergy})."
+  (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
 
 
 ## Excerpts (verbatim)

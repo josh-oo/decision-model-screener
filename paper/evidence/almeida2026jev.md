@@ -15,6 +15,7 @@ Source: Almeida, "Introducing System One Models & Jev", TypeSafe AI Blog, 15 Sep
   - OBSOLETE 2026-11-30: introduction rewritten (motivation only, related work moved out). Current text below.
 - related_work.tex: "Decision models instead return a probability over caller-defined options from a single forward pass~\citep{almeida2026jev,tang2026typed}."
 - related_work.tex (2026-12-03): "Decision models (System One models in TypeSafe's terminology~\citep{almeida2026jev}) instead return a probability over caller-defined options from a single forward pass~\citep{almeida2026jev,tang2026typed}." The term: blog title "Introducing System One Models & Jev" (Source line) and the excerpt "Jev achieves similar levels of intelligence on System One tasks" below.
+- (2026-12-11) latex/sections/intro.tex: "On the 31 test reviews of CLEF TAR 2019, PicoJev-0.8B screens on par with the zero-shot LLM pipeline LGAR~\citep{jaumann2025lgar} and the proprietary decision model Jev~\citep{almeida2026jev} at about 1/250 and 1/25 of their cost" (citation names the system; the comparison is our own result, Results "Speed and cost").
 
 ## Excerpts (verbatim)
 

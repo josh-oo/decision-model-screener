@@ -7,8 +7,8 @@ From the frozen score files only (runs/dense-cont.sh, runs/dense-9b-cont.sh; sco
   .venv/bin/python scripts/dense_cont_report.py
 
 Definitions as for the old models (FINDINGS 43; dense_threshold_rule.py, dense_boolean_venn.py, dense_search_regions.py):
-- Thresholds (rule of paper/NOTES.md 2026-11-29): dense = the score keeping 95% of the pooled abstract-level includes of
-  the 17 val reviews, includes outside the top K counting as missed. 0.8B: from its val dense scores (per_review_cont.csv,
+- Thresholds (macro rule of paper/NOTES.md 2026-12-09, scripts/threshold_rule.py): dense = the highest score at which
+  the 17 val reviews keep on average 95% of their abstract-level includes, includes outside the top K counting as missed. 0.8B: from its val dense scores (per_review_cont.csv,
   t_dense); 9B: from its val Boolean-set scores of the includes inside the top K (no val dense scoring; a record's
   score does not depend on the search, checked here on the 0.8B). Boolean = the same on the val Boolean-set scores.
 - Labels: CLEF TAR qrels, abstract and content level, Boolean set only; unjudged = not relevant. Listed = on the
@@ -34,9 +34,7 @@ RUN8 = "0.8B_cochrane_lr0.0001_dta_cont_seed{}"
 RUN9 = "9B_cochrane_lr0.0001_dta_cont_seed1"
 
 
-def thr(found, n):
-    ps = sorted(found, reverse=True) + [-np.inf] * (n - len(found))
-    return float(ps[math.ceil(TARGET * n) - 1])
+from threshold_rule import macro_threshold  # noqa: E402
 
 
 def top_pmids(rid):
@@ -47,8 +45,9 @@ def top_pmids(rid):
 def val_cuts(run, top):
     v = pd.read_json(R / run / "vllm/val_scores.jsonl", lines=True)
     inc = v[v.label_abstract == 1]
-    found = [p for r, x, p in zip(inc.review_id, inc.record_id, inc.p) if x in top[r]]
-    return thr(found, len(inc)), thr(list(inc.p), len(inc))  # (dense rule, Boolean)
+    found = [[p if x in top[r] else -np.inf for x, p in zip(g.record_id, g.p)] for r, g in inc.groupby("review_id")]
+    return (macro_threshold(found, TARGET),
+            macro_threshold([g.p.values for _, g in inc.groupby("review_id")], TARGET))  # (dense rule, Boolean)
 
 
 per8 = pd.read_csv(OUT / "per_review_cont.csv")
@@ -139,7 +138,7 @@ regm = reg.groupby("region", sort=False)[["records", "includes", "listed", "list
 # report
 L = ["# Search without a Boolean query, continued-adapter models, 20 test reviews, K = 50,000", "",
      "Macro over reviews (0.8B: per seed, then mean of 3 seeds). CLEF qrels, unjudged = not relevant. Thresholds: val "
-     "rule (95% of pooled val abstract-level includes; dense: unretrieved = missed).", "",
+     "rule (macro: val reviews keep 95% of their abstract-level includes on average; dense: unretrieved = missed).", "",
      f"Thresholds: 0.8B dense {', '.join(f'{cuts[s][0]:.4f}' for s in (1, 2, 3))}, Boolean "
      f"{', '.join(f'{cuts[s][1]:.4f}' for s in (1, 2, 3))}; 9B dense {cuts[9][0]:.4f}, Boolean {cuts[9][1]:.4f}", "",
      "| | 0.8B Boolean | 0.8B dense | 9B Boolean | 9B dense |", "|---|---|---|---|---|"]

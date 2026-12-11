@@ -13,7 +13,7 @@ Source: Jin et al., Bioinformatics 39(11) btad651, 2023: published abstract (Eur
   query by nearest neighbor search. Our use of the article encoder for the HyDE text, instead of the query encoder, is
   our choice; the record count and the exact search are ours, FINDINGS entry 30.)
 - evaluation.tex (2026-12-01): "The criteria are too long to be the query themselves: the MedCPT query encoder~\citep{jin2023medcpt} takes queries of up to 64 tokens, while the criteria of the validation reviews have 264 to 1{,}296 (median 442)." (64: model card code example below; the paper PDF could not be text-extracted here, so the limit is not verified from the paper. Criteria lengths: our count with the released tokenizer.)
-
+- (2026-12-11) the sentences of the section "Screening without a Boolean query" moved unchanged from latex/sections/evaluation.tex to latex/sections/search.tex (own section "Screening beyond the Boolean query").
 
 ## Excerpts (verbatim)
 

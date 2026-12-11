@@ -189,6 +189,9 @@ SEEDS = (1, 2, 3)
 TARGETS = (0.90, 0.95)
 
 
+from threshold_rule import macro_threshold  # noqa: E402  (replaces the pooled fit_threshold, 2026-12-09)
+
+
 def fit_threshold(includes_p, target):
     """Highest threshold with pooled abstract-level sensitivity >= target (expansion_val.loo_thresholds); includes
     the search did not retrieve enter as -inf (never kept)."""
@@ -236,8 +239,8 @@ def cmd_report(args):
             for setting, frames in (("dense", dense), ("boolean", boolean)):
                 val = {rid: inc_p("val", rid, frames["val", rid]) for rid in rvs["val"]}
                 for rid in rvs["val"]:  # LORO on val
-                    fitted[setting, "val", rid] = fit_threshold([p for r, v in val.items() if r != rid for p in v], target)
-                t_all = fit_threshold([p for v in val.values() for p in v], target)
+                    fitted[setting, "val", rid] = macro_threshold([v for r, v in val.items() if r != rid], target)
+                t_all = macro_threshold(list(val.values()), target)  # macro rule (paper/NOTES.md 2026-12-09)
                 for rid in rvs["test"]:  # all 17 val reviews, applied once on test
                     fitted[setting, "test", rid] = t_all
             for (s, rid), d in dense.items():

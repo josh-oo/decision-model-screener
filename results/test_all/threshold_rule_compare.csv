@@ -1,0 +1,49 @@
+split,level,model,rule,threshold,sens,below95,spec,prec,removed,reviews
+test,abs,0.8B,macro,0.252,94.192,13,79.265,21.045,76.097,31
+test,content,0.8B,macro,0.252,98.01,2,76.761,12.06,74.993,28
+test,abs,0.8B,mean of dots,0.51,87.016,19,85.992,27.064,82.847,31
+test,content,0.8B,mean of dots,0.51,95.798,5,83.774,16.634,81.907,28
+test,abs,0.8B,median of dots,0.62,83.705,22,88.406,30.799,85.247,31
+test,content,0.8B,median of dots,0.62,94.516,7,86.285,19.495,84.365,28
+test,abs,0.8B,pooled (current),0.304,93.175,14,80.974,22.336,77.774,31
+test,content,0.8B,pooled (current),0.304,97.737,3,78.501,12.959,76.694,28
+test,abs,4B,macro,0.288,94.004,12,83.416,25.663,79.914,31
+test,content,4B,macro,0.288,98.814,1,80.796,14.317,78.892,28
+test,abs,4B,mean of dots,0.577,87.794,15,88.525,32.164,85.112,31
+test,content,4B,mean of dots,0.577,98.011,3,86.357,19.668,84.272,28
+test,abs,4B,median of dots,0.785,81.361,19,92.194,40.247,88.853,31
+test,content,4B,median of dots,0.785,95.95,5,90.331,26.873,88.181,28
+test,abs,4B,pooled (current),0.336,92.904,13,84.525,26.795,81.015,31
+test,content,4B,pooled (current),0.336,98.756,1,81.99,15.288,80.041,28
+test,abs,9B,macro,0.222,94.907,12,82.956,24.237,79.533,31
+test,content,9B,macro,0.222,99.075,1,80.398,13.615,78.485,28
+test,abs,9B,mean of dots,0.553,87.403,17,89.579,32.351,86.15,31
+test,content,9B,mean of dots,0.553,97.789,4,87.475,19.64,85.353,28
+test,abs,9B,median of dots,0.686,84.181,20,91.32,35.884,87.939,31
+test,content,9B,median of dots,0.686,97.378,4,89.398,22.826,87.239,28
+test,abs,9B,pooled (current),0.308,92.749,13,85.218,26.48,81.75,31
+test,content,9B,pooled (current),0.308,98.973,2,82.753,15.421,80.753,28
+val,abs,0.8B,macro,0.252,95.994,5,81.069,19.266,77.667,17
+val,content,0.8B,macro,0.252,99.703,0,79.242,12.15,77.122,16
+val,abs,0.8B,mean of dots,0.51,88.151,7,88.002,26.686,84.507,17
+val,content,0.8B,mean of dots,0.51,92.81,2,86.239,17.209,83.908,16
+val,abs,0.8B,median of dots,0.62,87.016,8,90.231,31.364,86.658,17
+val,content,0.8B,median of dots,0.62,91.776,3,88.509,20.117,86.12,16
+val,abs,0.8B,pooled (current),0.304,91.274,7,82.878,20.64,79.445,17
+val,content,0.8B,pooled (current),0.304,93.397,1,81.039,13.069,78.875,16
+val,abs,4B,macro,0.288,95.648,5,85.363,23.32,81.708,17
+val,content,4B,macro,0.288,99.724,0,83.402,14.592,81.082,16
+val,abs,4B,mean of dots,0.577,90.405,7,91.169,32.759,87.383,17
+val,content,4B,mean of dots,0.577,99.386,1,89.322,20.702,86.779,16
+val,abs,4B,median of dots,0.785,86.567,8,95.252,47.087,91.402,17
+val,content,4B,median of dots,0.785,98.482,1,93.677,30.486,90.976,16
+val,abs,4B,pooled (current),0.336,94.125,6,86.577,24.94,82.843,17
+val,content,4B,pooled (current),0.336,99.724,0,84.548,15.37,82.177,16
+val,abs,9B,macro,0.222,95.068,5,86.301,23.643,82.584,17
+val,content,9B,macro,0.222,99.724,0,84.409,14.578,82.051,16
+val,abs,9B,mean of dots,0.553,91.012,7,92.52,33.521,88.624,17
+val,content,9B,mean of dots,0.553,99.004,1,90.826,21.591,88.246,16
+val,abs,9B,median of dots,0.686,88.849,8,94.217,39.804,90.3,17
+val,content,9B,median of dots,0.686,98.467,1,92.499,25.081,89.879,16
+val,abs,9B,pooled (current),0.308,94.393,6,88.311,26.075,84.552,17
+val,content,9B,pooled (current),0.308,99.724,0,86.447,15.987,84.031,16

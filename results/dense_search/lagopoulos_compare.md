@@ -1,6 +1,6 @@
 # Dense search in the metrics of Lagopoulos & Tsoumakas (2020)
 
-Macro means over reviews. Recall in %. AP over the full 50k list; AP@5000 over the top 5000. last_rel: rank of the last relevant found (mean over reviews). Labels: official CLEF TAR 2019 Task 1 qrels (abs, content; Boolean set only) and L&T's updated 2020 content-level qrels.
+Macro means over reviews. Recall in %. AP over the full 50k list; AP@5000 over the top 5000. last_rel: rank of the last relevant found (mean over reviews). Labels: official CLEF TAR 2019 Task 1 qrels (abs, content; positives only, not limited to the Boolean set, FINDINGS 68) and L&T's updated 2020 content-level qrels.
 
 ## Their 16 intervention test reviews
 

@@ -1,4 +1,5 @@
-r"""LaTeX rows of the paper's main table (tab:main): all 31 test reviews and per review type, abstract and content level,
+r"""LaTeX rows of the paper's main table (tab:main, abstract level) and of its content-level counterpart in the appendix
+(tab:main-content; separate tables since 2026-12-11): all 31 test reviews and per review type,
 MAP / WSS@95% / TNR@95%, records per second. Bold = best value of the column within its level (ties all bold).
 Markers, fine-tuned rows, every column (results/test_all/markers.csv: paired randomization test over the reviews of
 the column group, Holm over the 90 comparisons of the fine-tuned models with the five baselines in that group; until
@@ -6,7 +7,8 @@ the column group, Holm over the 90 comparisons of the fine-tuned models with the
 \sigdown = significantly worse than at least one of them (p Holm < 0.05). The macros are defined in acl_latex.tex.
 From results/test_all/{summary.csv,by_type.csv,markers.csv} and the speeds printed by scripts/test_all_report.py (run it first).
 
-  .venv/bin/python scripts/main_table_tex.py   -> results/test_all/main_table_rows.tex (paste into paper/latex/sections/results.tex)
+  .venv/bin/python scripts/main_table_tex.py   -> results/test_all/main_table_rows.tex (abstract level; paste into
+      paper/latex/sections/results.tex), results/test_all/main_table_rows_content.tex (paste into sections/appendix.tex)
 """
 import json
 from pathlib import Path
@@ -24,7 +26,7 @@ sp = json.loads((ROOT / "results/base/speed.json").read_text())
 speed = {k: round(sum(sp[s][k] * n for s, n in N_REV.items()) / 31) for k in sp["test"]}   # review-weighted, as Figure 1
 
 GROUPS = [("PicoJev (fine-tuned)", [("0.8B", "fine-tuned 0.8B"), ("4B", "fine-tuned 4B"), ("9B", "fine-tuned 9B")]),
-          ("OneJev (untrained)", [("0.8B", "untrained 0.8B"), ("4B", "untrained 4B"), ("9B", "untrained 9B")]),
+          ("OneJev (base)", [("0.8B", "untrained 0.8B"), ("4B", "untrained 4B"), ("9B", "untrained 9B")]),
           ("Baselines", [("Jev", "Jev (API)"), ("LGAR", "LGAR (API)"), ("monoT5-3B", "monoT5-3B"), ("MedCPT", "MedCPT bi-encoder"), ("BM25", "BM25")])]
 TYPES = ["Intervention", "DTA", "qualitative", "prognosis"]
 METRICS = ["MAP", "WSS@95%", "TNR@95%"]
@@ -53,13 +55,10 @@ def values(level, system):
     return [round(float(x), 1) for x in v]
 
 
-out = []
-for level, title in (("abstract", "Abstract level"), ("content", "Content level")):
+for level, fname in (("abstract", "main_table_rows.tex"), ("content", "main_table_rows_content.tex")):
     rows = {sysname: values(level, sysname) for _, members in GROUPS for _, sysname in members}
     best = [max(r[i] for r in rows.values()) for i in range(15)]
-    if out:
-        out.append("    \\midrule\\midrule")
-    out += [f"    \\multicolumn{{17}}{{c}}{{\\emph{{{title}}}}} \\\\", "    \\midrule"]
+    out = []
     for gi, (group, members) in enumerate(GROUPS):
         if gi:
             out.append("    \\midrule")
@@ -69,5 +68,5 @@ for level, title in (("abstract", "Abstract level"), ("content", "Content level"
             cells = [c + marker(level, sysname, METRICS[i % 3], (["All"] + TYPES)[i // 3]) for i, c in enumerate(cells)]
             rps = str(speed[SPEED_KEY[sysname]]) if sysname in SPEED_KEY else "--"
             out.append(f"    {label} & " + " & ".join(cells) + f" & {rps} \\\\")
-(D / "main_table_rows.tex").write_text("\n".join(out) + "\n")
-print("\n".join(out))
+    (D / fname).write_text("\n".join(out) + "\n")
+    print(f"% {fname}\n" + "\n".join(out))

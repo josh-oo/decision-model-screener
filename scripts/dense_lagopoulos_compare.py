@@ -6,7 +6,8 @@ runs/dense-cont.sh and runs/dense-9b-cont.sh; nothing is re-scored):
 - MedCPT: the dense-search order (dense_rank), our first stage
 - 0.8B seed 1-3 / 9B: the same 50k records ordered by P(include) of the continued-adapter models
 Labels (data/raw/sakrifor_tar_2019task1, their fork of the CLEF-TAR repo, commit in COMMIT):
-- task1.test.abs / .content.intervention.2019.qrels: official CLEF TAR 2019 Task 1 qrels (Boolean-set includes)
+- task1.test.abs / .content.intervention.2019.qrels: official CLEF TAR 2019 Task 1 qrels (positives only: the
+  Boolean-set includes plus includes outside the Boolean search, FINDINGS 68)
 - task1.test.new.intervention.2020.qrels: their updated content-level labels (Cochrane included studies scraped,
   EXISTS + NEW), the labels of their Tables 3, 4 and 8
 Every relevant PMID counts in the denominator, also if it is outside our top 50k or outside the date range.
@@ -101,8 +102,8 @@ def table(sub):
 
 L = ["# Dense search in the metrics of Lagopoulos & Tsoumakas (2020)", "",
      "Macro means over reviews. Recall in %. AP over the full 50k list; AP@5000 over the top 5000. last_rel: rank of the "
-     "last relevant found (mean over reviews). Labels: official CLEF TAR 2019 Task 1 qrels (abs, content; Boolean set "
-     "only) and L&T's updated 2020 content-level qrels.", "",
+     "last relevant found (mean over reviews). Labels: official CLEF TAR 2019 Task 1 qrels (abs, content; positives only, "
+     "not limited to the Boolean set, FINDINGS 68) and L&T's updated 2020 content-level qrels.", "",
      "## Their 16 intervention test reviews", "", table(df[df.their16]), "",
      "## All 20 intervention test reviews (L&T 2020 labels exist for 19)", "", table(df), "",
      "## Their numbers (paper, test set; 26 reviews of 4 types unless stated; labels L&T 2020)", "",

@@ -11,6 +11,7 @@ consecutive in the abstract).
 - method.tex: "As the query, an LLM writes one hypothetical included study, a title and an abstract of about 250 words, from
   the review's selection criteria alone (HyDE;~\citealp{gao2023precise}); it sees no title, objectives, label or record
   of the review."
+- (2026-12-11) the sentences of the section "Screening without a Boolean query" moved unchanged from latex/sections/evaluation.tex to latex/sections/search.tex (own section "Screening beyond the Boolean query").
 
 ## Excerpts (verbatim)
 

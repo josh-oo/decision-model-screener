@@ -174,12 +174,14 @@ Main points:
     / 4B / 9B are within ±0.6 of the old models on test (MAP abs 53.6 / 58.6 / 60.7). Qwen3-Reranker-0.6B fine-tuned
     with the same recipe (3 seeds) ties our 0.8B on val but is **4.1 MAP abs below on test** [−6.7, −1.7] (22/31
     reviews), at 1.45× the speed (423 vs 290 rec/s). Zero-shot Reranker-4B: 43.5.
-43. **Threshold fixed in advance on val, test once (entries 47, 65):** the 0.8B keeps 97.7% of the content-level and
-    93.2% of the abstract-level includes per review while removing 77.8% of the records (4B/9B: ~99% content, 81–82%
-    removed); 13 of 31 reviews fall below 95% at the abstract level at every size. Specificity 81–85%, precision
-    22–27% (abstract level; base rate 5.6%); the sizes' CIs overlap on every metric. BM25 with a share of every review
-    fixed on val the same way (top 84.5%) removes only 15.4% at 6.2% precision (entry 66). The per-review score at 95%
-    recall spans 0.05–0.98 on val (9B; 6/17 reviews below the fixed threshold, 13/31 on test; entry 66).
+43. **Threshold fixed in advance on val (entries 47, 65, 67; macro rule since 2026-12-09, test evaluated twice):** the
+    highest score at which the val reviews keep 95% of their includes on average. The 0.8B keeps 98.0% of the
+    content-level and 94.2% of the abstract-level includes per review while removing 76.1% of the records (4B/9B:
+    ~99% content, 94.0/94.9% abstract, ~80% removed); 12–13 of 31 reviews fall below 95% at the abstract level.
+    Specificity 79–83%, precision 21–26% (abstract level; base rate 5.6%). The pooled rule used before gave 92.7–93.2%
+    abstract-level sensitivity. BM25 with a share of every review fixed on val the same way removes only 18% at about
+    6% precision (entries 66, 67). The per-review score at 95% recall spans 0.05–0.98 on val (9B; 5/17 reviews below
+    the fixed threshold, 12/31 on test; entry 66).
 41. **Stage 2 with the continued stage-1 adapter, now the recipe (entry 45):** continuing the stage-1 adapter
     instead is level at the abstract level (MAP 60.2 vs 60.2) and slightly worse at the content level (MAP −1.2,
     WSS@95% −0.5, CIs exclude 0, 2/16 reviews better); 0.8B, 3 seeds, val. Adopted anyway as cleaner (user).
@@ -262,6 +264,14 @@ Main points:
     (9B) and MAP 0.54 / 0.68. They report 72.4 / 0.099 on 26 reviews of 4 types (Table 3) and 82.3 / 0.092 for their
     intervention row (Table 4, split not stated), with a stage that uses the review's own labels. Inputs, PubMed
     snapshot, date limit and review set differ, so this is a related-work comparison, not a same-records one.
+
+59. **What the CLEF TAR 2019 Subtask 1 labels are (entry 68, label files and frozen scores, no re-scoring):** the
+    official test labels for the 20 intervention reviews (CLEF-TAR/tar, identical to the copies in the L&T fork) hold
+    positives only: the 937 abstract-level includes of the Boolean searches plus 378 includes outside them (content
+    level 510 + 148). 294 of the 378 are among our 50,000 dense candidates, and 267 of our 294 reference-list
+    matches are among them, so the official labels confirm our own matching. On these labels the PicoJev order of the
+    candidates beats the MedCPT order on every abstract-level metric (R@100 39.0 -> 58.3 / 62.1, MAP 17.5 -> 42.4 /
+    50.9 for 0.8B / 9B; all significant after Holm). In the paper as Table tab:subtask1 (new Section 6).
 
 ## Common setup
 
@@ -3698,7 +3708,8 @@ official Task 1 qrels (abstract, content) and their updated content-level qrels 
 Cochrane included studies scraped; 708 relevant over 18 intervention reviews, 623 `EXISTS` + 85 `NEW`). Their test set:
 16 intervention reviews, all among our 20 (missing: CD011140, CD011571, CD012164, CD012342). The official Task 1
 abstract qrels contain our Boolean-set abstract-level includes (checked) but more records (1,315 vs 937 over the 20
-reviews), so they are not identical to the Task 2 labels we report elsewhere; not investigated.
+reviews), so they are not identical to the Task 2 labels we report elsewhere; not investigated (resolved in entry 68:
+the 378 further includes are all outside the Boolean set).
 
 **Method.** `scripts/dense_lagopoulos_compare.py`, from the frozen score files of runs/dense-cont.sh and
 runs/dense-9b-cont.sh (no model run; test already scored once per frozen model in entry 50). Rankings of the top
@@ -3798,3 +3809,110 @@ the scores the threshold is fixed from (user); test only in the text. It depends
 
 Reviews below the fixed threshold are those that lose more than 5% of their includes at it; the wide spread is why a
 single threshold misses the 95% target on many reviews while removing less than it could on the rest.
+
+## 67. Threshold rule: macro instead of pooled (2026-12-09)
+
+**Run** ([scripts/threshold_rule_compare.py](scripts/threshold_rule_compare.py) ->
+`results/test_all/threshold_rule_compare.csv`; rule in [scripts/threshold_rule.py](scripts/threshold_rule.py)): four
+ways to fix one threshold on the 17 val reviews, frozen continued-adapter models, cached scores, applied to val and to
+the 31 test reviews (test evaluated a second time; the pooled numbers were known). Macro over reviews; 0.8B: per seed,
+then mean. Abstract level:
+
+| Model | Rule | Threshold | Val sens | Test sens | Test < 95% | Test spec | Test prec | Test removed |
+|---|---|---|---|---|---|---|---|---|
+| 0.8B | mean of per-review thresholds | 0.510 | 88.2 | 87.0 | 19 | 86.0 | 27.1 | 82.8 |
+| 0.8B | median of per-review thresholds | 0.620 | 87.0 | 83.7 | 22 | 88.4 | 30.8 | 85.2 |
+| 0.8B | pooled (until now) | 0.304 | 91.3 | 93.2 | 14 | 81.0 | 22.3 | 77.8 |
+| 0.8B | **macro** | 0.252 | 96.0 | 94.2 | 13 | 79.3 | 21.0 | 76.1 |
+| 4B | mean | 0.577 | 90.4 | 87.8 | 15 | 88.5 | 32.2 | 85.1 |
+| 4B | median | 0.785 | 86.6 | 81.4 | 19 | 92.2 | 40.2 | 88.9 |
+| 4B | pooled | 0.336 | 94.1 | 92.9 | 13 | 84.5 | 26.8 | 81.0 |
+| 4B | **macro** | 0.288 | 95.6 | 94.0 | 12 | 83.4 | 25.7 | 79.9 |
+| 9B | mean | 0.553 | 91.0 | 87.4 | 17 | 89.6 | 32.4 | 86.1 |
+| 9B | median | 0.686 | 88.8 | 84.2 | 20 | 91.3 | 35.9 | 87.9 |
+| 9B | pooled | 0.308 | 94.4 | 92.7 | 13 | 85.2 | 26.5 | 81.8 |
+| 9B | **macro** | 0.222 | 95.1 | 94.9 | 12 | 83.0 | 24.2 | 79.5 |
+
+("Test < 95%" for the 0.8B: reviews whose seed-mean sensitivity is below 95%; mean of per-seed counts: 12.3 macro, 13
+pooled.) Content level, macro rule: 98.0 / 98.8 / 99.1 (pooled 97.7 / 98.8 / 99.0).
+
+**Adopted: macro** (paper/NOTES.md 2026-12-09). Everything that used the pooled rule was redone from cached scores:
+- BM25 fixed share: top 82.1% (val macro recall 95.1%); test abs sens 95.7, spec 18.4, prec 6.3, removed 17.8; content
+  97.4 / 18.1 / 3.5.
+- Error analysis (9B at 0.2225): 120 lost abstract-level includes (was 161), 17 content-level (was 24), 45 on the
+  excluded lists (was 60), CD012069 38 (was 56), 21 of 31 reviews lose at most one, 13 without abstract.
+- Search without a Boolean query (20 reviews; dense thresholds 0.8B 0.238 / 0.212 / 0.250, 9B 0.196): sensitivity abs
+  Boolean / dense 0.8B 93.1 / 92.8, 9B 93.8 / 93.2; records read 0.8B 1,592 per review (31,847), 9B 1,125 (22,499),
+  24% and 46% fewer than the Boolean searches; 1,089 and 1,098 relevant records selected (vs 937, +16%).
+- Score distributions (appendix): untrained models remove 47-63%, fine-tuned 76-80% at 94-95% sensitivity.
+
+**Meaning:** the macro rule targets the number we report and reaches 95% on val by construction; on test it lands at
+94.0-94.9% (1-2 points closer than pooled) at the cost of 1-2 points of specificity and precision. Averaging the
+per-review thresholds is intuitive but sets the threshold too high (sensitivity is capped at 100% above it but can fall
+far below it). 12 of 31 test reviews still lose more than 5% of their includes: the spread between reviews (Figure
+fig:threshold95), not the rule, limits a fixed threshold.
+
+## 68. CLEF TAR 2019 Subtask 1 test labels: what they contain; paired tests on them (2026-12-11)
+
+**Why.** Entry 64 scored the frozen dense-search rankings on the "official Task 1 qrels" and left open why these hold
+more includes than the Task 2 labels (1,315 vs 937). The paper needs this before Subtask 1 numbers go in (user,
+2026-12-11: Section "Screening beyond the Boolean query").
+
+**Data.** The official repository github.com/CLEF-TAR/tar does contain `2019-TAR/Task1` (entry 64 said it lacks it;
+only our local clone `data/raw/clef_tar_repo` has no Task 1 folder). The two test label files of the intervention
+reviews were added by the organisers on 2019-05-14 (commit 3752cce5, "test data added") and are byte-identical to the
+copies in the Lagopoulos fork used in entry 64. Downloaded (65 KB) to `data/raw/clef_tar_2019_task1_official/`
+(commit in `SOURCE`). The fork changed other things after forking (3 test topics removed from `topics/`, 2020 labels
+added), but not these two files.
+
+**Run** ([scripts/subtask1_labels.py](scripts/subtask1_labels.py); outputs `results/dense_search/subtask1_labels.md`,
+`subtask1_labels_per_review.csv`, `subtask1_tests.csv`): no model run. Label files compared per review; paired tests
+from `results/dense_search/lagopoulos_per_review.csv` (entry 64; frozen score files of entry 50, test scored once).
+
+**Result 1, the labels (20 intervention test reviews, totals):**
+
+| | Abstract level | Content level |
+|---|---|---|
+| Subtask 1 includes (file holds positives only) | 1,315 | 658 (18 reviews) |
+| Task 2 includes (records of the Boolean search) | 937 | 510 |
+| Task 2 includes that are Subtask 1 includes | 937 | 510 |
+| Further Subtask 1 includes | 378 | 148 |
+| of these, records of the Boolean search | 0 | 0 |
+| of these, among our 50,000 dense candidates | 294 | 111 |
+| Our reference-list matches among the dense candidates (entry 43) | 294 | 106 (included studies) |
+| of these, further Subtask 1 includes | 267 | 100 |
+| Further Subtask 1 includes among the candidates that we did not match | 27 | 11 |
+
+So the Subtask 1 labels are the Task 2 includes plus includes that the Boolean search did not retrieve, which fits the
+overview's Section 2.3 (abstract level = included and excluded references, content level = included references). Our
+own matching and the official labels agree on 267 records; each side has 27 the other lacks (ours also uses title
+matches and the sections awaiting assessment and ongoing; theirs has PMIDs we did not match; not broken down further).
+The equal totals (294) are a coincidence. 84 of the 378 are not among the 50,000 candidates (outside the review's
+date range, not in the 2026 baseline, or ranked lower; not broken down).
+
+**Result 2, PicoJev order against MedCPT order of the same 50,000 candidates** (all 20 reviews, Subtask 1 labels,
+macro over reviews in %, 0.8B = mean of 3 seeds, 9B one seed; difference with 95% bootstrap CI over reviews, 10,000
+resamples; paired randomization test, Holm over the 16 tests):
+
+| Labels | Metric | MedCPT | 0.8B | diff [CI] | 9B | diff [CI] |
+|---|---|---|---|---|---|---|
+| abs (20) | R@100 | 39.0 | 58.3 | +19.3 [13.6, 24.8] | 62.1 | +23.1 [17.3, 29.1] |
+| | R@1000 | 66.7 | 81.0 | +14.3 [9.2, 19.5] | 84.9 | +18.2 [13.2, 23.3] |
+| | R@5000 | 84.5 | 90.4 | +5.8 [2.7, 9.3] | 91.4 | +6.8 [3.4, 10.6] |
+| | MAP | 17.5 | 42.4 | +24.9 [17.3, 32.2] | 50.9 | +33.4 [26.8, 40.0] |
+| content (18) | R@100 | 55.2 | 78.1 | +22.9 [15.1, 30.9] | 85.9 | +30.7 [21.2, 40.5] |
+| | R@1000 | 81.2 | 90.8 | +9.6 [4.1, 16.3] | 93.6 | +12.4 [5.8, 20.0] |
+| | R@5000 | 92.4 | 95.7 | +3.2 [0.3, 6.8] | 96.4 | +3.9 [0.9, 7.5] |
+| | MAP | 15.9 | 50.6 | +34.8 [24.3, 45.9] | 64.1 | +48.3 [37.9, 58.8] |
+
+Significant after Holm (p < 0.05): everything except content-level R@5000 (p = 0.07 for the 0.8B, 0.06 for the 9B).
+Every include counts in the denominator, also the 84 / 37 that are not among the candidates (R@50,000 = 93.2 abs,
+97.0 content).
+
+**Meaning.** (1) The caveat of entry 64 is resolved: the official Subtask 1 labels are usable as they are, and they
+are the right labels for a search without a Boolean query because they also count includes outside the Boolean
+search. (2) They confirm 91% of our own reference-list matches (267 of 294). (3) The decision model, not only the
+retrieval, does the work: the same candidates in PicoJev order hold 19 to 23 points more of the includes in the first
+100 records than in MedCPT order. In the paper: Table tab:subtask1 and the paragraphs "Labels" and "Ranking the
+candidates" of the new Section 6 (latex/sections/search.tex). Limits: both label sources hold only studies the review
+found; MedCPT order is the only baseline in this setting; 9B one seed.

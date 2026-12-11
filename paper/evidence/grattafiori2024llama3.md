@@ -12,6 +12,7 @@ in excerpts of at most 125 characters each).
   size are not named in the abstract. Before submission: add the Llama-3.3-70B-Instruct model card
   (huggingface.co/meta-llama/Llama-3.3-70B-Instruct, pinned revision) as the source for the model name, size and
   open weights, or cite it next to this paper.
+- (2026-12-11) the sentences of the section "Screening without a Boolean query" moved unchanged from latex/sections/evaluation.tex to latex/sections/search.tex (own section "Screening beyond the Boolean query").
 
 ## Excerpts (verbatim)
 

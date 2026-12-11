@@ -1,11 +1,12 @@
-"""Threshold fixed in advance (paper/evaluation.tex; rule of paper/NOTES.md 2026-11-29): per model, the score that keeps
-95% of the pooled abstract-level includes of the 17 val reviews, applied unchanged to the 31 test reviews (test +
+"""Threshold fixed in advance (paper/evaluation.tex; rule of paper/NOTES.md 2026-12-09, scripts/threshold_rule.py): per
+model, the highest score at which the 17 val reviews keep on average 95% of their abstract-level includes, applied unchanged to the 31 test reviews (test +
 test_other) of the frozen continued-adapter models. From existing score files, no new scoring.
 Per review: sensitivity (abstract / content level) and share of records below the threshold (workload removed).
   .venv/bin/python scripts/fixed_threshold_test.py   -> results/test_all/fixed_threshold.csv
 """
 import math
 import numpy as np, pandas as pd
+import sys; sys.path.insert(0, 'scripts'); from threshold_rule import macro_threshold_df  # noqa: E402
 
 R = 'runs/final/'
 RUNS = {'0.8B s1': '0.8B_cochrane_lr0.0001_dta_cont_seed1', '0.8B s2': '0.8B_cochrane_lr0.0001_dta_cont_seed2',
@@ -14,8 +15,7 @@ RUNS = {'0.8B s1': '0.8B_cochrane_lr0.0001_dta_cont_seed1', '0.8B s2': '0.8B_coc
 out = []
 for name, run in RUNS.items():
     v = pd.read_json(R + run + '/vllm/val_scores.jsonl', lines=True)
-    ps = np.sort(v[v.label_abstract == 1].p.values)[::-1]
-    thr = ps[math.ceil(.95 * len(ps)) - 1]
+    thr = macro_threshold_df(v[v.label_abstract == 1])
     t = pd.concat([pd.read_json(R + run + f'/vllm/{s}_scores.jsonl', lines=True) for s in ('test', 'test_other')])
     rows = []
     for rid, d in t.groupby('review_id'):

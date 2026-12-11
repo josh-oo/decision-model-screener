@@ -120,8 +120,9 @@ def main():
                    " & ".join(r"$\bullet$" if c in fams else "" for c in cols) + r" \\")
     tex += [r"\midrule", "Papers & & " + " & ".join(str(fam_count[c]) for c in cols) + r" \\",
             r"\bottomrule", r"\end{tabular}",
-            r"\caption{Datasets and metric families reported by screening studies. ``Own data'': reviews chosen by "
-            r"the authors, not a shared benchmark. Every entry is backed by a verbatim excerpt from the paper.}",
+            rf"\caption{{Datasets and metric families reported by {n} screening studies: the studies collected in the "
+            r"literature search for this paper (November 2026), not a systematic sample. ``Own data'': reviews chosen "
+            r"by the authors, not a shared benchmark. Every entry is backed by a verbatim excerpt from the paper.}",
             r"\label{tab:landscape}", r"\end{sidewaystable*}"]
     (DIR / "landscape_table.tex").write_text("\n".join(tex) + "\n")
     print("\n".join(lines[-(len(fam_count) + len(bench_count) + 8):]))

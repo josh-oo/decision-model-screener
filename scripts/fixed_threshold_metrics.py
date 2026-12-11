@@ -1,6 +1,6 @@
-"""Classification metrics at the threshold fixed in advance (rule of paper/NOTES.md 2026-11-29, thresholds as in
-scripts/fixed_threshold_test.py): per model, the score that keeps 95% of the pooled abstract-level includes of the 17
-val reviews, applied unchanged to the 31 test reviews (test + test_other) of the frozen continued-adapter models.
+"""Classification metrics at the threshold fixed in advance (rule of paper/NOTES.md 2026-12-09, thresholds as in
+scripts/fixed_threshold_test.py): per model, the highest score at which the 17 val reviews keep on average 95% of their
+abstract-level includes, applied unchanged to the 31 test reviews (test + test_other) of the frozen continued-adapter models.
 From existing score files, no new scoring.
 
 Per review and label level: sensitivity, specificity, precision, F1, share of records removed. Content level only over
@@ -11,6 +11,7 @@ the three seeds first) with a 95% bootstrap CI over reviews (10,000 resamples, s
 """
 import math
 import numpy as np, pandas as pd
+import sys; sys.path.insert(0, 'scripts'); from threshold_rule import macro_threshold_df  # noqa: E402
 
 R = 'runs/final/'
 RUNS = {'0.8B': ['0.8B_cochrane_lr0.0001_dta_cont_seed1', '0.8B_cochrane_lr0.0001_dta_cont_seed2',
@@ -22,8 +23,7 @@ METRICS = ['sens', 'spec', 'prec', 'f1', 'removed']
 
 def per_review(run):
     v = pd.read_json(R + run + '/vllm/val_scores.jsonl', lines=True)
-    ps = np.sort(v[v.label_abstract == 1].p.values)[::-1]
-    thr = ps[math.ceil(.95 * len(ps)) - 1]
+    thr = macro_threshold_df(v[v.label_abstract == 1])
     t = pd.concat([pd.read_json(R + run + f'/vllm/{s}_scores.jsonl', lines=True) for s in ('test', 'test_other')])
     rows = []
     for rid, d in t.groupby('review_id'):

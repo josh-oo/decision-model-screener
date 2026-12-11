@@ -30,6 +30,11 @@ Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2019 TAR overview, CEUR-WS Vol-23
 - latex/sections/related_work.tex (2026-12-08): "CLEF TAR 2019 also posed the search without a Boolean query as its Subtask~1: given the review's title and parts of its protocol, systems rank all of PubMed. It received no runs~\citep{kanoulas2019clef}." Supported by Section 3.1 (input: title, parts of the protocol, the PubMed database; output: a ranked list of PubMed articles) and Section 5 ("For Subtask 1, we received no runs."); excerpts at the end of this file.
 
 - latex/sections/evaluation.tex (2026-12-08, no citation of its own, refers to the related-work paragraph): "We test this on the 20 intervention test reviews, in the setting of CLEF TAR 2019 Subtask~1 (No Boolean Search), which received no runs at the lab (\S\ref{sec:related})." Same excerpts (Sections 3.1 and 5).
+- (2026-12-11) latex/sections/evaluation.tex, Metrics: "We evaluate screening mainly as ranking, as CLEF TAR does~\citep{kanoulas2019clef}: a reviewer reads the records of a review in the order of $p(\text{include})$." Supported by Section 3.2 ("participants are asked to rank the set of abstracts"; excerpts below).
+- (2026-12-11) latex/sections/search.tex, Labels: "First, the test labels of Subtask~1~\citep{kanoulas2019clef} list the includes of each review whether or not its Boolean search retrieved them: for the 20 reviews, the 937 abstract-level includes of the Boolean searches and 378 further ones (content level: 510 and 148)."
+- (2026-12-11, no citation of its own; the Benchmark paragraph cites the overview) latex/sections/evaluation.tex, labels: "Content-level decisions are made on the full texts, which CLEF TAR does not release, and full-text screening is out of our scope, ..." VERDICT: PARTLY. The overview describes the release as PMIDs with relevance labels at two levels (excerpts below: "the total number of PMID's released"; "participants are asked to rank the set of abstracts"); it does not state in so many words that no full texts are released. Checked against the released files (topics with PMIDs, qrels), which hold no full texts.
+  - VERDICT: PARTLY. The overview says how relevance labels are built (Section 2.3, below) but not that the Subtask 1 files go beyond the Boolean search. That part and the counts rest on the label files themselves (excerpt "Subtask 1 test label files" at the end of this file; counts by scripts/subtask1_labels.py, FINDINGS 68): none of the 378 further includes is a record of the Boolean search.
+- (2026-12-11) the section "Screening without a Boolean query" moved unchanged from latex/sections/evaluation.tex to latex/sections/search.tex (own section "Screening beyond the Boolean query"); the Subtask 1 sentence listed above for evaluation.tex is now there.
 
 ## Evaluation datasets and metrics (verbatim)
 
@@ -136,3 +141,9 @@ Section 3.1, Subtask 1: No Boolean Search (pp. 7-8) (search without a Boolean qu
 Section 5, Results (p. 10) (no Subtask 1 runs):
 
 > The 2019 task received submissions from 3 teams, all from Europe, including one team from The Netherlands (UvA), one team from the UK (Sheffield), and one team from Italy (UNIPD). For Subtask 1, we received no runs. For Subtask 2, we received 36 runs from the three teams.
+
+Subtask 1 test label files (added 2026-12-11). Source: github.com/CLEF-TAR/tar, commit dbc13d02bb3e2f8ebc90e62ff47f5eb591e5ca20, `2019-TAR/Task1/Testing/Intervention/qrels/task1.test.abs.intervention.2019.qrels` (1,315 lines, 20 topics, every line with relevance 1) and `task1.test.content.intervention.2019.qrels` (658 lines, 18 topics, every line with relevance 1); added by the organisers in commit 3752cce5 (2019-05-14, "test data added"). Retrieved 2026-12-11; local copy in data/raw/clef_tar_2019_task1_official/. First lines of the abstract-level file:
+
+> CD000996     0  1615177      1  
+> CD000996     0  22684355     1  
+> CD000996     0  16434174     1  

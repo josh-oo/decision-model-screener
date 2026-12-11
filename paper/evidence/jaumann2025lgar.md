@@ -43,6 +43,11 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - discussion.tex (2026-12-03): "LGAR generates text with a 70B model for every record" (same support).
 - (2026-12-04, duplicate citations removed, user) evaluation.tex: citation kept at the first mention ("As LGAR~\citep{jaumann2025lgar} does on this benchmark"); removed as a duplicate from "the LGAR pipeline, which reports the highest MAP among the zero-shot systems it compares with" in Baselines.
 - results.tex (2026-12-08, no \cite: LGAR cited earlier): "Our models see a review only through its selection criteria, while LGAR also uses the review title." Supported by the code excerpts "LGAR inputs" below (system message with title and research questions; re-ranker query = title + research questions in that configuration) and the Table 2 row "LGAR (T+R, monoT5)"; criteria in the user message: FINDINGS "Where the LGAR criteria and research questions come from".
+- (2026-12-11) latex/sections/intro.tex: "On the 31 test reviews of CLEF TAR 2019, PicoJev-0.8B screens on par with the zero-shot LLM pipeline LGAR~\citep{jaumann2025lgar} and the proprietary decision model Jev~\citep{almeida2026jev} at about 1/250 and 1/25 of their cost" (citation names the system; the comparison is our own result, Results "Speed and cost").
+- (2026-12-11) latex/sections/related_work.tex, "Zero-shot screening" (word order only): "On CLEF TAR, LGAR uses LLMs as relevance judges combined with a neural ranker and reports the highest MAP among the zero-shot systems it compares with~\citep{jaumann2025lgar}."
+- (2026-12-11) latex/sections/related_work.tex, "Trained screening models" (no second citation within the section): "LGAR reports 7 to 10 points more MAP than its replication of such a ranker."
+  (excerpts: Section 5.5.4, "Our zero-shot LGAR model outperforms the fine-tuned model by 7-10pp. in terms of MAP (see Table 4)."; "We use the train split of 100 additional SLRs to replicate the fine-tuning of BERT-based models for comparing different model types."; Table 7 rows "Wang et al. (2023c) (ft)" and "BioBERT_ft (T)".)
+
 
 ## Excerpts (verbatim)
 
