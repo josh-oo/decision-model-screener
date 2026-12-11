@@ -142,6 +142,7 @@ Status 2026-11-22. Phases run in order; each ends with a fixed artefact so later
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-11 | **Confidence intervals in square brackets, labelled once per paragraph (user: do we always need to write the 95%, is there an easier notation; then: note the conventions down and check the paper).** `7.6 points (95\% CI [3.3, 12.2])` at the first interval of a paragraph, bare `[lower, upper]` after it; rules in the section "Writing conventions: confidence intervals" below. Changed in the paper: all 29 intervals (results.tex, search.tex, appendix.tex, Limitations in acl_latex.tex) from "95\% CI a to b"; the definition in Evaluation; no plus sign on bounds (app:clef-only); the difference added where only two values were given (PicoJev-0.8B vs base 9B: TNR@95% $+$5.9, MAP $+$4.2, from `results/test_all/per_review.csv`); the Limitations example now gives the difference with its interval ($+$3.5 MAP points, 95% CI [$-0.9$, 8.4]). Same day (user: simplify): the sentence "tested against Jev alone, only the WSS@95% difference remains significant" is now "PicoJev-0.8B's abstract-level WSS@95% is significantly better than Jev's (by 7.6 points [3.3, 12.2]) but not than LGAR's (4.3 points [$-0.1$, 8.7])"; TNR@95% against Jev is no longer mentioned there (Holm p = 0.054). No number changed. Not compiled | Shorter to read where several intervals follow each other; the bracket form is the majority form in a sample of nine recent ACL papers, but none of them drops the label, so it is repeated per paragraph |
 | 2026-12-11 | **The user's eight inline TODOs in the paper handled (user: check the todos; not yet confirmed).** (1) Setup: sentence on reviews left out of content-level evaluations moved to app:content. (2) Metrics: "We additionally evaluate it as classification" and "mainly" cut instead of moved to the Results (this supersedes the merge row below: the sentence is out again). (3) Baselines: LGAR is run as its authors propose (Llama-3.3-70B, review title, research questions, the authors' extracted criteria, monoT5-3B for equal grades); our run reproduces its published Intervention MAP 56.8. (4) Seeds paragraph moved to the new Appendix app:training; caption of Table tab:main says the 0.8B row is the mean of three seeds. (5) Training precision: bfloat16 with fp32 adapter weights (runs/final/*/args.json), stated in app:training. (6) "Near-identical title" defined in app:cochrane (equal after normalisation, truncation, or word-set Jaccard >= 0.85; scripts/cochrane_negatives.py). (7) Score-distribution claim checked and made exact (93 to 96% of the lost includes score above 0.01; "excludes peak at 0.001 or below"); scripts/class_hist_test.py writes the two new numbers. (8) Discussion TODO answered by FINDINGS 69, written as the paragraph "Abstract-only includes" in app:content | (2) Section sec:search already introduces the threshold with one sentence of result and the pointer to app:threshold, so a sentence in Metrics or Results would repeat it. (4) Without the Setup sentence the main text would not say that the 0.8B numbers are means, hence the caption. (8) In the appendix, not the Discussion, because the main text no longer reports the content level. Defended by: code and cached results for (3) to (7); evidence/jaumann2025lgar.md for (3), with Section 3.1 fragments from arXiv v2 that still need a check against the ACL PDF. Not compiled |
 | 2026-12-11 | **Paper: local changes rebased onto the user's commit "Improvements" (827aba2, 15:18 CET).** Two conflicts. (1) evaluation.tex, Metrics: the user's sentence is kept ("We evaluate screening mainly as ranking ... We additionally evaluate it as classification (Appendix app:threshold). %TODO maybe move to results"), so the classification sentence that the row "Fixed threshold only as the selection rule of Section 6" below reports as cut is back in a shorter form; open, the user's TODO. (2) methods.tex: the user's new opening of the request paragraph, with the p_yes and p_no definition of the row above. Everything else of the user's commit is unchanged (abstract, Benchmark, Metrics wording, OneJev paragraph without "We chose decision models ...", training-data sentence, "At the content level the two are on par" commented out) | The user's commit is the newer text and written by hand, so it wins where both changed the same sentence. No undefined \ref after the merge (checked by script); not compiled |
 | 2026-12-11 | **Method notation: p_yes and p_no defined once, from the logits (user: z_yes and p_yes inconsistent).** methods.tex, where the score is introduced: "the probabilities of the two options are the softmax over them, p_yes = σ(z_yes − z_no) and p_no = 1 − p_yes, and the score is p(include) = p_yes". The loss paragraph no longer re-defines p_yes from p(include); it only adds y_yes = y and y_no = 1 − y. Loss formula (sum form, 2026-12-04) unchanged | The score was introduced as p(include) = σ(z_yes − z_no) and renamed p_yes 55 lines later, so the same quantity had two names and the subscript appeared first on a logit and then on a probability without a link. Now every per-option quantity (z, p, y) carries the option as its index, and p(include), the name used in Evaluation and the figures, is tied to p_yes once. Not compiled |
@@ -817,6 +818,41 @@ related-work table.
 - Ranking metrics as in LGAR (MAP, TNR@95%, R@k%, WSS@95/100%), plus sensitivity/specificity at a threshold
   set leave-one-review-out, plus missed finally-included studies (lost evidence, cf. LLM4SCREENLIT).
 - Efficiency: records/s and cost per review for every baseline; MAP vs throughput plot.
+
+## Writing conventions: confidence intervals (2026-12-11)
+
+How the paper text writes the 95% bootstrap confidence interval of a paired difference. Checked against the paper
+on 2026-12-11: 29 intervals in results.tex, search.tex, appendix.tex and the Limitations paragraph of
+acl_latex.tex, all in this form. No table holds an interval.
+
+- **Form:** square brackets, lower bound first, comma: `7.6 points [3.3, 12.2]`. The bracket follows the difference
+  it belongs to, after the unit if there is one.
+- **Label:** "95\% CI" at the first interval of every paragraph, the later intervals of that paragraph bare. In
+  running text `by 4.2 points (95\% CI [1.0, 8.1])`; inside a parenthesis `(difference 2.5, 95\% CI [0.8, 4.5]; ...)`.
+  The notation is defined once in Evaluation, at the end of "Metrics": "We report the 95% bootstrap confidence
+  interval of each difference in square brackets after it".
+- **Always after a difference:** when the text gives two values instead of a difference, the signed difference is
+  added before the bracket: `TNR@95\% 81.9 vs 76.0, $+$5.9 [1.3, 11.5]`.
+- **Signs:** a difference in a parenthetical list carries its sign (`$+$3.3`, `$-$3.9`); in prose the direction is in
+  words ("3.5 points above") and the number has no sign. A bound has a minus sign when negative and never a plus
+  sign: `[$-$4.8, 7.8]`.
+- **Brackets only for confidence intervals.** Ranges (seeds, smallest to largest value, interquartile range,
+  thresholds) are written "53.0 to 54.0".
+- **Interval and significance are different statements.** The intervals are not corrected for multiple comparisons;
+  "significant" always means the Holm-corrected randomization test (p < 0.05). A difference is not called
+  significant because its interval excludes zero (example: PicoJev-0.8B vs Jev, abstract-level TNR@95%, $+$8.0
+  [3.3, 12.9], Holm p = 0.054, `results/test_all/markers.csv`).
+- **Tables and figures:** a table that gets intervals uses the same brackets with "95% CI" in the column header or
+  the caption; a figure with whiskers says in its caption what they are (Figure 1 does).
+
+Basis (user: is this a convention, would a reviewer recognize it): nine ACL 2025/2026 papers that report bootstrap
+95% CIs, found by web search, read on 2026-12-11. Seven write numeric intervals: five as `[lower, upper]`, two in
+parentheses (`0.83 (0.80,0.85)`, `49.6(49.0-50.1)`). In all five bracket papers the label "95% CI" stands next to
+the interval: repeated in the text (`(95% CI: [14.3%, 18.3%])`) or as a table column header. None defines the
+bracket once and then writes it bare throughout, hence the label per paragraph. Small sample, not random, and most
+of these papers have their intervals in tables. Bracket papers: aclanthology.org/2025.findings-acl.641,
+2026.acl-long.1229, 2026.acl-long.364, 2026.findings-acl.1085, 2026.findings-acl.1964; parentheses:
+2025.findings-acl.1136, 2025.findings-acl.925; no interval per value: 2026.acl-long.1590, 2025.acl-long.942.
 
 ## Ideas / to write
 
