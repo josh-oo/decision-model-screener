@@ -5,143 +5,74 @@
 \definecolor{cgrid}{HTML}{E6E6E6}
 \definecolor{ctext}{HTML}{666666}
 \begin{tikzpicture}
-% one row of four panels at full text width (2x2 left too much empty space, user 2026-12-01)
-\begin{groupplot}[group style={group size=4 by 1, horizontal sep=1.4cm},
-  scale only axis, width=2.55cm, height=3.3cm,
-  xmode=log, xmin=22, xmax=420, ytick distance=10,
-  xtick={25,50,100,200,400}, xticklabels={25,50,100,200,400},
-  minor xtick={}, grid=major, grid style={cgrid, line width=0.4pt},
+% two panels side by side in one column (user 2026-12-11; before: four panels, then two, at full text width).
+% Width budget (column 7.7cm): y label and tick labels 1.0 + panel 2.7 + sep 1.15 + panel 2.7cm.
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.15cm},
+  scale only axis, width=2.7cm, height=3.0cm,
+  xmode=log, xmin=25, xmax=400, ytick distance=10,
+  xtick={30,100,300}, xticklabels={30,100,300}, minor xtick={40,50,60,70,80,90,200,400},
+  ymajorgrids, grid style={cgrid, line width=0.4pt},
   axis x line*=bottom, axis y line*=left, axis line style={ctext}, tick style={ctext},
-  ticklabel style={font=\scriptsize, color=ctext},
-  title style={font=\footnotesize, at={(0,1)}, anchor=south west, inner xsep=0pt},
+  ticklabel style={font=\scriptsize, color=ctext}, label style={font=\footnotesize}, ylabel shift=-2pt,
   clip=false]
-\nextgroupplot[title={MAP, abstract level}, ymin=0, ymax=70]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,18.40) -- (axis cs:420,18.40);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,18.40) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,28.70) -- (axis cs:420,28.70);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,28.70) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,49.70) -- (axis cs:420,49.70);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,49.70) {LGAR};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,50.10) -- (axis cs:420,50.10);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,53.90) {Jev};
-\draw[c08, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:287.0,20.10) -- (axis cs:290.0,53.60);
+\nextgroupplot[ylabel={MAP (\%)}, ymin=10, ymax=70]
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,18.40) -- (axis cs:400,18.40);
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,28.70) -- (axis cs:400,28.70);
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,49.70) -- (axis cs:400,49.70);
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,50.10) -- (axis cs:400,50.10);
+\node[anchor=north, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=-1pt] at (axis cs:110,18.40) {BM25};
+\node[anchor=north, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=-1pt] at (axis cs:110,28.70) {MedCPT};
+\node[anchor=north, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=-1pt] at (axis cs:110,49.70) {LGAR, Jev};
 \draw[c08, line width=0.6pt] (axis cs:290.0,45.08) -- (axis cs:290.0,61.89);
 \draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,45.08) -- ([xshift=1.6pt]axis cs:290.0,45.08);
 \draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,61.89) -- ([xshift=1.6pt]axis cs:290.0,61.89);
 \addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,20.10)};
 \addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,53.60)};
 \node[anchor=south east, xshift=-1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:290.0,53.60) {0.8B};
-\draw[c4, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:57.0,42.60) -- (axis cs:57.4,58.60);
 \draw[c4, line width=0.6pt] (axis cs:57.4,50.03) -- (axis cs:57.4,67.13);
 \draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,50.03) -- ([xshift=1.6pt]axis cs:57.4,50.03);
 \draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,67.13) -- ([xshift=1.6pt]axis cs:57.4,67.13);
 \addplot[only marks, mark=o, mark size=1.8pt, c4, mark options={fill=white, line width=0.9pt}] coordinates {(57.0,42.60)};
 \addplot[only marks, mark=*, mark size=2.1pt, c4, mark options={draw=white, line width=0.6pt}] coordinates {(57.4,58.60)};
 \node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:57.4,58.60) {4B};
-\draw[c9, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:30.0,49.40) -- (axis cs:31.7,60.70);
 \draw[c9, line width=0.6pt] (axis cs:31.7,52.49) -- (axis cs:31.7,68.75);
 \draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,52.49) -- ([xshift=1.6pt]axis cs:31.7,52.49);
 \draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,68.75) -- ([xshift=1.6pt]axis cs:31.7,68.75);
 \addplot[only marks, mark=o, mark size=1.8pt, c9, mark options={fill=white, line width=0.9pt}] coordinates {(30.0,49.40)};
 \addplot[only marks, mark=*, mark size=2.1pt, c9, mark options={draw=white, line width=0.6pt}] coordinates {(31.7,60.70)};
 \node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:31.7,60.70) {9B};
-\nextgroupplot[title={MAP, content level}, ymin=0, ymax=70]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,13.40) -- (axis cs:420,13.40);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,13.40) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,20.20) -- (axis cs:420,20.20);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,20.20) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,44.60) -- (axis cs:420,44.60);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,44.60) {LGAR};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,54.20) -- (axis cs:420,54.20);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,54.20) {Jev};
-\draw[c08, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:287.0,14.70) -- (axis cs:290.0,50.40);
-\draw[c08, line width=0.6pt] (axis cs:290.0,40.29) -- (axis cs:290.0,60.69);
-\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,40.29) -- ([xshift=1.6pt]axis cs:290.0,40.29);
-\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,60.69) -- ([xshift=1.6pt]axis cs:290.0,60.69);
-\addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,14.70)};
-\addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,50.40)};
-\node[anchor=south east, xshift=-1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:290.0,50.40) {0.8B};
-\draw[c4, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:57.0,41.30) -- (axis cs:57.4,58.50);
-\draw[c4, line width=0.6pt] (axis cs:57.4,47.84) -- (axis cs:57.4,69.20);
-\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,47.84) -- ([xshift=1.6pt]axis cs:57.4,47.84);
-\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,69.20) -- ([xshift=1.6pt]axis cs:57.4,69.20);
-\addplot[only marks, mark=o, mark size=1.8pt, c4, mark options={fill=white, line width=0.9pt}] coordinates {(57.0,41.30)};
-\addplot[only marks, mark=*, mark size=2.1pt, c4, mark options={draw=white, line width=0.6pt}] coordinates {(57.4,58.50)};
-\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:57.4,58.50) {4B};
-\draw[c9, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:30.0,50.10) -- (axis cs:31.7,59.40);
-\draw[c9, line width=0.6pt] (axis cs:31.7,49.05) -- (axis cs:31.7,69.68);
-\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,49.05) -- ([xshift=1.6pt]axis cs:31.7,49.05);
-\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,69.68) -- ([xshift=1.6pt]axis cs:31.7,69.68);
-\addplot[only marks, mark=o, mark size=1.8pt, c9, mark options={fill=white, line width=0.9pt}] coordinates {(30.0,50.10)};
-\addplot[only marks, mark=*, mark size=2.1pt, c9, mark options={draw=white, line width=0.6pt}] coordinates {(31.7,59.40)};
-\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:31.7,59.40) {9B};
-\nextgroupplot[title={TNR@95\%, abstract level}, ymin=30, ymax=100]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,38.30) -- (axis cs:420,38.30);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,38.30) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,63.10) -- (axis cs:420,63.10);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,63.10) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,73.90) -- (axis cs:420,73.90);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,73.90) {Jev};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,76.80) -- (axis cs:420,76.80);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,78.10) {LGAR};
-\draw[c08, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:287.0,52.50) -- (axis cs:290.0,81.90);
-\draw[c08, line width=0.6pt] (axis cs:290.0,76.32) -- (axis cs:290.0,86.99);
-\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,76.32) -- ([xshift=1.6pt]axis cs:290.0,76.32);
-\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,86.99) -- ([xshift=1.6pt]axis cs:290.0,86.99);
-\addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,52.50)};
-\addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,81.90)};
-\node[anchor=south east, xshift=-1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:290.0,81.90) {0.8B};
-\draw[c4, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:57.0,69.00) -- (axis cs:57.4,85.50);
-\draw[c4, line width=0.6pt] (axis cs:57.4,80.02) -- (axis cs:57.4,90.41);
-\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,80.02) -- ([xshift=1.6pt]axis cs:57.4,80.02);
-\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,90.41) -- ([xshift=1.6pt]axis cs:57.4,90.41);
-\addplot[only marks, mark=o, mark size=1.8pt, c4, mark options={fill=white, line width=0.9pt}] coordinates {(57.0,69.00)};
-\addplot[only marks, mark=*, mark size=2.1pt, c4, mark options={draw=white, line width=0.6pt}] coordinates {(57.4,85.50)};
-\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:57.4,85.50) {4B};
-\draw[c9, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:30.0,76.00) -- (axis cs:31.7,85.50);
-\draw[c9, line width=0.6pt] (axis cs:31.7,79.97) -- (axis cs:31.7,90.39);
-\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,79.97) -- ([xshift=1.6pt]axis cs:31.7,79.97);
-\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,90.39) -- ([xshift=1.6pt]axis cs:31.7,90.39);
-\addplot[only marks, mark=o, mark size=1.8pt, c9, mark options={fill=white, line width=0.9pt}] coordinates {(30.0,76.00)};
-\addplot[only marks, mark=*, mark size=2.1pt, c9, mark options={draw=white, line width=0.6pt}] coordinates {(31.7,85.50)};
-\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:31.7,85.50) {9B};
-\nextgroupplot[title={TNR@95\%, content level}, ymin=30, ymax=100]
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,50.80) -- (axis cs:420,50.80);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,50.80) {BM25};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,70.30) -- (axis cs:420,70.30);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,70.30) {MedCPT};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,87.90) -- (axis cs:420,87.90);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,87.90) {Jev};
-\draw[ctext, dashed, line width=0.5pt] (axis cs:22,87.90) -- (axis cs:420,87.90);
-\node[anchor=west, font=\tiny, ctext, inner sep=1pt] at (axis cs:437,92.10) {LGAR};
-\draw[c08, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:287.0,60.30) -- (axis cs:290.0,89.30);
-\draw[c08, line width=0.6pt] (axis cs:290.0,83.79) -- (axis cs:290.0,94.00);
-\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,83.79) -- ([xshift=1.6pt]axis cs:290.0,83.79);
-\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,94.00) -- ([xshift=1.6pt]axis cs:290.0,94.00);
-\addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,60.30)};
-\addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,89.30)};
-\node[anchor=south east, xshift=-1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:290.0,89.30) {0.8B};
-\draw[c4, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:57.0,82.00) -- (axis cs:57.4,91.30);
-\draw[c4, line width=0.6pt] (axis cs:57.4,86.01) -- (axis cs:57.4,95.71);
-\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,86.01) -- ([xshift=1.6pt]axis cs:57.4,86.01);
-\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,95.71) -- ([xshift=1.6pt]axis cs:57.4,95.71);
-\addplot[only marks, mark=o, mark size=1.8pt, c4, mark options={fill=white, line width=0.9pt}] coordinates {(57.0,82.00)};
-\addplot[only marks, mark=*, mark size=2.1pt, c4, mark options={draw=white, line width=0.6pt}] coordinates {(57.4,91.30)};
-\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:57.4,91.30) {4B};
-\draw[c9, opacity=0.5, line width=0.6pt, densely dotted] (axis cs:30.0,88.10) -- (axis cs:31.7,92.00);
-\draw[c9, line width=0.6pt] (axis cs:31.7,87.11) -- (axis cs:31.7,96.18);
-\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,87.11) -- ([xshift=1.6pt]axis cs:31.7,87.11);
-\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,96.18) -- ([xshift=1.6pt]axis cs:31.7,96.18);
-\addplot[only marks, mark=o, mark size=1.8pt, c9, mark options={fill=white, line width=0.9pt}] coordinates {(30.0,88.10)};
-\addplot[only marks, mark=*, mark size=2.1pt, c9, mark options={draw=white, line width=0.6pt}] coordinates {(31.7,92.00)};
-\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:31.7,92.00) {9B};
+\nextgroupplot[ylabel={WSS@95\% (\%)}, ymin=30, ymax=90]
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,32.00) -- (axis cs:400,32.00);
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,55.90) -- (axis cs:400,55.90);
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,65.50) -- (axis cs:400,65.50);
+\draw[ctext, dashed, line width=0.5pt] (axis cs:25,68.90) -- (axis cs:400,68.90);
+\node[anchor=south, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=1pt] at (axis cs:110,32.00) {BM25};
+\node[anchor=north, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=-1pt] at (axis cs:110,55.90) {MedCPT};
+\node[anchor=north, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=-1pt] at (axis cs:110,65.50) {Jev};
+\node[anchor=south, font=\tiny, ctext, fill=white, inner sep=0.8pt, yshift=1pt] at (axis cs:110,68.90) {LGAR};
+\draw[c08, line width=0.6pt] (axis cs:290.0,66.58) -- (axis cs:290.0,79.14);
+\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,66.58) -- ([xshift=1.6pt]axis cs:290.0,66.58);
+\draw[c08, line width=0.6pt] ([xshift=-1.6pt]axis cs:290.0,79.14) -- ([xshift=1.6pt]axis cs:290.0,79.14);
+\addplot[only marks, mark=o, mark size=1.8pt, c08, mark options={fill=white, line width=0.9pt}] coordinates {(287.0,45.50)};
+\addplot[only marks, mark=*, mark size=2.1pt, c08, mark options={draw=white, line width=0.6pt}] coordinates {(290.0,73.20)};
+\node[anchor=south east, xshift=-1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:290.0,73.20) {0.8B};
+\draw[c4, line width=0.6pt] (axis cs:57.4,70.12) -- (axis cs:57.4,82.27);
+\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,70.12) -- ([xshift=1.6pt]axis cs:57.4,70.12);
+\draw[c4, line width=0.6pt] ([xshift=-1.6pt]axis cs:57.4,82.27) -- ([xshift=1.6pt]axis cs:57.4,82.27);
+\addplot[only marks, mark=o, mark size=1.8pt, c4, mark options={fill=white, line width=0.9pt}] coordinates {(57.0,61.20)};
+\addplot[only marks, mark=*, mark size=2.1pt, c4, mark options={draw=white, line width=0.6pt}] coordinates {(57.4,76.50)};
+\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:57.4,76.50) {4B};
+\draw[c9, line width=0.6pt] (axis cs:31.7,70.06) -- (axis cs:31.7,82.51);
+\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,70.06) -- ([xshift=1.6pt]axis cs:31.7,70.06);
+\draw[c9, line width=0.6pt] ([xshift=-1.6pt]axis cs:31.7,82.51) -- ([xshift=1.6pt]axis cs:31.7,82.51);
+\addplot[only marks, mark=o, mark size=1.8pt, c9, mark options={fill=white, line width=0.9pt}] coordinates {(30.0,67.70)};
+\addplot[only marks, mark=*, mark size=2.1pt, c9, mark options={draw=white, line width=0.6pt}] coordinates {(31.7,76.60)};
+\node[anchor=south west, xshift=1.5pt, font=\scriptsize, inner sep=1pt] at (axis cs:31.7,76.60) {9B};
 \end{groupplot}
-% x label and legend share one line below the panels (no extra TikZ libraries needed). Model sizes are
-% labelled in the panels and reference systems at the dashed lines, so the legend only explains marker shapes.
-\path (group c1r1.south west) -- (group c4r1.south east) node[midway, anchor=north, yshift=-0.55cm,
-  font=\scriptsize, inner sep=0pt] {\begin{tabular}{@{}l@{\hspace{22pt}}l@{\hspace{4pt}}l@{\hspace{14pt}}l@{\hspace{4pt}}l@{}}
-  x: records per second, one GPU (log scale) &
-  \tikz\fill[ctext] (0,0) circle (2.1pt); & PicoJev &
-  \tikz\draw[ctext, fill=white, line width=0.9pt] (0,0) circle (1.8pt); & OneJev (untrained)
-  \end{tabular}};
+% One x label for both panels, and the legend in one row above them. Model sizes are labelled in the panels
+% and reference systems at the dashed lines, so the legend only explains marker shapes.
+\path (group c1r1.south west) -- (group c2r1.south east) node[midway, anchor=north, yshift=-0.55cm,
+  font=\footnotesize, inner sep=0pt] {records per second on one GPU (log scale)};
+\path (group c1r1.north west) -- (group c2r1.north east) node[midway, anchor=south, yshift=0.12cm,
+  font=\scriptsize, inner sep=0pt] {\tikz\fill[ctext] (0,0) circle (2.1pt);\hspace{4pt}PicoJev\hspace{14pt}\tikz\draw[ctext, fill=white, line width=0.9pt] (0,0) circle (1.8pt);\hspace{4pt}OneJev (base)};
 \end{tikzpicture}
