@@ -1,0 +1,18 @@
+0.8B_cochrane_lr0.0001_dta_cont_seed1: 14238 rows, 0 over max_len, 1313 micro-batches, 203 steps
+per micro-batch (one forward pass):
+  rows                               min       3 p10       5 median      12 mean      10.8 p90      16 max      26
+  longest row = tensor width         min     630 p10    1013 median    1353 mean    1714.3 p90    3065 max    4064
+  padded tokens = rows x width       min   12192 p10   14816 median   15640 mean   15559.0 p90   16224 max   16384
+  real tokens                        min   11803 p10   14809 median   15630 mean   15549.0 p90   16216 max   16380
+  micro-batches at the 64-row cap: 0; single-row: 0; padding share 0.1%
+per optimizer step:
+  micro-batches                      min       4 p10       5 median       6 mean       6.5 p90       8 max       9
+  rows                               min      61 p10      64 median      70 mean      70.1 p90      76 max      84
+  real tokens                        min   63442 p10   79613 median   95089 mean  100570.8 p90  121675 max  138408
+  last step rows: 61
+first step, micro-batch by micro-batch (rows x width = padded):
+   14 x  1149 =  16086
+   12 x  1319 =  15828
+   15 x  1034 =  15510
+   12 x  1288 =  15456
+   11 x  1392 =  15312

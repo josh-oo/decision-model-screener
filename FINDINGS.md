@@ -272,6 +272,10 @@ Main points:
     matches are among them, so the official labels confirm our own matching. On these labels the PicoJev order of the
     candidates beats the MedCPT order on every abstract-level metric (R@100 39.0 -> 58.3 / 62.1, MAP 17.5 -> 42.4 /
     50.9 for 0.8B / 9B; all significant after Holm). In the paper as Table tab:subtask1 (new Section 6).
+61. **What a training batch holds (entry 70, description of the reported runs, nothing re-trained):** one forward pass
+    holds at most 16,384 tokens (11 rows on average); an optimizer step accumulates 6 to 7 of them until it has at
+    least 64 rows (70 rows and 100,000 tokens on average, both stages). In the paper: Experimental Setup gives the
+    16,384-token limit and the accumulation rule; no appendix paragraph (user, 2026-12-11).
 
 ## Common setup
 
@@ -3916,3 +3920,41 @@ retrieval, does the work: the same candidates in PicoJev order hold 19 to 23 poi
 100 records than in MedCPT order. In the paper: Table tab:subtask1 and the paragraphs "Labels" and "Ranking the
 candidates" of the new Section 6 (latex/sections/search.tex). Limits: both label sources hold only studies the review
 found; MedCPT order is the only baseline in this setting; 9B one seed.
+
+## 70. What a training batch holds: micro-batches and optimizer steps of the reported runs (2026-12-11)
+
+**What** (user: "at least 64 rows per batch (70 on average)" is an unusual description; the implementation is not
+common, describe it and give the token limit). [scripts/batch_plan_stats.py](scripts/batch_plan_stats.py) rebuilds
+the batch plan of a finished run from its `args.json` with OneJev's own `plan_epoch` and `plan_steps` (tokenizer only,
+no model, no GPU, nothing trained or scored). Runs: `0.8B_cochrane_lr0.0001_seed1` (Cochrane stage, 166,609 rows) and
+`0.8B_cochrane_lr0.0001_dta_cont_seed1` (CLEF TAR stage, 14,238 rows). Check: steps, rows per step and tokens per step
+equal the runs' `log.jsonl` (2,395 and 203 steps). The 4B and 9B runs (seed 1) have the same step counts in their
+logs, so the same plan; seeds 2 and 3 have 2,394 to 2,398 and 205 steps. Outputs: `results/batch_plan/<run>.txt`.
+
+**How the code batches** (OneJev commit `9bacd38`, `common.length_bucket_batches`, `sft.plan_steps`; settings
+`--batch-tokens 16384 --max-rows 64 --accum-rows 64`): rows are sorted by length and cut into micro-batches so that
+rows × longest row ≤ 16,384 tokens (and rows ≤ 64); the micro-batches are shuffled; one micro-batch is one forward
+and backward pass; a step accumulates micro-batches until it holds at least 64 rows.
+
+**Result** (min / median / mean / max):
+
+| | Cochrane stage | CLEF TAR stage |
+|---|---|---|
+| Micro-batches | 15,743 | 1,313 |
+| Rows per micro-batch | 1 / 10 / 10.6 / 39 | 3 / 12 / 10.8 / 26 |
+| Longest row of a micro-batch (tokens) | 412 / 1,542 / 1,699 / 8,049 | 630 / 1,353 / 1,714 / 4,064 |
+| Padded tokens per micro-batch | 8,049 / 15,620 / 15,508 / 16,384 | 12,192 / 15,640 / 15,559 / 16,384 |
+| Padding share of the tokens | 0.0% | 0.1% |
+| Optimizer steps | 2,395 | 203 |
+| Micro-batches per step | 4 / 7 / 6.6 / 10 | 4 / 6 / 6.5 / 9 |
+| Rows per step | 61 / 69 / 69.6 / 95 | 61 / 70 / 70.1 / 84 |
+| Tokens per step | 62,631 / 105,363 / 101,930 / 155,162 | 63,442 / 95,089 / 100,571 / 138,408 |
+
+The 64-row cap per micro-batch is never reached. The step with 61 rows is the last step of each stage, which takes
+the rows that are left; every other step holds at least 64. 3 Cochrane rows are over 8,192 tokens and left out.
+
+**Meaning.** The fixed quantity is the token limit of a forward pass (16,384), not a number of rows; the effective
+batch of an optimizer step is at least 64 rows, about 70 rows and 100,000 tokens on average, and varies between steps
+(62,000 to 155,000 tokens). In the paper: Experimental Setup gives the token limit and the accumulation rule
+(one sentence). A paragraph "Batching" for Appendix app:training with the procedure and the averages was written and
+dropped the same day (user: main text only).

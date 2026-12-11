@@ -1,0 +1,19 @@
+0.8B_cochrane_lr0.0001_seed1: 166609 rows, 3 over max_len, 15743 micro-batches, 2395 steps
+per micro-batch (one forward pass):
+  rows                               min       1 p10       6 median      10 mean      10.6 p90      16 max      39
+  longest row = tensor width         min     412 p10     999 median    1542 mean    1699.0 p90    2613 max    8049
+  padded tokens = rows x width       min    8049 p10   14664 median   15620 mean   15508.0 p90   16230 max   16384
+  real tokens                        min    8049 p10   14664 median   15620 mean   15506.8 p90   16230 max   16384
+  micro-batches at the 64-row cap: 0; single-row: 1; padding share 0.0%
+per optimizer step:
+  micro-batches                      min       4 p10       5 median       7 mean       6.6 p90       8 max      10
+  rows                               min      61 p10      65 median      69 mean      69.6 p90      76 max      95
+  real tokens                        min   62631 p10   79679 median  105363 mean  101930.5 p90  122264 max  155162
+  last step rows: 61
+first step, micro-batch by micro-batch (rows x width = padded):
+   17 x   959 =  16303
+   13 x  1254 =  16302
+   10 x  1571 =  15710
+   15 x  1044 =  15660
+    7 x  2223 =  15561
+    8 x  1822 =  14576
