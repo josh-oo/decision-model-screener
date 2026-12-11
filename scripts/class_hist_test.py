@@ -8,6 +8,7 @@ Threshold (summary.csv only; not drawn in the figure since 2026-12-01): per mode
 their abstract-level includes (paper/NOTES.md 2026-12-09, as scripts/fixed_threshold_test.py); for the base models the same rule on
 their own val scores. Per panel: macro over reviews of abstract-level sensitivity and share of records below the
 threshold (0.8B: mean over seeds); fine-tuned numbers asserted equal to results/test_all/fixed_threshold.csv.
+Includes below the threshold (pooled records): share of them scoring >= 0.01 and their median score (added 2026-12-11).
   .venv/bin/python scripts/class_hist_test.py
   -> results/class_hist/{summary.csv,hist.csv,preview.png}, paper/{,latex/}figures/class_hist_test.tex
 """
@@ -39,7 +40,7 @@ def scores(run, splits):
 
 summ, hists = [], []
 for (kind, size), runs in SYSTEMS.items():
-    thr, sens, rem, frames = [], [], [], []
+    thr, sens, rem, frames, lost = [], [], [], [], []
     for run in runs:
         v = scores(run, ["val"])
         t_ = macro_threshold_df(v[v.label_abstract == 1])
@@ -47,14 +48,15 @@ for (kind, size), runs in SYSTEMS.items():
         assert len(t) == 82_421 and t.review_id.nunique() == 31, run
         per = [((d.p >= t_)[d.label_abstract == 1].mean(), (d.p < t_).mean()) for _, d in t.groupby("review_id")]
         thr.append(t_); sens.append(100 * np.mean([a for a, _ in per])); rem.append(100 * np.mean([b for _, b in per]))
-        frames.append(t)
-    t = pd.concat(frames)
+        frames.append(t); lost.append(t.p[(t.label_abstract == 1) & (t.p < t_)])
+    t = pd.concat(frames); lost = pd.concat(lost)   # includes below the threshold, pooled (0.8B: 3 seeds)
     x = lg(np.clip(t.p.to_numpy(float), LO, HI)); y = t.label_abstract.to_numpy(int)
     h = {c: np.histogram(x[y == c], EDGES)[0] / (y == c).sum() for c in (0, 1)}
     hists.append(dict(kind=kind, size=size, exc=h[0], inc=h[1]))
     summ.append(dict(kind=kind, size=size, thresholds=" ".join(f"{a:.4f}" for a in thr), sens_abs=np.mean(sens),
                      removed=np.mean(rem), includes=int(y.sum() / len(runs)), records=int(len(y) / len(runs)),
-                     inc_below_001=(t.p[y == 1] < 0.01).mean() * 100))
+                     inc_below_001=(t.p[y == 1] < 0.01).mean() * 100,
+                     lost_above_001=(lost >= 0.01).mean() * 100, lost_median=lost.median()))
 summ = pd.DataFrame(summ)
 ref = pd.read_csv(ROOT / "results/test_all/fixed_threshold.csv").set_index("model")
 for size, key in [("0.8B", "0.8B mean"), ("4B", "4B"), ("9B", "9B")]:

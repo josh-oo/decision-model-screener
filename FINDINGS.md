@@ -272,6 +272,11 @@ Main points:
     matches are among them, so the official labels confirm our own matching. On these labels the PicoJev order of the
     candidates beats the MedCPT order on every abstract-level metric (R@100 39.0 -> 58.3 / 62.1, MAP 17.5 -> 42.4 /
     50.9 for 0.8B / 9B; all significant after Holm). In the paper as Table tab:subtask1 (new Section 6).
+60. **Why Jev gains on PicoJev-0.8B at the content level (entry 69, frozen scores, post hoc):** both rank the
+    content-level includes equally well above the excludes (AUROC 97.0 and 97.0, 27 test reviews); PicoJev-0.8B is
+    ahead only on the abstract-only includes, kept at screening and excluded on the full text (92.2 vs 89.7, +2.5,
+    CI 0.8 to 4.5), which are excludes at the content level. Base 9B and LGAR rank them as Jev does. In the paper
+    as Appendix app:content, paragraph "Abstract-only includes".
 61. **What a training batch holds (entry 70, description of the reported runs, nothing re-trained):** one forward pass
     holds at most 16,384 tokens (11 rows on average); an optimizer step accumulates 6 to 7 of them until it has at
     least 64 rows (70 rows and 100,000 tokens on average, both stages). In the paper: Experimental Setup gives the
@@ -3920,6 +3925,44 @@ retrieval, does the work: the same candidates in PicoJev order hold 19 to 23 poi
 100 records than in MedCPT order. In the paper: Table tab:subtask1 and the paragraphs "Labels" and "Ranking the
 candidates" of the new Section 6 (latex/sections/search.tex). Limits: both label sources hold only studies the review
 found; MedCPT order is the only baseline in this setting; 9B one seed.
+
+## 69. Abstract-only includes: why zero-shot systems look better at the content level (2026-12-11)
+
+**What** (user TODO in the Discussion: explain why the content level is easier for off-the-shelf models like Jev).
+[scripts/label_level_split.py](scripts/label_level_split.py) on the cached test scores of the frozen systems (31 CLEF
+TAR 2019 test reviews; nothing re-scored, nothing chosen from it; post hoc). The abstract-level includes are split into
+content-level includes (included after full text) and abstract-only includes (kept at screening, excluded on the full
+text). Per review and system: AUROC of each kind against the abstract-level excludes, and of content-level against
+abstract-only includes. Macro over the 27 reviews with both kinds (805 content-level and 788 abstract-only includes;
+3 reviews have no content-level include, CD012080 has no abstract-only include). 0.8B: mean of 3 seeds per review.
+Difference to Jev with a 95% bootstrap CI over reviews (10,000 resamples), no multiplicity correction.
+Outputs: `results/label_level_split/{per_review,summary,diff_vs_jev}.csv`.
+
+**Result** (AUROC in %):
+
+| System | content vs excludes | abstract-only vs excludes | content vs abstract-only |
+|---|---|---|---|
+| PicoJev-0.8B | 97.0 | 92.2 | 76.9 |
+| PicoJev-4B | 97.8 | 93.0 | 81.0 |
+| PicoJev-9B | 98.0 | 93.0 | 78.8 |
+| base 0.8B | 85.0 | 78.8 | 60.6 |
+| base 4B | 95.0 | 87.3 | 76.5 |
+| base 9B | 96.8 | 90.4 | 77.4 |
+| Jev | 97.0 | 89.7 | 79.2 |
+| LGAR | 96.5 | 90.8 | 76.4 |
+
+Difference to Jev [95% CI], reviews better: content vs excludes 0.8B -0.0 [-0.7, 0.6] (12 of 27), 4B +0.8 [0.3, 1.4],
+9B +1.0 [0.4, 1.9], base 9B -0.2 [-0.7, 0.4], LGAR -0.5 [-2.0, 0.8]. Abstract-only vs excludes 0.8B +2.5 [0.8, 4.5]
+(20 of 27), 4B +3.3 [1.8, 5.0] (25), 9B +3.3 [1.5, 5.3] (21), base 9B +0.7 [-1.0, 2.3], LGAR +1.1 [-1.1, 3.5]. Content
+vs abstract-only: no system differs from Jev except base 0.8B (0.8B -2.3 [-7.5, 3.7], 4B +1.8 [-1.6, 5.8]).
+
+**Meaning.** Every system finds the content-level includes more easily than the abstract-only includes. Jev ranks the
+content-level includes as well as PicoJev-0.8B; our advantage at the abstract level (MAP +3.5) comes from the
+abstract-only includes, which the abstract-level labels count as includes and the CLEF TAR stage trains on. At the
+content level these records are excludes, so the advantage does not count there (MAP -3.8, not significant). Base 9B
+and LGAR, also used zero-shot, rank the abstract-only includes as Jev does. Not shown: that ranking them high costs
+content-level MAP (content vs abstract-only does not differ between Jev and our models). In the paper: Appendix
+app:content, paragraph "Abstract-only includes". Limits: post hoc, 27 reviews, uncorrected CIs.
 
 ## 70. What a training batch holds: micro-batches and optimizer steps of the reported runs (2026-12-11)
 

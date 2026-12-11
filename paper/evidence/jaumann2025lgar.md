@@ -47,7 +47,7 @@ Source: Jaumann et al., Findings of ACL 2025, ACL Anthology PDF (aclanthology.or
 - (2026-12-11) latex/sections/related_work.tex, "Zero-shot screening" (word order only): "On CLEF TAR, LGAR uses LLMs as relevance judges combined with a neural ranker and reports the highest MAP among the zero-shot systems it compares with~\citep{jaumann2025lgar}."
 - (2026-12-11) latex/sections/related_work.tex, "Trained screening models" (no second citation within the section): "LGAR reports 7 to 10 points more MAP than its replication of such a ranker."
   (excerpts: Section 5.5.4, "Our zero-shot LGAR model outperforms the fine-tuned model by 7-10pp. in terms of MAP (see Table 4)."; "We use the train split of 100 additional SLRs to replicate the fine-tuning of BERT-based models for comparing different model types."; Table 7 rows "Wang et al. (2023c) (ft)" and "BioBERT_ft (T)".)
-
+- (2026-12-11) latex/sections/evaluation.tex, Baselines (no second \cite: LGAR cited earlier): "We run LGAR from its released code as its authors propose: Llama-3.3-70B grades each record given the review title, the research questions and the criteria that the authors extracted from the review, and monoT5-3B re-ranks the records with the same grade. Our run reproduces the MAP they report on the 20 intervention reviews (56.8)." Supported by: Section 3.1 fragments below (criteria and research questions extracted by the authors); code excerpts "LGAR inputs" (title and research questions in the prompt); Introduction ("A dense ranker (Nogueira et al., 2020) then re-ranks the sets of abstracts with the same score."); model: "We focus on Llama3.3-70B-Instruct"; Table row "LGAR (T+R, monoT5) 56.8". Our run: FINDINGS entries 28 and 42 (MAP 56.8 on the 20 intervention reviews).
 
 ## Excerpts (verbatim)
 
@@ -184,6 +184,18 @@ Appendix A.2:
 Limitations (label level):
 
 > Hence, strictly speaking, both datasets that we use in this study provide relevance labels that correspond to the full text screening stage.
+
+Section 3.1, "Extension with Inclusion/Exclusion Criteria and Research Questions" (read 2026-12-11 from arxiv.org/html/2505.24757, arXiv v2, not from the ACL PDF; fragments of two sentences, each fragment verbatim, the words between two fragments of a sentence were not returned; check against the ACL PDF before submission):
+
+> we manually retrieve the inclusion and exclusion criteria and research questions
+
+> from the full texts of all 57 SLRs of both datasets.
+
+> We only extract the criteria, separating them from surrounding descriptive text, and reformulate them as key points.
+
+Section 3.2, "Validation" (same source):
+
+> The extraction of criteria and research questions for all SLRs was performed by the first author of this paper.
 
 LGAR inputs:
 
