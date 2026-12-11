@@ -162,10 +162,11 @@ CASCADE_TEX = " $\\rightarrow$ ".join(st.split("@")[0] for st in CHOSEN.split(" 
 REF = ["Jev (API)", "LGAR (API)", "MedCPT bi-encoder", "BM25"]
 REFNAME = {"Jev (API)": "Jev", "LGAR (API)": "LGAR", "MedCPT bi-encoder": "MedCPT", "BM25": "BM25"}
 COLOR = {"0.8B": "c08", "4B": "c4", "9B": "c9"}
-YRANGE = {"MAP": (10, 70), "TNR@95%": (40, 100), "WSS@95%": (30, 90)}
+# WSS from 25, not 30: BM25 (32.0) right above the x axis read as a second axis line (user 2026-12-11, rendered PDF)
+YRANGE = {"MAP": (10, 70), "TNR@95%": (40, 100), "WSS@95%": (25, 85)}
 XMIN, XMAX = 25, 400   # data span 30-290 records/s
 XREF = 110             # reference labels sit in the gap between the 4B and the 0.8B points
-PW, PH, PSEP = 2.7, 3.0, 1.15   # panel width, height, gap between the panels (cm)
+PW, PH, PSEP = 2.7, 3.0, 1.0   # panel width, height, gap between the panels (cm)
 
 
 # Layout 2026-12-11 (user: the figure wasted space and its axis descriptions did not look scientific): axis labels
@@ -179,11 +180,13 @@ tex = ["% Figure 1: speed vs screening quality on all 31 CLEF TAR 2019 test revi
        "\\definecolor{ctext}{HTML}{666666}",
        "\\begin{tikzpicture}",
        "% two panels side by side in one column (user 2026-12-11; before: four panels, then two, at full text width).",
-       f"% Width budget (column 7.7cm): y label and tick labels 1.0 + panel {PW} + sep {PSEP} + panel {PW}cm.",
+       f"% Width budget (column 7.7cm): y label and tick labels 1.0 + panel {PW} + sep {PSEP} + panel {PW} + last x tick label 0.25cm.",
        f"\\begin{{groupplot}}[group style={{group size={len(PANELS)} by 1, horizontal sep={PSEP}cm}},",
        f"  scale only axis, width={PW}cm, height={PH}cm,",
        f"  xmode=log, xmin={XMIN}, xmax={XMAX}, ytick distance=10,",
-       "  xtick={30,100,300}, xticklabels={30,100,300}, minor xtick={40,50,60,70,80,90,200,400},",
+       "  % x ticks: doublings, evenly spaced on the log axis, all labelled; no minor ticks (30/100/300 with unlabelled\n"
+       "  % minor ticks looked irregular in the PDF, user 2026-12-11)\n"
+       "  xtick={25,50,100,200,400}, xticklabels={25,50,100,200,400}, minor xtick={},",
        "  ymajorgrids, grid style={cgrid, line width=0.4pt},",
        "  axis x line*=bottom, axis y line*=left, axis line style={ctext}, tick style={ctext},",
        "  ticklabel style={font=\\scriptsize, color=ctext}, label style={font=\\footnotesize}, ylabel shift=-2pt,",
