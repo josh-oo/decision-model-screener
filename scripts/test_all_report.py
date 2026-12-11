@@ -189,6 +189,8 @@ tex = ["% Figure 1: speed vs screening quality on all 31 CLEF TAR 2019 test revi
        "  xtick={25,50,100,200,400}, xticklabels={25,50,100,200,400}, minor xtick={},",
        "  ymajorgrids, grid style={cgrid, line width=0.4pt},",
        "  axis x line*=bottom, axis y line*=left, axis line style={ctext}, tick style={ctext},",
+       "  % x ticks below the axis; y ticks stay inside, the pgfplots default (user 2026-12-11)\n"
+       "  xtick align=outside,",
        "  ticklabel style={font=\\scriptsize, color=ctext}, label style={font=\\footnotesize}, ylabel shift=-2pt,",
        "  clip=false]"]
 for i, (m, lvl, title) in enumerate(PANELS):
@@ -238,7 +240,7 @@ for i, (m, lvl, title) in enumerate(PANELS):
 tex += ["\\end{groupplot}",
         "% One x label for both panels, and the legend in one row above them. Model sizes are labelled in the panels",
         "% and reference systems at the dashed lines, so the legend only explains marker shapes.",
-        f"\\path (group c1r1.south west) -- (group c{len(PANELS)}r1.south east) node[midway, anchor=north, yshift=-0.55cm,",
+        f"\\path (group c1r1.south west) -- (group c{len(PANELS)}r1.south east) node[midway, anchor=north, yshift=-0.65cm,",
         "  font=\\footnotesize, inner sep=0pt] {records per second on one GPU (log scale)};",
         f"\\path (group c1r1.north west) -- (group c{len(PANELS)}r1.north east) node[midway, anchor=south, yshift=0.12cm,",
         "  font=\\scriptsize, inner sep=0pt] {\\tikz\\fill[ctext] (0,0) circle (2.1pt);\\hspace{4pt}PicoJev\\hspace{14pt}"
