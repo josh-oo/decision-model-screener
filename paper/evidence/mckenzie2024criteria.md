@@ -64,3 +64,24 @@ Section 3.1 Introduction:
 > plus a specification of the types of studies that have addressed these questions
 
 > Outcomes usually are not part of the criteria for including studies
+
+## Bibliographic details (verbatim fragments; chapter page and https://www.cochrane.org/handbook, retrieved 2026-12-14)
+
+Chapter page, "Cite this chapter as" block (fragments, in order):
+
+> Cite this chapter as: McKenzie JE, Brennan SE, Ryan RE, Thomson HJ, Johnston RV, Thomas J.
+
+> [last updated August 2023]
+
+> Higgins JP, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, et al, editor(s).
+
+> version 6.5
+
+> Cochrane, 2024
+
+The seventh editor (Welch VA) and the editors' first names are not on this page: see the Chapter III citation block
+and the Handbook landing page in cumpston2026reporting.md. The landing page cites the whole Handbook as:
+
+> version 6.5 (updated August 2024).
+
+> Cochrane, 2024.

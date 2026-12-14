@@ -43,3 +43,23 @@ Section III.3.4.2:
 Section III.3.5.1, Description of studies (included studies):
 
 > should be presented in the 'Characteristics of included studies' supplementary material
+
+## Bibliographic details (verbatim fragments; chapter page and https://www.cochrane.org/handbook, retrieved 2026-12-14)
+
+Chapter page, "Cite this chapter as" block (fragments, in order):
+
+> Cite this chapter as: Cumpston M, Lasserson T, Flemyng E, Page MJ.
+
+> [last updated July 2026]
+
+> Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, Welch VA (editors)
+
+> version 6.5
+
+> Cochrane, 2026
+
+Handbook landing page, "Contact the Editors" (first names of the editors):
+
+> Julian Higgins and James Thomas (Senior Scientific Editors)
+
+> Jacqueline Chandler, Miranda Cumpston, Tianjing Li, Matthew Page and Vivian Welch (Associate Scientific Editors)
