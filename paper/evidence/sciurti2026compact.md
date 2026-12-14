@@ -14,6 +14,7 @@ Source: Sciurti et al., Research Synthesis Methods 17(2):332-347 (doi 10.1017/rs
 - introduction.tex: "But they are costly: the strongest open-model pipeline uses a 70B LLM and its experiments took about 11{,}000 GPU hours~\citep{jaumann2025lgar}, and compact 8--9B models run locally took up to four hours for a review of 21{,}000 records~\citep{sciurti2026compact}."
   - OBSOLETE 2026-11-30 (second rewrite): introduction shortened, cost numbers dropped. Current text below.
 - discussion.tex: "Prompted compact models of 8--9B parameters reach high sensitivity only at low precision~\citep{sciurti2026compact}; at 95\% abstract-level sensitivity the fine-tuned 0.8B model screens out 82\% of the irrelevant records."
+  - OBSOLETE 2026-12-14: sentence removed with the Discussion rewrite (user); the work is no longer cited in the main text (only in the commented-out landscape table).
 
 
 ## Excerpts (verbatim)
