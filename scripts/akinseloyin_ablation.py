@@ -18,11 +18,16 @@ the per-review times in runs/critq/eval_akin_<run>_<split>.log (one vLLM instanc
 the cached prefix; whole seconds). Same GPU and vLLM settings, not the same timing protocol. Mean over the 31
 reviews of the per-review speed, as Table tab:main.
 Their full system (Appendix C of their supplement, abstract level) vs our fine-tuned models: vs_published.csv.
-Output: results/akinseloyin_ablation/{per_review.csv, summary.csv, markers.csv, vs_published.csv, rows.tex}
+The models of Table tab:main (single question) vs the same published results: vs_published_single.csv (2026-12-11).
+Column "p Holm 30" in markers.csv, vs_published.csv and vs_published_single.csv: Holm over these 30 tests together, the
+correction the paper reports for Appendix app:qa (2026-12-14).
+Output: results/akinseloyin_ablation/{per_review.csv, summary.csv, markers.csv, vs_published.csv,
+vs_published_single.csv, rows.tex}
 """
 import json, re, sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,6 +143,7 @@ for g, name, _ in MODELS:
                    "p": randomization_p(d.values)})
 mk = pd.DataFrame(mk)
 mk["p Holm"] = holm(mk.p)
+mk_p = mk.p.copy()
 mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
 mk.to_csv(OUT / "markers.csv", index=False)
 sig = {(r.group, r.model, r.level, r.metric): (r"\sigup" if r["ft-untrained"] > 0 else r"\sigdown")
@@ -165,8 +171,41 @@ for g, name, _ in MODELS:
                    "p": randomization_p(d.values)})
 vp = pd.DataFrame(vp)
 vp["p Holm"] = holm(vp.p)
+vp_p = vp.p.copy()
 vp[["p", "p Holm"]] = vp[["p", "p Holm"]].round(4)
 vp.to_csv(OUT / "vs_published.csv", index=False)
+
+# The models of Table tab:main (all criteria in one question) vs their published per-review results (2026-12-11, user:
+# argue the missing rerun with the published per-review results). Same test and Holm family (3 sizes x 2 metrics); 95%
+# bootstrap CI over the reviews as in screener.metrics.paired. Same caveat: their record sets differ slightly.
+vs = []
+for g, name, _ in MODELS:
+    if name != "fine-tuned":
+        continue
+    for m in ("MAP", "WSS@95%"):
+        ours = per[(per.format == "single") & (per.group == g) & (per.model == name) & (per.level == "abstract")
+                   & (per.metric == m)].set_index("review_id").value
+        d = (ours - pub[m]).dropna()
+        assert len(d) == 31
+        lo, hi = np.percentile(np.random.default_rng(0).choice(d.values, (10_000, len(d))).mean(1), [2.5, 97.5])
+        vs.append({"group": g, "metric": m, "ours": round(ours.mean(), 1), "theirs": round(pub[m].mean(), 1),
+                   "ours-theirs": round(d.mean(), 1), "CI low": round(lo, 1), "CI high": round(hi, 1),
+                   "ours>theirs": f"{(d > 0).sum()}/{len(d)}", "p": randomization_p(d.values)})
+vs = pd.DataFrame(vs)
+vs["p Holm"] = holm(vs.p)
+vs_p = vs.p.copy()
+vs[["p", "p Holm"]] = vs[["p", "p Holm"]].round(4)
+vs.to_csv(OUT / "vs_published_single.csv", index=False)
+
+# One Holm family for the whole appendix section (2026-12-14, user TODO in app:qa: "many different holm corrections
+# here maybe we can simplify it"): the 30 tests the section reports, markers.csv (18), vs_published.csv (6) and
+# vs_published_single.csv (6), corrected together -> column "p Holm 30" in each file. The larger family is the
+# stricter one; the per-file "p Holm" columns stay.
+joint = holm(pd.concat([mk_p, vp_p, vs_p], keys=["mk", "vp", "vs"]))
+assert len(joint) == 30, len(joint)
+for key, frame, name in (("mk", mk, "markers.csv"), ("vp", vp, "vs_published.csv"), ("vs", vs, "vs_published_single.csv")):
+    frame["p Holm 30"] = joint[key].round(4)
+    frame.to_csv(OUT / name, index=False)
 
 # rows: model | MAP | WSS@95% | TNR@95% (abstract/content) | rec/s; their questions only (the single question is in
 # Table tab:main); model column as in tab:reranker. Fine-tuned cells whose difference from the untrained model of the
@@ -195,3 +234,4 @@ print(mean.unstack(["level", "metric"])[[(lv, m) for lv in ("abstract", "final")
 print({k: tuple(round(x) if x else x for x in v) for k, v in spd.items()})
 print(mk.to_string(index=False))
 print(vp.to_string(index=False))
+print(vs.to_string(index=False))

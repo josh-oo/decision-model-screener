@@ -295,6 +295,10 @@ Main points:
     (0.6B/0.8B), +2.0 (4B) and +3.2 (8B/9B); after Holm over the 18 comparisons the first two are significant (both
     p .046), nothing else is (WSS@95% / TNR@95% +0.3 to +1.6). The lead also holds on the 20 intervention test reviews
     (+3.7 / +2.6 / +3.4). On val the two tie (entry 51). Paper draft: Table tab:reranker and its text moved to test.
+66. **One Holm correction for the per-criterion appendix (entry 76, cached scores, nothing re-scored):** the 30 tests
+    of Appendix app:qa (18 fine-tuned vs base on the published questions, 6 vs the published system, 6 single question
+    vs the published system) corrected together instead of in three families: no conclusion changes (15 of 18
+    significant, only 9B WSS@95% vs published at .005, all six single-question differences at .0003).
 
 ## Common setup
 
@@ -4123,3 +4127,26 @@ from different base models (Qwen3 vs OneJev on Qwen3.5), so the lead cannot be c
 (draft, not yet confirmed by the user): Appendix app:reranker "Binary screening" and Table tab:reranker on test
 instead of val, the reranker sentences in Results ("Effect of fine-tuning") and Discussion reworded from "ties" to
 "comes within 2 to 4 MAP points"; the three-statement comparison stays on val.
+
+## 76. Per-criterion questions (app:qa): one Holm correction over the 30 tests of the section (2026-12-14)
+
+**What was run.** No scoring. The user's TODO in the appendix ("many different holm corrections here maybe we can
+simplify it"): the subsection used three Holm families (18, 6, 6). [scripts/akinseloyin_ablation.py](scripts/akinseloyin_ablation.py)
+now also corrects the 30 tests together and writes the result as column `p Holm 30` in
+`results/akinseloyin_ablation/{markers,vs_published,vs_published_single}.csv`. Every other column and file is unchanged
+(checked against a copy from before the rerun). Same paired randomization tests over the 31 test reviews (content
+level 28) as entries 60 and 71.
+
+**Result.** No test changes sides at p < 0.05.
+
+| Tests | Holm within its family | Holm over 30 |
+|---|---|---|
+| Fine-tuned vs base, their questions: the 15 significant ones | .0002 to .006 | .0003 to .0135 |
+| Fine-tuned vs base, 4B content level: MAP / WSS@95% / TNR@95% | .17 / .099 / .099 | .69 / .26 / .28 |
+| Their questions vs published system: 9B WSS@95% | .0025 | .0050 |
+| Their questions vs published system: 9B MAP, 4B WSS@95%, the other four | .17, .55, 1.0 | .26, .69, 1.0 |
+| Single question (Table tab:main) vs published system, all six | .0001 | .0003 |
+
+**Meaning.** The larger family is the stricter one, and it lets the appendix state the test once ("the 30 tests are
+corrected together"). The paper text of app:qa is changed accordingly; the confidence intervals quoted in the Results
+are not affected.
