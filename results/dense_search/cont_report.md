@@ -30,17 +30,18 @@ Thresholds: 0.8B dense 0.2375, 0.2119, 0.2495, Boolean 0.2713, 0.2280, 0.2578; 9
 
 ## Venn regions (totals over the 20 reviews; 0.8B mean over seeds)
 
-| region              |   records |   includes |   listed |   listed_included |
-|:--------------------|----------:|-----------:|---------:|------------------:|
-| B only              |     21940 |         18 |        0 |                 0 |
-| B&D, no model       |     13014 |         38 |        0 |                 0 |
-| B&D, 0.8B only      |      1904 |         36 |        0 |                 0 |
-| B&D, 9B only        |       869 |         39 |        0 |                 0 |
-| B&D, 0.8B and 9B    |      4269 |        806 |        0 |                 0 |
-| D only, no model    |    946883 |          0 |       32 |                 9 |
-| D only, 0.8B only   |     15700 |          0 |        9 |                 1 |
-| D only, 9B only     |      7387 |          0 |       15 |                 4 |
-| D only, 0.8B and 9B |      9974 |          0 |      238 |                92 |
+| region              |   records |   includes |   listed |   listed_included |   s1_abs |   s1_content |
+|:--------------------|----------:|-----------:|---------:|------------------:|---------:|-------------:|
+| B only              |     21940 |         18 |        0 |                 0 |       18 |            4 |
+| B&D, no model       |     13014 |         38 |        0 |                 0 |       38 |           11 |
+| B&D, 0.8B only      |      1904 |         36 |        0 |                 0 |       36 |            2 |
+| B&D, 9B only        |       869 |         39 |        0 |                 0 |       39 |           23 |
+| B&D, 0.8B and 9B    |      4269 |        806 |        0 |                 0 |      806 |          470 |
+| D only, no model    |    946883 |          0 |       32 |                 9 |       36 |           10 |
+| D only, 0.8B only   |     15700 |          0 |        9 |                 1 |       12 |            1 |
+| D only, 9B only     |      7387 |          0 |       15 |                 4 |       16 |            5 |
+| D only, 0.8B and 9B |      9974 |          0 |      238 |                92 |      230 |           95 |
 
 Totals: B 41,996 (937 incl.), D 1,000,000, read behind the 9B 22,499, behind the 0.8B 31,847; listed 294
+Subtask 1 includes (20 reviews): abs 1,315, in B 937, in D 1,213, in D - B 294, in neither 84; content in D - B 111, in neither 37
 9B speed: 34.0 rec/s per GPU over 1,000,000 records

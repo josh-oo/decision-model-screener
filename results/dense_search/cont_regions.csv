@@ -1,28 +1,28 @@
-seed,region,records,includes,listed,listed_included
-1,B only,21940,18,0,0
-1,"B&D, no model",12920,35,0,0
-1,"B&D, 0.8B only",1998,39,0,0
-1,"B&D, 9B only",776,31,0,0
-1,"B&D, 0.8B and 9B",4362,814,0,0
-1,"D only, no model",947763,0,33,10
-1,"D only, 0.8B only",14820,0,8,0
-1,"D only, 9B only",7604,0,14,3
-1,"D only, 0.8B and 9B",9757,0,239,93
-2,B only,21940,18,0,0
-2,"B&D, no model",13000,38,0,0
-2,"B&D, 0.8B only",1918,36,0,0
-2,"B&D, 9B only",913,39,0,0
-2,"B&D, 0.8B and 9B",4225,806,0,0
-2,"D only, no model",945537,0,30,9
-2,"D only, 0.8B only",17046,0,11,1
-2,"D only, 9B only",7480,0,13,3
-2,"D only, 0.8B and 9B",9881,0,240,93
-3,B only,21940,18,0,0
-3,"B&D, no model",13122,42,0,0
-3,"B&D, 0.8B only",1796,32,0,0
-3,"B&D, 9B only",919,46,0,0
-3,"B&D, 0.8B and 9B",4219,799,0,0
-3,"D only, no model",947348,0,32,9
-3,"D only, 0.8B only",15235,0,9,1
-3,"D only, 9B only",7077,0,18,7
-3,"D only, 0.8B and 9B",10284,0,235,89
+seed,region,records,includes,listed,listed_included,s1_abs,s1_content
+1,B only,21940,18,0,0,18,4
+1,"B&D, no model",12920,35,0,0,35,10
+1,"B&D, 0.8B only",1998,39,0,0,39,3
+1,"B&D, 9B only",776,31,0,0,31,17
+1,"B&D, 0.8B and 9B",4362,814,0,0,814,476
+1,"D only, no model",947763,0,33,10,37,11
+1,"D only, 0.8B only",14820,0,8,0,11,0
+1,"D only, 9B only",7604,0,14,3,14,3
+1,"D only, 0.8B and 9B",9757,0,239,93,232,97
+2,B only,21940,18,0,0,18,4
+2,"B&D, no model",13000,38,0,0,38,11
+2,"B&D, 0.8B only",1918,36,0,0,36,2
+2,"B&D, 9B only",913,39,0,0,39,21
+2,"B&D, 0.8B and 9B",4225,806,0,0,806,472
+2,"D only, no model",945537,0,30,9,34,10
+2,"D only, 0.8B only",17046,0,11,1,14,1
+2,"D only, 9B only",7480,0,13,3,14,4
+2,"D only, 0.8B and 9B",9881,0,240,93,232,96
+3,B only,21940,18,0,0,18,4
+3,"B&D, no model",13122,42,0,0,42,11
+3,"B&D, 0.8B only",1796,32,0,0,32,2
+3,"B&D, 9B only",919,46,0,0,46,30
+3,"B&D, 0.8B and 9B",4219,799,0,0,799,463
+3,"D only, no model",947348,0,32,9,36,10
+3,"D only, 0.8B only",15235,0,9,1,12,1
+3,"D only, 9B only",7077,0,18,7,20,8
+3,"D only, 0.8B and 9B",10284,0,235,89,226,92

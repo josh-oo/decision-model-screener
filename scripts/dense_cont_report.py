@@ -11,7 +11,8 @@ Definitions as for the old models (FINDINGS 43; dense_threshold_rule.py, dense_b
   the 17 val reviews keep on average 95% of their abstract-level includes, includes outside the top K counting as missed. 0.8B: from its val dense scores (per_review_cont.csv,
   t_dense); 9B: from its val Boolean-set scores of the includes inside the top K (no val dense scoring; a record's
   score does not depend on the search, checked here on the 0.8B). Boolean = the same on the val Boolean-set scores.
-- Labels: CLEF TAR qrels, abstract and content level, Boolean set only; unjudged = not relevant. Listed = on the
+- Labels: CLEF TAR qrels, abstract and content level, Boolean set only; unjudged = not relevant. Regions also
+  count the Subtask 1 test labels (s1_abs, s1_content; all includes, also outside the Boolean search; FINDINGS 68). Listed = on the
   review's Cochrane reference lists (results/dense_search/unjudged_cochrane.csv, model-independent matching).
 - 0.8B: per seed, then mean over seeds. Overlap = records read with both searches / records read with the Boolean
   search, pooled over the 20 reviews.
@@ -69,6 +70,10 @@ u = pd.read_csv(OUT / "unjudged_cochrane.csv", dtype={"pmid": str})
 u = u[u.split == "test"]
 LISTED = {(r, "pmid:" + p) for r, p in zip(u.review, u.pmid)}
 LISTED_INC = {(r, "pmid:" + p) for r, p, g in zip(u.review, u.pmid, u.group) if g == "included"}
+# CLEF TAR 2019 Subtask 1 test labels (positives only; all includes, inside the Boolean search or not; FINDINGS 68)
+T1 = ROOT / "data/raw/clef_tar_2019_task1_official"
+S1 = {n: {(t, "pmid:" + x) for t, x in (l.split()[0:3:2] for l in open(T1 / f"task1.test.{n}.intervention.2019.qrels"))}
+      for n in ("abs", "content")}
 
 rows, sets = [], {}
 for key, run in [(s, RUN8.format(s)) for s in (1, 2, 3)] + [(9, RUN9)]:
@@ -130,10 +135,11 @@ for s in (1, 2, 3):
         regions[f"{bname}, 0.8B and 9B"] = base & m8 & M9
     for k, v in regions.items():
         reg.append(dict(seed=s, region=k, records=len(v), includes=len(v & INC), listed=len(v & LISTED),
-                        listed_included=len(v & LISTED_INC)))
+                        listed_included=len(v & LISTED_INC),
+                        s1_abs=len(v & S1["abs"]), s1_content=len(v & S1["content"])))
 reg = pd.DataFrame(reg)
 reg.to_csv(OUT / "cont_regions.csv", index=False)
-regm = reg.groupby("region", sort=False)[["records", "includes", "listed", "listed_included"]].mean().round(0).astype(int)
+regm = reg.groupby("region", sort=False)[["records", "includes", "listed", "listed_included", "s1_abs", "s1_content"]].mean().round(0).astype(int)
 
 # report
 L = ["# Search without a Boolean query, continued-adapter models, 20 test reviews, K = 50,000", "",
@@ -180,7 +186,11 @@ L.append(f"9B fewer dense reads for 95% than the 0.8B (seed mean) on {(r9.set_in
          f"of {len(r9)} reviews")
 L += ["", "## Venn regions (totals over the 20 reviews; 0.8B mean over seeds)", "", regm.to_markdown(), "",
       f"Totals: B {len(B):,} ({len(INC)} incl.), D {len(D):,}, read behind the 9B {len(M9):,}, behind the 0.8B "
-      f"{np.mean([len(sets[s][1]) for s in (1, 2, 3)]):,.0f}; listed {len(LISTED)}"]
+      f"{np.mean([len(sets[s][1]) for s in (1, 2, 3)]):,.0f}; listed {len(LISTED)}",
+      f"Subtask 1 includes (20 reviews): abs {len(S1['abs'] & {k for k in S1['abs'] if k[0] in revs}):,}, in B "
+      f"{len(S1['abs'] & B):,}, in D {len(S1['abs'] & D):,}, in D - B {len(S1['abs'] & (D - B)):,}, in neither "
+      f"{len({k for k in S1['abs'] if k[0] in revs} - B - D):,}; content in D - B {len(S1['content'] & (D - B)):,}, "
+      f"in neither {len({k for k in S1['content'] if k[0] in revs} - B - D):,}"]
 sp = [json.loads(x) for x in open(R / RUN9 / "vllm_dense/speed.jsonl")]
 L.append(f"9B speed: {sum(x['records'] for x in sp) / sum(x['seconds'] for x in sp):.1f} rec/s per GPU over "
          f"{sum(x['records'] for x in sp):,} records")
