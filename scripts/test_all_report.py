@@ -83,19 +83,30 @@ TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
 
 
 # Two families, each Holm-corrected on its own (fixed before looking at the p-values, 2026-11-30):
-# "trained": fine-tuned vs untrained, 3 sizes x 3 metrics x 2 levels = 18 tests;
-# "API": every fine-tuned size vs Jev and vs LGAR, 3 x 3 x 2 x 2 = 36 tests (the markers in Table tab:main).
+# "trained": fine-tuned vs untrained, 3 sizes x 3 metrics x 2 levels = 18 tests (Results, "Effect of fine-tuning");
+# "API": every fine-tuned size vs Jev and vs LGAR, 3 x 3 x 2 x 2 = 36 tests (the paper takes only the intervals from
+# it; the markers of Table tab:main come from markers.csv below, all five baselines).
+# p = the paper's test, the paired randomization test (since 2026-12-14; before: the bootstrap p of metrics.paired, so
+# the "trained" claim of the paper rested on a second test; every Holm p of that family was .0036, now .0002).
+def rand_p(a, b):
+    """Randomization p per (level, metric), in the row order of paired(a, b)."""
+    return [randomization_p((ga.set_index("review_id").value
+                             - b[(b.level == l) & (b.metric == m)].set_index("review_id").value).dropna().values)
+            for (l, m), ga in a.groupby(["level", "metric"])]
+
+
 pairs = []
 for size in ("0.8B", "4B", "9B"):
     a, b = (per[per.system == f"{k} {size}"] for k in ("fine-tuned", "untrained"))
-    pairs.append(paired(a, b).reset_index().assign(comparison=f"fine-tuned - untrained {size}", family="trained"))
+    pairs.append(paired(a, b).reset_index().assign(p=rand_p(a, b), comparison=f"fine-tuned - untrained {size}", family="trained"))
 for size in ("0.8B", "4B", "9B"):
     for other in ("Jev (API)", "LGAR (API)"):
         a, b = per[per.system == f"fine-tuned {size}"], per[per.system == other]
-        pairs.append(paired(a, b).reset_index().assign(comparison=f"fine-tuned {size} - {other}", family="API"))
+        pairs.append(paired(a, b).reset_index().assign(p=rand_p(a, b), comparison=f"fine-tuned {size} - {other}", family="API"))
 pairs = pd.concat(pairs, ignore_index=True)
 pairs = pairs[pairs.metric.isin(TABLE_METRICS)].reset_index(drop=True)
 pairs["p Holm"] = pd.concat([holm(g.p) for _, g in pairs.groupby("family")]).round(4)
+pairs["p"] = pairs.p.round(5)
 assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18})).all()
 pairs.to_csv(OUT / "paired.csv", index=False)
 
@@ -128,7 +139,7 @@ md = ["# All 31 CLEF TAR 2019 Task 2 test reviews", "", "Written by scripts/test
       "content level over the 28 reviews with content-level includes.", "", "## Overall", "",
       summ.to_markdown(), "", "## By review type (reviews: "
       + ", ".join(f"{t} {n_type['abstract'][t]}/{n_type['content'][t]}" for t in TYPES) + ", abstract/content)", "",
-      by_type.xs("MAP", axis=1, level="metric")[[(l, t) for l in ("abstract", "content") for t in TYPES]].to_markdown(), "", "## Paired (95% bootstrap CI; two-sided bootstrap p, Holm within each family)", "",
+      by_type.xs("MAP", axis=1, level="metric")[[(l, t) for l in ("abstract", "content") for t in TYPES]].to_markdown(), "", "## Paired (95% bootstrap CI; two-sided paired randomization p, Holm within each family)", "",
       pairs.to_markdown(index=False), "", "## Table markers (paired randomization test, Holm per column group)", "",
       mk.to_markdown(index=False), ""]
 

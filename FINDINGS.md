@@ -299,6 +299,11 @@ Main points:
     of Appendix app:qa (18 fine-tuned vs base on the published questions, 6 vs the published system, 6 single question
     vs the published system) corrected together instead of in three families: no conclusion changes (15 of 18
     significant, only 9B WSS@95% vs published at .005, all six single-question differences at .0003).
+67. **One rule for the Holm corrections (entry 77, cached scores, nothing re-scored):** every family is "all tests of
+    one table, or of one comparison in the text", stated once in the paper (Setup, Metrics). Two families adjusted to
+    it: the ROC-AUC table now includes BM25 (18 tests instead of 12; same markers), and PicoJev vs base model on test
+    is now tested with the randomization test like everything else (before: bootstrap p): all 18 significant, Holm p
+    .0002. No conclusion changes.
 
 ## Common setup
 
@@ -4150,3 +4155,33 @@ level 28) as entries 60 and 71.
 **Meaning.** The larger family is the stricter one, and it lets the appendix state the test once ("the 30 tests are
 corrected together"). The paper text of app:qa is changed accordingly; the confidence intervals quoted in the Results
 are not affected.
+
+## 77. One rule for the Holm corrections; ROC-AUC family with BM25; PicoJev vs base with the randomization test (2026-12-14)
+
+**What was run.** No scoring; cached per-review scores of the 31 test reviews (content level 28). The user asked for one
+consistent rule that the paper states once. Rule: a Holm family is all tests of one table (Table tab:main: of one
+column) or, without a table, of one comparison in the text. Two families did not fit it:
+
+- ROC-AUC table (entry 48): tested PicoJev against Jev and LGAR only (12 tests), but the table also shows BM25.
+  [scripts/roc_test.py](scripts/roc_test.py) now tests against all three (3 sizes × 3 baselines × 2 levels = 18).
+- PicoJev vs base model (Results, "significantly on every metric at both label levels"): `results/test_all/paired.csv`
+  used the bootstrap p of `metrics.paired`, not the paired randomization test the paper names.
+  [scripts/test_all_report.py](scripts/test_all_report.py) now writes the randomization p in `paired.csv` (column `p`,
+  Holm per family as before); differences, intervals and `markers.csv` are unchanged (checked against copies).
+
+**Result.**
+
+- ROC-AUC, Holm over 18 (`results/roc/paired.csv`): every p_Holm against Jev and LGAR is the same as over 12 (4B
+  abstract .0002 / .021, content .032 / .14; 9B abstract .0004 / .0002, content .021 / .013; 0.8B smallest .14); all
+  three sizes vs BM25 +15.9 to +19.9, p_Holm .0002. Same markers; the figure file is unchanged.
+- PicoJev vs base, family "trained" (18 tests): every randomization p ≤ .00003, every p_Holm .0002 (bootstrap: .0036).
+- The other two families of `paired.csv` are not cited as tests in the paper (it takes only their intervals). With
+  the randomization p, family "size" stays significant throughout (p_Holm ≤ .0064); in family "API" (36, vs Jev and
+  LGAR) six tests are no longer below .05 (e.g. 0.8B vs Jev abstract TNR@95% .054), which agrees with `markers.csv`
+  (90 per column), the source of the table markers.
+
+**Meaning.** No claim of the paper changes. The test and the correction are now described only in Setup "Metrics";
+captions and appendix text say "significant" without repeating them (the opening sentence of app:qa from entry 76 is
+removed again). Family sizes are listed in a comment in `paper/latex/sections/evaluation.tex`. The dense-search table
+keeps its family of 16 although the content-level rows left the table (over its 8 abstract-level tests alone the
+largest p_Holm is .002).

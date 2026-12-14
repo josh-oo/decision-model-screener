@@ -36,64 +36,64 @@ Written by scripts/test_all_report.py. Macro over reviews; content level over th
 | MedCPT bi-encoder              |                           33.3 |                  21.3 |                          16.8 |                        19.2 |                          23.2 |                 14.6 |                         20.4 |                        9.9 |
 | BM25                           |                           22.3 |                  13.1 |                           5.8 |                         8.1 |                          17   |                  7.4 |                          5.4 |                        4.3 |
 
-## Paired (95% bootstrap CI; two-sided bootstrap p, Holm within each family)
+## Paired (95% bootstrap CI; two-sided paired randomization p, Holm within each family)
 
-| level    | metric   |    A |    B |   A-B |   CI low |   CI high | A>B   |      p | comparison                   | family   |   p Holm |
-|:---------|:---------|-----:|-----:|------:|---------:|----------:|:------|-------:|:-----------------------------|:---------|---------:|
-| abstract | MAP      | 53.6 | 20.1 |  33.5 |     25.7 |      42.1 | 30/31 | 0.0002 | fine-tuned - untrained 0.8B  | trained  |   0.0036 |
-| abstract | TNR@95%  | 81.9 | 52.5 |  29.4 |     23.3 |      36.4 | 31/31 | 0.0002 | fine-tuned - untrained 0.8B  | trained  |   0.0036 |
-| abstract | WSS@95%  | 73.2 | 45.5 |  27.6 |     22   |      34.1 | 31/31 | 0.0002 | fine-tuned - untrained 0.8B  | trained  |   0.0036 |
-| content  | MAP      | 50.4 | 14.7 |  35.7 |     25.9 |      45.9 | 26/28 | 0.0002 | fine-tuned - untrained 0.8B  | trained  |   0.0036 |
-| content  | TNR@95%  | 89.3 | 60.3 |  29   |     21.7 |      36.8 | 27/28 | 0.0002 | fine-tuned - untrained 0.8B  | trained  |   0.0036 |
-| content  | WSS@95%  | 82   | 53.9 |  28.2 |     21.1 |      35.7 | 27/28 | 0.0002 | fine-tuned - untrained 0.8B  | trained  |   0.0036 |
-| abstract | MAP      | 58.6 | 42.6 |  16.1 |     11.7 |      20.7 | 29/31 | 0.0002 | fine-tuned - untrained 4B    | trained  |   0.0036 |
-| abstract | TNR@95%  | 85.5 | 69   |  16.5 |     10.9 |      23   | 29/31 | 0.0002 | fine-tuned - untrained 4B    | trained  |   0.0036 |
-| abstract | WSS@95%  | 76.5 | 61.2 |  15.3 |     10.2 |      21.3 | 29/31 | 0.0002 | fine-tuned - untrained 4B    | trained  |   0.0036 |
-| content  | MAP      | 58.5 | 41.3 |  17.3 |     11.6 |      23.8 | 25/28 | 0.0002 | fine-tuned - untrained 4B    | trained  |   0.0036 |
-| content  | TNR@95%  | 91.3 | 82   |   9.3 |      5   |      14.5 | 26/28 | 0.0002 | fine-tuned - untrained 4B    | trained  |   0.0036 |
-| content  | WSS@95%  | 84   | 75.1 |   9   |      4.8 |      13.9 | 26/28 | 0.0002 | fine-tuned - untrained 4B    | trained  |   0.0036 |
-| abstract | MAP      | 60.7 | 49.4 |  11.3 |      7.3 |      16   | 30/31 | 0.0002 | fine-tuned - untrained 9B    | trained  |   0.0036 |
-| abstract | TNR@95%  | 85.5 | 76   |   9.5 |      5   |      15   | 28/31 | 0.0002 | fine-tuned - untrained 9B    | trained  |   0.0036 |
-| abstract | WSS@95%  | 76.6 | 67.7 |   8.9 |      4.7 |      14.2 | 28/31 | 0.0002 | fine-tuned - untrained 9B    | trained  |   0.0036 |
-| content  | MAP      | 59.4 | 50.1 |   9.3 |      5.6 |      13.2 | 25/28 | 0.0002 | fine-tuned - untrained 9B    | trained  |   0.0036 |
-| content  | TNR@95%  | 92   | 88.1 |   4   |      1.8 |       6.8 | 23/28 | 0.0002 | fine-tuned - untrained 9B    | trained  |   0.0036 |
-| content  | WSS@95%  | 84.6 | 80.9 |   3.8 |      1.7 |       6.6 | 23/28 | 0.0002 | fine-tuned - untrained 9B    | trained  |   0.0036 |
-| abstract | MAP      | 53.6 | 50.1 |   3.5 |     -0.9 |       8.4 | 20/31 | 0.1244 | fine-tuned 0.8B - Jev (API)  | API      |   0.8442 |
-| abstract | TNR@95%  | 81.9 | 73.9 |   8   |      3.3 |      12.9 | 20/31 | 0.0002 | fine-tuned 0.8B - Jev (API)  | API      |   0.0072 |
-| abstract | WSS@95%  | 73.2 | 65.5 |   7.6 |      3.3 |      12.2 | 20/31 | 0.0002 | fine-tuned 0.8B - Jev (API)  | API      |   0.0072 |
-| content  | MAP      | 50.4 | 54.2 |  -3.8 |     -9.1 |       1.7 | 9/28  | 0.173  | fine-tuned 0.8B - Jev (API)  | API      |   0.865  |
-| content  | TNR@95%  | 89.3 | 87.9 |   1.4 |     -1.1 |       4.4 | 15/28 | 0.3086 | fine-tuned 0.8B - Jev (API)  | API      |   1      |
-| content  | WSS@95%  | 82   | 80.6 |   1.4 |     -0.9 |       4.3 | 15/28 | 0.2836 | fine-tuned 0.8B - Jev (API)  | API      |   1      |
-| abstract | MAP      | 53.6 | 49.7 |   3.9 |     -1.2 |       8.6 | 20/31 | 0.1206 | fine-tuned 0.8B - LGAR (API) | API      |   0.8442 |
-| abstract | TNR@95%  | 81.9 | 76.8 |   5.1 |      0.4 |       9.9 | 19/31 | 0.035  | fine-tuned 0.8B - LGAR (API) | API      |   0.42   |
-| abstract | WSS@95%  | 73.2 | 68.9 |   4.3 |     -0.1 |       8.7 | 19/31 | 0.053  | fine-tuned 0.8B - LGAR (API) | API      |   0.53   |
-| content  | MAP      | 50.4 | 44.6 |   5.8 |     -1   |      12.5 | 17/28 | 0.098  | fine-tuned 0.8B - LGAR (API) | API      |   0.784  |
-| content  | TNR@95%  | 89.3 | 87.9 |   1.4 |     -1.3 |       4.3 | 15/28 | 0.3228 | fine-tuned 0.8B - LGAR (API) | API      |   1      |
-| content  | WSS@95%  | 82   | 80.9 |   1.1 |     -1.4 |       3.8 | 15/28 | 0.3894 | fine-tuned 0.8B - LGAR (API) | API      |   1      |
-| abstract | MAP      | 58.6 | 50.1 |   8.6 |      4.1 |      13.2 | 25/31 | 0.0002 | fine-tuned 4B - Jev (API)    | API      |   0.0072 |
-| abstract | TNR@95%  | 85.5 | 73.9 |  11.6 |      6.6 |      16.8 | 29/31 | 0.0002 | fine-tuned 4B - Jev (API)    | API      |   0.0072 |
-| abstract | WSS@95%  | 76.5 | 65.5 |  11   |      6.4 |      15.8 | 29/31 | 0.0002 | fine-tuned 4B - Jev (API)    | API      |   0.0072 |
-| content  | MAP      | 58.5 | 54.2 |   4.3 |     -0.1 |       8.9 | 17/28 | 0.054  | fine-tuned 4B - Jev (API)    | API      |   0.53   |
-| content  | TNR@95%  | 91.3 | 87.9 |   3.4 |      0.8 |       7.1 | 20/28 | 0.0058 | fine-tuned 4B - Jev (API)    | API      |   0.0754 |
-| content  | WSS@95%  | 84   | 80.6 |   3.4 |      0.8 |       7   | 20/28 | 0.0028 | fine-tuned 4B - Jev (API)    | API      |   0.0392 |
-| abstract | MAP      | 58.6 | 49.7 |   8.9 |      4.3 |      13.3 | 27/31 | 0.0004 | fine-tuned 4B - LGAR (API)   | API      |   0.008  |
-| abstract | TNR@95%  | 85.5 | 76.8 |   8.7 |      4   |      13.5 | 24/31 | 0.0002 | fine-tuned 4B - LGAR (API)   | API      |   0.0072 |
-| abstract | WSS@95%  | 76.5 | 68.9 |   7.6 |      3.5 |      11.9 | 24/31 | 0.0004 | fine-tuned 4B - LGAR (API)   | API      |   0.008  |
-| content  | MAP      | 58.5 | 44.6 |  14   |      8.1 |      20.3 | 21/28 | 0.0002 | fine-tuned 4B - LGAR (API)   | API      |   0.0072 |
-| content  | TNR@95%  | 91.3 | 87.9 |   3.5 |      1   |       6.3 | 20/28 | 0.0018 | fine-tuned 4B - LGAR (API)   | API      |   0.0288 |
-| content  | WSS@95%  | 84   | 80.9 |   3.1 |      0.9 |       5.7 | 20/28 | 0.0018 | fine-tuned 4B - LGAR (API)   | API      |   0.0288 |
-| abstract | MAP      | 60.7 | 50.1 |  10.7 |      5.6 |      16   | 25/31 | 0.0002 | fine-tuned 9B - Jev (API)    | API      |   0.0072 |
-| abstract | TNR@95%  | 85.5 | 73.9 |  11.6 |      6.6 |      16.7 | 25/31 | 0.0002 | fine-tuned 9B - Jev (API)    | API      |   0.0072 |
-| abstract | WSS@95%  | 76.6 | 65.5 |  11.1 |      6.4 |      15.8 | 25/31 | 0.0002 | fine-tuned 9B - Jev (API)    | API      |   0.0072 |
-| content  | MAP      | 59.4 | 54.2 |   5.1 |      0.2 |      10.3 | 18/28 | 0.0402 | fine-tuned 9B - Jev (API)    | API      |   0.4422 |
-| content  | TNR@95%  | 92   | 87.9 |   4.1 |      1.4 |       8.1 | 21/28 | 0.0002 | fine-tuned 9B - Jev (API)    | API      |   0.0072 |
-| content  | WSS@95%  | 84.6 | 80.6 |   4   |      1.3 |       8   | 21/28 | 0.0002 | fine-tuned 9B - Jev (API)    | API      |   0.0072 |
-| abstract | MAP      | 60.7 | 49.7 |  11   |      7.3 |      15.2 | 29/31 | 0.0002 | fine-tuned 9B - LGAR (API)   | API      |   0.0072 |
-| abstract | TNR@95%  | 85.5 | 76.8 |   8.7 |      4.8 |      12.9 | 25/31 | 0.0002 | fine-tuned 9B - LGAR (API)   | API      |   0.0072 |
-| abstract | WSS@95%  | 76.6 | 68.9 |   7.7 |      4.3 |      11.5 | 25/31 | 0.0002 | fine-tuned 9B - LGAR (API)   | API      |   0.0072 |
-| content  | MAP      | 59.4 | 44.6 |  14.8 |      8.5 |      21.1 | 21/28 | 0.0002 | fine-tuned 9B - LGAR (API)   | API      |   0.0072 |
-| content  | TNR@95%  | 92   | 87.9 |   4.1 |      1.5 |       7.4 | 19/28 | 0.0006 | fine-tuned 9B - LGAR (API)   | API      |   0.0108 |
-| content  | WSS@95%  | 84.6 | 80.9 |   3.8 |      1.3 |       6.6 | 19/28 | 0.0006 | fine-tuned 9B - LGAR (API)   | API      |   0.0108 |
+| level    | metric   |    A |    B |   A-B |   CI low |   CI high | A>B   |       p | comparison                   | family   |   p Holm |
+|:---------|:---------|-----:|-----:|------:|---------:|----------:|:------|--------:|:-----------------------------|:---------|---------:|
+| abstract | MAP      | 53.6 | 20.1 |  33.5 |     25.7 |      42.1 | 30/31 | 1e-05   | fine-tuned - untrained 0.8B  | trained  |   0.0002 |
+| abstract | TNR@95%  | 81.9 | 52.5 |  29.4 |     23.3 |      36.4 | 31/31 | 1e-05   | fine-tuned - untrained 0.8B  | trained  |   0.0002 |
+| abstract | WSS@95%  | 73.2 | 45.5 |  27.6 |     22   |      34.1 | 31/31 | 1e-05   | fine-tuned - untrained 0.8B  | trained  |   0.0002 |
+| content  | MAP      | 50.4 | 14.7 |  35.7 |     25.9 |      45.9 | 26/28 | 1e-05   | fine-tuned - untrained 0.8B  | trained  |   0.0002 |
+| content  | TNR@95%  | 89.3 | 60.3 |  29   |     21.7 |      36.8 | 27/28 | 1e-05   | fine-tuned - untrained 0.8B  | trained  |   0.0002 |
+| content  | WSS@95%  | 82   | 53.9 |  28.2 |     21.1 |      35.7 | 27/28 | 1e-05   | fine-tuned - untrained 0.8B  | trained  |   0.0002 |
+| abstract | MAP      | 58.6 | 42.6 |  16.1 |     11.7 |      20.7 | 29/31 | 1e-05   | fine-tuned - untrained 4B    | trained  |   0.0002 |
+| abstract | TNR@95%  | 85.5 | 69   |  16.5 |     10.9 |      23   | 29/31 | 1e-05   | fine-tuned - untrained 4B    | trained  |   0.0002 |
+| abstract | WSS@95%  | 76.5 | 61.2 |  15.3 |     10.2 |      21.3 | 29/31 | 1e-05   | fine-tuned - untrained 4B    | trained  |   0.0002 |
+| content  | MAP      | 58.5 | 41.3 |  17.3 |     11.6 |      23.8 | 25/28 | 1e-05   | fine-tuned - untrained 4B    | trained  |   0.0002 |
+| content  | TNR@95%  | 91.3 | 82   |   9.3 |      5   |      14.5 | 26/28 | 1e-05   | fine-tuned - untrained 4B    | trained  |   0.0002 |
+| content  | WSS@95%  | 84   | 75.1 |   9   |      4.8 |      13.9 | 26/28 | 1e-05   | fine-tuned - untrained 4B    | trained  |   0.0002 |
+| abstract | MAP      | 60.7 | 49.4 |  11.3 |      7.3 |      16   | 30/31 | 1e-05   | fine-tuned - untrained 9B    | trained  |   0.0002 |
+| abstract | TNR@95%  | 85.5 | 76   |   9.5 |      5   |      15   | 28/31 | 1e-05   | fine-tuned - untrained 9B    | trained  |   0.0002 |
+| abstract | WSS@95%  | 76.6 | 67.7 |   8.9 |      4.7 |      14.2 | 28/31 | 1e-05   | fine-tuned - untrained 9B    | trained  |   0.0002 |
+| content  | MAP      | 59.4 | 50.1 |   9.3 |      5.6 |      13.2 | 25/28 | 2e-05   | fine-tuned - untrained 9B    | trained  |   0.0002 |
+| content  | TNR@95%  | 92   | 88.1 |   4   |      1.8 |       6.8 | 23/28 | 3e-05   | fine-tuned - untrained 9B    | trained  |   0.0002 |
+| content  | WSS@95%  | 84.6 | 80.9 |   3.8 |      1.7 |       6.6 | 23/28 | 3e-05   | fine-tuned - untrained 9B    | trained  |   0.0002 |
+| abstract | MAP      | 53.6 | 50.1 |   3.5 |     -0.9 |       8.4 | 20/31 | 0.155   | fine-tuned 0.8B - Jev (API)  | API      |   0.9341 |
+| abstract | TNR@95%  | 81.9 | 73.9 |   8   |      3.3 |      12.9 | 20/31 | 0.00283 | fine-tuned 0.8B - Jev (API)  | API      |   0.0538 |
+| abstract | WSS@95%  | 73.2 | 65.5 |   7.6 |      3.3 |      12.2 | 20/31 | 0.00232 | fine-tuned 0.8B - Jev (API)  | API      |   0.0464 |
+| content  | MAP      | 50.4 | 54.2 |  -3.8 |     -9.1 |       1.7 | 9/28  | 0.19671 | fine-tuned 0.8B - Jev (API)  | API      |   0.9835 |
+| content  | TNR@95%  | 89.3 | 87.9 |   1.4 |     -1.1 |       4.4 | 15/28 | 0.375   | fine-tuned 0.8B - Jev (API)  | API      |   1      |
+| content  | WSS@95%  | 82   | 80.6 |   1.4 |     -0.9 |       4.3 | 15/28 | 0.35564 | fine-tuned 0.8B - Jev (API)  | API      |   1      |
+| abstract | MAP      | 53.6 | 49.7 |   3.9 |     -1.2 |       8.6 | 20/31 | 0.13344 | fine-tuned 0.8B - LGAR (API) | API      |   0.9341 |
+| abstract | TNR@95%  | 81.9 | 76.8 |   5.1 |      0.4 |       9.9 | 19/31 | 0.05057 | fine-tuned 0.8B - LGAR (API) | API      |   0.6068 |
+| abstract | WSS@95%  | 73.2 | 68.9 |   4.3 |     -0.1 |       8.7 | 19/31 | 0.07042 | fine-tuned 0.8B - LGAR (API) | API      |   0.7042 |
+| content  | MAP      | 50.4 | 44.6 |   5.8 |     -1   |      12.5 | 17/28 | 0.1149  | fine-tuned 0.8B - LGAR (API) | API      |   0.9192 |
+| content  | TNR@95%  | 89.3 | 87.9 |   1.4 |     -1.3 |       4.3 | 15/28 | 0.35061 | fine-tuned 0.8B - LGAR (API) | API      |   1      |
+| content  | WSS@95%  | 82   | 80.9 |   1.1 |     -1.4 |       3.8 | 15/28 | 0.41655 | fine-tuned 0.8B - LGAR (API) | API      |   1      |
+| abstract | MAP      | 58.6 | 50.1 |   8.6 |      4.1 |      13.2 | 25/31 | 0.00051 | fine-tuned 4B - Jev (API)    | API      |   0.0122 |
+| abstract | TNR@95%  | 85.5 | 73.9 |  11.6 |      6.6 |      16.8 | 29/31 | 6e-05   | fine-tuned 4B - Jev (API)    | API      |   0.002  |
+| abstract | WSS@95%  | 76.5 | 65.5 |  11   |      6.4 |      15.8 | 29/31 | 5e-05   | fine-tuned 4B - Jev (API)    | API      |   0.0017 |
+| content  | MAP      | 58.5 | 54.2 |   4.3 |     -0.1 |       8.9 | 17/28 | 0.07308 | fine-tuned 4B - Jev (API)    | API      |   0.7042 |
+| content  | TNR@95%  | 91.3 | 87.9 |   3.4 |      0.8 |       7.1 | 20/28 | 0.012   | fine-tuned 4B - Jev (API)    | API      |   0.156  |
+| content  | WSS@95%  | 84   | 80.6 |   3.4 |      0.8 |       7   | 20/28 | 0.007   | fine-tuned 4B - Jev (API)    | API      |   0.112  |
+| abstract | MAP      | 58.6 | 49.7 |   8.9 |      4.3 |      13.3 | 27/31 | 0.00039 | fine-tuned 4B - LGAR (API)   | API      |   0.0101 |
+| abstract | TNR@95%  | 85.5 | 76.8 |   8.7 |      4   |      13.5 | 24/31 | 0.001   | fine-tuned 4B - LGAR (API)   | API      |   0.022  |
+| abstract | WSS@95%  | 76.5 | 68.9 |   7.6 |      3.5 |      11.9 | 24/31 | 0.00118 | fine-tuned 4B - LGAR (API)   | API      |   0.0248 |
+| content  | MAP      | 58.5 | 44.6 |  14   |      8.1 |      20.3 | 21/28 | 0.00012 | fine-tuned 4B - LGAR (API)   | API      |   0.0035 |
+| content  | TNR@95%  | 91.3 | 87.9 |   3.5 |      1   |       6.3 | 20/28 | 0.00873 | fine-tuned 4B - LGAR (API)   | API      |   0.1309 |
+| content  | WSS@95%  | 84   | 80.9 |   3.1 |      0.9 |       5.7 | 20/28 | 0.00884 | fine-tuned 4B - LGAR (API)   | API      |   0.1309 |
+| abstract | MAP      | 60.7 | 50.1 |  10.7 |      5.6 |      16   | 25/31 | 0.00016 | fine-tuned 9B - Jev (API)    | API      |   0.0043 |
+| abstract | TNR@95%  | 85.5 | 73.9 |  11.6 |      6.6 |      16.7 | 25/31 | 0.0001  | fine-tuned 9B - Jev (API)    | API      |   0.003  |
+| abstract | WSS@95%  | 76.6 | 65.5 |  11.1 |      6.4 |      15.8 | 25/31 | 6e-05   | fine-tuned 9B - Jev (API)    | API      |   0.002  |
+| content  | MAP      | 59.4 | 54.2 |   5.1 |      0.2 |      10.3 | 18/28 | 0.05881 | fine-tuned 9B - Jev (API)    | API      |   0.6469 |
+| content  | TNR@95%  | 92   | 87.9 |   4.1 |      1.4 |       8.1 | 21/28 | 0.00069 | fine-tuned 9B - Jev (API)    | API      |   0.0159 |
+| content  | WSS@95%  | 84.6 | 80.6 |   4   |      1.3 |       8   | 21/28 | 0.00042 | fine-tuned 9B - Jev (API)    | API      |   0.0105 |
+| abstract | MAP      | 60.7 | 49.7 |  11   |      7.3 |      15.2 | 29/31 | 1e-05   | fine-tuned 9B - LGAR (API)   | API      |   0.0004 |
+| abstract | TNR@95%  | 85.5 | 76.8 |   8.7 |      4.8 |      12.9 | 25/31 | 6e-05   | fine-tuned 9B - LGAR (API)   | API      |   0.002  |
+| abstract | WSS@95%  | 76.6 | 68.9 |   7.7 |      4.3 |      11.5 | 25/31 | 7e-05   | fine-tuned 9B - LGAR (API)   | API      |   0.0022 |
+| content  | MAP      | 59.4 | 44.6 |  14.8 |      8.5 |      21.1 | 21/28 | 0.00013 | fine-tuned 9B - LGAR (API)   | API      |   0.0036 |
+| content  | TNR@95%  | 92   | 87.9 |   4.1 |      1.5 |       7.4 | 19/28 | 0.00388 | fine-tuned 9B - LGAR (API)   | API      |   0.0698 |
+| content  | WSS@95%  | 84.6 | 80.9 |   3.8 |      1.3 |       6.6 | 19/28 | 0.00392 | fine-tuned 9B - LGAR (API)   | API      |   0.0698 |
 
 ## Table markers (paired randomization test, Holm per column group)
 

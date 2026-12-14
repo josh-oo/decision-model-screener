@@ -7,8 +7,9 @@ LGAR, BM25.
 - Figure: zoomed to FPR <= 0.5, TPR >= 0.5 (at full scale the LLM curves overlap in the corner).
 - Curves: per review the ROC curve (ties as a diagonal segment, consistent with the AUC), TPR read at a fixed FPR
   grid and averaged over reviews (vertical averaging); 0.8B: also averaged over seeds.
-- Paired: fine-tuned minus Jev / LGAR per review, 95% bootstrap CI over reviews (metrics.paired); significance by
-  the paired randomization test of test_all_report.py, Holm over the comparisons in this file.
+- Paired: fine-tuned minus each baseline of the table (Jev, LGAR, BM25) per review, 95% bootstrap CI over reviews
+  (metrics.paired); significance by the paired randomization test of test_all_report.py, Holm over all tests of the
+  table (3 sizes x 3 baselines x 2 levels = 18; until 2026-12-14 without BM25, 12).
 - Sanity check: MAP of every system recomputed from the same score frames matches results/test_all/per_review.csv.
 
 Sources: fine-tuned runs/final/<run>/vllm/{test,test_other}_scores.jsonl; Jev results/jev_release/<split>/scores.csv;
@@ -134,7 +135,7 @@ cv.to_csv(OUT / "curves.csv", index=False)
 
 rows = []
 for size in ("0.8B", "4B", "9B"):
-    for other in ("Jev (API)", "LGAR (API)"):
+    for other in ("Jev (API)", "LGAR (API)", "BM25"):
         a = per[per.system == f"fine-tuned {size}"]
         pr = paired(a, per[per.system == other]).reset_index().assign(comparison=f"fine-tuned {size} - {other}")
         for i, r in pr.iterrows():
@@ -144,6 +145,7 @@ for size in ("0.8B", "4B", "9B"):
         rows.append(pr)
 pairs = pd.concat(rows, ignore_index=True).drop(columns="p")
 pairs["p Holm"] = holm(pairs["p rand"]).round(4)
+assert len(pairs) == 18
 pairs.to_csv(OUT / "paired.csv", index=False)
 print(summ.to_string(), "\n")
 print(pairs.to_string(index=False))
