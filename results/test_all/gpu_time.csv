@@ -1,0 +1,4 @@
+system,runs,seconds,minutes,records_per_s_pooled,usd,usd_per_1000_records
+fine-tuned 0.8B,3,289,4.8,285.6,0.22,0.0026
+fine-tuned 4B,1,1457,24.3,56.6,1.09,0.0132
+fine-tuned 9B,1,2631,43.9,31.3,1.97,0.0239

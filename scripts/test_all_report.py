@@ -14,9 +14,13 @@ Sources (per review):
 Speed of a single model: mean over the 31 reviews of its per-review records/s (= review-weighted mean of the split
 means in results/base/speed.json and results/pyramid/speed_*.json). Pyramid: all 82,421 records / its GPU seconds.
 Reviews without content-level includes are left out at that level (3 of 31).
+GPU time of the fine-tuned models for all 82,421 test records: the measured seconds of the scoring runs
+(runs/final/<run>/vllm/speed_reviews.jsonl, summed over the 31 reviews; 0.8B = mean of 3 seeds), priced at the
+on-demand rental price of the GPU (paper, Setup "Metrics" and Results "Speed and cost").
 
   .venv/bin/python scripts/test_all_report.py
-  -> results/test_all/{per_review.csv,summary.csv,by_type.csv,paired.csv,markers.csv,report.md}, paper/figures/pareto_test.tex
+  -> results/test_all/{per_review.csv,summary.csv,by_type.csv,paired.csv,markers.csv,gpu_time.csv,report.md},
+     paper/figures/pareto_test.tex
 """
 import json, sys
 from pathlib import Path
@@ -74,6 +78,22 @@ rps = {s.replace("base ", "untrained "): round(sum(speed[sp][s] * N_REV[sp] for 
 summ[("", "rec/s")] = pd.Series(rps)
 summ.to_csv(OUT / "summary.csv")
 
+# GPU time and rental cost of the fine-tuned models for the whole test set (2026-12-11, user: cost in the paper).
+USD_PER_GPU_HOUR = 2.69   # Runpod Secure Cloud, on-demand, RTX PRO 6000 (fetched 2026-12-03; paper footnote)
+FINAL = {"0.8B": [f"0.8B_cochrane_lr0.0001_dta_cont_seed{i}" for i in (1, 2, 3)],   # as scripts/base_report.py
+         "4B": ["4B_cochrane_lr0.0001_dta_cont_seed1"], "9B": ["9B_cochrane_lr0.0001_dta_cont_seed1"]}
+gpu = []
+for size, runs in FINAL.items():
+    sp = pd.concat([pd.read_json(ROOT / "runs/final" / r / "vllm/speed_reviews.jsonl", lines=True) for r in runs])
+    sp = sp[sp.split.isin(SPLITS)]
+    assert (sp.groupby("run").records.sum() == N_REC).all() and (sp.groupby("run").review_id.nunique() == 31).all()
+    sec = sp.groupby("run").seconds.sum().mean()
+    gpu.append({"system": f"fine-tuned {size}", "runs": len(runs), "seconds": round(sec), "minutes": round(sec / 60, 1),
+                "records_per_s_pooled": round(N_REC / sec, 1), "usd": round(sec / 3600 * USD_PER_GPU_HOUR, 2),
+                "usd_per_1000_records": round(sec / 3600 * USD_PER_GPU_HOUR / N_REC * 1000, 4)})
+gpu = pd.DataFrame(gpu)
+gpu.to_csv(OUT / "gpu_time.csv", index=False)
+
 TYPES = ["Intervention", "DTA", "qualitative", "prognosis"]
 by_type = per.pivot_table(index="system", columns=["level", "metric", "type"], values="value").loc[ORDER].round(1)
 by_type.to_csv(OUT / "by_type.csv")
@@ -88,6 +108,8 @@ TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
 # it; the markers of Table tab:main come from markers.csv below, all five baselines).
 # p = the paper's test, the paired randomization test (since 2026-12-14; before: the bootstrap p of metrics.paired, so
 # the "trained" claim of the paper rested on a second test; every Holm p of that family was .0036, now .0002).
+# Added 2026-12-11, a third family of its own, so the two above are unchanged: "size": fine-tuned 4B and 9B vs
+# fine-tuned 0.8B, 2 x 3 x 2 = 12 tests. The paper quotes only the interval of 9B - 0.8B (Results, "Speed and cost").
 def rand_p(a, b):
     """Randomization p per (level, metric), in the row order of paired(a, b)."""
     return [randomization_p((ga.set_index("review_id").value
@@ -103,11 +125,14 @@ for size in ("0.8B", "4B", "9B"):
     for other in ("Jev (API)", "LGAR (API)"):
         a, b = per[per.system == f"fine-tuned {size}"], per[per.system == other]
         pairs.append(paired(a, b).reset_index().assign(p=rand_p(a, b), comparison=f"fine-tuned {size} - {other}", family="API"))
+for size in ("4B", "9B"):
+    a, b = per[per.system == f"fine-tuned {size}"], per[per.system == "fine-tuned 0.8B"]
+    pairs.append(paired(a, b).reset_index().assign(p=rand_p(a, b), comparison=f"fine-tuned {size} - fine-tuned 0.8B", family="size"))
 pairs = pd.concat(pairs, ignore_index=True)
 pairs = pairs[pairs.metric.isin(TABLE_METRICS)].reset_index(drop=True)
 pairs["p Holm"] = pd.concat([holm(g.p) for _, g in pairs.groupby("family")]).round(4)
 pairs["p"] = pairs.p.round(5)
-assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18})).all()
+assert (pairs.family.value_counts() == pd.Series({"API": 36, "trained": 18, "size": 12})).all()
 pairs.to_csv(OUT / "paired.csv", index=False)
 
 
@@ -140,7 +165,8 @@ md = ["# All 31 CLEF TAR 2019 Task 2 test reviews", "", "Written by scripts/test
       summ.to_markdown(), "", "## By review type (reviews: "
       + ", ".join(f"{t} {n_type['abstract'][t]}/{n_type['content'][t]}" for t in TYPES) + ", abstract/content)", "",
       by_type.xs("MAP", axis=1, level="metric")[[(l, t) for l in ("abstract", "content") for t in TYPES]].to_markdown(), "", "## Paired (95% bootstrap CI; two-sided paired randomization p, Holm within each family)", "",
-      pairs.to_markdown(index=False), "", "## Table markers (paired randomization test, Holm per column group)", "",
+      pairs.to_markdown(index=False), "", "## GPU time for all 82,421 test records (measured seconds; US$ at "
+      f"{USD_PER_GPU_HOUR} per GPU hour)", "", gpu.to_markdown(index=False), "", "## Table markers (paired randomization test, Holm per column group)", "",
       mk.to_markdown(index=False), ""]
 
 # --- Figure 1: speed vs quality, pgfplots ----------------------------------------------------------------------------
