@@ -290,6 +290,11 @@ Main points:
     rerun on the 294 Subtask 1 includes instead of the reference-list matches):** 212 fail the query's wording, 49 were
     indexed for MEDLINE only after the search date, 33 are retrieved by the replay without explanation (entry 54:
     202 / 53 / 39). In the paper as the appendix paragraph on the Boolean search; the reference-list table is dropped.
+65. **Fine-tuned reranker vs PicoJev on test, Holm-corrected (entry 75, cached scores, nothing re-scored):** on the
+    31 test reviews PicoJev is ahead of the fine-tuned Qwen3-Reranker of its size group in abstract-level MAP by +4.1
+    (0.6B/0.8B), +2.0 (4B) and +3.2 (8B/9B); after Holm over the 18 comparisons the first two are significant (both
+    p .046), nothing else is (WSS@95% / TNR@95% +0.3 to +1.6). The lead also holds on the 20 intervention test reviews
+    (+3.7 / +2.6 / +3.4). On val the two tie (entry 51). Paper draft: Table tab:reranker and its text moved to test.
 
 ## Common setup
 
@@ -4083,3 +4088,38 @@ figure example (CD007867, PMID 22307571) is still rejected by the condition bloc
 **Meaning.** Same picture as entry 54: about 72% of the includes the Boolean searches did not retrieve fail the query's
 wording, 17% were not yet indexed for MEDLINE when the review searched. Paper: appendix "Dense search", paragraph "Why
 the Boolean search did not retrieve these includes" (212 / 49 / 33); Table tab:cochrane-lists removed.
+
+## 75. Fine-tuned reranker vs PicoJev on the test reviews: Holm-corrected tests (2026-12-14)
+
+**What was run.** No scoring. [scripts/reranker_ablation.py](scripts/reranker_ablation.py) now writes, for the 31 test
+reviews, the tests it already wrote for the 17 val reviews: PicoJev minus the fine-tuned Qwen3-Reranker of its size
+group, MAP / WSS@95% / TNR@95% at both label levels, paired randomization test over the reviews (per-review means over
+seeds), Holm over the 18 comparisons → `results/reranker_ablation/markers_test.csv`, table rows `rows_test.tex`, and
+a column `rec/s test` in `summary.csv` (mean over the 31 test reviews of the per-review speed, seed 1). The val files
+(`markers_val.csv`, `rows.tex`), `paired.csv` and `per_review.csv` are byte-identical to before. Scores: the cached
+vLLM test scores of entries 46 and 51 (each frozen model scored once on test). Fine-tuned Reranker-0.6B and
+PicoJev-0.8B: 3 seeds; 4B, 8B, 9B: one run. Zero-shot Reranker-8B has no score on the 11 non-intervention test reviews
+(scoring stopped 2026-12-03), so its test row is empty.
+
+**Result** (PicoJev − fine-tuned reranker, 31 test reviews, content level 28; reviews where PicoJev is better; Holm p):
+
+| Size group | MAP abs | WSS@95% abs | TNR@95% abs | MAP content | WSS@95% content | TNR@95% content |
+|---|---|---|---|---|---|---|
+| 0.6B / 0.8B | +4.1 (22/31, **.046**) | +1.6 (24/31, 1.0) | +1.6 (24/31, 1.0) | +3.9 (21/28, .85) | +1.5 (18/28, .85) | +1.5 (18/28, .85) |
+| 4B | +2.0 (26/31, **.046**) | +1.3 (22/31, 1.0) | +1.4 (22/31, 1.0) | +2.5 (19/28, 1.0) | +0.5 (17/28, 1.0) | +0.4 (17/28, 1.0) |
+| 8B / 9B | +3.2 (21/31, .85) | +0.9 (19/31, 1.0) | +0.8 (19/31, 1.0) | +3.0 (20/28, .12) | +0.3 (13/28, 1.0) | +0.3 (13/28, 1.0) |
+
+- The two significant tests are close to the limit: unadjusted p .0027 and .0026 (100,000 sign flips); with 20 million
+  flips .00275 and .00250, Holm .047 and .045.
+- Not a review-type effect: on the 20 intervention test reviews (the type of the val reviews) the abstract-level MAP
+  differences are +3.7 / +2.6 / +3.4, on the other 11 +4.8 / +1.0 / +2.7.
+- Fine-tuning gain of the reranker on test, MAP abs: 0.6B 28.0 → 49.6, 4B 43.5 → 56.6.
+- Speed on the test reviews: reranker 423 / 76 / 40 rec/s vs PicoJev 290 / 57 / 32 (1.5× / 1.3× / 1.3×).
+- Val for comparison (entry 51, `markers_val.csv`): abstract MAP 0.0 / −0.1 / +1.0, smallest Holm p .58.
+
+**Meaning.** On test the reranker trained with our recipe is close to PicoJev but not equal to it: a small MAP lead for
+PicoJev at every size, significant at the two smaller sizes, and the same work saved at 95% recall. The families start
+from different base models (Qwen3 vs OneJev on Qwen3.5), so the lead cannot be credited to the output format. Paper
+(draft, not yet confirmed by the user): Appendix app:reranker "Binary screening" and Table tab:reranker on test
+instead of val, the reranker sentences in Results ("Effect of fine-tuning") and Discussion reworded from "ties" to
+"comes within 2 to 4 MAP points"; the three-statement comparison stays on val.

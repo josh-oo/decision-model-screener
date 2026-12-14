@@ -5,10 +5,12 @@ stage 1, DTA stage 2, continued adapter, last step), and OneJev untrained and fi
 cached vLLM score files only (no scoring). Test = test + test_other (31 reviews; content level 28); val = 17 reviews.
 Seeds: per-review mean over the seeds that exist (0.6B/0.8B fine-tuned: 3; others 1). Missing runs (8B reranker) are
 skipped, so rerun when they arrive. Metrics: release/screener/metrics.py (ties by record_id), paired 95% bootstrap CI.
-rec/s: seed 1 on the val reviews, mean over reviews of the per-review speed (speed_reviews.jsonl: each review alone,
-prefix cache reset), as Table tab:main and release/notebooks/4_serve_vllm.ipynb.
+rec/s: seed 1, mean over the reviews of a split of the per-review speed (speed_reviews.jsonl: each review alone,
+prefix cache reset), as Table tab:main and release/notebooks/4_serve_vllm.ipynb; val in column "rec/s", test (31
+reviews) in "rec/s test".
 
-Output: results/reranker_ablation/{per_review.csv, summary.csv, paired.csv, rows.tex}
+Output: results/reranker_ablation/{per_review.csv, summary.csv, paired.csv, markers_val.csv, rows.tex} and, for the
+31 test reviews (2026-12-14), markers_test.csv and rows_test.tex (same tests and layout as the val files).
 """
 import json, sys
 from pathlib import Path
@@ -42,18 +44,23 @@ def scores(run, split):
     return pd.concat(pd.read_json(f, lines=True) for f in fs) if all(f.exists() for f in fs) else None
 
 
-def speed(run):  # mean over the val reviews of the per-review speed (each review alone, prefix cache reset; as Table tab:main)
+N_REVIEWS = {"val": 17, "test": 31}
+
+
+def speed(run, split="val"):  # mean over the reviews of the split of the per-review speed (each review alone, prefix cache reset; as Table tab:main)
     f = ROOT / "runs" / run / "vllm" / "speed_reviews.jsonl"
     if not f.exists():
         return None
     last = {}
     for line in open(f):
         d = json.loads(line)
-        if d.get("split") == "val":   # user 2026-12-01: speed on the val reviews (Table tab:reranker is val only)
+        if d.get("split") in SPLITS[split]:
             last[d["review_id"]] = d["records"] / d["seconds"]
+    if split == "test" and len(last) != N_REVIEWS[split]:   # zero-shot Reranker-8B: test_other not scored
+        return None
     if not last:
         return None
-    assert len(last) == 17, run
+    assert len(last) == N_REVIEWS[split], run
     return sum(last.values()) / len(last)
 
 
@@ -67,6 +74,7 @@ for g, systems in GROUPS.items():
             m = pd.concat(frames).groupby(["level", "review_id", "metric"], as_index=False).value.mean()
             per.append(m.assign(group=g, system=key, split=split, seeds=len(frames)))
         spd[(g, key)] = speed(runs[0])
+        spd[(g, key, "test")] = speed(runs[0], "test")
 per = pd.concat(per)
 per.to_csv(OUT / "per_review.csv", index=False)
 
@@ -74,6 +82,7 @@ summ = per.groupby(["group", "system", "split", "level", "metric", "seeds"]).val
 summ.columns = [" ".join(c) for c in summ.columns]
 summ = summ.reset_index()
 summ["rec/s"] = [spd[(g, k)] for g, k in zip(summ.group, summ.system)]
+summ["rec/s test"] = [spd[(g, k, "test")] for g, k in zip(summ.group, summ.system)]
 summ.round(1).to_csv(OUT / "summary.csv", index=False)
 
 pairs = []
@@ -87,43 +96,57 @@ for g in GROUPS:
 pairs = pd.concat(pairs)
 pairs.to_csv(OUT / "paired.csv", index=False)
 
-# Markers (user 2026-12-01, as Table tab:main): fine-tuned ours vs fine-tuned reranker of its size group on the val
-# reviews, paired randomization test over reviews (per-review means over seeds), Holm over the 18 comparisons
+# Markers (user 2026-12-01, as Table tab:main): fine-tuned ours vs fine-tuned reranker of its size group, per split (val;
+# test added 2026-12-14), paired randomization test over reviews (per-review means over seeds), Holm over the 18 comparisons
 # (3 groups x 2 levels x 3 metrics). sigup on ours = ours significantly better, sigdown = significantly worse.
 TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
-mk = []
-for g in GROUPS:
-    a = per[(per.group == g) & (per.system == "dm_ft") & (per.split == "val")]
-    b = per[(per.group == g) & (per.system == "rr_ft") & (per.split == "val")]
-    for (lvl, m), ga in a[a.metric.isin(TABLE_METRICS)].groupby(["level", "metric"]):
-        gb = b[(b.level == lvl) & (b.metric == m)].set_index("review_id").value
-        d = (ga.set_index("review_id").value - gb).dropna()
-        mk.append({"group": g, "level": lvl, "metric": m, "n": len(d), "ours-reranker": round(d.mean(), 1),
-                   "ours>reranker": f"{(d > 0).sum()}/{len(d)}", "p": randomization_p(d.values)})
-mk = pd.DataFrame(mk)
-mk["p Holm"] = holm(mk.p)
-mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
-assert len(mk) == 18, len(mk)
-mk.to_csv(OUT / "markers_val.csv", index=False)
-sig = {(r.group, r.level, r.metric): (r"\sigup" if r["ours-reranker"] > 0 else r"\sigdown")
-       for _, r in mk.iterrows() if r["p Holm"] < 0.05}
-
-# LaTeX rows (user 2026-12-01: val only, with TNR@95%; test numbers stay in paired.csv for the text):
-# group | system | abstract MAP, WSS@95%, TNR@95% | content MAP, WSS@95%, TNR@95% | rec/s (val reviews)
 COLS = [(lv, m) for lv in ("abstract", "final") for m in TABLE_METRICS]
-lines = []
-for g in GROUPS:
-    rows = summ[summ.group == g].set_index("system")
-    for k in NAMES:
-        if k in rows.index and pd.notna(rows.loc[k, "val abstract MAP"]):
-            r = rows.loc[k]
-            cells = [f"{r[f'val {lv} {m}']:.1f}" + (sig.get((g, lv, m), "") if k == "dm_ft" else "") for lv, m in COLS]
-            cells += [f"{r['rec/s']:.0f}" if pd.notna(r["rec/s"]) else "--"]
-        else:
-            cells = ["--"] * (len(COLS) + 1)
-        lines.append(f"    {g} & {NAMES[k]} & " + " & ".join(cells) + r" \\")
-    lines.append(r"    \midrule")
-(OUT / "rows.tex").write_text("\n".join(lines[:-1]) + "\n")
+
+
+def markers(split):
+    mk = []
+    for g in GROUPS:
+        a = per[(per.group == g) & (per.system == "dm_ft") & (per.split == split)]
+        b = per[(per.group == g) & (per.system == "rr_ft") & (per.split == split)]
+        for (lvl, m), ga in a[a.metric.isin(TABLE_METRICS)].groupby(["level", "metric"]):
+            gb = b[(b.level == lvl) & (b.metric == m)].set_index("review_id").value
+            d = (ga.set_index("review_id").value - gb).dropna()
+            mk.append({"group": g, "level": lvl, "metric": m, "n": len(d), "ours-reranker": round(d.mean(), 1),
+                       "ours>reranker": f"{(d > 0).sum()}/{len(d)}", "p": randomization_p(d.values)})
+    mk = pd.DataFrame(mk)
+    mk["p Holm"] = holm(mk.p)
+    mk[["p", "p Holm"]] = mk[["p", "p Holm"]].round(4)
+    assert len(mk) == 18, len(mk)
+    return mk
+
+
+# LaTeX rows: group | system | abstract MAP, WSS@95%, TNR@95% | content MAP, WSS@95%, TNR@95% | rec/s (reviews of the
+# split). rows.tex = val (user 2026-12-01), rows_test.tex = the 31 test reviews (2026-12-14).
+def rows_tex(split, mk, speed_col):
+    sig = {(r.group, r.level, r.metric): (r"\sigup" if r["ours-reranker"] > 0 else r"\sigdown")
+           for _, r in mk.iterrows() if r["p Holm"] < 0.05}
+    lines = []
+    for g in GROUPS:
+        rows = summ[summ.group == g].set_index("system")
+        for k in NAMES:
+            if k in rows.index and pd.notna(rows.loc[k, f"{split} abstract MAP"]):
+                r = rows.loc[k]
+                cells = [f"{r[f'{split} {lv} {m}']:.1f}" + (sig.get((g, lv, m), "") if k == "dm_ft" else "") for lv, m in COLS]
+                cells += [f"{r[speed_col]:.0f}" if pd.notna(r[speed_col]) else "--"]
+            else:
+                cells = ["--"] * (len(COLS) + 1)
+            lines.append(f"    {g} & {NAMES[k]} & " + " & ".join(cells) + r" \\")
+        lines.append(r"    \midrule")
+    return "\n".join(lines[:-1]) + "\n"
+
+
+mk = markers("val")
+mk.to_csv(OUT / "markers_val.csv", index=False)
+(OUT / "rows.tex").write_text(rows_tex("val", mk, "rec/s"))
+mk_test = markers("test")
+mk_test.to_csv(OUT / "markers_test.csv", index=False)
+(OUT / "rows_test.tex").write_text(rows_tex("test", mk_test, "rec/s test"))
 print(summ.round(1).to_string(index=False))
 print(mk.to_string(index=False))
+print(mk_test.to_string(index=False))
 print(pairs[(pairs.sysA == "rr_ft") & (pairs.sysB == "dm_ft")].to_string(index=False))
