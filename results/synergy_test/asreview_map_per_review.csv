@@ -1,0 +1,323 @@
+review_id,system,definition,value
+Abgaz_2023,ASReview ELAS-u4,standard,30.71178798844027
+Abgaz_2023,ASReview ELAS-u4,"standard, priors excluded",21.97026001154265
+Abgaz_2023,ASReview ELAS-h3,standard,48.09645091933493
+Abgaz_2023,ASReview ELAS-h3,"standard, priors excluded",45.138252754957556
+Abgaz_2023,ASReview ELAS-l2,standard,48.035776199391755
+Abgaz_2023,ASReview ELAS-l2,"standard, priors excluded",42.06024045846027
+Abgaz_2023,untrained 0.8B,standard,16.372450378244444
+Abgaz_2023,fine-tuned 0.8B,standard,66.58483873654151
+Abgaz_2023,untrained 4B,standard,64.28631553631554
+Abgaz_2023,fine-tuned 4B,standard,72.50946243041105
+Abgaz_2023,untrained 9B,standard,65.76347894529712
+Abgaz_2023,fine-tuned 9B,standard,69.48498869551501
+Attai_2022,ASReview ELAS-u4,standard,47.34127903955538
+Attai_2022,ASReview ELAS-u4,"standard, priors excluded",47.60790937374553
+Attai_2022,ASReview ELAS-h3,standard,52.40765494881179
+Attai_2022,ASReview ELAS-h3,"standard, priors excluded",53.52758771073629
+Attai_2022,ASReview ELAS-l2,standard,49.40517979184194
+Attai_2022,ASReview ELAS-l2,"standard, priors excluded",49.826861790898164
+Attai_2022,untrained 0.8B,standard,9.501929615790354
+Attai_2022,fine-tuned 0.8B,standard,25.562071027321213
+Attai_2022,untrained 4B,standard,40.253485448781746
+Attai_2022,fine-tuned 4B,standard,44.245197800935294
+Attai_2022,untrained 9B,standard,46.56597220446269
+Attai_2022,fine-tuned 9B,standard,44.3501627544305
+Boersma-van_Dam_2024,ASReview ELAS-u4,standard,32.79556535703422
+Boersma-van_Dam_2024,ASReview ELAS-u4,"standard, priors excluded",30.019832158510663
+Boersma-van_Dam_2024,ASReview ELAS-h3,standard,37.289711419366945
+Boersma-van_Dam_2024,ASReview ELAS-h3,"standard, priors excluded",33.770563138252605
+Boersma-van_Dam_2024,ASReview ELAS-l2,standard,32.02584186229062
+Boersma-van_Dam_2024,ASReview ELAS-l2,"standard, priors excluded",27.65519858628047
+Boersma-van_Dam_2024,untrained 0.8B,standard,18.278535973657018
+Boersma-van_Dam_2024,fine-tuned 0.8B,standard,42.859151758295525
+Boersma-van_Dam_2024,untrained 4B,standard,36.473272411638646
+Boersma-van_Dam_2024,fine-tuned 4B,standard,48.76127835626756
+Boersma-van_Dam_2024,untrained 9B,standard,40.233164632102856
+Boersma-van_Dam_2024,fine-tuned 9B,standard,48.26045392282478
+Bos_2018,ASReview ELAS-u4,standard,25.104684826028922
+Bos_2018,ASReview ELAS-u4,"standard, priors excluded",7.3993637941169395
+Bos_2018,ASReview ELAS-h3,standard,30.20759333345982
+Bos_2018,ASReview ELAS-h3,"standard, priors excluded",12.777641481276497
+Bos_2018,ASReview ELAS-l2,standard,27.72234902285114
+Bos_2018,ASReview ELAS-l2,"standard, priors excluded",9.961972575559235
+Bos_2018,untrained 0.8B,standard,12.372784553424689
+Bos_2018,fine-tuned 0.8B,standard,30.189202081586526
+Bos_2018,untrained 4B,standard,42.090217039196624
+Bos_2018,fine-tuned 4B,standard,61.01146653126851
+Bos_2018,untrained 9B,standard,59.671201814058946
+Bos_2018,fine-tuned 9B,standard,52.526927437641724
+Bosch_2021,ASReview ELAS-u4,standard,26.94318180462946
+Bosch_2021,ASReview ELAS-u4,"standard, priors excluded",23.31666679674031
+Bosch_2021,ASReview ELAS-h3,standard,30.350572422463458
+Bosch_2021,ASReview ELAS-h3,"standard, priors excluded",27.577841135598746
+Bosch_2021,ASReview ELAS-l2,standard,29.166926997012244
+Bosch_2021,ASReview ELAS-l2,"standard, priors excluded",24.528361194679135
+Bosch_2021,untrained 0.8B,standard,3.5585691499360457
+Bosch_2021,fine-tuned 0.8B,standard,5.36604135043705
+Bosch_2021,untrained 4B,standard,3.13746587581484
+Bosch_2021,fine-tuned 4B,standard,30.13364697548624
+Bosch_2021,untrained 9B,standard,3.5541008934802027
+Bosch_2021,fine-tuned 9B,standard,21.793263704802246
+Chakraborty_2023,ASReview ELAS-u4,standard,17.341654484213564
+Chakraborty_2023,ASReview ELAS-u4,"standard, priors excluded",2.500997692293349
+Chakraborty_2023,ASReview ELAS-h3,standard,19.053980145043738
+Chakraborty_2023,ASReview ELAS-h3,"standard, priors excluded",4.16268938872742
+Chakraborty_2023,ASReview ELAS-l2,standard,17.790590547593858
+Chakraborty_2023,ASReview ELAS-l2,"standard, priors excluded",2.994826788476694
+Chakraborty_2023,untrained 0.8B,standard,1.2277138098799292
+Chakraborty_2023,fine-tuned 0.8B,standard,1.4227075981269697
+Chakraborty_2023,untrained 4B,standard,5.29259253403252
+Chakraborty_2023,fine-tuned 4B,standard,0.8677030311799326
+Chakraborty_2023,untrained 9B,standard,0.8996972892028933
+Chakraborty_2023,fine-tuned 9B,standard,2.146934645757339
+Chueca_2023,ASReview ELAS-u4,standard,13.09571563677498
+Chueca_2023,ASReview ELAS-u4,"standard, priors excluded",6.048166845943897
+Chueca_2023,ASReview ELAS-h3,standard,18.645435049664904
+Chueca_2023,ASReview ELAS-h3,"standard, priors excluded",11.363640121196772
+Chueca_2023,ASReview ELAS-l2,standard,19.10410244598812
+Chueca_2023,ASReview ELAS-l2,"standard, priors excluded",11.886768472672497
+Chueca_2023,untrained 0.8B,standard,2.5779989893298327
+Chueca_2023,fine-tuned 0.8B,standard,4.818435601137455
+Chueca_2023,untrained 4B,standard,5.5440892813214155
+Chueca_2023,fine-tuned 4B,standard,2.2903041232233026
+Chueca_2023,untrained 9B,standard,10.539772218367494
+Chueca_2023,fine-tuned 9B,standard,11.692187301319839
+Donners_2021,ASReview ELAS-u4,standard,66.45342538724893
+Donners_2021,ASReview ELAS-u4,"standard, priors excluded",70.44778697460885
+Donners_2021,ASReview ELAS-h3,standard,57.81322045116981
+Donners_2021,ASReview ELAS-h3,"standard, priors excluded",55.9573986580735
+Donners_2021,ASReview ELAS-l2,standard,61.515783498555464
+Donners_2021,ASReview ELAS-l2,"standard, priors excluded",62.05141554221822
+Donners_2021,untrained 0.8B,standard,67.02355606327492
+Donners_2021,fine-tuned 0.8B,standard,78.9597082104085
+Donners_2021,untrained 4B,standard,98.41269841269842
+Donners_2021,fine-tuned 4B,standard,91.30193744164332
+Donners_2021,untrained 9B,standard,84.93642539369675
+Donners_2021,fine-tuned 9B,standard,93.77217553688142
+Eggmann_2023,ASReview ELAS-u4,standard,54.79076479076479
+Eggmann_2023,ASReview ELAS-u4,"standard, priors excluded",48.72345928924876
+Eggmann_2023,ASReview ELAS-h3,standard,73.50188391855058
+Eggmann_2023,ASReview ELAS-h3,"standard, priors excluded",82.37103174603175
+Eggmann_2023,ASReview ELAS-l2,standard,65.82273377963033
+Eggmann_2023,ASReview ELAS-l2,"standard, priors excluded",72.21164151870674
+Eggmann_2023,untrained 0.8B,standard,5.5080084381840235
+Eggmann_2023,fine-tuned 0.8B,standard,27.467261043317485
+Eggmann_2023,untrained 4B,standard,18.978648276508533
+Eggmann_2023,fine-tuned 4B,standard,45.98636201102995
+Eggmann_2023,untrained 9B,standard,10.13429094871926
+Eggmann_2023,fine-tuned 9B,standard,53.24358783917608
+Hall_2011,ASReview ELAS-u4,standard,68.47222222222223
+Hall_2011,ASReview ELAS-u4,"standard, priors excluded",71.03174603174602
+Hall_2011,ASReview ELAS-h3,standard,70.34722222222221
+Hall_2011,ASReview ELAS-h3,"standard, priors excluded",76.58730158730158
+Hall_2011,ASReview ELAS-l2,standard,61.58424908424909
+Hall_2011,ASReview ELAS-l2,"standard, priors excluded",54.166666666666664
+Hall_2011,untrained 0.8B,standard,9.490892531876138
+Hall_2011,fine-tuned 0.8B,standard,69.76190476190477
+Hall_2011,untrained 4B,standard,53.799019607843135
+Hall_2011,fine-tuned 4B,standard,91.66666666666666
+Hall_2011,untrained 9B,standard,74.70238095238095
+Hall_2011,fine-tuned 9B,standard,100.0
+Harms_2024,ASReview ELAS-u4,standard,23.325143523035756
+Harms_2024,ASReview ELAS-u4,"standard, priors excluded",20.869463784946547
+Harms_2024,ASReview ELAS-h3,standard,40.24836278910602
+Harms_2024,ASReview ELAS-h3,"standard, priors excluded",39.05483552442279
+Harms_2024,ASReview ELAS-l2,standard,25.13082687178735
+Harms_2024,ASReview ELAS-l2,"standard, priors excluded",23.13038862162913
+Harms_2024,untrained 0.8B,standard,9.342456663899295
+Harms_2024,fine-tuned 0.8B,standard,34.3644664095325
+Harms_2024,untrained 4B,standard,37.0367209176883
+Harms_2024,fine-tuned 4B,standard,57.88250088980688
+Harms_2024,untrained 9B,standard,37.410885600243574
+Harms_2024,fine-tuned 9B,standard,53.85871753641608
+Kerschbaumer_2024b,ASReview ELAS-u4,standard,18.3575003777383
+Kerschbaumer_2024b,ASReview ELAS-u4,"standard, priors excluded",11.369204935663063
+Kerschbaumer_2024b,ASReview ELAS-h3,standard,15.732677344126506
+Kerschbaumer_2024b,ASReview ELAS-h3,"standard, priors excluded",8.099529371145692
+Kerschbaumer_2024b,ASReview ELAS-l2,standard,18.59258752804696
+Kerschbaumer_2024b,ASReview ELAS-l2,"standard, priors excluded",11.968327166942899
+Kerschbaumer_2024b,untrained 0.8B,standard,4.612811247145668
+Kerschbaumer_2024b,fine-tuned 0.8B,standard,11.109000758452332
+Kerschbaumer_2024b,untrained 4B,standard,11.895199618323327
+Kerschbaumer_2024b,fine-tuned 4B,standard,13.065811455658125
+Kerschbaumer_2024b,untrained 9B,standard,12.615565097341271
+Kerschbaumer_2024b,fine-tuned 9B,standard,17.87845159803388
+Lewowski_2021,ASReview ELAS-u4,standard,63.20574953798638
+Lewowski_2021,ASReview ELAS-u4,"standard, priors excluded",66.55162871600253
+Lewowski_2021,ASReview ELAS-h3,standard,54.96873693057132
+Lewowski_2021,ASReview ELAS-h3,"standard, priors excluded",57.48844072653216
+Lewowski_2021,ASReview ELAS-l2,standard,49.45803821076723
+Lewowski_2021,ASReview ELAS-l2,"standard, priors excluded",50.21183420297698
+Lewowski_2021,untrained 0.8B,standard,7.466184463755633
+Lewowski_2021,fine-tuned 0.8B,standard,76.51048533891672
+Lewowski_2021,untrained 4B,standard,88.84057971014492
+Lewowski_2021,fine-tuned 4B,standard,85.22012578616352
+Lewowski_2021,untrained 9B,standard,82.07116179805254
+Lewowski_2021,fine-tuned 9B,standard,90.35702369035702
+Menon_2022,ASReview ELAS-u4,standard,46.29692400868508
+Menon_2022,ASReview ELAS-u4,"standard, priors excluded",46.1041307917711
+Menon_2022,ASReview ELAS-h3,standard,60.54479965023418
+Menon_2022,ASReview ELAS-h3,"standard, priors excluded",61.893915953521564
+Menon_2022,ASReview ELAS-l2,standard,51.469822997703105
+Menon_2022,ASReview ELAS-l2,"standard, priors excluded",52.1325005001533
+Menon_2022,untrained 0.8B,standard,13.454222382481948
+Menon_2022,fine-tuned 0.8B,standard,80.76204977669143
+Menon_2022,untrained 4B,standard,66.45176899954464
+Menon_2022,fine-tuned 4B,standard,86.75634931852386
+Menon_2022,untrained 9B,standard,70.2610227470652
+Menon_2022,fine-tuned 9B,standard,85.4932707848305
+Moran_2020,ASReview ELAS-u4,standard,20.895678042640792
+Moran_2020,ASReview ELAS-u4,"standard, priors excluded",17.719824209957274
+Moran_2020,ASReview ELAS-h3,standard,21.605763998308536
+Moran_2020,ASReview ELAS-h3,"standard, priors excluded",18.50277835639474
+Moran_2020,ASReview ELAS-l2,standard,18.330270051390357
+Moran_2020,ASReview ELAS-l2,"standard, priors excluded",15.153867694242004
+Moran_2020,untrained 0.8B,standard,5.215411354996647
+Moran_2020,fine-tuned 0.8B,standard,21.652597779216087
+Moran_2020,untrained 4B,standard,19.554636651526188
+Moran_2020,fine-tuned 4B,standard,48.21007402775967
+Moran_2020,untrained 9B,standard,32.621431909079575
+Moran_2020,fine-tuned 9B,standard,32.99830946718852
+Parodis_2023b,ASReview ELAS-u4,standard,35.31190909190378
+Parodis_2023b,ASReview ELAS-u4,"standard, priors excluded",32.32647962149571
+Parodis_2023b,ASReview ELAS-h3,standard,38.526707074830846
+Parodis_2023b,ASReview ELAS-h3,"standard, priors excluded",35.83338667439011
+Parodis_2023b,ASReview ELAS-l2,standard,35.49416905712162
+Parodis_2023b,ASReview ELAS-l2,"standard, priors excluded",32.55085022663021
+Parodis_2023b,untrained 0.8B,standard,3.721632534700439
+Parodis_2023b,fine-tuned 0.8B,standard,43.39243430841083
+Parodis_2023b,untrained 4B,standard,60.85560561216663
+Parodis_2023b,fine-tuned 4B,standard,51.76293819429216
+Parodis_2023b,untrained 9B,standard,53.244992011237024
+Parodis_2023b,fine-tuned 9B,standard,57.22943226662905
+Roberts_2021,ASReview ELAS-u4,standard,40.95860566448802
+Roberts_2021,ASReview ELAS-u4,"standard, priors excluded",7.333333333333333
+Roberts_2021,ASReview ELAS-h3,standard,41.51515151515151
+Roberts_2021,ASReview ELAS-h3,"standard, priors excluded",7.8125
+Roberts_2021,ASReview ELAS-l2,standard,42.62856085830558
+Roberts_2021,ASReview ELAS-l2,"standard, priors excluded",9.314102564102564
+Roberts_2021,untrained 0.8B,standard,1.0317904183194377
+Roberts_2021,fine-tuned 0.8B,standard,11.38165205103384
+Roberts_2021,untrained 4B,standard,36.214759535655055
+Roberts_2021,fine-tuned 4B,standard,39.81937602627257
+Roberts_2021,untrained 9B,standard,34.12073490813648
+Roberts_2021,fine-tuned 9B,standard,53.44827586206896
+Seghers_2022,ASReview ELAS-u4,standard,25.432379218850297
+Seghers_2022,ASReview ELAS-u4,"standard, priors excluded",18.7131071376128
+Seghers_2022,ASReview ELAS-h3,standard,27.614033610179963
+Seghers_2022,ASReview ELAS-h3,"standard, priors excluded",21.122208952172315
+Seghers_2022,ASReview ELAS-l2,standard,19.36568331935961
+Seghers_2022,ASReview ELAS-l2,"standard, priors excluded",14.038743896025657
+Seghers_2022,untrained 0.8B,standard,2.806747778760173
+Seghers_2022,fine-tuned 0.8B,standard,41.82875628498685
+Seghers_2022,untrained 4B,standard,45.26499708823158
+Seghers_2022,fine-tuned 4B,standard,41.049061891254965
+Seghers_2022,untrained 9B,standard,37.64201787843474
+Seghers_2022,fine-tuned 9B,standard,49.00095321785196
+Theobald_2021,ASReview ELAS-u4,standard,33.53663441251346
+Theobald_2021,ASReview ELAS-u4,"standard, priors excluded",21.92787880684886
+Theobald_2021,ASReview ELAS-h3,standard,33.540763646240315
+Theobald_2021,ASReview ELAS-h3,"standard, priors excluded",21.994756147750405
+Theobald_2021,ASReview ELAS-l2,standard,34.34274631787868
+Theobald_2021,ASReview ELAS-l2,"standard, priors excluded",23.906842586448178
+Theobald_2021,untrained 0.8B,standard,30.25225226444739
+Theobald_2021,fine-tuned 0.8B,standard,43.63531300300307
+Theobald_2021,untrained 4B,standard,38.60127598727811
+Theobald_2021,fine-tuned 4B,standard,51.130813630813634
+Theobald_2021,untrained 9B,standard,54.222161280984814
+Theobald_2021,fine-tuned 9B,standard,46.62956868839221
+Toffalini_2021,ASReview ELAS-u4,standard,42.471662740339276
+Toffalini_2021,ASReview ELAS-u4,"standard, priors excluded",41.839754138109186
+Toffalini_2021,ASReview ELAS-h3,standard,41.28344460352235
+Toffalini_2021,ASReview ELAS-h3,"standard, priors excluded",39.3564316219808
+Toffalini_2021,ASReview ELAS-l2,standard,38.49703590471315
+Toffalini_2021,ASReview ELAS-l2,"standard, priors excluded",35.20109979118543
+Toffalini_2021,untrained 0.8B,standard,24.722649913356705
+Toffalini_2021,fine-tuned 0.8B,standard,43.48532162537393
+Toffalini_2021,untrained 4B,standard,53.082133435215376
+Toffalini_2021,fine-tuned 4B,standard,53.80877982076295
+Toffalini_2021,untrained 9B,standard,60.45858082508604
+Toffalini_2021,fine-tuned 9B,standard,59.912469877025764
+Tumkaya_2018,ASReview ELAS-u4,standard,37.51102756731382
+Tumkaya_2018,ASReview ELAS-u4,"standard, priors excluded",36.426546341473895
+Tumkaya_2018,ASReview ELAS-h3,standard,34.35613503046419
+Tumkaya_2018,ASReview ELAS-h3,"standard, priors excluded",32.34488700476131
+Tumkaya_2018,ASReview ELAS-l2,standard,29.22939147924768
+Tumkaya_2018,ASReview ELAS-l2,"standard, priors excluded",27.117532622062292
+Tumkaya_2018,untrained 0.8B,standard,15.750802914831862
+Tumkaya_2018,fine-tuned 0.8B,standard,26.69832984020328
+Tumkaya_2018,untrained 4B,standard,33.072702126024055
+Tumkaya_2018,fine-tuned 4B,standard,46.70748550682832
+Tumkaya_2018,untrained 9B,standard,35.56836491084533
+Tumkaya_2018,fine-tuned 9B,standard,41.69014655749182
+Walker_2018,ASReview ELAS-u4,standard,24.052897412570925
+Walker_2018,ASReview ELAS-u4,"standard, priors excluded",22.14690582496402
+Walker_2018,ASReview ELAS-h3,standard,13.783998663352993
+Walker_2018,ASReview ELAS-h3,"standard, priors excluded",11.812137440617224
+Walker_2018,ASReview ELAS-l2,standard,10.590886424453599
+Walker_2018,ASReview ELAS-l2,"standard, priors excluded",9.113400403681297
+Walker_2018,untrained 0.8B,standard,1.8259820938646292
+Walker_2018,fine-tuned 0.8B,standard,25.049856783661777
+Walker_2018,untrained 4B,standard,19.400479378281396
+Walker_2018,fine-tuned 4B,standard,40.900244947940365
+Walker_2018,untrained 9B,standard,28.35765481236892
+Walker_2018,fine-tuned 9B,standard,34.35341511195172
+van_der_Waal_2022,ASReview ELAS-u4,standard,35.35889294656158
+van_der_Waal_2022,ASReview ELAS-u4,"standard, priors excluded",29.915710129451494
+van_der_Waal_2022,ASReview ELAS-h3,standard,38.70709838082374
+van_der_Waal_2022,ASReview ELAS-h3,"standard, priors excluded",34.60239800243292
+van_der_Waal_2022,ASReview ELAS-l2,standard,34.27843664980264
+van_der_Waal_2022,ASReview ELAS-l2,"standard, priors excluded",28.253160118808307
+van_der_Waal_2022,untrained 0.8B,standard,4.066567499064146
+van_der_Waal_2022,fine-tuned 0.8B,standard,45.51813855816049
+van_der_Waal_2022,untrained 4B,standard,18.04533185097864
+van_der_Waal_2022,fine-tuned 4B,standard,60.73388080033425
+van_der_Waal_2022,untrained 9B,standard,42.15677458654915
+van_der_Waal_2022,fine-tuned 9B,standard,60.01992581059826
+Abgaz_2023,ASReview best of three,standard,48.09645091933493
+Attai_2022,ASReview best of three,standard,52.40765494881179
+Boersma-van_Dam_2024,ASReview best of three,standard,37.289711419366945
+Bos_2018,ASReview best of three,standard,30.20759333345982
+Bosch_2021,ASReview best of three,standard,30.350572422463458
+Chakraborty_2023,ASReview best of three,standard,19.053980145043738
+Chueca_2023,ASReview best of three,standard,19.10410244598812
+Donners_2021,ASReview best of three,standard,66.45342538724893
+Eggmann_2023,ASReview best of three,standard,73.50188391855058
+Hall_2011,ASReview best of three,standard,70.34722222222221
+Harms_2024,ASReview best of three,standard,40.24836278910602
+Kerschbaumer_2024b,ASReview best of three,standard,18.59258752804696
+Lewowski_2021,ASReview best of three,standard,63.20574953798638
+Menon_2022,ASReview best of three,standard,60.54479965023418
+Moran_2020,ASReview best of three,standard,21.605763998308536
+Parodis_2023b,ASReview best of three,standard,38.526707074830846
+Roberts_2021,ASReview best of three,standard,42.62856085830558
+Seghers_2022,ASReview best of three,standard,27.614033610179963
+Theobald_2021,ASReview best of three,standard,34.34274631787868
+Toffalini_2021,ASReview best of three,standard,42.471662740339276
+Tumkaya_2018,ASReview best of three,standard,37.51102756731382
+Walker_2018,ASReview best of three,standard,24.052897412570925
+van_der_Waal_2022,ASReview best of three,standard,38.70709838082374
+Abgaz_2023,ASReview best of three,"standard, priors excluded",45.138252754957556
+Attai_2022,ASReview best of three,"standard, priors excluded",53.52758771073629
+Boersma-van_Dam_2024,ASReview best of three,"standard, priors excluded",33.770563138252605
+Bos_2018,ASReview best of three,"standard, priors excluded",12.777641481276497
+Bosch_2021,ASReview best of three,"standard, priors excluded",27.577841135598746
+Chakraborty_2023,ASReview best of three,"standard, priors excluded",4.16268938872742
+Chueca_2023,ASReview best of three,"standard, priors excluded",11.886768472672497
+Donners_2021,ASReview best of three,"standard, priors excluded",70.44778697460885
+Eggmann_2023,ASReview best of three,"standard, priors excluded",82.37103174603175
+Hall_2011,ASReview best of three,"standard, priors excluded",76.58730158730158
+Harms_2024,ASReview best of three,"standard, priors excluded",39.05483552442279
+Kerschbaumer_2024b,ASReview best of three,"standard, priors excluded",11.968327166942899
+Lewowski_2021,ASReview best of three,"standard, priors excluded",66.55162871600253
+Menon_2022,ASReview best of three,"standard, priors excluded",61.893915953521564
+Moran_2020,ASReview best of three,"standard, priors excluded",18.50277835639474
+Parodis_2023b,ASReview best of three,"standard, priors excluded",35.83338667439011
+Roberts_2021,ASReview best of three,"standard, priors excluded",9.314102564102564
+Seghers_2022,ASReview best of three,"standard, priors excluded",21.122208952172315
+Theobald_2021,ASReview best of three,"standard, priors excluded",23.906842586448178
+Toffalini_2021,ASReview best of three,"standard, priors excluded",41.839754138109186
+Tumkaya_2018,ASReview best of three,"standard, priors excluded",36.426546341473895
+Walker_2018,ASReview best of three,"standard, priors excluded",22.14690582496402
+van_der_Waal_2022,ASReview best of three,"standard, priors excluded",34.60239800243292

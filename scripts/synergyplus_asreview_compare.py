@@ -22,6 +22,13 @@ Ours: the vLLM scores of runs/synergy-test.sh restricted to the same records, ra
 standard WSS@95. Zero-shot: no label of the review is used; theirs uses 2 labels plus every label it screens.
 Paired: ours - theirs per review, 95% bootstrap CI (metrics.paired) and randomization p (metrics.randomization_p).
 
+MAP (user, 2026-12-14: MAP column in Table tab:synergy; conventions fixed before the values were computed): average
+precision of the reading order, metrics.ranked_metrics for every system. Theirs: the same order as for the standard
+WSS@95 (positive prior first, negative prior second, then the screened records; the records after the last include are
+all excludes and do not change AP), median over the 10 seeds; "best of three" is the per-review best MAP (chosen per
+metric). Sensitivity: priors removed from the order and from R. Ours: as for WSS@95. Holm over the 6 tests of the table
+(3 sizes x WSS@95, MAP), fine-tuned vs best of three. -> asreview_map_per_review.csv, asreview_table_tests.csv
+
   .venv/bin/python scripts/synergyplus_asreview_compare.py   -> results/synergy_test/asreview_{per_review,paired}.csv
 """
 import glob, io, json, math, re, sys, zipfile
@@ -95,7 +102,7 @@ print("Table 5 check (paper: u4 0.781, h3 0.801, l2 0.779):", pub.groupby("model
 
 # 2. Per review on the test split
 meta = pd.read_json(ROOT / "data/synergy_test/rows/benchmark/synergy_test.meta.jsonl", lines=True)
-rows, sizes = [], []
+rows, sizes, maps = [], [], []
 for rid in sorted(meta.review_id.unique()):
     fr = their_frame(rid)
     n, r = len(fr), int(fr.label.sum())
@@ -105,6 +112,11 @@ for rid in sorted(meta.review_id.unique()):
         assert (fr.label.values[d.record_id] == d.label.values).all(), f"{rid} {model}: record mapping"
         per_seed = [(wss_published(g), wss_standard(g, n, r)) for _, g in d.groupby("seed")]
         excl = [wss_priors_excluded(g, n, r) for _, g in d.groupby("seed")]
+        orders = [g.sort_values("n_training_records").label.values for _, g in d.groupby("seed")]
+        maps += [{"review_id": rid, "system": name, "definition": "standard",
+                  "value": 100 * np.median([ranked_metrics(np.r_[1, 0, o])["MAP"] for o in orders])},
+                 {"review_id": rid, "system": name, "definition": "standard, priors excluded",
+                  "value": 100 * np.median([ranked_metrics(o)["MAP"] for o in orders])}]
         rows += [{"review_id": rid, "system": name, "definition": "published", "value": 100 * np.median([a for a, _ in per_seed])},
                  {"review_id": rid, "system": name, "definition": "standard", "value": 100 * np.median([b for _, b in per_seed])},
                  {"review_id": rid, "system": name, "definition": "standard, priors excluded", "value": 100 * np.median(excl)},
@@ -112,13 +124,16 @@ for rid in sorted(meta.review_id.unique()):
                   "value": 100 * np.mean([b for _, b in per_seed])}]
     keep = set(fr.record_id)
     for name, runs in OURS.items():
-        vals = []
+        vals, aps = [], []
         for run in runs:
             s = pd.read_json(RUNS / run / "vllm_synergy/synergy_test_scores.jsonl", lines=True)
             s = s[(s.review_id == rid) & s.record_id.isin(keep)]
             assert len(s) == n and s.label_final.sum() == r, (rid, run)
-            vals.append(ranked_metrics(s.sort_values(["p", "record_id"], ascending=[False, True]).label_final.astype(int))["WSS@95%"])
+            m = ranked_metrics(s.sort_values(["p", "record_id"], ascending=[False, True]).label_final.astype(int))
+            vals.append(m["WSS@95%"])
+            aps.append(m["MAP"])
         rows.append({"review_id": rid, "system": name, "definition": "standard", "value": 100 * np.mean(vals)})
+        maps.append({"review_id": rid, "system": name, "definition": "standard", "value": 100 * np.mean(aps)})
     sizes.append({"review_id": rid, "records": n, "includes": r, "records_all": int((meta.review_id == rid).sum())})
 per = pd.DataFrame(rows)
 # Most generous to them (user, 2026-12-03): per review the best of their three configurations (an oracle choice no
@@ -155,3 +170,24 @@ key = pairs[(pairs.theirs == "ASReview best of three") & (pairs.their_definition
 key = key.assign(holm=holm(key.rand_p).round(4))
 key.to_csv(OUT / "asreview_strict.csv")
 print("\nStrict test (fine-tuned vs best of three, standard definition):\n" + key.to_string())
+
+# MAP column of Table tab:synergy (2026-12-14) and one Holm correction over the 6 tests of the table.
+mp = pd.DataFrame(maps)
+bestm = mp[mp.system.isin(THEIRS.values())].groupby(["definition", "review_id"]).value.max().reset_index()
+mp = pd.concat([mp, bestm.assign(system="ASReview best of three")])
+mp.to_csv(OUT / "asreview_map_per_review.csv", index=False)
+print("\nIncludes per review (min, median):", int(sizes.includes.min()), float(sizes.includes.median()))
+print("\nMAP (final labels), 23 test reviews, their records:\n"
+      + mp.groupby(["system", "definition"]).value.agg(["mean", "median"]).round(1).to_string())
+tests = []
+for metric, frame in (("WSS@95%", per), ("MAP", mp)):
+    std = frame[frame.definition == "standard"].assign(level="final", metric=metric)[["system", "level", "review_id", "metric", "value"]]
+    b = std[std.system == "ASReview best of three"].drop(columns="system")
+    for ours in ("fine-tuned 0.8B", "fine-tuned 4B", "fine-tuned 9B"):
+        a = std[std.system == ours].drop(columns="system")
+        d = a.set_index("review_id").value - b.set_index("review_id").value
+        tests.append(paired(a, b).reset_index().assign(ours=ours, rand_p=round(randomization_p(d.values), 4)))
+tests = pd.concat(tests, ignore_index=True)[["metric", "ours", "A", "B", "A-B", "CI low", "CI high", "A>B", "rand_p"]]
+tests = tests.assign(holm6=holm(tests.rand_p).round(4))
+tests.to_csv(OUT / "asreview_table_tests.csv", index=False)
+print("\nTable tab:synergy tests (fine-tuned vs best of three, Holm over 6):\n" + tests.to_string(index=False))

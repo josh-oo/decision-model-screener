@@ -8,6 +8,7 @@ Source: Kanoulas, Li, Azzopardi, Spijker, CLEF 2019 TAR overview, CEUR-WS Vol-23
 - evaluation.tex: "the official CLEF TAR 2019 runs~\citep{kanoulas2019clef}"
 - evaluation.tex (Labels paragraph, no citation): abstract level vs content level; see the excerpt on Included/Excluded references
 - (planned) evaluation-landscape table in the paper
+- appendix.tex (app:synergy, 2026-12-14): "We also report MAP, for their runs over the order in which the records were screened with the two start records first; CLEF TAR scores its active-learning submissions by average precision as well~\citep{kanoulas2019clef}." Supported by Section 4 (Subtask 2 measures: Average Precision) and Section 5 (runs include "continuous active learning"; box plots of Average Precision "for each one of the participants' runs"); excerpts below. Counting the start records first is our convention, not from the source.
 - introduction.tex: "Automating it has been studied for two decades, as citation classification~\citep{cohen2006reducing}, active learning~\citep{cormack2014evaluation,vandeschoot2021asreview} and ranking on shared benchmarks~\citep{kanoulas2019clef,wang2022neural}."
   - OBSOLETE 2026-11-25: this sentence was reworded or the citation removed; current text is listed below.
 - introduction.tex: "We evaluate them on the intervention reviews of CLEF TAR 2019~\citep{kanoulas2019clef}."

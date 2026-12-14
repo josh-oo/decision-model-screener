@@ -309,6 +309,11 @@ Main points:
     it: the ROC-AUC table now includes BM25 (18 tests instead of 12; same markers), and PicoJev vs base model on test
     is now tested with the randomization test like everything else (before: bootstrap p): all 18 significant, Holm p
     .0002. No conclusion changes.
+68. **MAP on SYNERGY+ test vs the ASReview simulations (entry 78, cached scores and their published orders, nothing
+    re-scored; final labels, their 33,001 records):** fine-tuned 0.8B / 4B / 9B 37.3 / 50.7 / 51.3 (untrained 11.7 /
+    39.0 / 42.5) vs ASReview TF-IDF 36.1, mxbai 39.1, e5 35.6, per-review best of three 40.7. Fine-tuned − best of
+    three: 0.8B −3.4 (Holm .70), 4B +10.0 (.043), 9B +10.6 (.016). Holm now over the 6 tests of the table, so the
+    WSS@95 p-values of entry 58 become .043 (0.8B), .76 (4B), .41 (9B); same conclusions.
 
 ## Common setup
 
@@ -4278,3 +4283,51 @@ captions and appendix text say "significant" without repeating them (the opening
 removed again). Family sizes are listed in a comment in `paper/latex/sections/evaluation.tex`. The dense-search table
 keeps its family of 16 although the content-level rows left the table (over its 8 abstract-level tests alone the
 largest p_Holm is .002).
+
+## 78. SYNERGY+ test vs the published ASReview simulations: MAP column (2026-12-14)
+
+**What was run.** No scoring. The user asked for a MAP column in Table tab:synergy (entry 58: WSS@95 only). Conventions
+fixed before the values were computed, and the column is reported whichever way it came out:
+[scripts/synergyplus_asreview_compare.py](scripts/synergyplus_asreview_compare.py) now also computes the average
+precision of each reading order with `metrics.ranked_metrics`. Theirs: the published screening order of each run with
+the two start records first (include, then exclude), as for the standard WSS@95 of entry 58; the records after the last
+include are all excludes and do not change AP; per review the median over their 10 seeds; "best of three" is the
+per-review best MAP of their three representations (chosen per metric, an oracle no single system of theirs makes).
+Ours: cached vLLM scores of entry 57 restricted to the same records, 0.8B mean of 3 seeds. Data: 23 SYNERGY+ test
+reviews, 33,001 records, 597 includes (at least 3 per review, median 16), post-full-text (content-level) labels. One
+factor changed against entry 58: the metric. The three output files of entry 58 are byte-identical after the rerun.
+
+**Result (MAP, mean over the 23 reviews; median in brackets).**
+
+| System | MAP | MAP, start records removed (sensitivity) |
+|---|---|---|
+| untrained 0.8B / 4B / 9B | 11.7 (7.5) / 39.0 (37.0) / 42.5 (40.2) | – |
+| fine-tuned 0.8B (3 seeds) | 37.3 (34.4) | – |
+| fine-tuned 4B | 50.7 (48.8) | – |
+| fine-tuned 9B | 51.3 (52.5) | – |
+| ASReview ELAS-u4 (TF-IDF) | 36.1 (33.5) | 30.5 (23.3) |
+| ASReview ELAS-h3 (mxbai) | 39.1 (38.5) | 34.5 (33.8) |
+| ASReview ELAS-l2 (e5) | 35.6 (34.3) | 30.0 (27.1) |
+| ASReview best of three | 40.7 (38.5) | 36.6 (34.6) |
+
+Fine-tuned − best of three, paired over the 23 reviews [95% bootstrap CI], reviews better, randomization p, Holm over
+the 6 tests of the table (3 sizes × MAP, WSS@95; rule of entry 77):
+
+| Metric | Size | Difference | Better | p | p Holm 6 |
+|---|---|---|---|---|---|
+| MAP | 0.8B | −3.4 [−10.4, +3.1] | 12/23 | .35 | .70 |
+| MAP | 4B | +10.0 [+3.2, +16.0] | 16/23 | .0086 | .043 |
+| MAP | 9B | +10.6 [+4.6, +16.1] | 17/23 | .0027 | .016 |
+| WSS@95 | 0.8B | −10.1 [−17.5, −3.1] | 8/23 | .0105 | .043 (was .032 over 3) |
+| WSS@95 | 4B | −1.2 [−8.5, +5.8] | 14/23 | .76 | .76 |
+| WSS@95 | 9B | +3.9 [−0.7, +9.1] | 15/23 | .14 | .41 (was .28 over 3) |
+
+Output: `results/synergy_test/asreview_map_per_review.csv`, `asreview_table_tests.csv`.
+
+**Meaning.** In MAP the fine-tuned 4B and 9B are significantly above the per-review best of the three active-learning
+configurations, the 0.8B is on par with it. The WSS@95 conclusions of entry 58 hold under the larger Holm family (only
+the 0.8B gap is significant). Caveats for the paper: MAP weights the top of the order, where active learning has seen
+only its two start labels, so the metric suits a zero-shot ranker better than WSS@95 does; counting the start include
+as found at rank 1 favours their runs (4 to 6 points against removing the start records), and with few includes per
+review this convention matters more for MAP than it did for WSS@95 (≤ 0.4 there). CLEF TAR 2019 scored its
+active-learning submissions by average precision too (paper/evidence/kanoulas2019clef.md).
