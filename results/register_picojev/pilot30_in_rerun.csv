@@ -1,0 +1,31 @@
+pilot_rank,pmid,dense_rank,linked_to_register,trial_words,p_PicoJev-0.8B,list_rank_PicoJev-0.8B,p_PicoJev-9B,list_rank_PicoJev-9B,title
+1,22346070,5494,0,1,0.9635,8,0.9694,,Barriers to yoga therapy as an add-on treatment for schizophrenia in India.
+2,36279833,31603,0,1,0.9591,17,0.9759,23,Motivational interviewing for loved ones: Randomized controlled trial of brief training for first episode psychosis caregivers.
+3,19996727,77,0,1,0.9636,7,0.9861,2,A preliminary controlled trial of cognitive behavioral therapy in clozapine-resistant schizophrenia.
+4,8824104,,0,0,,,,,
+5,7803318,225,0,1,0.9313,,0.9771,19,Cognitive behavioural therapy for drug-resistant psychosis.
+6,8894195,6278,0,1,0.9282,,0.8729,,Psychological predictors of insight and compliance in psychotic patients.
+7,22080492,565,0,1,0.9741,1,0.9796,13,"Mobile Assessment and Treatment for Schizophrenia (MATS): a pilot trial of an interactive text-messaging intervention for medication adherence, socialization, and auditory hallucinations."
+8,34128812,,0,0,,,,,
+9,23199566,1662,0,1,0.9382,,0.9484,,Mechanisms of insight in schizophrenia and impact of cognitive remediation therapy.
+10,37633159,30144,0,1,0.968,3,0.9797,12,A pilot study to investigate the efficacy and tolerability of lesion network guided transcranial electrical stimulation in outpatients with psychosis spectrum illness.
+11,32086674,1935,0,1,0.9436,,0.9472,,Evaluation on Efficacy of Psychological and Behavioral Intercession and Its Implications on People with Schizophrenia: A Novel Approach.
+12,23445268,32807,0,1,0.9626,10,0.9704,,Social cognition training as an intervention for improving functional outcome in first-episode psychosis: a feasibility study.
+13,19670055,37915,0,1,0.9533,24,0.9828,7,Randomized controlled trial of interventions for young people at ultra-high risk of psychosis: study design and baseline characteristics.
+14,18070852,7830,0,1,0.9529,26,0.9858,3,Efficacy of adjuvant high frequency repetitive transcranial magnetic stimulation on negative and positive symptoms of schizophrenia: preliminary results of a double-blind sham-controlled study.
+15,39743973,25982,0,1,0.9352,,0.9808,9,Peer-led self-management programme for people with recent-onset psychosis: a randomised controlled trial (abridged secondary publication).
+16,32264985,343,0,1,0.9575,19,0.9669,,iMAgery focused psychological therapy for persecutory delusions in PSychosis (iMAPS): a multiple baseline experimental case series.
+17,25534069,1368,0,1,0.932,,0.9345,,"Neurocognitive insight, treatment utilization, and cognitive training outcomes in schizophrenia."
+18,38680994,4132,0,1,0.9265,,0.9778,17,"Efficacy of cognitive training on cognition, symptoms and functioning: Impact of motivation and attendance."
+19,23246610,,0,0,,,,,
+20,38215157,46335,0,1,0.9631,9,0.9834,6,A Phone Pal to overcome social isolation in patients with psychosis-Findings from a feasibility trial.
+21,36422679,4608,0,1,0.9362,,0.9596,,Rhythmic auditory stimulation incorporated in training improved movements in individuals with psychotic-like experiences.
+22,38054696,,0,0,,,,,
+23,37742702,9374,0,1,0.9645,5,0.9903,1,"Automated virtual reality cognitive therapy versus virtual reality mental relaxation therapy for the treatment of persistent persecutory delusions in patients with psychosis (THRIVE): a parallel-group, single-blind, randomised controlled trial in England with mediation analyses."
+24,39761242,,0,0,,,,,
+25,27570900,5667,0,1,0.9547,23,0.9408,,Practical Implications of Metacognitively Oriented Psychotherapy in Psychosis: Findings From a Pilot Study.
+26,20490455,,0,0,,,,,
+27,18789189,9991,0,1,0.9318,,0.9548,,"Ego-pathology, body experience, and body psychotherapy in chronic schizophrenia."
+28,33687101,,0,0,,,,,
+29,21119147,4524,0,1,0.8582,,0.7664,,Treatment adherence in psychoses.
+30,34916970,47325,0,1,0.9549,22,0.9751,29,Volunteering via Smart-Phone for People With Psychosis-Protocol of a Feasibility Trial.

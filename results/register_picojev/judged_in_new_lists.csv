@@ -1,0 +1,17 @@
+pilot_rank,pmid,rank_PicoJev-0.8B,p_PicoJev-0.8B,rank_PicoJev-9B,p_PicoJev-9B,decision,note,title
+7,22080492,1,0.9741,13,0.9796,dubbio,does not state whether participants were randomized or whether a control group existed,"Mobile Assessment and Treatment for Schizophrenia (MATS): a pilot trial of an interactive text-messaging intervention for medication adherence, socialization, and auditory hallucinations."
+23,37742702,5,0.9645,1,0.9903,include,,"Automated virtual reality cognitive therapy versus virtual reality mental relaxation therapy for the treatment of persistent persecutory delusions in patients with psychosis (THRIVE): a parallel-group, single-blind, randomised controlled trial in England with mediation analyses."
+3,19996727,7,0.9636,2,0.9861,dubbio,randomization and RCT status are not explicitly stated,A preliminary controlled trial of cognitive behavioral therapy in clozapine-resistant schizophrenia.
+14,18070852,26,0.9529,3,0.9858,include,,Efficacy of adjuvant high frequency repetitive transcranial magnetic stimulation on negative and positive symptoms of schizophrenia: preliminary results of a double-blind sham-controlled study.
+10,37633159,3,0.968,12,0.9797,dubbio,"randomization is not explicitly stated and ""psychosis spectrum"" is not explicitly ""schizophrenia-spectrum.""",A pilot study to investigate the efficacy and tolerability of lesion network guided transcranial electrical stimulation in outpatients with psychosis spectrum illness.
+20,38215157,9,0.9631,6,0.9834,dubbio,schizophrenia is not named and randomization is not stated,A Phone Pal to overcome social isolation in patients with psychosis-Findings from a feasibility trial.
+13,19670055,24,0.9533,7,0.9828,include,,Randomized controlled trial of interventions for young people at ultra-high risk of psychosis: study design and baseline characteristics.
+1,22346070,8,0.9635,,,include,,Barriers to yoga therapy as an add-on treatment for schizophrenia in India.
+15,39743973,,,9,0.9808,include,,Peer-led self-management programme for people with recent-onset psychosis: a randomised controlled trial (abridged secondary publication).
+12,23445268,10,0.9626,,,exclude,non-randomized feasibility study,Social cognition training as an intervention for improving functional outcome in first-episode psychosis: a feasibility study.
+2,36279833,17,0.9591,23,0.9759,include,,Motivational interviewing for loved ones: Randomized controlled trial of brief training for first episode psychosis caregivers.
+18,38680994,,,17,0.9778,include,,"Efficacy of cognitive training on cognition, symptoms and functioning: Impact of motivation and attendance."
+5,7803318,,,19,0.9771,dubbio,record does not state that allocation was randomized,Cognitive behavioural therapy for drug-resistant psychosis.
+16,32264985,19,0.9575,,,include,,iMAgery focused psychological therapy for persecutory delusions in PSychosis (iMAPS): a multiple baseline experimental case series.
+30,34916970,22,0.9549,29,0.9751,dubbio,"does not state whether allocation was randomized, and psychosis is not explicitly identified as schizophrenia or a schizophrenia-spectrum disorder",Volunteering via Smart-Phone for People With Psychosis-Protocol of a Feasibility Trial.
+25,27570900,23,0.9547,,,exclude,single-arm pilot study,Practical Implications of Metacognitively Oriented Psychotherapy in Psychosis: Findings From a Pilot Study.

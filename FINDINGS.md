@@ -4131,6 +4131,66 @@ PicoJev at every size, significant at the two smaller sizes, and the same work s
 from different base models (Qwen3 vs OneJev on Qwen3.5), so the lead cannot be credited to the output format. Paper
 (draft, not yet confirmed by the user): Appendix app:reranker "Binary screening" and Table tab:reranker on test
 instead of val, the reranker sentences in Results ("Effect of fine-tuning") and Discussion reworded from "ties" to
+## 74. Register rerun for the expert assessment: Section 6 pipeline with PicoJev-0.8B and -9B (2026-12-14)
+
+**What was run.** The register pilot (expert assessment, `search.tex` paragraph "Expert assessment"; pilot list
+`results/gepa_pubmed/splink/listed30.csv`) again, with the pipeline of Section 6: HyDE study by Llama-3.3-70B
+(Section 6 prompt), MedCPT article encoder, top K = 50,000 of 38,213,667 PubMed records with Entrez date ≤ 2025-01-13;
+scored by PicoJev-0.8B seed 1 (named before the run) and PicoJev-9B (`runs/register-picojev.sh`; the 9B lane was
+stopped by SIGTERM on the first try and rerun alone, `runs/register-picojev-9b.sh`, 34 min). Kept from the pilot: GEPA
+criteria (entry 32), register linking (`registry.jsonl`), selection of the 30 (P ≥ 0.5, not linked, trial words,
+highest P first). `scripts/register_picojev.py report`; outputs `results/register_picojev/` (`summary.json`,
+`top30_PicoJev-{0.8B,9B}.csv`, `pilot30_in_rerun.csv`). No labels: the experts' judgments are not in the repo.
+
+**Result.**
+
+| | PicoJev-0.8B | PicoJev-9B |
+|---|---|---|
+| Candidates with P ≥ 0.5 | 6,383 | 6,635 |
+| of them linked to the register | 3,163 | 3,254 |
+| not linked, with trial words | 1,093 | 925 |
+| Register studies among the kept | 2,442 | 2,512 |
+| New top 30 that are also in the pilot 30 | 13 | 12 |
+
+- Dense study recall (register studies with a PubMed report, 7,450): 34.6% at 50k, 58.9% at 200k (pilot one-sentence
+  query: 38.4% / 58.3%).
+- Pilot 30 in the new candidates: 23 of 30; all 23 get P ≥ 0.5 from both models and none is linked to the register.
+  The other 7 lie at dense ranks 57,085–666,755 (one at 57k, one at 76k, the rest > 170k), i.e. outside K = 50,000.
+- New top-30 lists: 0.8B and 9B share 10; union 50, of which 34 records the experts have not judged (0.8B 17, 9B 18).
+  P of the 30th record: 0.950 (0.8B), 0.974 (9B). The 0.8B list leans to digital / psychosocial feasibility studies,
+  the 9B list to drug and brain-stimulation trials.
+
+**Meaning.** The two pipelines agree on about 40% of the list; the difference comes mainly from the rankers (all 23
+pilot records still in the candidates pass P ≥ 0.5), plus 7 pilot records the smaller K no longer reaches. Using the
+rerun for the paper's assessment needs the experts to judge the 34 new records (or the 17/18 of the chosen model).
+
+**List for the experts (same day).** The export of the experts' screening page for the pilot 30 is now in
+`results/register_picojev/pilot30_decisions.csv` (pasted by the user; title and abstract judgments, all last edited
+by one expert, 2026-11-24/25): 14 include, 5 exclude, 11 "dubbio" (undecided; the notes name what the record does
+not state, mostly randomization or a schizophrenia-spectrum diagnosis). The second expert has judged nothing.
+`scripts/register_to_assess.py` writes one list per expert to `runs/register_picojev/` (not committed, they hold
+abstracts; `.csv`, and `.json` in the record format of the experts' page; text and bibliographic data from the local
+PubMed baseline): `reviewer1_to_assess` with the 34 records not
+judged yet followed by the 6 dubbio records with the note written then, `reviewer2_to_assess` with all 50 records
+of the two lists and without the first expert's decisions, and to `results/register_picojev/` `judged_in_new_lists.csv`:
+
+| | PicoJev-0.8B list | PicoJev-9B list | Union |
+|---|---|---|---|
+| Not judged yet | 17 | 18 | 34 |
+| Judged in the pilot: include | 6 | 6 | 8 |
+| exclude | 2 | 0 | 2 |
+| dubbio | 5 | 6 | 6 |
+
+- Both lists are ordered by the best rank in either model's list. Five of the 50 have no abstract in PubMed (PMIDs
+  24495662, 5654138, 17383858, 320885 among the 34, and 39743973, judged include in the pilot; all only in the 9B
+  list); the models scored them on the title, and the experts get the title.
+- PMID 37066217 (9B list, rank 30) is the medRxiv preprint of PMID 37633159, which the experts judged in the pilot
+  (dubbio): one study, two records in the 9B list.
+- A count of "records the experts would add" for either list also needs a final decision on its 5 or 6 dubbio
+  records. No Splink check was run for the 34 (the pilot 30 had one, NOTES 2026-11-25).
+- Paper: `search.tex` "Expert assessment" now describes this rerun (both models, 30 records each, 50 together, two
+  experts) instead of the pilot (NOTES 2026-12-14).
+
 "comes within 2 to 4 MAP points"; the three-statement comparison stays on val.
 
 ## 76. Per-criterion questions (app:qa): one Holm correction over the 30 tests of the section (2026-12-14)

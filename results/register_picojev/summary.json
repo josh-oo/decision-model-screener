@@ -1,0 +1,45 @@
+{
+  "k": 50000,
+  "generator": "llama",
+  "criteria": "psychosis_gepa-pilot_0.8b-kd_sonnet-5.5.txt",
+  "ed_max": 20250113,
+  "n_valid": 38213667,
+  "register_findable_studies": 7450,
+  "dense_study_recall_at_k": {
+    "1000": 3.89,
+    "10000": 15.52,
+    "50000": 34.59,
+    "100000": 46.63,
+    "200000": 58.93,
+    "500000": 75.18,
+    "1000000": 84.62
+  },
+  "PicoJev-0.8B": {
+    "run": "0.8B_cochrane_lr0.0001_dta_cont_seed1",
+    "kept_p>=0.5": 6383,
+    "kept_linked": 3163,
+    "kept_not_linked": 3220,
+    "with_trial_words": 1093,
+    "studies_kept": 2442,
+    "list_dense_rank_max": 47325,
+    "list_p_min": 0.9498,
+    "list_overlap_pilot30": 13
+  },
+  "PicoJev-9B": {
+    "run": "9B_cochrane_lr0.0001_dta_cont_seed1",
+    "kept_p>=0.5": 6635,
+    "kept_linked": 3254,
+    "kept_not_linked": 3381,
+    "with_trial_words": 925,
+    "studies_kept": 2512,
+    "list_dense_rank_max": 47325,
+    "list_p_min": 0.9737,
+    "list_overlap_pilot30": 12
+  },
+  "pilot30_in_candidates": 23,
+  "pilot30_p>=0.5_PicoJev-0.8B": 23,
+  "pilot30_p>=0.5_PicoJev-9B": 23,
+  "overlap_0.8B_9B": 10,
+  "union_0.8B_9B": 50,
+  "union_new_vs_pilot30": 34
+}
