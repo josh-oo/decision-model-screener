@@ -281,6 +281,15 @@ Main points:
     holds at most 16,384 tokens (11 rows on average); an optimizer step accumulates 6 to 7 of them until it has at
     least 64 rows (70 rows and 100,000 tokens on average, both stages). In the paper: Experimental Setup gives the
     16,384-token limit and the accumulation rule; no appendix paragraph (user, 2026-12-11).
+63. **Recall of the dense search against K on the Subtask 1 labels of the val reviews (entry 72, frozen dense
+    rankings, no model):** with all 784 abstract-level Subtask 1 includes of the 17 val reviews (official training
+    labels; the Boolean searches hold 416), recall is 86.6 at K = 20,000, 87.7 at 50,000 and 90.1 at one million; same
+    shape as on the Boolean includes (98.7 at 50,000), on which K = 50,000 was chosen. In the paper as Figure fig:dense-k
+    (Section 6 now uses the Subtask 1 labels throughout, user 2026-12-14).
+64. **Why the Boolean searches missed the Subtask 1 includes among the dense candidates (entry 73, query replay
+    rerun on the 294 Subtask 1 includes instead of the reference-list matches):** 212 fail the query's wording, 49 were
+    indexed for MEDLINE only after the search date, 33 are retrieved by the replay without explanation (entry 54:
+    202 / 53 / 39). In the paper as the appendix paragraph on the Boolean search; the reference-list table is dropped.
 
 ## Common setup
 
@@ -4001,3 +4010,76 @@ batch of an optimizer step is at least 64 rows, about 70 rows and 100,000 tokens
 (62,000 to 155,000 tokens). In the paper: Experimental Setup gives the token limit and the accumulation rule
 (one sentence). A paragraph "Batching" for Appendix app:training with the procedure and the averages was written and
 dropped the same day (user: main text only).
+
+## 72. Recall of the dense search against K on the Subtask 1 labels of the validation reviews (2026-12-14)
+
+**Why.** Section 6 of the paper now uses the CLEF TAR 2019 Subtask 1 labels throughout (user, 2026-12-14); the appendix
+figure behind K = 50,000 (Figure fig:dense-k) still counted only the includes of the Boolean search.
+
+**Data.** Subtask 1 *training* labels of the intervention reviews (the 20 reviews of our val split; 17 are used),
+official repository github.com/CLEF-TAR/tar, commit dbc13d02, `2019-TAR/Task1/Training/Intervention/qrels/`
+(`task1.train.abs.2019.qrels`, `task1.train.doc.2019.qrels` = content level; added 2019-04-02). Downloaded (44 KB) to
+`data/raw/clef_tar_2019_task1_official/` (SOURCE). Same contents as the Lagopoulos fork (abs byte-identical; doc = the
+fork's `content` file, other line order). Positives only. On the 17 val reviews: 784 abstract-level and 480
+content-level includes, of which 416 / 269 are the includes of the Boolean searches (the Subtask 1 labels contain all
+of them, asserted).
+
+**Run** ([scripts/dense_recall_vs_k_val.py](scripts/dense_recall_vs_k_val.py) -> `results/dense_search/recall_vs_k_val.csv`,
+`paper/{,latex/}figures/dense_recall_val.tex`): no model, the frozen dense rankings of entry 30. Macro recall over the
+17 val reviews at the top K.
+
+| K | Subtask 1 abs | Subtask 1 content | Boolean includes abs | Boolean includes content |
+|---|---|---|---|---|
+| 1,000 | 64.3 | 70.1 | 78.1 | 82.3 |
+| 10,000 | 83.2 | 85.1 | 94.7 | 97.6 |
+| 20,000 | 86.6 | 86.8 | 97.7 | 98.9 |
+| 50,000 | 87.7 | 87.7 | 98.7 | 99.2 |
+| 100,000 | 88.8 | 88.3 | 98.8 | 99.3 |
+| 1,000,000 | 90.1 | 88.3 | 99.5 | 99.3 |
+
+The Boolean columns reproduce the earlier figure exactly.
+
+**Meaning.** Same shape on both label sets: steep up to about 20,000, almost flat from 30,000, so K = 50,000 (chosen on
+the Boolean includes) also sits on the plateau of the Subtask 1 curve. About 10% of the Subtask 1 includes are not
+reached even at one million candidates (outside the review's date range, not in the 2026 baseline, or ranked lower;
+not broken down), against 1.3% of the Boolean includes at K = 50,000. On the test reviews the same holds: 93.2% of the
+abstract-level Subtask 1 includes are among the 50,000 candidates (entry 68). Paper: Appendix "Dense search",
+paragraph "Number of candidates" (figure and text redone; the text says K was fixed on the Boolean includes).
+
+## 73. Why the Boolean searches missed the Subtask 1 includes among the dense candidates: query replay rerun (2026-12-14)
+
+**Why.** Section 6 and its appendix now use the CLEF TAR 2019 Subtask 1 labels throughout (user, 2026-12-14). Entry 54
+explained the dense candidates on the Cochrane reference lists; this reruns the same replay on the Subtask 1 includes.
+
+**Records.** The 294 abstract-level Subtask 1 includes that are among the top 50,000 dense candidates and not in the
+review's CLEF Boolean set (entry 68): 18 reviews, 111 of them content-level includes, 267 also on the reference lists.
+
+**Run.** [scripts/boolean_replay.py](scripts/boolean_replay.py) (input switched; method unchanged) and
+[scripts/boolean_replay_report.py](scripts/boolean_replay_report.py) (counts by label level instead of reference-list
+section; three query lines labelled by hand: CD012164 line 14 intervention, CD012551 line 4 condition; date-limit tags
+counted only if no concept block rejects the record, which never happens). New E-utilities requests for the new
+universes, all cached in `data/raw/boolean_replay/`. Outputs `results/boolean_replay/{validation,missed,failure_modes,
+failure_modes_table}.csv`; the entry-54 outputs moved to `results/boolean_replay/reference_lists/`. Release copy:
+`release/labels/subtask1_unretrieved_candidates.tsv` (review, pmid, level) replaces `cochrane_listed_candidates.tsv`.
+
+**Result.** Replay validation identical to entry 54 (98.7% of the CLEF Boolean sets).
+
+| Failure mode | Content-level include | Abstract-level only | Total | Entry 54 (reference lists) |
+|---|---|---|---|---|
+| Condition or population block | 19 | 60 | 79 | 76 |
+| Intervention block | 28 | 17 | 45 | 49 |
+| Study design filter | 14 | 57 | 71 | 68 |
+| Several blocks | 7 | 9 | 16 | 8 |
+| Exclusion filter (NOT) | 0 | 1 | 1 | 1 |
+| **Rejected by the query's wording** | 68 | 144 | **212** | 202 |
+| Indexed for MEDLINE after the search date | 31 | 18 | **49** | 53 |
+| Retrieved by the replay, unexplained | 12 | 21 | **33** | 39 |
+| Total | 111 | 183 | 294 | 294 |
+
+Indexed after the search: all 49 entered PubMed before the search end (median 165 days before), completed 19 to 618
+days after it (median 163). Status MEDLINE 268, PubMed-not-MEDLINE 24, Publisher 2; 45 without abstract. The
+figure example (CD007867, PMID 22307571) is still rejected by the condition block (line 7).
+
+**Meaning.** Same picture as entry 54: about 72% of the includes the Boolean searches did not retrieve fail the query's
+wording, 17% were not yet indexed for MEDLINE when the review searched. Paper: appendix "Dense search", paragraph "Why
+the Boolean search did not retrieve these includes" (212 / 49 / 33); Table tab:cochrane-lists removed.

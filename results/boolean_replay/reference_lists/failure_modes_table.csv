@@ -1,0 +1,9 @@
+mode,Included,Excluded,Awaiting,Ongoing,Total
+Condition or population,18,58,0,0,76
+Intervention,30,17,2,0,49
+Study design filter,11,56,1,0,68
+Several blocks,3,5,0,0,8
+Exclusion filter (NOT),0,1,0,0,1
+Indexed after the search date,30,18,3,2,53
+Matched by the replayed query,14,24,1,0,39
+Total,106,179,7,2,294

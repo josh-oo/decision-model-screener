@@ -105,8 +105,9 @@ Scoring val takes 8 min (0.8B) to 47 min (9B).
 `boolean_replay.py` replays the Boolean queries of the 20 CLEF TAR 2019 intervention test reviews (Ovid MEDLINE
 syntax, from the CLEF TAR topic files) on PubMed and explains, per record, why a query did not retrieve it: rejected by
 the query's wording (with the rejecting query lines), indexed for MEDLINE only after the search date, or retrieved by
-the replay. The records are those of `labels/cochrane_listed_candidates.tsv`: candidates of our dense search outside the
-Boolean set that are on the review's Cochrane reference lists (review ID, PMID, list section).
+the replay. The records are those of `labels/subtask1_unretrieved_candidates.tsv`: abstract-level includes of the
+CLEF TAR 2019 Subtask 1 test labels that are among the top 50,000 candidates of our dense search but not in the
+review's Boolean set (review ID, PMID, label level: `content` for content-level includes, else `abstract`).
 
 ```bash
 NCBI_API_KEY=... python boolean_replay.py              # about 3,000 E-utilities requests, cached in data/raw/boolean_replay/

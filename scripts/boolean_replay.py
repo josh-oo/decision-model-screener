@@ -1,5 +1,11 @@
-"""Replay the CLEF TAR 2019 Boolean queries (Ovid MEDLINE syntax) on PubMed to explain why records on a review's
-Cochrane reference lists were not in its Boolean search (appendix app:cochrane-lists).
+"""Replay the CLEF TAR 2019 Boolean queries (Ovid MEDLINE syntax) on PubMed to explain why includes of a review were
+not in its Boolean search (appendix app:cochrane-lists).
+
+Records explained (since 2026-12-14, user: Subtask 1 labels throughout Section 6): the abstract-level includes of the
+CLEF TAR 2019 Subtask 1 test labels (data/raw/clef_tar_2019_task1_official/) that are among the review's top 50,000
+dense candidates and not in its CLEF Boolean set (294 records, FINDINGS 68). Before, the records were the dense
+candidates on the review's Cochrane reference lists (results/dense_search/unjudged_cochrane.csv); those outputs are in
+results/boolean_replay/reference_lists/ (FINDINGS 54).
 
   .venv/bin/python scripts/boolean_replay.py
 
@@ -32,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "data/raw/tar2019/test/topics"
 CACHE = ROOT / "data/raw/boolean_replay"
 OUT = ROOT / "results/boolean_replay"
+DENSE = ROOT / "runs/final/0.8B_cochrane_lr0.0001_dta_cont_seed1/vllm_dense"  # top 50,000 per review, model-independent
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 KEY = None
 for line in open(ROOT / ".env"):
@@ -511,7 +518,13 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     u = pd.read_csv(ROOT / "results/dense_search/unjudged_cochrane.csv", dtype={"pmid": str})
-    u = u[u.split == "test"]
+    u = u[u.split == "test"]  # only to mark which records are also on the reference lists
+    s1 = {}
+    for lvl in ("abs", "content"):
+        for line in open(ROOT / f"data/raw/clef_tar_2019_task1_official/task1.test.{lvl}.intervention.2019.qrels"):
+            t, _, pmid, y = line.split()
+            if y == "1":
+                s1.setdefault((lvl, t), set()).add(pmid)
     only = sys.argv[1:]
     val, rows, warn = [], [], []
     reviews = sorted(p.name for p in TOPICS.iterdir() if p.name.startswith("CD"))
@@ -521,7 +534,9 @@ def main():
             continue
         q, pids = topic(rid)
         tree, last = parse_query(q)
-        miss = sorted(set(u[u.review == rid].pmid) - set(pids))
+        dense = pd.read_json(DENSE / f"dense_test_{rid}_scores.jsonl", lines=True).record_id.str.removeprefix("pmid:")
+        assert len(dense) == 50_000
+        miss = sorted((s1.get(("abs", rid), set()) & set(dense)) - set(pids))
         U = Universe(set(pids) | set(miss))
         ev = Evaluator(tree, U)
         final = ev.ev(("ref", last))
@@ -536,7 +551,8 @@ def main():
               f"missed {len(miss)}, of which matched now {val[-1]['missed_matched']}", flush=True)
         for p in miss:
             blocks = [] if p in final else ev.explain(("ref", last), p, last)
-            rows.append(dict(review=rid, pmid=p, matched_now=p in final, matched_nodate=p in nodate,
+            rows.append(dict(review=rid, pmid=p, content_include=p in s1.get(("content", rid), set()),
+                             matched_now=p in final, matched_nodate=p in nodate,
                              matched_textonly=p in final_text,
                              blocks=";".join(f"{k}:{l}" for k, l in sorted(set(blocks), key=lambda b: b[1]))))
         warn += [(rid, t, w) for t, w in U.warnings]
@@ -544,7 +560,8 @@ def main():
     m = pd.DataFrame(rows)
     f = facts(set(m.pmid))
     m = m.join(pd.DataFrame([dict(pmid=k, **x) for k, x in f.items()]).set_index("pmid"), on="pmid")
-    m = m.merge(u[["review", "pmid", "group", "study", "title"]], on=["review", "pmid"], how="left")
+    m = m.merge(u[["review", "pmid", "group", "study", "title"]].drop_duplicates(["review", "pmid"]), on=["review", "pmid"], how="left")
+    m["listed"] = m.group.notna()
     if not only:
         v.to_csv(OUT / "validation.csv", index=False)
         m.to_csv(OUT / "missed.csv", index=False)

@@ -1,5 +1,7 @@
-"""Failure modes of the Boolean searches for the Cochrane-listed dense candidates (appendix app:cochrane-lists), from
-results/boolean_replay/missed.csv (scripts/boolean_replay.py).
+"""Failure modes of the Boolean searches for the Subtask 1 includes among the dense candidates outside the Boolean
+search (appendix app:cochrane-lists), from results/boolean_replay/missed.csv (scripts/boolean_replay.py). Counts by
+label level (content-level include or abstract-level only) instead of the reference-list section since 2026-12-14;
+the reference-list version is in results/boolean_replay/reference_lists/.
 
   .venv/bin/python scripts/boolean_replay_report.py
 
@@ -38,15 +40,14 @@ LABELS = {
     "CD011768": {11: "population", 12: "intervention", 13: "design"},  # infant feeding; education
     "CD011977": {8: "design", 49: "intervention"},  # blue-light filtering
     "CD012069": {15: "population", 53: "design", 96: "intervention", 102: "population"},  # ADHD; methylphenidate; children
-    "CD012164": {3: "population", 23: "design"},  # leg ulcer
+    "CD012164": {3: "population", 14: "intervention", 23: "design"},  # leg ulcer; endoscopic / vascular surgery
     "CD012342": {70: "design"},
     "CD012455": {3: "design"},
-    "CD012551": {8: "population", 23: "population", 32: "design"},  # chronic prostatitis / pelvic pain
+    "CD012551": {4: "population", 8: "population", 23: "population", 32: "design"},  # chronic prostatitis / pelvic pain
 }
 NAMES = {"population": "Condition or population", "intervention": "Intervention", "design": "Study design filter",
          "exclusion": "Exclusion filter (NOT)"}
-GROUPS = [("included", "Included"), ("excluded", "Excluded"), ("awaitingAssessmentStudies", "Awaiting"),
-          ("ongoingStudies", "Ongoing")]
+GROUPS = [(True, "Content-level include"), (False, "Abstract-level only")]
 
 
 def end_date(rid):
@@ -62,14 +63,24 @@ for r in m.itertuples():
         late = isinstance(r.completed, str) and r.completed > end_date(r.review)
         modes.append("Indexed after the search date" if late else "Matched by the replayed query")
         continue
-    cats = sorted({LABELS[r.review][int(b.split(":")[1])] for b in r.blocks.split(";")})
+    # "date:N" = the entry-date limit also rejects it; counted only if no concept block does (none so far)
+    tags = r.blocks.split(";")
+    blocks = [b for b in tags if not b.startswith("date:")]
+    if not blocks:
+        modes.append("Entry-date limit")
+        continue
+    lines = [int(b.split(":")[1]) for b in blocks]
+    missing = [ln for ln in lines if ln not in LABELS.get(r.review, {})]
+    if missing:
+        raise SystemExit(f"label query lines {missing} of {r.review} in LABELS (PMID {r.pmid})")
+    cats = sorted({LABELS[r.review][ln] for ln in lines})
     modes.append(NAMES[cats[0]] if len(cats) == 1 else "Several blocks")
 m["mode"] = modes
 m.to_csv(OUT / "failure_modes.csv", index=False)
 
-order = ["Condition or population", "Intervention", "Study design filter", "Several blocks", "Exclusion filter (NOT)",
+order = ["Condition or population", "Intervention", "Study design filter", "Several blocks", "Exclusion filter (NOT)", "Entry-date limit",
          "Indexed after the search date", "Matched by the replayed query"]
-t = pd.crosstab(m["mode"], m["group"]).reindex(index=order, columns=[g for g, _ in GROUPS], fill_value=0)
+t = pd.crosstab(m["mode"], m["content_include"]).reindex(index=order, columns=[g for g, _ in GROUPS], fill_value=0)
 t.columns = [n for _, n in GROUPS]
 t["Total"] = t.sum(axis=1)
 t.loc["Total"] = t.sum()
@@ -77,4 +88,5 @@ t.to_csv(OUT / "failure_modes_table.csv")
 print(t.to_string())
 print("\nno abstract among the missed:", int((~m.has_abstract).sum()), "of", len(m),
       "| status:", m.status.value_counts().to_dict())
+print("also on the reference lists:", int(m.listed.sum()), "of", len(m))
 print("several blocks:", m[m["mode"] == "Several blocks"].blocks.value_counts().head(10).to_dict())

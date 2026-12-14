@@ -1,8 +1,8 @@
 """Why did a review's Boolean search miss a record? Replays the CLEF TAR 2019 Boolean queries (Ovid MEDLINE syntax)
-on PubMed and explains, per record, why the query did not retrieve it (paper, appendix "Unjudged candidates on the
-Cochrane reference lists").
+on PubMed and explains, per record, why the query did not retrieve it (paper, appendix "Dense search", paragraph
+"Why the Boolean search did not retrieve them").
 
-  python boolean_replay.py                      # the 294 records of labels/cochrane_listed_candidates.tsv
+  python boolean_replay.py                      # the 294 records of labels/subtask1_unretrieved_candidates.tsv
   python boolean_replay.py --records my.tsv     # any TSV with columns review, pmid
 
 Needs the CLEF TAR repository in data/raw/clef_tar (see README, "CLEF TAR") and internet access to NCBI E-utilities
@@ -524,7 +524,7 @@ def end_date(query):
 def main():
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--records", default=str(HERE / "labels/cochrane_listed_candidates.tsv"))
+    ap.add_argument("--records", default=str(HERE / "labels/subtask1_unretrieved_candidates.tsv"))
     args = ap.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
