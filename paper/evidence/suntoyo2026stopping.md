@@ -14,6 +14,7 @@ PMC). Retrieved 2026-11-25.
 - discussion.tex: "A per-review stopping rule could close this gap; a rule that stops after a run of consecutive excludes has been combined with a proprietary decision endpoint~\citep{suntoyo2026stopping}, and our open models make it possible to test such rules on the full ranking without per-call cost."
   - OBSOLETE 2026-12-14: Discussion rewritten (user); current text below.
 - discussion.tex (2026-12-14): "A per-review stopping rule could close the gap. One that stops after a run of consecutive excludes has been combined with a proprietary decision endpoint~\citep{suntoyo2026stopping}; open models allow testing such rules on the full ranking without per-call cost." Same excerpts.
+  - OBSOLETE 2026-12-14 (evening): paragraph rewritten around the active-learning comparison (user TODO in paper commit 8847ab6); the Discussion no longer cites this work. Still cited in related_work.tex and the landscape table.
 
 
 ## Excerpts (verbatim)
