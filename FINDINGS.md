@@ -3537,7 +3537,7 @@ better; none significant, smallest Holm p .61). 0.6B/0.8B: abstract level equal 
 **Meaning.** On yes/no questions per criterion the two trained families tie, as on the single question (entry 51): the
 reranker's screening training carries over to these questions as well as ours. No ranking advantage of the decision
 model on binary questions. With several questions per record the decision model is faster (record as the shared
-prefix; 18 vs 14 rec/s at 4B), the reranker reads the record once per question. Not in the paper so far.
+prefix; 18 vs 14 rec/s at 4B), the reranker reads the record once per question. Not in the paper (user 2026-12-14: the per-criterion questions are not part of the decision-model vs reranker comparison).
 
 ## 61. Review title before the criteria, all sizes, val + test (2026-12-01 to 2026-12-03, written up 2026-12-03)
 
