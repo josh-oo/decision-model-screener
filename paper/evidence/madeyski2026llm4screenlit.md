@@ -12,6 +12,7 @@ arXiv:2511.12635v3 (arXiv API; journal_ref = the journal version). Retrieved 202
 - discussion.tex: "It cannot fail to answer, as some generative models do~\citep{delgado2025transforming}, and evaluation guidelines then ask to count such records as includes~\citep{madeyski2026llm4screenlit}."
   - OBSOLETE 2026-12-14: moved to methods.tex (Decision model) with the Discussion rewrite; current text below.
 - methods.tex (2026-12-14, moved from the Discussion): "It therefore cannot fail to answer, as some generative models do~\citep{delgado2025transforming}; evaluation guidelines ask to count such records as includes~\citep{madeyski2026llm4screenlit}." Same excerpts.
+  - OBSOLETE 2026-12-14: sentence dropped the same day (user: "the fail to answer thing is not really interesting"); the work is no longer cited in the main text (only in the commented-out landscape table).
 - discussion.tex: "Recommendations for evaluating LLM screening ask for designs that guard against leakage and for non-LLM baselines~\citep{madeyski2026llm4screenlit}."
 - (2026-12-04, duplicate citations removed, user) discussion.tex: citation kept in "Probabilities and stopping"; "Comparing screening systems" now says "The same guidelines ask for designs that guard against leakage and for non-LLM baselines." (no second citation).
 - (2026-12-11) OBSOLETE: the Discussion paragraph "Comparing screening systems" ("The same guidelines ask for ...") was cut (commented out); the citation in "Probabilities and stopping" stays.

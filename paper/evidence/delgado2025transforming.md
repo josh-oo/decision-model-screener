@@ -14,6 +14,7 @@ Source: Delgado-Chaves et al., PNAS 2025;122(2):e2411962122 (doi 10.1073/pnas.24
 - discussion.tex: "It cannot fail to answer, as some generative models do~\citep{delgado2025transforming}, and evaluation guidelines then ask to count such records as includes~\citep{madeyski2026llm4screenlit}."
   - OBSOLETE 2026-12-14: moved to methods.tex (Decision model) with the Discussion rewrite; current text below.
 - methods.tex (2026-12-14, moved from the Discussion): "It therefore cannot fail to answer, as some generative models do~\citep{delgado2025transforming}; evaluation guidelines ask to count such records as includes~\citep{madeyski2026llm4screenlit}." Same excerpts.
+  - OBSOLETE 2026-12-14: sentence dropped the same day (user: "the fail to answer thing is not really interesting"); the work is no longer cited in the main text (only in the commented-out landscape table).
 
 
 ## Excerpts (verbatim)
