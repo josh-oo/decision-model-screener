@@ -314,6 +314,37 @@ Main points:
     39.0 / 42.5) vs ASReview TF-IDF 36.1, mxbai 39.1, e5 35.6, per-review best of three 40.7. Fine-tuned − best of
     three: 0.8B −3.4 (Holm .70), 4B +10.0 (.043), 9B +10.6 (.016). Holm now over the 6 tests of the table, so the
     WSS@95 p-values of entry 58 become .043 (0.8B), .76 (4B), .41 (9B); same conclusions.
+69. **The threshold is not clearly less review-dependent at the content level (entry 79, cached scores, post hoc,
+    nothing chosen):** the per-review score at 95% recall is higher at the content level (test median 0.84-0.94 vs
+    0.29-0.42) and tighter in the middle (IQR 0.10-0.23 vs 0.57-0.67), but a few reviews sit near 0, so the SD is only
+    a little lower (0.23-0.26 vs 0.30-0.34) and the same on the logit scale. A threshold fitted on val at the content
+    level misses 95% on fewer test reviews (5-7 of 28 vs 12 of 31, 4B/9B) but with a larger spread of sensitivity
+    (SD 11-12 vs 7-9 points); half the reviews have under 20 content-level includes, so one lost include decides.
+    The abstract-level threshold does not follow the share of abstract-only includes (test Spearman -0.02 to -0.07).
+    Not for the paper.
+70. **The leakage guard does not cover the dense candidates outside the Boolean searches or SYNERGY+; the results
+    hold without the training records (entry 80, frozen scores, nothing re-scored):** the guard removes the
+    Boolean-set records of the CLEF TAR 2019 val/test reviews only. 50,708 of the 979,944 dense candidates outside the
+    Boolean searches of the 20 test reviews (5.2%) are training records of other reviews, among them 56 of the 294
+    Subtask 1 includes among the candidates (65 of all 378; 44 of the 56 as positives, 22 from one companion review
+    of CD012069). Without them Table tab:subtask1 rises by 0.2 to 1.6 points in all three orders, the same
+    differences are significant, and the selections hold 1,041 / 1,048 includes (+11% / +12% over the Boolean
+    searches instead of +16%). Trained-on includes are not selected more often (78% vs 83%). SYNERGY+ on the
+    ASReview records: 215 of 33,001 (0.65%), table moves by at most 0.6. Expert assessment: 2 of the 50 records.
+    In the paper: scope of the filter in Methods, one sentence in Section 6, a paragraph in app:dense-k, a sentence
+    in app:synergy.
+71. **At an equal reading budget the dense pool beats the ranked Boolean pool; the union adds nothing (entry 81,
+    frozen scores, post hoc):** all three pools ranked by the same PicoJev model, n records read from the top, recall
+    of all Subtask 1 includes of the 20 intervention test reviews. Reading as many records as the Boolean search
+    returned: Boolean 70.0% (its ceiling), dense 82.8% (0.8B, +12.8 [5.3, 20.1], Holm p 0.07) and 85.2% (9B, +15.2
+    [8.0, 22.3], p 0.019); ahead also at 10, 25 and 50% of that workload, there not significantly. Union − dense at
+    most +0.4 points. Without the training records: +11.5 and +13.5 (9B p 0.039). Worse in three reviews with small
+    Boolean searches.
+72. **The final models depend on the criteria at every size (entry 82, val, frozen models):** with the criteria of
+    another val review, abstract-level MAP falls from 60.2 / 67.0 / 69.2 (0.8B / 4B / 9B) to 5.4 / 6.7 / 4.8, the level
+    of a random order (6.4), on every review, and the mean score from 0.12-0.18 to at most 0.003. Without criteria
+    9.1 / 12.9 / 11.1 (WSS@95% 23 to 36 against 8). It separates topics; it does not show that finer criteria such as
+    the study design are applied.
 
 ## Common setup
 
@@ -4195,6 +4226,12 @@ of the two lists and without the first expert's decisions, and to `results/regis
   records. No Splink check was run for the 34 (the pilot 30 had one, NOTES 2026-11-25).
 - Paper: `search.tex` "Expert assessment" now describes this rerun (both models, 30 records each, 50 together, two
   experts) instead of the pilot (NOTES 2026-12-14).
+- Files that go to the experts (same day, same script): `runs/register_picojev/expert{1,2}_assessment.csv`, the
+  same records (join by `pmid`; the PicoJev-0.8B list comes first, rows 1 to 22 of 40 and 1 to 30 of 50, so that an
+  expert can judge one model's list only) with empty columns `decision` (include / exclude / unclear, by title
+  and abstract), `note` and `decision_after_full_text` (only for unclear records), without the models' ranks and
+  scores; the first expert's file has his note on the 6 dubbio records (`earlier_note`). Email draft (one
+  email to both): `runs/register_picojev/email_to_experts.txt`. Not sent yet (NOTES 2026-12-14).
 
 ## 75. Fine-tuned reranker vs PicoJev on the test reviews: Holm-corrected tests (2026-12-14)
 
@@ -4331,3 +4368,271 @@ only its two start labels, so the metric suits a zero-shot ranker better than WS
 as found at rank 1 favours their runs (4 to 6 points against removing the start records), and with few includes per
 review this convention matters more for MAP than it did for WSS@95 (≤ 0.4 there). CLEF TAR 2019 scored its
 active-learning submissions by average precision too (paper/evidence/kanoulas2019clef.md).
+
+## 79. Per-review threshold at the abstract and at the content level (2026-12-14)
+
+**What** (user: compare the spread of the scores at 95% recall between the two label levels; is the content level
+easier there too?). [scripts/threshold_levels.py](scripts/threshold_levels.py) on the cached val and test scores of the
+frozen continued-adapter models and on `results/test_all/threshold95_per_review.csv` (entry 66); nothing re-scored,
+nothing chosen from it, post hoc. Reviews with a content-level include only (16 val, 28 test), the same reviews at both
+levels. 0.8B: mean of 3 seeds.
+
+**Result 1, spread over reviews of the score at which a review reaches 95% recall** (probability scale; logit SD in
+the last columns):
+
+| | Abs median | Abs IQR | Abs SD | Content median | Content IQR | Content SD | Content range | Logit SD abs / content |
+|---|---|---|---|---|---|---|---|---|
+| val 0.8B | 0.62 | 0.54 | 0.31 | 0.86 | 0.26 | 0.22 | 0.26-0.98 | 1.90 / 1.30 |
+| val 4B | 0.79 | 0.63 | 0.35 | 0.92 | 0.12 | 0.14 | 0.39-0.97 | 2.10 / 1.04 |
+| val 9B | 0.71 | 0.70 | 0.35 | 0.94 | 0.11 | 0.17 | 0.31-0.98 | 2.02 / 1.19 |
+| test 0.8B | 0.29 | 0.57 | 0.30 | 0.84 | 0.23 | 0.26 | 0.01-0.98 | 1.67 / 1.80 |
+| test 4B | 0.42 | 0.67 | 0.34 | 0.94 | 0.10 | 0.23 | 0.01-0.99 | 1.97 / 1.89 |
+| test 9B | 0.42 | 0.64 | 0.34 | 0.92 | 0.12 | 0.25 | 0.02-0.99 | 2.13 / 1.90 |
+
+The content-level score is the higher one in 25 of 28 test reviews (12 to 14 of 16 val).
+
+**Result 2, one threshold fitted on val at each level (macro rule), applied at the same level** (sensitivity per review,
+macro; SD over reviews):
+
+| | Level | Threshold | Test sens | SD | Min | Test reviews < 95% | Removed |
+|---|---|---|---|---|---|---|---|
+| 0.8B | abs | 0.252 | 94.2 | 7.8 | 68.7 | 12.3/31 | 76.1 |
+| 0.8B | content | 0.257 | 98.0 | 6.7 | 66.7 | 2.3/28 | 75.1 |
+| 4B | abs | 0.288 | 94.0 | 8.5 | 65.4 | 12/31 | 79.9 |
+| 4B | content | 0.847 | 94.9 | 10.7 | 56.8 | 5/28 | 89.8 |
+| 9B | abs | 0.222 | 94.9 | 6.9 | 77.9 | 12/31 | 79.5 |
+| 9B | content | 0.865 | 94.1 | 11.6 | 59.2 | 7/28 | 90.8 |
+
+The content-level threshold of the 0.8B is set by one val review: at 0.3 its val sensitivity is 93.4%, and one include
+at 0.23 to 0.27 lifts it to 99.7% (1 of 16 reviews is 6 points of the macro), so the rule lands at the abstract-level
+value.
+
+**Result 3.** Spearman of the abstract-level score at 95% recall with the review's share of abstract-only includes:
+test -0.07 / -0.04 / -0.02 (0.8B / 4B / 9B; bootstrap CIs about [-0.4, +0.3]), val -0.43 / -0.35 / -0.41 (CIs include
+0). With the share of includes among the records: -0.34 to -0.46 on test.
+
+**Meaning.** The content-level includes score high in most reviews (entry 69 from another side), so a content-level
+threshold can sit near 0.85 and remove about 90% of the records instead of 80%. It is not clearly less
+review-dependent: the middle of the distribution is much tighter, but a few reviews have a content-level include near
+0, and the SD on the logit scale is the same on test. Fewer reviews miss the target, but those that do miss it by more.
+The two levels are also not comparable review by review: the test reviews have a median of 43 abstract-level and 11
+content-level includes, and 15 of 28 have fewer than 20 content-level includes, where the score at 95% recall is the
+lowest include and one lost include means at most 95% (12 of 31 at the abstract level). The share of abstract-only
+includes does not explain which reviews need a low abstract-level threshold. Not for the paper (the appendix on the
+fixed threshold was removed 2026-12-14); the Discussion sentence on the range of the 9B (0.02 to 0.96) stands.
+
+## 80. Leakage check for Section 6 (dense candidates, Subtask 1 labels) and app:synergy (2026-12-14)
+
+**Why** (user: "Possible leakage in §6 and Appendix G. The leakage filter covers records in the validation and test
+Boolean sets. It is unclear whether the 378 Subtask 1 includes outside those sets, or SYNERGY+ records, were also
+removed from the Cochrane training data."). They were not. The guard of the final training data
+(`release/screener/data.py` `held_out_records`, `build_cochrane_train.py --release-guard`) removes the review ids of
+the CLEF TAR 2019 val/test reviews and every paper of their Boolean sets (Task 2 qrels, any label). The dense
+candidates outside the Boolean sets and the SYNERGY+ test records were never part of it; the rule "extend the guard to
+every new test set" (AGENTS.md) was not applied to them. Entry 57 already counted the SYNERGY+ overlap on the full
+split (751 of 115,054) but the paper did not state it, and the ASReview subset and the dense candidates were unchecked.
+
+**Run** ([scripts/leakage_search_synergy.py](scripts/leakage_search_synergy.py) → `results/leakage_search_synergy/`:
+`report.md`, per-review CSVs, `search_shared_includes.tsv`): no model run, nothing re-scored. Training records = the
+rows the final models were trained on, `data/release/rows/cochrane/train` (stage 1) and `data/release/rows/dta/train`
+(stage 2): 180,847 rows, 152,383 PMIDs. Section 6: frozen dense score files of the continued-adapter models (0.8B
+seeds 1-3, 9B), 20 intervention test reviews x 50,000 candidates, match by PMID (candidates and training records are
+all PubMed records), Subtask 1 test labels. "Without" = every candidate that is a training record (any label, either
+stage) removed from all three orders and from the labels; metrics as entry 64/68 (the "all" rows reproduce Table
+tab:subtask1). SYNERGY+: the 33,001 records of entry 58, match by PMID or normalized title (meta `leak` of entry 57),
+records removed from N, from the includes and from every order, also the published ASReview orders (their start
+exclude cannot be identified and stays). One factor: the removal.
+
+**Result 1, dense candidates.** No Boolean-set record of the 20 reviews is a training record (guard holds). Of the
+979,944 candidates outside the Boolean searches, 50,708 (5.17%) are training records, 33,139 with a positive label
+(stage 1 Cochrane 49,906, stage 2 CLEF TAR 835), always under another review's criteria.
+
+| Subtask 1 includes | abstract level | content level |
+|---|---|---|
+| all | 1,315 | 658 |
+| includes of the Boolean searches that are training records | 0 | 0 |
+| outside the Boolean searches | 378 | 148 |
+| of these, training records | 65 (51 positive) | 27 (25 positive) |
+| outside the Boolean searches and among the candidates | 294 | 111 |
+| of these, training records | 56 (44 positive, 12 negative only) | 24 |
+
+All 56 come from stage 1, from 38 training reviews, in 8 test reviews: CD012069 22 of 75, CD006468 13 of 27, CD011768
+9 of 24, CD009069 6 of 16, CD007867 1, CD010038 2, CD010558 2, CD010753 1. The 22 of CD012069 (methylphenidate for
+ADHD, non-randomised studies) are all records of one training review, CD009885 (methylphenidate for ADHD, the RCT
+review; 21 positives, 1 negative): a companion review with the same population and drug. The release guard has no
+review-share or title rule (dropped 2026-11-25), and these records are outside the Boolean set, so nothing caught it.
+
+**Result 2, Table tab:subtask1 with and without the training records** (macro over reviews, %):
+
+| Level | Order | R@100 | R@1k | R@5k | MAP |
+|---|---|---|---|---|---|
+| abs, all | dense / 0.8B / 9B | 39.0 / 58.3 / 62.1 | 66.7 / 81.0 / 84.9 | 84.5 / 90.4 / 91.4 | 17.5 / 42.4 / 50.9 |
+| abs, without | dense / 0.8B / 9B | 40.6 / 59.2 / 63.0 | 68.3 / 82.0 / 85.4 | 85.2 / 90.8 / 91.6 | 18.5 / 43.4 / 51.4 |
+| content, all | dense / 0.8B / 9B | 55.2 / 78.1 / 85.9 | 81.2 / 90.8 / 93.6 | 92.4 / 95.7 / 96.4 | 15.9 / 50.6 / 64.1 |
+| content, without | dense / 0.8B / 9B | 56.8 / 78.2 / 86.3 | 82.1 / 91.2 / 94.1 | 92.9 / 95.9 / 96.3 | 17.3 / 51.4 / 64.5 |
+
+PicoJev minus dense order, abstract level, without the training records: 0.8B R@100 +18.6 [12.5, 24.5] (all: +19.3),
+R@1k +13.7, R@5k +5.6, MAP +24.9; 9B R@100 +22.4 [16.4, 28.6] (all: +23.1), R@1k +17.1 (all: +18.2, the largest
+change), R@5k +6.3, MAP +32.9. Holm over 16 tests: the same 14 are significant, content-level R@5k is not in either
+version. CD012069 alone: MAP 0.8B 26.5 → 25.9, 9B 29.7 → 29.6.
+
+**Result 3, selection at the fixed threshold** (totals over 20 reviews; 0.8B mean of 3 seeds; training records removed
+on the dense side, the Boolean searches hold none): 0.8B 31,847 records with 1,084 includes → 30,097 with 1,041; 9B
+22,499 with 1,091 → 21,334 with 1,048; Boolean searches 41,996 with 937. So +11% / +12% includes instead of +16%.
+Selected among the 294: positives in training 34.3 of 44 (78%) for the 0.8B and 35 of 44 (80%) for the 9B; negatives
+only 9.3 and 8 of 12; not training records 198.7 of 238 (83%) and 203 of 238 (85%).
+
+**Result 4, SYNERGY+ on the ASReview records.** 215 of 33,001 records (0.65%) are training records, 115 as positives,
+4 are includes of their SYNERGY+ review; 14 reviews, most in Walker_2018 (78). Table tab:synergy without them
+(MAP / WSS@95%): OneJev 11.2 / 33.7, 39.1 / 63.6, 43.1 / 69.5; PicoJev 37.2 / 64.5, 51.0 / 73.4, 51.6 / 78.5; ASReview
+TF-IDF 35.8 / 65.4, mxbai 38.9 / 72.2, e5 35.3 / 65.5, best of three 40.5 / 74.5. Largest change 0.6 (OneJev-9B MAP),
+PicoJev at most 0.3. PicoJev minus best of three, Holm over 6: MAP 0.8B −3.2 (.75), 4B +10.6 (.03), 9B +11.2 (.01);
+WSS@95% −10.1 (.04), −1.2 (.76), +4.0 (.41): the same three tests are significant.
+
+**Result 5, expert assessment.** Of the 50,000 register candidates 2,103 are training records (1,361 positive); of
+the records with P ≥ 0.5, 716 of 6,383 (0.8B) and 730 of 6,635 (9B). Of the 50 records for the experts, 2: PMID
+19670055 (positive of CD012236; in both lists, rank 24 for the 0.8B and 7 for the 9B) and PMID 10435771 (negative of
+CD009582; 9B list, rank 15). `register_list_trained.csv`.
+
+**Meaning.** The paper's sentence "we remove ... every record that matches a record of any validation or test review"
+was true only for the Boolean sets, so the reader could not tell. About 5% of the dense candidates outside them, and a
+fifth of the includes there, were seen in training, but under another review's criteria; one test review (CD012069) has
+a companion review in the training data. The numbers of Section 6 do not depend on these records: without them the
+table is slightly higher in every order, the gains over the dense order are within 1.1 points, and the models do not
+select trained-on includes more often than unseen ones. Only the "16% more includes" becomes 11 to 12% if the trained-on
+records are not counted. SYNERGY+ is not affected in any conclusion. Limits: PMID match only for the dense candidates
+(a duplicate PubMed record of a training paper under another PMID would be missed); removal is a sensitivity analysis
+on frozen models, not a retraining with an extended guard; the val reviews are not affected (K is chosen with the
+dense search alone, the threshold on Boolean-set scores). In the paper: Methods "No leakage" names the Boolean
+searches; Section 6 has one sentence; app:dense-k has the paragraph "Training records among the candidates";
+app:synergy has one sentence.
+
+## 81. Equal reading budget: Boolean, dense and union pools ranked by PicoJev, 20 intervention test reviews (2026-12-15)
+
+**Why** (AI review of 2026-12-14, paperreview.ai: "Comparing a thresholded dense-plus-reranking pipeline with an
+unprioritized Boolean pool does not show how much of the improvement comes from expanding the search versus ranking
+more effectively"; user: "run the equal budget comparison of the pools"). Section 6 compares the dense candidates after
+PicoJev's selection with the whole Boolean search, which is not ranked there.
+
+**Run** ([scripts/equal_budget_pools.py](scripts/equal_budget_pools.py) → `results/equal_budget_pools/`: `report.md`,
+`per_review.csv`, `summary.csv`, `tests.csv`, `pool_sizes.csv`, `score_agreement.csv`): no model run, nothing
+re-scored, post hoc on the frozen score files of the continued-adapter models (0.8B seeds 1-3, 9B); nothing was chosen
+from it. Three pools per review, each ranked by the same model's p (ties by PMID): **Boolean** (the records of the
+review's Boolean search, `vllm/test_scores.jsonl`), **dense** (top 50,000 of the dense search, `vllm_dense`), **union**
+(both, one row per PMID; a record in both takes the score of the dense file). The two files agree on the 20,056 shared
+records: mean absolute difference of p 0.001, Spearman per review at least 0.998. A reviewer reads n records from the
+top of a pool; n is a share of the size of the review's Boolean search (median 1,268 records, 61 to 9,160), so 100% is
+the workload of screening the whole Boolean search. Recall against all Subtask 1 test includes of the review (1,315
+abstract level, 658 content level), the same denominator in every pool; an unjudged record counts as an exclude. One
+factor: the pool. 0.8B: mean of 3 seeds per review. Tests as entry 68 (bootstrap CI over reviews, two-sided
+randomization test, Holm over the 18 tests of a table: 2 models x 3 pairs x budgets 25 / 50 / 100%).
+
+| Pool | Records | Abstract-level includes | Content-level includes |
+|---|---|---|---|
+| Boolean | 41,996 | 937 | 510 |
+| Dense | 1,000,000 | 1,213 | 617 |
+| Union | 1,021,940 | 1,231 | 621 |
+
+**Result 1, recall after reading n records, abstract level** (macro over the 20 reviews, %):
+
+| Model | Pool | 10% | 25% | 50% | 100% | 200% | Includes found at 100% (total) |
+|---|---|---|---|---|---|---|---|
+| 0.8B | Boolean | 54.4 | 64.1 | 69.0 | 70.0 | 70.0 | 937 |
+| 0.8B | Dense | 58.3 | 70.9 | 77.7 | 82.8 | 86.4 | 1,091 |
+| 0.8B | Union | 58.3 | 70.9 | 77.8 | 83.2 | 87.1 | 1,094 |
+| 9B | Boolean | 56.2 | 65.0 | 69.3 | 70.0 | 70.0 | 937 |
+| 9B | Dense | 64.2 | 73.3 | 80.0 | 85.2 | 88.0 | 1,096 |
+| 9B | Union | 64.3 | 73.4 | 80.1 | 85.5 | 88.3 | 1,103 |
+
+Content level (18 reviews) at 10 / 25 / 50 / 100%: 0.8B Boolean 73.5 / 79.3 / 81.8 / 82.5, dense 79.4 / 87.3 / 90.7 /
+93.3; 9B Boolean 77.1 / 80.2 / 82.0 / 82.5, dense 87.5 / 91.2 / 93.5 / 94.7; union within 0.1 of dense.
+
+**Result 2, paired differences, abstract level:**
+
+| Budget | 0.8B dense − Boolean | 9B dense − Boolean |
+|---|---|---|
+| 25% | +6.8 [−0.8, 14.3], Holm p 0.76 (better on 12 reviews, worse on 6) | +8.3 [0.0, 16.2], p 0.68 (11 / 6) |
+| 50% | +8.7 [0.6, 16.4], p 0.59 (10 / 8) | +10.7 [2.4, 18.5], p 0.31 (12 / 6) |
+| 100% | +12.8 [5.3, 20.1], p 0.07 (14 / 4) | +15.2 [8.0, 22.3], p 0.019 (14 / 3) |
+
+Union − dense: at most +0.4 points at any budget, never significant. Union − Boolean: as dense − Boolean (100%: +13.2,
+p 0.051, and +15.6, p 0.017). Content level, dense − Boolean at 100%: 0.8B +10.8 [3.1, 18.1], p 0.17; 9B +12.1 [5.4,
+19.1], p 0.053.
+
+**Result 3, per review** (9B, 100% budget): the dense pool is worse in three reviews, all with a small Boolean search,
+where 100% is few records: CD012551 −14.0 (591 records), CD012164 −10.0 (61), CD011977 −4.6 (195); equal in three; better in 14,
+by up to 39 points, most where the Boolean search holds few of the Subtask 1 includes (CD010239 12 of 23, CD004414 16
+of 32, CD007867 17 of 31).
+
+**Result 4, without the training records of the final models** (entry 80; removed from the pools and the labels):
+Boolean 72.1 at 100%, dense 83.6 (0.8B) and 85.7 (9B); dense − Boolean +11.5 [4.2, 18.7], p 0.13, and +13.5 [6.4,
+20.7], p 0.039.
+
+**Result 5, records to read until a pool has given as many includes as 95% of those of the Boolean search** (median
+share of the Boolean workload): 0.8B Boolean 18.1%, dense 19.7%, union 19.9%; 9B Boolean 13.9%, dense 5.5%, union 5.5%.
+
+**Meaning.**
+- **The gain is the wider search, not only the ranking.** With the same model and the same number of records read, the
+  dense pool gives more includes than the ranked Boolean pool at every budget. The ranked Boolean pool cannot pass
+  70.0%, the share of the Subtask 1 includes its search retrieved; at the workload of the whole Boolean search the
+  dense pool gives 82.8% (0.8B) and 85.2% (9B).
+- **The larger pool does not cost at the top.** The dense pool is 24 times as large, yet at 10% of the Boolean
+  workload it is already ahead (58.3 against 54.4, 64.2 against 56.2).
+- **Only the difference at the full Boolean workload is significant, and only for the 9B** (0.8B: p 0.07). At 25 and
+  50% the CIs touch or include zero and three to eight reviews are worse.
+- **Adding the Boolean records to the dense pool changes almost nothing** (at most +0.4 points): the dense pool already
+  holds 919 of the 937 includes of the Boolean searches.
+- Limits: 20 reviews; the Subtask 1 labels hold only studies the reviews found, so recall is over known includes and
+  nothing is said about the unjudged records read on the way; the three reviews where the dense pool is worse have
+  small Boolean searches.
+- In the paper (2026-12-15, user: "add it to the main paper"): three sentences at the end of Section 6, "Records the
+  Boolean search did not retrieve" (the 100% budget), and the paragraph "Equal reading budget" with Table tab:budget
+  (25 / 50 / 100%) in app:dense-k. It answers the reviewer's question 2 (first half).
+
+## 82. Criteria swap for the frozen PicoJev models, 17 val reviews (2026-12-15)
+
+**Why** (AI review of 2026-12-14: the ablations "do not distinguish learning to apply eligibility criteria from
+learning biomedical relevance or shortcuts associated with how positives and proxy negatives were constructed", and
+suggests "a criteria-swap test"; user: "run the swap test if helpful for the paper"). Entry 12 did this for an earlier
+4B model trained on SYNERGY+; the final models were never tested.
+
+**Run** ([scripts/criteria_swap.py](scripts/criteria_swap.py) `build` / `report`, [runs/criteria-swap.sh](runs/criteria-swap.sh)
+→ `runs/final/<run>/vllm_{swap,nocrit}/val_scores.jsonl`, `results/criteria_swap/`). Frozen continued-adapter models
+(0.8B seeds 1-3, 4B, 9B), score-only with vLLM as every reported run, **val only** (17 reviews, 27,870 records); nothing
+was chosen from it and the test reviews were not touched. One factor: `state.review.criteria`. *Other review* = the
+criteria of another val review (the derangement of entry 12: random, seed 0, no review keeps its own;
+`results/criteria_swap/swap.json`); *none* = an empty string. Records, question, labels and order unchanged; metrics
+against each record's labels for its own review. 37 min on both GPUs (0.8B 1.7 min per variant, 4B 9, 9B 15).
+Random order: mean of 200 shuffles. Tests: variant − own per review, bootstrap CI, two-sided randomization test, Holm
+over the 12 tests of a label level (3 sizes x 2 variants x MAP, WSS@95%).
+
+| Level | Criteria | 0.8B MAP / WSS@95% | 4B | 9B | Random order |
+|---|---|---|---|---|---|
+| abs | own | 60.2 / 76.6 | 67.0 / 81.5 | 69.2 / 83.4 | 6.4 / 7.6 |
+| abs | other review | 5.4 / 6.6 | 6.7 / 8.4 | 4.8 / 6.1 | |
+| abs | none | 9.1 / 23.4 | 12.9 / 26.0 | 11.1 / 35.6 | |
+| content | own | 56.0 / 84.0 | 68.8 / 88.0 | 68.2 / 88.3 | 4.6 / 10.9 |
+| content | other review | 3.1 / 9.6 | 4.3 / 11.1 | 3.1 / 8.8 | |
+| content | none | 6.8 / 29.0 | 13.1 / 28.7 | 7.4 / 38.7 | |
+
+- Other review − own, abstract-level MAP: 0.8B −54.8 [−64.6, −44.0], 4B −60.2 [−68.3, −51.1], 9B −64.3 [−71.8, −56.1],
+  worse on 17 of 17 reviews each; WSS@95% −70.0 / −73.1 / −77.2. None − own, MAP: −51.1 / −54.1 / −58.1 (17, 16 and
+  17 of 17). All 24 tests (both levels) Holm p 0.0004.
+- R@10% with another review's criteria is below random order (2.8 / 5.3 / 3.1 against 10.4).
+- Scores: mean P(include) with own criteria 0.18 (0.8B), 0.16 (4B), 0.12 (9B); with another review's criteria 0.002 /
+  0.001 / 0.001 (0.004% to 0.05% of the records at P ≥ 0.5; includes 0.001); with none 0.10 to 0.17 (0.8B), 0.53 (4B),
+  0.32 (9B). Spearman with the own-criteria scores within a review: other review −0.06 to 0.00 on average (range
+  −0.59 to 0.64), none 0.13 to 0.19.
+
+**Meaning.**
+- **The final models depend on the criteria at every size.** With another review's criteria the ranking is that of a
+  random order and almost every record is rejected, also the includes; 55 to 64 of the 60 to 69 MAP points come from
+  the criteria. This rules out that PicoJev ranks by a criteria-independent notion of a relevant medical study.
+- **Without criteria a little remains** (WSS@95% 23 to 36 against 8), as in entry 12: a generic signal that pushes some
+  records to the end. The level of the scores without criteria is arbitrary (0.10 to 0.53).
+- **Not shown** (as in entry 12): that the models apply the finer criteria within a topic (study design, comparator).
+  The other review is usually on another topic, so the test separates topics. The pair the reviewer's finer version
+  would need (CD012069, non-randomised, and CD009885, randomised, same drug) is no clean test: CD009885 is a training
+  review, so its criteria with its includes were seen in training (entry 80).
+- Paper (2026-12-15): Discussion, "The selection criteria are enough", one sentence; Appendix app:swap (subsection of
+  "Input variants") with Table tab:swap.

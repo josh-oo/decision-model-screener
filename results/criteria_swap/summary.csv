@@ -1,0 +1,21 @@
+level,system,variant,MAP,R@10%,WSS@95%,TNR@95%
+abstract,0.8B,nocrit,9.1,13.5,23.4,29.8
+abstract,0.8B,own,60.2,83.2,76.6,85.3
+abstract,0.8B,swap,5.4,2.8,6.6,12.1
+abstract,4B,nocrit,12.9,21.8,26.0,32.3
+abstract,4B,own,67.0,85.8,81.5,90.7
+abstract,4B,swap,6.7,5.3,8.4,14.1
+abstract,9B,nocrit,11.1,23.1,35.6,42.1
+abstract,9B,own,69.2,88.2,83.4,92.7
+abstract,9B,swap,4.8,3.1,6.1,11.5
+abstract,random order,own,6.4,10.4,7.6,13.0
+final,0.8B,nocrit,6.8,15.3,29.0,35.1
+final,0.8B,own,56.0,91.2,84.0,91.6
+final,0.8B,swap,3.1,2.2,9.6,15.1
+final,4B,nocrit,13.1,24.8,28.7,34.7
+final,4B,own,68.8,96.7,88.0,95.8
+final,4B,swap,4.3,3.6,11.1,16.7
+final,9B,nocrit,7.4,24.6,38.7,44.7
+final,9B,own,68.2,96.4,88.3,96.2
+final,9B,swap,3.1,3.0,8.8,14.2
+final,random order,own,4.6,10.4,10.9,16.2

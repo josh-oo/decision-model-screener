@@ -17,6 +17,9 @@ Source: Wang et al., ECIR 2024, arXiv:2401.06320v2 (HTML), Sections 2 and 6, foo
 - related_work.tex: "On CLEF TAR, zero-shot LLMs have been used as screeners~\citep{wang2024zeroshot}, in a question-answering framework~\citep{akinseloyin2024qa}, and as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}, the strongest published zero-shot system on CLEF TAR 2019 by MAP."
   - OBSOLETE 2026-11-30: paragraphs "LLMs for screening" and "Decision models" merged into "Neural screening models" (merged 2026-11-30); current text below.
 - related_work.tex: "On CLEF TAR, the strongest zero-shot system by MAP uses LLMs as relevance judges combined with a neural ranker~\citep{jaumann2025lgar}; other systems prompt LLMs directly~\citep{wang2024zeroshot,akinseloyin2024qa}."
+  - OBSOLETE 2026-12-15: Wang et al. do not generate text (excerpts "Section 3" below); current text in the next two entries.
+- (2026-12-15) latex/sections/related_work.tex, Zero-shot screening: "\citet{wang2024zeroshot} instead read the likelihoods of yes and no as the next token of 7B to 13B LLMs, without generating text, and calibrate a threshold for a target recall."
+- (2026-12-15) latex/sections/discussion.tex, Thresholds depend on the review: "Labels of the review at hand could set this threshold, as seed studies do for \citet{wang2024zeroshot}."
 - related_work.tex: "The Cochrane labels come from full-text screening, and Bio-SIEVE was trained on most CLEF TAR topics~\citep{wang2024zeroshot}, including at least 14 of our 31 test reviews."
 - (2026-12-11) latex/sections/related_work.tex: "Bio-SIEVE's training reviews include most CLEF TAR topics~\citep{wang2024zeroshot}." (same claim as the Baselines sentence above).
 
@@ -57,6 +60,18 @@ Section 7 (Conclusion) (arXiv v2 PDF):
 Section 7 (Conclusion) (arXiv v2 PDF):
 
 > Furthermore, when calibrated, our ensemble method outperforms the current state-of-the-art fine-tuned model, Bio-SIEVE [35].
+
+Section 3, Uncalibrated Screening (arXiv v2 HTML, retrieved 2026-12-15; inline formulas not reproducible from the HTML text, marked […]):
+
+> To ensure deterministic output, we forgo actual text generation with LLM. Instead, we represent the model decision using solely the probability of the next predicted token either to be ‘yes’ or ‘no’. In this setting, the LLM returns an answer to the provided prompt of the decision with respect to the highest likelihood from the two tokens.
+
+Section 3, Calibrated Screening (arXiv v2 HTML, retrieved 2026-12-15):
+
+> We then use min-max normalisation to normalise scores across all documents for a review topic […]: Next, we identify a threshold […] using training data; […] is determined such that when used as the lower bound on scores for inclusion decisions, it ensures a minimum recall rate […].
+
+Section 5.3 (Threshold Setting), second method (arXiv v2 HTML, retrieved 2026-12-15):
+
+> 2. Calibration with Seed Studies: we employ the uncalibrated LLM to generate inclusion scores for a set of seed studies (exemplar documents that are often identified prior to searching and screening). If the lowest score for a seed study is below the classifier’s threshold for inclusion (decision boundary), then the threshold is lowered to the score obtained by that seed study: we use this as the new threshold for the calibrated LLM.
 
 ## Evaluation datasets and metrics (verbatim)
 

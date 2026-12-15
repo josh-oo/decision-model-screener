@@ -10,6 +10,16 @@ Order: best rank in either list, ties by PMID. Writes
   runs/register_picojev/reviewer2_to_assess.{csv,json}   all 50 records, without the first expert's decisions
   results/register_picojev/judged_in_new_lists.csv       the pilot records that are in a new list, with the first
                                                          expert's decision
+  runs/register_picojev/expert{1,2}_assessment.csv       the files that are sent to the experts: the same records
+                                                         with empty columns to fill in (decision: include /
+                                                         exclude / unclear by title and abstract; note;
+                                                         decision_after_full_text for the unclear ones;
+                                                         study_already_in_register for the includes: no = new
+                                                         study, yes = further report of a study it holds) and
+                                                         without the models' ranks and scores. The records of the
+                                                         FIRST model's list come first, so an expert with little
+                                                         time judges only these rows and one model is complete
+                                                         (UTF-8 with BOM, so that Excel reads the characters)
 The reviewer lists hold abstracts and are not committed (runs/); the .json files have the record format of the experts' screening page (n, pmid, year, p, title, abstract, doi, pmc,
 journal, authors).
 
@@ -30,6 +40,7 @@ import gepa_pubmed_search as g  # noqa: E402
 OUT = ROOT / "results" / "register_picojev"
 LISTS = ROOT / "runs" / "register_picojev"       # lists with abstracts: not committed
 MODELS = ["PicoJev-0.8B", "PicoJev-9B"]
+FIRST = "PicoJev-0.8B"                           # its 30 records are the first rows of the experts' files
 
 
 def text(el):
@@ -109,9 +120,29 @@ def main():
                     page[-1].update(last_decision=e[0], last_note=e[1])
         (LISTS / f"{name}.json").write_text(json.dumps(page, ensure_ascii=False, indent=1))
 
+    def write_expert(name, pmids, earlier):
+        """The file an expert fills in. earlier: add the note the first expert wrote for the records left undecided."""
+        pmids = [q for q in pmids if FIRST in info[q]] + [q for q in pmids if FIRST not in info[q]]
+        k = sum(FIRST in info[q] for q in pmids)
+        print(f"{name}: rows 1-{k} {FIRST} list ({sum(q in judged for q in pmids[:k]) if earlier else 0} with an "
+              f"earlier note), rows {k + 1}-{len(pmids)} only in the other list")
+        with open(LISTS / f"{name}.csv", "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.writer(f)
+            w.writerow(["n", "decision", "note", "decision_after_full_text", "study_already_in_register"]
+                       + (["earlier_note"] if earlier else [])
+                       + ["title", "abstract", "year", "journal", "authors", "pmid", "doi", "pubmed_link"])
+            for i, q in enumerate(pmids, 1):
+                x = meta[q]
+                e = [f"undecided on {judged[q]['updated'][:10]}: {judged[q]['note']}" if q in judged else ""]
+                w.writerow([i, "", "", "", ""] + (e if earlier else [])
+                           + [x["title"], x["abstract"] or "(no abstract in PubMed)", x["year"], x["journal"],
+                              x["authors"], q, x["doi"], f"https://pubmed.ncbi.nlm.nih.gov/{q}/"])
+
     open_ = [q for q in order if q in judged and judged[q]["decision"] == "dubbio"]
     write("reviewer1_to_assess", new + open_, True)
     write("reviewer2_to_assess", order, False)
+    write_expert("expert1_assessment", new + open_, True)
+    write_expert("expert2_assessment", order, False)
     with open(OUT / "judged_in_new_lists.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["pilot_rank", "pmid"] + head + ["decision", "note", "title"])
