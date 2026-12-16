@@ -6,6 +6,8 @@ Source: Lagopoulos and Tsoumakas, "From Protocol to Screening: A Hybrid Learning
 
 - latex/sections/related_work.tex: "Two later studies used its topics. [...] \citet{lagopoulos2020protocol} retrieve with BM25 from the review's title and objectives, then rerank with learning to rank and with relevance feedback from the reviewer's screening of the review at hand, which our zero-shot setting excludes."
   - "used its topics": they use the CLEF TAR 2019 reviews (Section 4.1, "Task 2" data, which shares its reviews with Subtask 1) and search PubMed without a Boolean query (Abstract, Sections 3.1, 4.2). They do not call their setting Subtask 1.
+- (2026-12-16) latex/sections/related_work.tex: "Two later studies address this setting and search all of PubMed." (first version: "used its topics and, like us, search all of PubMed.") Supported by Section 4.2 ("the Elasticsearch search engine along with the PubMed 2019 annual baseline").
+- (2026-12-16) latex/sections/related_work.tex: "\citet{lagopoulos2020protocol} retrieve with BM25 from the review's title and objectives and rerank with learning to rank and the reviewer's relevance feedback. Neither study involves an LLM-based screening model." (The reranking half was cut again the same day; the sentence now ends "Neither study involves an LLM-based screening model, so how such a search combines with zero-shot LLM screening remains open.") Supported by Sections 3.1 (BM25), 4.2 (LambdaMart as inter-review ranker) and 3.3 ("a simple supervised learning model that is continuously (re)trained based on the reviewer's relevance feedback").
 
 ## Excerpts (verbatim)
 

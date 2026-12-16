@@ -5,6 +5,9 @@ Source: Clipa and Di Nunzio, "A Study on Ranking Fusion Approaches for the Retri
 ## Supports (our text)
 
 - latex/sections/related_work.tex: "Two later studies used its topics. \citet{clipa2020ranking} compare the retrieval models of Terrier with query expansion, pseudo-relevance feedback and rank fusion on the 2018 and 2019 topics together."
+- (2026-12-16; user: "Terrier" is not known to the reader) same sentence with "classical term-weighting retrieval models" instead of "the retrieval models of Terrier" (abstract: "state-of-the-art models and weighting schemes").
+- (2026-12-16) latex/sections/related_work.tex: "Two later studies address this setting and search all of PubMed." (first version: "used its topics and, like us, search all of PubMed.") Supported by Section 3.1 ("T1 uses as dataset all the articles present on PUBMED"; "we downloaded all the articles on PUBMED Medline"). The technique list (query expansion, pseudo-relevance feedback, rank fusion) was cut from our sentence the same day (user: too detailed).
+- (2026-12-16) latex/sections/related_work.tex: "Neither study involves an LLM-based screening model." For this study, supported by the Abstract (term-weighting models, query expansion, relevance feedback, word embeddings, rank fusion; no language model that reads a record and decides).
 
 ## Excerpts (verbatim)
 
