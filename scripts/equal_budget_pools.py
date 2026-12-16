@@ -21,7 +21,7 @@ search (ceil), as a share of |B|.
 
   .venv/bin/python scripts/equal_budget_pools.py   -> results/equal_budget_pools/
 """
-import collections, json, math, sys
+import collections, json, math, os, sys
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +32,11 @@ sys.path.insert(0, str(ROOT / "release"))
 from screener.metrics import holm, randomization_p  # noqa: E402
 
 R = ROOT / "runs" / "final"
-OUT = ROOT / "results" / "equal_budget_pools"
+# DENSE_POOL=title (2026-12-16): dense pool = top 50,000 of MedCPT with the review title (the paper's pipeline since then,
+# FINDINGS 87), outputs in results/equal_budget_pools/title/. Default: the HyDE pool (FINDINGS 81).
+TITLE = os.environ.get("DENSE_POOL") == "title"
+DSUB = "vllm_dense_title" if TITLE else "vllm_dense"
+OUT = ROOT / "results" / "equal_budget_pools" / ("title" if TITLE else "")
 OUT.mkdir(parents=True, exist_ok=True)
 RUNS = {f"0.8B s{s}": f"0.8B_cochrane_lr0.0001_dta_cont_seed{s}" for s in (1, 2, 3)}
 RUNS["9B"] = "9B_cochrane_lr0.0001_dta_cont_seed1"
@@ -73,11 +77,11 @@ rows, agree, sizes = [], [], []
 for name, run in RUNS.items():
     b_all = pd.read_json(R / run / "vllm" / "test_scores.jsonl", lines=True, dtype={"record_id": str})
     b_all["pmid"] = b_all.record_id.str.removeprefix("pmid:")
-    revs = sorted(p.name.split("_")[2] for p in (R / run / "vllm_dense").glob("dense_test_*_scores.jsonl"))
+    revs = sorted(p.name.split("_")[2] for p in (R / run / DSUB).glob("dense_test_*_scores.jsonl"))
     assert len(revs) == 20
     for rid in revs:
         b = b_all[b_all.review_id == rid][["pmid", "p"]]
-        d = pd.read_json(R / run / "vllm_dense" / f"dense_test_{rid}_scores.jsonl", lines=True, dtype={"record_id": str})
+        d = pd.read_json(R / run / DSUB / f"dense_test_{rid}_scores.jsonl", lines=True, dtype={"record_id": str})
         d["pmid"] = d.record_id.str.removeprefix("pmid:")
         assert len(d) == 50_000 and d.pmid.is_unique and b.pmid.is_unique and len(b)
         assert set(d.pmid[d.in_boolean]) == set(d.pmid) & set(b.pmid)

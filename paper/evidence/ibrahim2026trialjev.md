@@ -29,6 +29,7 @@ downloaded). Retrieved 2026-12-01.
   eligibility scorer that uses LoRA-adapted Qwen models and a pointer head ... in a single forward pass") and the
   Source line (arXiv v1, 6 Nov 2026). "a preprint" dropped from the text 2026-12-04 (other cited preprints are not
   flagged either; the bib entry shows arXiv v1).
+- (2026-12-16; "Decision models" merged into "Zero-shot screening", MedJev and TrialJev in one sentence) latex/sections/related_work.tex: "Open decision models have recently been fine-tuned for medical image classification and visual question answering~\citep{zhang2026medjev} and for clinical trial eligibility~\citep{ibrahim2026trialjev}, but to our knowledge not for title and abstract screening." Shorter wording of the same claims; same excerpts as the entries above.
 
 ## Excerpts (verbatim)
 

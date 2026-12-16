@@ -1,0 +1,66 @@
+{
+  "k": 50000,
+  "query": "Randomised controlled trials of interventions for people with schizophrenia or other psychotic disorders",
+  "title_candidates_also_hyde_candidates": 13378,
+  "dense_study_recall_at_k": 64.77,
+  "PicoJev-0.8B": {
+    "kept_p>=0.5": 12267,
+    "kept_linked": 6488,
+    "with_trial_words": 2553,
+    "studies_kept": 4520,
+    "list_p_min": 0.9547,
+    "same_as_hyde_list": 23,
+    "left": [
+      "19670055",
+      "24440585",
+      "18070852",
+      "29387022",
+      "39372808",
+      "32604401",
+      "24337476"
+    ],
+    "entered": [
+      "34128812",
+      "8824104",
+      "38054696",
+      "29131826",
+      "25267937",
+      "23471087",
+      "35634965"
+    ]
+  },
+  "PicoJev-9B": {
+    "kept_p>=0.5": 13219,
+    "kept_linked": 6835,
+    "with_trial_words": 2530,
+    "studies_kept": 4715,
+    "list_p_min": 0.9763,
+    "same_as_hyde_list": 20,
+    "left": [
+      "22983355",
+      "38183737",
+      "36279833",
+      "17383858",
+      "24359506",
+      "21220791",
+      "320885",
+      "26322206",
+      "34916970",
+      "37066217"
+    ],
+    "entered": [
+      "27816567",
+      "33626254",
+      "29131826",
+      "20361911",
+      "32524260",
+      "25078563",
+      "26032568",
+      "2885367",
+      "23738210",
+      "33587401"
+    ]
+  },
+  "union_title_lists": 54,
+  "union_title_lists_not_in_hyde_union": 16
+}

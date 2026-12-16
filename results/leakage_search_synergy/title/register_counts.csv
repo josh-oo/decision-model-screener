@@ -1,0 +1,3 @@
+model,candidates,cand_trained,cand_trained_pos,kept,kept_trained,kept_trained_pos,list,list_trained,list_trained_pos
+PicoJev-0.8B,50000,2103,1361,6383,716,528,30,1,1
+PicoJev-9B,50000,2103,1361,6635,730,530,30,2,1

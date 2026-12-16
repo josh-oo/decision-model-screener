@@ -21,7 +21,7 @@ the one with a paper).
   question answering": abstract ("four medical image classification and visual question answering benchmarks");
   "recently": arXiv v1, 16 Nov 2026.
 - (2026-12-11) latex/sections/related_work.tex, lead-in reworded, the MedJev sentence itself unchanged: "Open decision models have recently been fine-tuned for two other medical tasks, neither of which is screening. MedJev maps medical images, questions and candidate answers to a decision for image classification and visual question answering~\citep{zhang2026medjev}."
-
+- (2026-12-16; "Decision models" merged into "Zero-shot screening", MedJev and TrialJev in one sentence) latex/sections/related_work.tex: "Open decision models have recently been fine-tuned for medical image classification and visual question answering~\citep{zhang2026medjev} and for clinical trial eligibility~\citep{ibrahim2026trialjev}, but to our knowledge not for title and abstract screening." Shorter wording of the same claims; same excerpts as the entries above.
 
 ## Excerpts (verbatim)
 

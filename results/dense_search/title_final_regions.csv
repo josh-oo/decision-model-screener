@@ -1,0 +1,28 @@
+seed,region,records,s1_abs,s1_content
+1,B only,22688,11,6
+1,"B&D, no model",12414,42,9
+1,"B&D, 0.8B only",1967,47,4
+1,"B&D, 9B only",790,38,21
+1,"B&D, 0.8B and 9B",4137,799,470
+1,"D only, no model",943480,39,11
+1,"D only, 0.8B only",17009,10,0
+1,"D only, 9B only",9960,25,8
+1,"D only, 0.8B and 9B",10243,222,93
+2,B only,22688,11,6
+2,"B&D, no model",12406,46,10
+2,"B&D, 0.8B only",1975,43,3
+2,"B&D, 9B only",860,45,24
+2,"B&D, 0.8B and 9B",4067,792,467
+2,"D only, no model",935280,34,10
+2,"D only, 0.8B only",25209,15,1
+2,"D only, 9B only",8690,21,6
+2,"D only, 0.8B and 9B",11513,226,95
+3,B only,22688,11,6
+3,"B&D, no model",12439,47,10
+3,"B&D, 0.8B only",1942,42,3
+3,"B&D, 9B only",843,45,29
+3,"B&D, 0.8B and 9B",4084,792,462
+3,"D only, no model",936597,38,10
+3,"D only, 0.8B only",23892,11,1
+3,"D only, 9B only",8456,26,10
+3,"D only, 0.8B and 9B",11747,221,91

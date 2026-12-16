@@ -1,0 +1,32 @@
+912,739 PMIDs in 976 baseline files
+  parsed 0/976
+  parsed 100/976
+  parsed 200/976
+  parsed 300/976
+  parsed 400/976
+  parsed 500/976
+  parsed 600/976
+  parsed 700/976
+  parsed 800/976
+  parsed 900/976
+test CD000996: 50,000 rows (13,604 with abstract), 198 of 281 Boolean records, 9 of 9 abs includes
+test CD001261: 50,000 rows (10,636 with abstract), 465 of 571 Boolean records, 72 of 72 abs includes
+test CD004414: 50,000 rows (14,281 with abstract), 149 of 336 Boolean records, 16 of 16 abs includes
+test CD006468: 50,000 rows (26,044 with abstract), 2,286 of 3,874 Boolean records, 52 of 52 abs includes
+test CD007867: 50,000 rows (17,090 with abstract), 728 of 943 Boolean records, 17 of 17 abs includes
+test CD009069: 50,000 rows (17,695 with abstract), 1,390 of 1,757 Boolean records, 78 of 78 abs includes
+test CD009642: 50,000 rows (32,625 with abstract), 1,367 of 1,922 Boolean records, 62 of 62 abs includes
+test CD010038: 50,000 rows (19,250 with abstract), 1,565 of 8,867 Boolean records, 22 of 23 abs includes
+test CD010239: 50,000 rows (30,391 with abstract), 213 of 224 Boolean records, 12 of 12 abs includes
+test CD010558: 50,000 rows (28,865 with abstract), 1,662 of 2,815 Boolean records, 36 of 37 abs includes
+test CD010753: 50,000 rows (26,148 with abstract), 2,046 of 2,539 Boolean records, 29 of 29 abs includes
+test CD011140: 50,000 rows (18,674 with abstract), 138 of 289 Boolean records, 4 of 4 abs includes
+test CD011571: 50,000 rows (12,703 with abstract), 100 of 146 Boolean records, 15 of 15 abs includes
+test CD011768: 50,000 rows (23,832 with abstract), 2,217 of 9,160 Boolean records, 54 of 54 abs includes
+test CD011977: 50,000 rows (18,741 with abstract), 137 of 195 Boolean records, 46 of 49 abs includes
+test CD012069: 50,000 rows (21,861 with abstract), 3,020 of 3,479 Boolean records, 315 of 320 abs includes
+test CD012164: 50,000 rows (10,302 with abstract), 43 of 61 Boolean records, 7 of 7 abs includes
+test CD012342: 50,000 rows (23,028 with abstract), 674 of 2,353 Boolean records, 6 of 6 abs includes
+test CD012455: 50,000 rows (19,052 with abstract), 395 of 1,593 Boolean records, 7 of 7 abs includes
+test CD012551: 50,000 rows (14,186 with abstract), 515 of 591 Boolean records, 67 of 68 abs includes
+check vs benchmark rows (Boolean records in the top K): 19,129 identical prompts, 179 differ

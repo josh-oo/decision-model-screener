@@ -21,7 +21,8 @@ Source: van de Schoot et al., Nature Machine Intelligence 3, 2021, abstract (via
 - appendix.tex (app:synergy, 2026-12-03): "ASReview LAB~\citep{vandeschoot2021asreview} with a support vector machine on three text representations (...), started from one random included and one random excluded record and retrained on every label it reveals" (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
 - (2026-12-11) latex/sections/related_work.tex, "Trained screening models": "Active learning trains a model on the labels that the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}, a different setting from ours (Appendix~\ref{app:synergy})."
   (excerpt: "The user’s binary label ... is subsequently used to train a new model, after which a new record is presented to the user.")
-
+- (2026-12-16) the sentence moved from "Trained screening models" to "Datasets", after SYNERGY+, as a relative clause: "..., which trains a model on the labels that the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}, a different setting from ours (Appendix~\ref{app:synergy})." Same support as the 2026-12-11 entry.
+- (2026-12-16, later) related_work.tex, "Datasets": cited for active learning in "Its authors evaluate it only with active learning~\citep{vandeschoot2021asreview}, which is not the focus of this work."; the description ("fits a model to the labels of the review being screened") is now in "Zero-shot screening", without a second citation. The 2026-12-16 entry above is obsolete.
 
 ## Excerpts (verbatim)
 

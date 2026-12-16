@@ -10,6 +10,7 @@ curves stay in the CSV (columns *_boolean). Retrieval only, no screening model. 
   .venv/bin/python scripts/dense_recall_vs_k_val.py
     -> results/dense_search/recall_vs_k_val.csv, paper/{,latex/}figures/dense_recall_val.tex
 """
+import os
 import sys
 from pathlib import Path
 
@@ -20,7 +21,10 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 import expansion_val as ev  # noqa: E402
 
 RUNOUT = ROOT / "runs" / "expansion_dense"
-CSV = ROOT / "results" / "dense_search" / "recall_vs_k_val.csv"
+# DENSE_QUERY=title (2026-12-16): the review title through the MedCPT Query Encoder, the paper's dense search since then
+# (FINDINGS 87): writes recall_vs_k_val_title.csv and the paper figure. Default (HyDE) writes only its csv now.
+QUERY = os.environ.get("DENSE_QUERY", "hyde-llama")
+CSV = ROOT / "results" / "dense_search" / ("recall_vs_k_val_title.csv" if QUERY == "title" else "recall_vs_k_val.csv")
 TEXS = [ROOT / "paper" / "figures" / "dense_recall_val.tex", ROOT / "paper" / "latex" / "figures" / "dense_recall_val.tex"]
 NEVER = 10 ** 9
 K_CHOSEN = 50_000
@@ -35,7 +39,7 @@ for lvl, f in (("abs", "task1.train.abs.2019.qrels"), ("content", "task1.train.d
             s1[lvl].setdefault(rid, set()).add(pmid)
 ranks = {}
 for rid in rv:
-    z = np.load(RUNOUT / f"hyde-llama__{rid}.npz")
+    z = np.load(RUNOUT / f"{QUERY}__{rid}.npz")
     pos = {str(p): i for i, p in enumerate(z["pmid"])}
     gold = {"abs": s1["abs"].get(rid, set()), "content": s1["content"].get(rid, set()),
             "abs_boolean": rv[rid]["abs"], "content_boolean": rv[rid]["content"]}
@@ -87,10 +91,10 @@ tex = (rf"""% Dense search recall vs number of candidates K, 17 CLEF TAR 2019 va
 \end{{semilogxaxis}}
 \end{{tikzpicture}}
 """)
-for t in TEXS:
+for t in TEXS if QUERY == "title" else []:
     t.write_text(tex)
 for k, a, c, ab, cb in rows:
-    if k in (1000, 5000, 10000, 20000, 30000, 50000, 100000, 1000000):
+    if k in (1000, 5000, 10000, 20000, 30000, 40000, 50000, 70000, 100000, 200000, 1000000):
         print(f"K={k:>9,}  Subtask 1: abs {100 * a:5.1f}  content {100 * c:5.1f}   Boolean includes: abs {100 * ab:5.1f}  "
               f"content {100 * cb:5.1f}")
 print(f"Boolean search recall (Subtask 1, macro): abs {bool_rec['abs']:.1f}  content {bool_rec['content']:.1f}")

@@ -19,7 +19,8 @@ Source: van der Kuil et al. 2026, Zenodo preprint, abstract (DataCite, DOI 10.52
 - appendix.tex (app:synergy): "the 33{,}001 records that are open access with an abstract" (the filter of the synergy_dataset package that their simulations ran on; our count on the 23 test reviews; their simulation files give the same total_n_records per review)
 - appendix.tex (app:synergy, revised 2026-12-03): "Their own code differs: it counts the start include as found but leaves it out of the number of includes that recall is divided by, so recall can exceed 100\% and a run reaches 95\% before it has found 95\% of the includes. Their paper cites \citet{cohen2006reducing} for the measure and gives no reason for the difference." (notebook cell 20 below; their total_n_relevant_records is the include count minus 1 on every test review, our check; text excerpt "Performance was evaluated using WSS@95 ... [12]", [12] = Cohen et al. 2006) and "Per review we take the median over their ten runs, as they do"
 - appendix.tex tab:synergy caption: "the active-learning runs of \citet{vanderkuil2026synergyplus}"
-
+- (2026-12-16) related_work.tex, "Datasets": "Its authors report screening results only for active learning, which trains a model on the labels that the reviewer assigns while screening the same review~\citep{vandeschoot2021asreview}, a different setting from ours (Appendix~\ref{app:synergy})." Same claim and same excerpts as the appendix.tex (app:synergy) entry above.
+- (2026-12-16, later; after the user's rewrite) related_work.tex, "Datasets": "Its authors evaluate it only with active learning~\citep{vandeschoot2021asreview}, which is not the focus of this work." Supported by the "Learnability: ASReview LAB Simulations" excerpt (the only screening results in the preprint). No appendix pointer here (user). The 2026-12-16 entry above is obsolete.
 
 ## Excerpts (verbatim)
 

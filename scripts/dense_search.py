@@ -6,6 +6,7 @@ scripts/score_vllm.py unchanged) -> reading cutoff fitted on val (`report`).
   .venv/bin/python scripts/dense_search.py hyde              # Llama HyDE for the test reviews (val cached, entry 30)
   CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/dense_search.py search   # test rankings (val exist, entry 30)
   .venv/bin/python scripts/dense_search.py rows              # top-K texts from the baseline XML -> benchmark rows
+  CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/dense_search.py search --query title   # MedCPT (title), FINDINGS 84
   (score: runs/dense-search.sh)
   .venv/bin/python scripts/dense_search.py report
 
@@ -28,14 +29,16 @@ import expansion_val as ev  # noqa: E402
 from screening import parse_pubmed_xml  # noqa: E402
 from screener.prompt import row  # noqa: E402
 
-QUERY, GEN = "hyde-llama", "llama"
+# DENSE_QUERY=title: candidates of the title query (review title through the MedCPT Query Encoder; FINDINGS 84, 85) for
+# `rows`, in data/dense_title/. The default is the frozen HyDE query.
+QUERY, GEN = os.environ.get("DENSE_QUERY", "hyde-llama"), "llama"
 # K = 50,000 is the frozen setting. DENSE_K=100000 builds rows for the pre-declared robustness row (9B, test, 2026-11-29)
 # in data/dense_k100000/; DENSE_SPLITS limits the rows build (e.g. "test").
 K = int(os.environ.get("DENSE_K", 50_000))
 SPLITS = ("val", "test")
 ROW_SPLITS = tuple(os.environ.get("DENSE_SPLITS", "val test").split())
 BASELINE = ROOT / "data" / "raw" / "pubmed_baseline"
-DENSE = ROOT / "data" / ("dense" if K == 50_000 else f"dense_k{K}")
+DENSE = ROOT / "data" / (("dense" if QUERY == "hyde-llama" else f"dense_{QUERY}") if K == 50_000 else f"dense_k{K}")
 ROWS = DENSE / "rows" / "benchmark"
 BENCH = ROOT / "data" / "release" / "rows" / "benchmark"
 OUT = ROOT / "results" / "dense_search"
@@ -102,12 +105,20 @@ def cmd_search(args):
     from transformers import AutoModel, AutoTokenizer
     rv = reviews("test")
     rids = list(rv)
+    name = "title" if args.query == "title" else "hyde-llama"
+    assert not (xd.RUNOUT / f"{name}__{rids[0]}.npz").exists(), f"{name} rankings of the test reviews exist"
     with torch.no_grad():
-        tok = AutoTokenizer.from_pretrained(xd.MODELS / "MedCPT-Article-Encoder")
-        m = AutoModel.from_pretrained(xd.MODELS / "MedCPT-Article-Encoder").cuda().eval()
-        hs = [hyde_doc("test", rid) for rid in rids]
-        e = tok([[h["title"], h["abstract"]] for h in hs], truncation=True, padding=True, max_length=512,
-                return_tensors="pt").to("cuda")
+        if args.query == "title":  # review title through the MedCPT Query Encoder, as `title` on val (entry 30)
+            tok = AutoTokenizer.from_pretrained(xd.MODELS / "MedCPT-Query-Encoder")
+            m = AutoModel.from_pretrained(xd.MODELS / "MedCPT-Query-Encoder").cuda().eval()
+            e = tok([rv[rid]["title"] for rid in rids], truncation=True, padding=True, max_length=64,
+                    return_tensors="pt").to("cuda")
+        else:
+            tok = AutoTokenizer.from_pretrained(xd.MODELS / "MedCPT-Article-Encoder")
+            m = AutoModel.from_pretrained(xd.MODELS / "MedCPT-Article-Encoder").cuda().eval()
+            hs = [hyde_doc("test", rid) for rid in rids]
+            e = tok([[h["title"], h["abstract"]] for h in hs], truncation=True, padding=True, max_length=512,
+                    return_tensors="pt").to("cuda")
         Q = m(**e).last_hidden_state[:, 0, :].half()
         lo = torch.tensor([int(rv[r]["ed"][0].replace("-", "")) for r in rids], device="cuda")[:, None]
         hi = torch.tensor([int(rv[r]["ed"][1].replace("-", "")) for r in rids], device="cuda")[:, None]
@@ -123,7 +134,7 @@ def cmd_search(args):
         for qi, rid in enumerate(rids):
             n_valid = int(torch.isfinite(S[qi]).sum())
             v, idx = torch.topk(S[qi], min(xd.TOPK, n_valid))
-            np.savez(xd.RUNOUT / f"{QUERY}__{rid}.npz", pmid=pm[idx.cpu().numpy()], score=v.cpu().numpy(),
+            np.savez(xd.RUNOUT / f"{name}__{rid}.npz", pmid=pm[idx.cpu().numpy()], score=v.cpu().numpy(),
                      n_valid=n_valid)
             print(f"{rid}: {n_valid:,} records in date range, top-1 score {float(v[0]):.2f}", flush=True)
 
@@ -306,6 +317,8 @@ def cmd_report(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["hyde", "search", "rows", "report"])
+    ap.add_argument("--query", choices=["hyde", "title"], default="hyde",
+                    help="search: title = review title through the MedCPT Query Encoder (reference without HyDE)")
     args = ap.parse_args()
     {"hyde": cmd_hyde, "search": cmd_search, "rows": cmd_rows, "report": cmd_report}[args.cmd](args)
 

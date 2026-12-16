@@ -37,8 +37,11 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "data/raw/tar2019/test/topics"
 CACHE = ROOT / "data/raw/boolean_replay"
-OUT = ROOT / "results/boolean_replay"
-DENSE = ROOT / "runs/final/0.8B_cochrane_lr0.0001_dta_cont_seed1/vllm_dense"  # top 50,000 per review, model-independent
+# DENSE_POOL=title (2026-12-16): candidates of the dense search with the review title as query (the paper's pipeline since
+# then; FINDINGS 87), outputs in results/boolean_replay/title/. Default: the HyDE pool (FINDINGS 73).
+POOL = os.environ.get("DENSE_POOL", "hyde")
+OUT = ROOT / "results/boolean_replay" / ("title" if POOL == "title" else "")
+DENSE = ROOT / "runs/final/0.8B_cochrane_lr0.0001_dta_cont_seed1" / ("vllm_dense_title" if POOL == "title" else "vllm_dense")  # top 50,000 per review, model-independent
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 KEY = None
 for line in open(ROOT / ".env"):

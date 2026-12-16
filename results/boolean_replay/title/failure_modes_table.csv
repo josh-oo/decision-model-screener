@@ -1,0 +1,10 @@
+mode,Content-level include,Abstract-level only,Total
+Condition or population,19,56,75
+Intervention,31,18,49
+Study design filter,14,60,74
+Several blocks,6,10,16
+Exclusion filter (NOT),0,1,1
+Entry-date limit,0,0,0
+Indexed after the search date,30,18,48
+Matched by the replayed query,12,21,33
+Total,112,184,296

@@ -22,6 +22,9 @@ Source: Wang et al., ECIR 2024, arXiv:2401.06320v2 (HTML), Sections 2 and 6, foo
 - (2026-12-15) latex/sections/discussion.tex, Thresholds depend on the review: "Labels of the review at hand could set this threshold, as seed studies do for \citet{wang2024zeroshot}."
 - related_work.tex: "The Cochrane labels come from full-text screening, and Bio-SIEVE was trained on most CLEF TAR topics~\citep{wang2024zeroshot}, including at least 14 of our 31 test reviews."
 - (2026-12-11) latex/sections/related_work.tex: "Bio-SIEVE's training reviews include most CLEF TAR topics~\citep{wang2024zeroshot}." (same claim as the Baselines sentence above).
+- (2026-12-16; user TODO: argue in the setup that Bio-SIEVE is polluted and already inferior; the Related Work sentence on its training reviews was removed) latex/sections/evaluation.tex, "Baselines": "According to \citet{wang2024zeroshot}, it was trained on most CLEF TAR topics, and on the 27 remaining ones it has a low recall and is outperformed by their calibrated ensemble."
+  - Supported by Section 6, footnote 8 ("used most of the datasets we consider here for fine-tuning"; "the only 27 topics from CLEF-TAR that were not used"), Section 6 ("Bio-SIEVE's low recall and success rate") and Section 7 ("when calibrated, our ensemble method outperforms ... Bio-SIEVE"). Excerpts below. The 14 of 31 test reviews are our own count.
+- (2026-12-16, later; user: keep the low recall, drop the ensemble, which is not one of our baselines) latex/sections/evaluation.tex, "Baselines": "It was trained on most CLEF TAR topics, including at least 14 of our 31 test reviews, and has a low recall on the remaining ones~\citep{wang2024zeroshot}." Supported by Section 6, footnote 8 and Section 6 ("Bio-SIEVE's low recall and success rate"); the 14 of 31 are our own count. The entry above is obsolete.
 
 ## Excerpts (verbatim)
 

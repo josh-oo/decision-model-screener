@@ -21,7 +21,7 @@ No model run and no re-scoring: training rows, label files and the frozen score 
 
   .venv/bin/python scripts/leakage_search_synergy.py   -> results/leakage_search_synergy/
 """
-import collections, glob, io, json, sys, zipfile
+import collections, glob, io, json, os, sys, zipfile
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +32,12 @@ sys.path.insert(0, str(ROOT / "release"))
 from screener.metrics import holm, randomization_p, ranked_metrics  # noqa: E402
 
 R = ROOT / "runs" / "final"
-OUT = ROOT / "results" / "leakage_search_synergy"
+# DENSE_POOL=title (2026-12-16; FINDINGS 87): Section 6 as the paper has it since then, candidates = top 50,000 of MedCPT
+# with the review title, threshold = the model's threshold of the standard setting (val Boolean scores, threshold_rule.py).
+# Outputs in results/leakage_search_synergy/title/. Default: HyDE pool with its dense thresholds (FINDINGS 80).
+TITLE = os.environ.get("DENSE_POOL") == "title"
+DSUB = "vllm_dense_title" if TITLE else "vllm_dense"
+OUT = ROOT / "results" / "leakage_search_synergy" / ("title" if TITLE else "")
 OUT.mkdir(parents=True, exist_ok=True)
 RUNS = {f"0.8B s{s}": f"0.8B_cochrane_lr0.0001_dta_cont_seed{s}" for s in (1, 2, 3)}
 RUNS["9B"] = "9B_cochrane_lr0.0001_dta_cont_seed1"
@@ -69,6 +74,13 @@ s1 = {n: qrels(T1 / f"task1.test.{n}.intervention.2019.qrels").groupby("topic").
       for n in ("abs", "content")}
 t2 = {n: qrels(ROOT / f"data/raw/intervention.{n}.qrels") for n in ("abs", "content")}
 cuts = pd.read_csv(ROOT / "results/dense_search/cont_per_review.csv").groupby(["model", "seed"]).t_dense.first()
+if TITLE:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from threshold_rule import macro_threshold_df  # noqa: E402
+    for name, run in RUNS.items():
+        v = pd.read_json(R / run / "vllm" / "val_scores.jsonl", lines=True)
+        cuts["9B" if name == "9B" else "0.8B", 1 if name == "9B" else int(name[-1])] = macro_threshold_df(v[v.label_abstract == 1])
+    print("thresholds:", cuts.round(4).to_dict())
 KS = (100, 1000, 5000)
 
 
@@ -81,7 +93,7 @@ def metrics(ranked, rel):
 
 
 dense = {name: {pd.read_json(f, lines=True).review_id.iloc[0]: pd.read_json(f, lines=True)
-                for f in sorted((R / run / "vllm_dense").glob("dense_test_*_scores.jsonl"))} for name, run in RUNS.items()}
+                for f in sorted((R / run / DSUB).glob("dense_test_*_scores.jsonl"))} for name, run in RUNS.items()}
 revs = sorted(dense["9B"])
 assert len(revs) == 20
 counts, shared, mrows, sel = [], [], [], []

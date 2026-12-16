@@ -2,7 +2,7 @@
 on PubMed and explains, per record, why the query did not retrieve it (paper, appendix "Dense search", paragraph
 "Why the Boolean search did not retrieve them").
 
-  python boolean_replay.py                      # the 294 records of labels/subtask1_unretrieved_candidates.tsv
+  python boolean_replay.py                      # the 296 records of labels/subtask1_unretrieved_candidates.tsv
   python boolean_replay.py --records my.tsv     # any TSV with columns review, pmid
 
 Needs the CLEF TAR repository in data/raw/clef_tar (see README, "CLEF TAR") and internet access to NCBI E-utilities

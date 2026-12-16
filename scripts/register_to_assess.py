@@ -19,7 +19,9 @@ Order: best rank in either list, ties by PMID. Writes
                                                          without the models' ranks and scores. The records of the
                                                          FIRST model's list come first, so an expert with little
                                                          time judges only these rows and one model is complete
-                                                         (UTF-8 with BOM, so that Excel reads the characters)
+                                                         (UTF-8 with BOM, so that Excel reads the characters);
+                                                         the first expert's file has only the 34 records he did
+                                                         not judge in the pilot (not the 6 dubbio, 2026-12-16)
 The reviewer lists hold abstracts and are not committed (runs/); the .json files have the record format of the experts' screening page (n, pmid, year, p, title, abstract, doi, pmc,
 journal, authors).
 
@@ -141,7 +143,7 @@ def main():
     open_ = [q for q in order if q in judged and judged[q]["decision"] == "dubbio"]
     write("reviewer1_to_assess", new + open_, True)
     write("reviewer2_to_assess", order, False)
-    write_expert("expert1_assessment", new + open_, True)
+    write_expert("expert1_assessment", new, False)   # only records not judged in the pilot (user, 2026-12-16)
     write_expert("expert2_assessment", order, False)
     with open(OUT / "judged_in_new_lists.csv", "w", newline="") as f:
         w = csv.writer(f)

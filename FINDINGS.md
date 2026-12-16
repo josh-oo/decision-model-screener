@@ -345,6 +345,43 @@ Main points:
     of a random order (6.4), on every review, and the mean score from 0.12-0.18 to at most 0.003. Without criteria
     9.1 / 12.9 / 11.1 (WSS@95% 23 to 36 against 8). It separates topics; it does not show that finer criteria such as
     the study design are applied.
+73. **BM25 over all of PubMed finds fewer includes than the dense search (entry 83, 20 intervention test reviews,
+    no model):** top 50,000 per review, Subtask 1 abstract-level labels. Share of the includes among the candidates:
+    BM25 with the review title 75.4%, BM25 with the HyDE text 84.1%, dense search 93.2% (BM25 − dense −17.8 and −9.1
+    points, both Holm p < 0.01; BM25 ahead in 2 and 0 of 20 reviews). R@100 23.0 / 33.2 / 39.0. The generated query
+    helps BM25 by 9 points, the dense retriever adds another 9. The pools overlap by only 21 to 27%, but the union
+    holds no more includes than the dense pool alone (94.3 / 93.6 against 93.2).
+74. **For MedCPT the hypothetical study improves the order, not the pool (entry 84, 20 intervention test reviews, no
+    screening model):** the review title through the MedCPT Query Encoder instead of the HyDE text through the Article
+    Encoder (query text and encoder both differ). Share of the abstract-level includes among the first 50,000: title
+    93.6%, HyDE 93.2% (+0.4 [−0.8, 1.7]). Earlier in the list the title is lower: R@100 27.1 against 39.0, R@1k 56.8
+    against 66.7, R@5k 76.1 against 84.5, MAP 9.4 against 17.5; at abstract level none of these is significant after
+    Holm (smallest p 0.08), at content level R@100 (−21.4) and MAP are. With the title as query MedCPT is above BM25
+    (pool 93.6 against 75.4, Holm p 0.001). So the 9 points of entry 83 from the retriever hold for both queries, and
+    the gain from the generated query at 50,000 candidates is specific to BM25.
+75. **PicoJev ranks the dense search without HyDE equally well, but selects more records at the threshold (entry 85, 20
+    intervention test reviews):** the first 50,000 records of MedCPT with the review title, ranked by the frozen 0.8B
+    (3 seeds) and 9B. R@100 / R@1k / R@5k / MAP at abstract level: 0.8B 59.0 / 80.7 / 89.4 / 43.1 (HyDE pool 58.3 /
+    81.0 / 90.4 / 42.4), 9B 62.4 / 84.9 / 91.3 / 51.7 (62.1 / 84.9 / 91.4 / 50.9); no difference above 1.0 point, none
+    significant. Over the order of MedCPT (title) this is +31.9 (0.8B) and +35.3 (9B) at R@100, against +19.3 and
+    +23.1 over MedCPT (HyDE). Records above the threshold, sum over the reviews: 0.8B 55,620 against 31,606 (+76%;
+    at equal thresholds +35%), 9B 28,320 against 22,499 (+26%, same threshold), for 32 and 3 more includes. HyDE does
+    not help the ranking; it gives a pool with fewer records that the model scores above the threshold.
+
+75. **The expert lists depend on the query of the dense search (entry 86, register, no labels):** with the pilot's
+    one-sentence query through the MedCPT Query Encoder instead of the HyDE study, 23 of the 30 records of the
+    PicoJev-0.8B list and 20 of the 30 of the PicoJev-9B list stay. All but one of the 17 records that leave are still
+    candidates; they are pushed out by records with a higher P that the HyDE search ranks below 50,000. The title pool
+    holds 64.8% of the register's studies (HyDE 34.6%) and 13 records in its lists that no expert has been asked to
+    judge. The lists sent to the experts are unchanged.
+77. **Section 6 moved to the title query and one threshold per model (entry 87, user decision 2026-12-16):** the dense
+    search is MedCPT with the review title (no LLM), and the threshold is the model's threshold of the standard setting
+    (val scores alone: 0.8B 0.271 / 0.228 / 0.258, 9B 0.222), so the search no longer enters it. Ranking as entry 85
+    (R@100 59.0 / 62.4, MAP 43.1 / 51.7, pool 93.6). Selection: 0.8B 39,262 records (7% fewer than the Boolean
+    searches; HyDE pool and old rule 31,847, 24%), 9B 25,130 (40%; 22,499, 46%), with 1,073 and 1,084 abstract-level
+    includes (+14.5% and +15.7% over 937). Equal budget at 100%: +12.8 (Holm p 0.050) and +14.2 (p 0.04); without the
+    training records neither is significant. The title query and the rule were both chosen after test results were
+    known; the expert lists move to the one-sentence query (entry 86), 16 more records to judge.
 
 ## Common setup
 
@@ -4188,8 +4225,10 @@ highest P first). `scripts/register_picojev.py report`; outputs `results/registe
 | Register studies among the kept | 2,442 | 2,512 |
 | New top 30 that are also in the pilot 30 | 13 | 12 |
 
-- Dense study recall (register studies with a PubMed report, 7,450): 34.6% at 50k, 58.9% at 200k (pilot one-sentence
-  query: 38.4% / 58.3%).
+- Dense study recall (register studies with a PubMed report, 7,450): 34.6% at 50k, 58.9% at 200k (Opus HyDE ranking
+  of the pilot run, `runs/gepa_pubmed/hyde-opus.npz`: 38.4% / 58.3%; the pilot's one-sentence query, which the pilot
+  screened: 64.8% / 86.1%. Corrected 2026-12-16, entry 86: the 38.4 / 58.3 were first labelled as the one-sentence
+  query).
 - Pilot 30 in the new candidates: 23 of 30; all 23 get P ≥ 0.5 from both models and none is linked to the register.
   The other 7 lie at dense ranks 57,085–666,755 (one at 57k, one at 76k, the rest > 170k), i.e. outside K = 50,000.
 - New top-30 lists: 0.8B and 9B share 10; union 50, of which 34 records the experts have not judged (0.8B 17, 9B 18).
@@ -4230,7 +4269,8 @@ of the two lists and without the first expert's decisions, and to `results/regis
   same records (join by `pmid`; the PicoJev-0.8B list comes first, rows 1 to 22 of 40 and 1 to 30 of 50, so that an
   expert can judge one model's list only) with empty columns `decision` (include / exclude / unclear, by title
   and abstract), `note` and `decision_after_full_text` (only for unclear records), without the models' ranks and
-  scores; the first expert's file has his note on the 6 dubbio records (`earlier_note`). Email draft (one
+  scores. The first expert's file first had the 6 dubbio records with his note (`earlier_note`); since 2026-12-16 it
+  has only the 34 records he has not judged (rows 1 to 17 the PicoJev-0.8B list), at the user's request. Email draft (one
   email to both): `runs/register_picojev/email_to_experts.txt`. Not sent yet (NOTES 2026-12-14).
 
 ## 75. Fine-tuned reranker vs PicoJev on the test reviews: Holm-corrected tests (2026-12-14)
@@ -4636,3 +4676,358 @@ over the 12 tests of a label level (3 sizes x 2 variants x MAP, WSS@95%).
   review, so its criteria with its includes were seen in training (entry 80).
 - Paper (2026-12-15): Discussion, "The selection criteria are enough", one sentence; Appendix app:swap (subsection of
   "Input variants") with Table tab:swap.
+
+## 83. BM25 over all of PubMed as a baseline for the dense search, 20 intervention test reviews (2026-12-16)
+
+**Why.** The dense search of Section 6 (MedCPT with a hypothetical study as query) had no comparison, and the two
+studies that searched all of PubMed for the Subtask 1 topics both retrieve lexically (Clipa & Di Nunzio 2020;
+Lagopoulos & Tsoumakas 2020, BM25 on title and objectives). User 2026-12-16: add BM25 as a baseline, BM25 only, no
+PicoJev on its candidates.
+
+**Method.** `scripts/bm25_pubmed_search.py`, `runs/bm25-pubmed.sh`; CPU only, no model, no API call; fixed before the
+run, test scored once.
+- Collection: the same 39,994,988 records of the 2026 PubMed baseline as the dense search (PMIDs and Entrez dates
+  checked against the embedding files), text = title + abstract, title only if there is no abstract.
+- Exact BM25 without an index: one parallel pass stores per record its length and the counts of the query-vocabulary
+  terms (3,310 terms: titles, criteria and HyDE texts of the val and test reviews; `runs/bm25_pubmed/tf/`, 4 minutes
+  on 48 cores), scoring from these files takes about 4 minutes.
+- k1 = 1.5, b = 0.75 and the tokenizer of BM25 in the main table; idf = ln(1 + (N − df + 0.5)/(df + 0.5)) (Lucene),
+  not rank_bm25's floor for negative idf, which needs the whole vocabulary. Statistics from the whole baseline (in the
+  main table: from each review's Boolean set). A term repeated in the query counts each time.
+- Two queries, both declared beforehand: the review title (as in the main table) and the HyDE text (cached
+  Llama-3.3-70B title + abstract, the query of the dense search, so only the retriever differs).
+- Same date limit, K = 50,000, labels (official Subtask 1 qrels) and metrics as entry 64; every include counts in the
+  denominator. The dense rows reproduce entry 64 (asserted). Tests as entry 68: paired randomization test, 95%
+  bootstrap CI over reviews, Holm over the 20 tests.
+Outputs: `runs/bm25_pubmed/bm25-<query>__<review>.npz`, `results/dense_search/bm25_pubmed.md`,
+`bm25_pubmed_per_review.csv`, `bm25_pubmed_tests.csv`.
+
+**Result** (macro over reviews, %; R@50k = share of the includes among the candidates):
+
+| Labels | Order | R@100 | R@1k | R@5k | R@50k | MAP |
+|---|---|---|---|---|---|---|
+| abstract (20) | BM25, title | 23.0 | 42.5 | 58.0 | 75.4 | 6.2 |
+| | BM25, HyDE text | 33.2 | 59.5 | 75.7 | 84.1 | 17.8 |
+| | Dense search | 39.0 | 66.7 | 84.5 | 93.2 | 17.5 |
+| content (18) | BM25, title | 20.0 | 42.8 | 66.7 | 82.0 | 4.8 |
+| | BM25, HyDE text | 42.6 | 72.6 | 84.4 | 90.6 | 19.0 |
+| | Dense search | 55.2 | 81.2 | 92.4 | 97.0 | 15.9 |
+
+- BM25 (title) − dense, abstract level: R@50k −17.8 [−27.7, −9.0], R@100 −16.0 [−21.9, −10.4], MAP −11.4; all ten
+  differences significant (Holm p ≤ 0.008); ahead in at most 3 of 20 reviews.
+- BM25 (HyDE) − dense, abstract level: R@50k −9.1 [−14.4, −4.7] (Holm p 0.001, ahead in 0 of 20), R@5k −8.9 (p 0.008);
+  R@100 −5.8 and R@1k −7.2 not significant after Holm (0.14, 0.10); MAP +0.3 [−2.9, 3.5] (p 0.87). Content level:
+  R@50k −6.4 (p 0.03), R@100 −12.6 (p 0.03), the rest not significant.
+- Overlap: 21.4% (title) and 26.5% (HyDE) of the BM25 candidates are dense candidates. The union of BM25 and dense
+  candidates holds 94.3% / 93.6% of the abstract-level includes against 93.2% for the dense candidates alone.
+
+**Meaning.**
+- **The dense search is the better first stage**: at the same 50,000 candidates it holds 9 to 18 points more of the
+  includes than BM25, on every review with the same query.
+- **Both parts of our search contribute**: the generated query lifts BM25 from 75.4 to 84.1, the dense retriever adds
+  the step to 93.2.
+- **BM25 does not find other includes**: the pools are mostly different records, but adding the BM25 pool raises the
+  ceiling by about 1 point at twice the candidates.
+- At the top of the list BM25 with the HyDE text is close to the dense order (MAP equal, R@100 not significantly
+  lower); the difference is in how many includes the pool holds, which is what bounds the screening model.
+- Sanity: Lagopoulos & Tsoumakas report R@5000 = 50.6 for their Elasticsearch retrieval (title + objective, their
+  labels, 26 reviews of 4 types); our title BM25 has 58.0 / 66.7 on the intervention reviews.
+- Not run: PicoJev on the BM25 candidates (user). Not in the paper yet.
+
+## 84. MedCPT with the review title as query: the dense search without HyDE, 20 intervention test reviews (2026-12-16)
+
+**Why.** Table tab:subtask1 has BM25 with two queries (title, HyDE text) but MedCPT only with the HyDE text, so it does
+not show what the hypothetical study contributes to the dense search (user 2026-12-16: run MedCPT with the title).
+
+**Method.** `scripts/dense_search.py search --query title` (GPU 1, about 1 minute), report in
+`scripts/bm25_pubmed_search.py report`. No screening model, no API call. The configuration is the `title` query of
+entry 30 (defined and run on val on 2026-11-28), applied once to test.
+- Query: the review title through the MedCPT Query Encoder (revision `d83a36cc`, max 64 tokens, [CLS]); records: the
+  same Article Encoder embeddings of the 39,994,988 records, exact fp16 dot product, same date limit, K = 50,000.
+- **Two factors differ from the dense search of the paper**: the query text (title instead of hypothetical study) and
+  the encoder (Query instead of Article Encoder). This is how MedCPT is meant to be used with a short query; it is
+  not a one-factor comparison (as noted in entry 30).
+- Labels, metrics and tests as entry 83. Tests in their own family (Holm over 20: MedCPT title against MedCPT HyDE
+  and against BM25 title, 5 measures, 2 label levels), so the BM25 tests of entry 83 are unchanged (file identical).
+Outputs: `runs/expansion_dense/title__<review>.npz`, `results/dense_search/bm25_pubmed.md` (new rows and section),
+`bm25_pubmed_per_review.csv`, `medcpt_title_tests.csv`.
+
+**Result** (macro over reviews, %; R@50k = share of the includes among the candidates):
+
+| Labels | Order | R@100 | R@1k | R@5k | R@50k | MAP |
+|---|---|---|---|---|---|---|
+| abstract (20) | BM25, title | 23.0 | 42.5 | 58.0 | 75.4 | 6.2 |
+| | BM25, HyDE text | 33.2 | 59.5 | 75.7 | 84.1 | 17.8 |
+| | MedCPT, title | 27.1 | 56.8 | 76.1 | 93.6 | 9.4 |
+| | MedCPT, HyDE text (dense search) | 39.0 | 66.7 | 84.5 | 93.2 | 17.5 |
+| content (18) | BM25, title | 20.0 | 42.8 | 66.7 | 82.0 | 4.8 |
+| | BM25, HyDE text | 42.6 | 72.6 | 84.4 | 90.6 | 19.0 |
+| | MedCPT, title | 33.7 | 73.9 | 89.8 | 96.6 | 7.3 |
+| | MedCPT, HyDE text (dense search) | 55.2 | 81.2 | 92.4 | 97.0 | 15.9 |
+
+- MedCPT title − MedCPT HyDE, abstract level: R@50k +0.4 [−0.8, 1.7] (p 0.57; title ahead in 6 of 20 reviews); R@100
+  −11.9 [−19.8, −4.4], R@1k −9.9, R@5k −8.4, MAP −8.1 [−14.2, −2.9]; unadjusted p 0.007 to 0.048, after Holm none
+  below 0.05 (R@100 and MAP 0.08). Content level: R@100 −21.4 (Holm p 0.008) and MAP −8.5 (0.045) significant, R@1k
+  to R@50k not (R@50k −0.4).
+- MedCPT title − BM25 title, abstract level: R@50k +18.2 [9.8, 27.6] (Holm p 0.001), R@5k +18.1 (0.03), MAP +3.2
+  (0.02); R@1k +14.4 (0.08) and R@100 +4.0 (1.0) not significant.
+- 33.6% of the title candidates are also HyDE candidates; the union of both pools holds 94.7% of the abstract-level
+  includes.
+
+**Meaning.**
+- **The pool does not need the hypothetical study**: at 50,000 candidates the title query holds as many includes as
+  the HyDE query. PicoJev ranks exactly this pool, so its recall bound would be the same with the title.
+- **The hypothetical study improves the order of the dense search**: about 8 to 12 points at R@100 to R@5k and twice
+  the MAP. On 20 reviews this is not significant at abstract level after correction, so the paper should not claim
+  more than a tendency there (content level: R@100 and MAP significant). It matters for a smaller K, not for K = 50,000.
+- **Entry 83 needs one correction in wording**: "both parts of our search contribute" holds for the retriever with
+  either query (+18 with the title, +9 with the HyDE text), but the generated query adds to the pool only for BM25.
+- The two pools share a third of their records and their union gains 1.5 points, so the queries find the same
+  includes through different neighbours.
+- In the paper so far only as a comment at tab:subtask1; the row is renamed "MedCPT (HyDE)" (user).
+
+## 86. Expert lists with the one-sentence query instead of HyDE: do the top 30 change? (2026-12-16)
+
+(Entry 85, PicoJev on the title candidates of the 20 test reviews, finished later and follows this entry.)
+
+**Why.** Entry 84: for the test reviews the title query gives the same pool recall as HyDE. Question (user): would
+the lists of entry 74 (`results/register_picojev/top30_PicoJev-{0.8B,9B}.csv`) be different without HyDE?
+
+**What was run.** `scripts/register_title.py` (`rows`, `report`), `runs/register-title.sh` (GPU 0, 4 min for the 0.8B,
+25 min for the 9B). One factor against entry 74, the candidate pool: the top 50,000 of the pilot's one-sentence query
+("Randomised controlled trials of interventions for people with schizophrenia or other psychotic disorders") through
+the MedCPT Query Encoder (`runs/gepa_pubmed/query.npz` of 2026-11-24; the register has no review title) instead of
+the HyDE study through the Article Encoder; as in entry 84 this changes query text and encoder together. Criteria,
+models (PicoJev-0.8B seed 1, PicoJev-9B), scorer, date limit, register linking and the selection of the 30 are those
+of entry 74. 13,378 of the 50,000 title candidates are HyDE candidates and keep their score of entry 74 (a record's
+score does not depend on the search); the other 36,622 were scored (10,965 without abstract, on the title; no failed
+call). No labels. Outputs: `results/register_picojev/title/` (`summary.json`, `top30_*.csv`, `left_*.csv`); the files
+of entry 74 are unchanged.
+
+**Result.**
+
+| | PicoJev-0.8B | PicoJev-9B |
+|---|---|---|
+| Records of the HyDE list still in the title list | 23 of 30 | 20 of 30 |
+| Records that left: no longer a candidate / pushed out by a higher P | 0 / 7 | 1 / 9 |
+| P of the 30th record (HyDE list) | 0.955 (0.950) | 0.976 (0.974) |
+| Candidates with P ≥ 0.5 (HyDE pool) | 12,267 (6,383) | 13,219 (6,635) |
+| of them linked to the register | 6,488 (3,163) | 6,835 (3,254) |
+| not linked, with trial words | 2,553 (1,093) | 2,530 (925) |
+| Register studies among the kept | 4,520 (2,442) | 4,715 (2,512) |
+| Title list also in the pilot 30 | 14 (13) | 10 (12) |
+
+- Dense study recall at 50,000: 64.8% of the 7,450 register studies with a PubMed report, against 34.6% for HyDE.
+  At 200,000 (the pilot's K): 86.1% against 58.9%. Entry 74 gave 38.4% / 58.3% for the one-sentence query; these
+  are the numbers of the pilot run's Opus HyDE ranking (recomputed from the three ranking files; corrected there).
+- The records that left are the lower end of the HyDE lists (0.8B: ranks 24 to 30; 9B: rank 8, which is at title
+  rank 60,900, and ranks 22 to 30). The records that entered have HyDE ranks 54,159 to 726,539, so the HyDE search
+  missed them only through K.
+- The two title lists share 6 records (HyDE lists: 10); union 54, of which 16 are not in the 50 of entry 74. Three of
+  the 16 were judged in the pilot (2 exclude, 1 dubbio; all in the 0.8B list), 13 have not been judged and are not
+  in the files sent to the experts.
+
+**Meaning.**
+- The lists are not stable under the query: about a quarter (0.8B) to a third (9B) of the 30 would be other records.
+  This is not a sign of worse candidates: the title pool holds almost twice as many register studies and twice as
+  many records with P ≥ 0.5, so 30 places are filled from a larger set of records the models rate equally high
+  (30th P nearly the same).
+- For the register the one-sentence query is the better dense search at K = 50,000 (study recall 64.8 against 34.6),
+  unlike the test reviews (entry 84: equal pool recall). One review-sized topic versus a register that covers all
+  trials of a diagnosis: a single hypothetical study covers a small part of it.
+- The assessment of entry 74 stays valid as an assessment of the Section 6 pipeline. Switching the query would need
+  13 more judgments; nothing was sent or changed.
+
+## 85. PicoJev on the dense search without HyDE (title pool), 20 intervention test reviews (2026-12-16)
+
+**Why.** Entry 84: with the review title as query, the first 50,000 records of MedCPT hold as many includes as with
+the hypothetical study. User 2026-12-16: score PicoJev on the title pool, "ideally we can remove the hyde stuff", and
+compare it to the plain dense order with the deltas.
+
+**Method.** `runs/dense-title.sh` (both GPUs, 17:20 to 22:32 UTC, about 2 h for the three 0.8B seeds and 3.2 h for the
+9B), rows from `DENSE_QUERY=title DENSE_SPLITS=test scripts/dense_search.py rows` (`data/dense_title/`), report
+`scripts/dense_title_compare.py`.
+- Pool: first 50,000 records per review of MedCPT with the review title (Query Encoder), entry 84. Only the query of
+  the dense search differs from the paper's pipeline (text and encoder). 912,739 distinct records; row check against
+  the benchmark rows as for the HyDE rows (19,129 identical prompts, 179 differ; HyDE rows: 39,984 / 415).
+- Models: the frozen `0.8B_cochrane_lr0.0001_dta_cont_seed1-3` and `9B_cochrane_lr0.0001_dta_cont_seed1`, scorer
+  `scripts/score_vllm.py` unchanged; 1,000,000 records per model, no failed call. Test scored once.
+- Labels and metrics as entry 83 (official Subtask 1 qrels, every include in the denominator). 0.8B: mean of 3 seeds
+  per review. Tests: 95% bootstrap CI over reviews, paired randomization test, Holm per family.
+- Threshold: the rule of the paper (highest score at which the 17 val reviews keep on average 95% of their
+  abstract-level includes), computed per model and pool from the Boolean val scores, val includes outside the pool's
+  first 50,000 as not kept. HyDE pool: 0.2399 / 0.2127 / 0.2520 (paper: 0.2375 / 0.2119 / 0.2495, so 31,606 selected
+  records here against 31,847 in the paper) and 9B 0.1963 (as the paper, 22,499). Title pool: 0.2094 / 0.2060 /
+  0.1560 and 9B 0.1963. The HyDE rows of the report reproduce Table tab:subtask1.
+- **Not a pre-declared test configuration**: the HyDE search was frozen on 2026-11-28; the title variant was run on
+  test after its results were known. On val the title pool is not better (share of the Boolean-set abstract-level
+  includes in the first 1,000 / 5,000 / 50,000: title 73.5 / 89.3 / 98.1, HyDE 78.1 / 92.3 / 98.7).
+Outputs: `runs/final/<run>/vllm_dense_title/`, `results/dense_search/title_pool.md`, `title_pool_per_review.csv`,
+`title_pool_tests.csv` (title minus HyDE, 28 tests), `title_pool_gains.csv` (PicoJev minus MedCPT order, 32 tests).
+
+**Result 1, ranking** (abstract level, 20 reviews; content level, 18 reviews, in the report):
+
+| Pool | Order | R@100 | R@1k | R@5k | R@50k | MAP |
+|---|---|---|---|---|---|---|
+| title | MedCPT | 27.1 | 56.8 | 76.1 | 93.6 | 9.4 |
+| | PicoJev-0.8B | 59.0 | 80.7 | 89.4 | 93.6 | 43.1 |
+| | PicoJev-9B | 62.4 | 84.9 | 91.3 | 93.6 | 51.7 |
+| HyDE | MedCPT | 39.0 | 66.7 | 84.5 | 93.2 | 17.5 |
+| | PicoJev-0.8B | 58.3 | 81.0 | 90.4 | 93.2 | 42.4 |
+| | PicoJev-9B | 62.1 | 84.9 | 91.4 | 93.2 | 50.9 |
+
+PicoJev minus the MedCPT order of its pool (points [95% CI]; all 16 abstract-level tests Holm p ≤ 0.013):
+
+| | title, 0.8B | title, 9B | HyDE, 0.8B | HyDE, 9B |
+|---|---|---|---|---|
+| R@100 | +31.9 [23.6, 40.5] | +35.3 [25.2, 45.0] | +19.3 [13.6, 24.8] | +23.1 [17.3, 29.1] |
+| R@1k | +23.9 [15.5, 33.2] | +28.1 [19.0, 37.5] | +14.3 [9.2, 19.5] | +18.2 [13.2, 23.3] |
+| R@5k | +13.2 [8.4, 18.5] | +15.2 [9.7, 20.9] | +5.8 [2.7, 9.3] | +6.8 [3.4, 10.6] |
+| MAP | +33.7 [27.0, 40.7] | +42.3 [35.6, 49.0] | +24.9 [17.3, 32.2] | +33.4 [26.8, 40.0] |
+
+Content level, R@100: title 33.7 → 77.8 (0.8B, +44.0) and 85.5 (9B, +51.8); HyDE 55.2 → 78.1 (+22.9) and 85.9 (+30.7).
+
+Title pool minus HyDE pool under the same model, abstract level: 0.8B R@100 +0.7 [−0.5, 2.3], R@1k −0.2, R@5k −1.0
+[−2.5, 0.4], MAP +0.7; 9B +0.3, −0.0, −0.1, +0.7 [−0.3, 2.2]. Content level between −0.9 and +0.6. No ranking
+difference is significant (smallest unadjusted p 0.20).
+
+**Result 2, selection at the threshold** (sums over the reviews; includes = Subtask 1 abstract level, 1,315 in all):
+
+| Model | Pool | Records selected | Includes selected | Sensitivity (macro) |
+|---|---|---|---|---|
+| 0.8B | HyDE | 31,606 | 1,083 | 85.3 |
+| | title | 55,620 | 1,115 | 87.0 |
+| 9B | HyDE | 22,499 | 1,091 | 86.3 |
+| | title | 28,320 | 1,094 | 86.5 |
+
+- 0.8B: +1,201 records per review [629, 1,982], more in 18 of 20 reviews (Holm p < 0.001); sensitivity +1.7 [0.7,
+  2.9] (unadjusted p 0.004, Holm 0.09). Two causes: at the thresholds of the HyDE pool the title pool has 42,779
+  records above them instead of 31,602 (+35%; seeds 38,551 / 46,917 / 42,868 against 30,659 / 32,921 / 31,227), and
+  the title thresholds are lower (seed 3: 0.156 against 0.252).
+- 9B: same threshold in both pools, +291 records per review [95, 539], more in 16 of 20 (unadjusted p 0.002, Holm
+  0.06); sensitivity +0.3 (p 0.43).
+
+**Meaning.**
+- **For the ranking the hypothetical study is not needed.** PicoJev reaches the same recall at every depth on either
+  pool; the worse order of MedCPT (title) does not matter once the model re-orders the 50,000. Its gain over the
+  plain dense order is therefore larger with the title (R@100 +32 / +35 against +19 / +23).
+- **For a fixed threshold it is useful.** The title pool holds more records that the model scores above the
+  threshold: +26% reading for the 9B at the same threshold and 3 more includes, +76% for the 0.8B (+35% at equal
+  thresholds) and 32 more includes. The includes are the same; the additional records are mostly not includes of
+  the review (or unjudged). The 0.8B is more sensitive to the pool than the 9B.
+- **The 0.8B threshold is fragile to the pool**: one val include more or less outside the pool moves it from 0.25 to
+  0.16 (seed 3). An argument for reading down the ranking instead of a fixed threshold, as the paper already says.
+- Removing HyDE from the paper would keep Table tab:subtask1 and the equal-budget results within 1 point, but change
+  every fixed-threshold number (Venn figure, selection counts) for the worse, would rest on a choice made on test,
+  and the lists of the expert assessment (2026-12-14) come from the HyDE pool. Proposed: keep HyDE as the pipeline,
+  report the title pool as the ablation. Not decided (user); nothing in the paper yet. Decided 2026-12-16 (user): title query
+  and a pool-independent threshold in the paper, entry 87.
+
+## 87. Section 6 with the title query and one threshold per model: all numbers of the paper (2026-12-16)
+
+**Why.** Entries 84 and 85: the title query gives the same pool and the same PicoJev ranking as the hypothetical study,
+without an LLM; but the threshold rule of the dense setting (val includes outside the pool count as missed) is fragile
+to the pool (0.8B seed 3: 0.252 to 0.156, because one val review, CD008170, loses 10 of 88 includes instead of 1 and
+the val sensitivity curve is flat there). User 2026-12-16: "use the new rule and title update the paper but without
+footnotes". This supersedes the proposal at the end of entry 85.
+
+**Threshold rule, val only.** New rule = the rule of the standard setting: highest score at which the 17 val reviews
+keep on average 95% of their abstract-level includes, on the model's val scores alone (`scripts/threshold_rule.py`).
+10th to 90th percentile of the threshold when the 17 val reviews are resampled (500 resamples):
+
+| Rule | 0.8B s1 | 0.8B s2 | 0.8B s3 | 9B |
+|---|---|---|---|---|
+| Old, HyDE pool (in the paper until now) | 0.240 (0.20-0.30) | 0.213 (0.05-0.23) | 0.252 (0.13-0.27) | 0.196 (0.12-0.36) |
+| Old, title pool | 0.209 (0.06-0.30) | 0.206 (0.04-0.23) | 0.156 (0.03-0.27) | 0.196 (0.08-0.35) |
+| New (scores alone, any pool) | 0.271 (0.21-0.33) | 0.228 (0.21-0.26) | 0.258 (0.22-0.36) | 0.222 (0.20-0.44) |
+
+The new rule aims at 95% of the includes the model scores; what the search loses is reported separately as the pool's
+recall. (The resampling was an ad hoc check, not kept as a script.)
+
+**What was run.** No scoring; frozen score files of entry 85 (`vllm_dense_title`) and the val scores.
+- `scripts/dense_title_report.py` -> `results/dense_search/title_final.md`, `title_final_regions.csv`,
+  `title_final_per_review.csv`, `title_final_tests.csv` (searches, Venn regions, selection, tests of the table).
+- `DENSE_POOL=title scripts/equal_budget_pools.py` -> `results/equal_budget_pools/title/`.
+- `DENSE_POOL=title scripts/leakage_search_synergy.py` -> `results/leakage_search_synergy/title/`.
+- `DENSE_QUERY=title scripts/dense_recall_vs_k_val.py` -> `results/dense_search/recall_vs_k_val_title.csv` and the
+  paper figure `dense_recall_val.tex`.
+- `DENSE_POOL=title scripts/boolean_replay.py` and `boolean_replay_report.py` -> `results/boolean_replay/title/`
+  (new E-utilities requests, cached).
+Without the switch, each script reproduces the HyDE version of its entry (80, 81, 73, 72).
+
+**Result: selection at the threshold** (totals over the 20 reviews; includes = Subtask 1 abstract level; the first row
+of each model is the paper until now and is reproduced exactly):
+
+| Model | Pool, rule | Records | Per review | vs. Boolean (41,996) | Includes | vs. 937 | Sens. (macro) |
+|---|---|---|---|---|---|---|---|
+| 0.8B | HyDE, old | 31,847 | 1,592 | 24% fewer | 1,084 | +15.7% | 85.4 |
+| | HyDE, new | 29,482 | 1,474 | 30% fewer | 1,072 | +14.4% | 84.7 |
+| | title, old | 55,620 | 2,781 | 32% more | 1,115 | +19.0% | 87.0 |
+| | **title, new** | 39,262 | 1,963 | 7% fewer | 1,073 | +14.5% | 85.0 |
+| 9B | HyDE, old | 22,499 | 1,125 | 46% fewer | 1,091 | +16.4% | 86.3 |
+| | HyDE, new | 20,380 | 1,019 | 51% fewer | 1,078 | +15.0% | 85.7 |
+| | title, old | 28,320 | 1,416 | 33% fewer | 1,094 | +16.8% | 86.5 |
+| | **title, new** | 25,130 | 1,256 | 40% fewer | 1,084 | +15.7% | 86.1 |
+
+Title pool, new rule: sensitivity on the includes of the Boolean searches 93.0 / 93.1, content level 93.5 / 94.9.
+
+**Searches (title pool).** The dense search retrieves 19,308 of the 41,996 Boolean records (46%) with 926 of the 937
+abstract-level (98.8%) and 504 of the 510 content-level includes (98.8%); 980,692 candidates outside the Boolean
+searches with 296 abstract-level and 112 content-level Subtask 1 includes; 82 (36) includes in neither search.
+
+Venn regions (0.8B mean of seeds; includes abstract level):
+
+| Region | Records | Includes |
+|---|---|---|
+| Boolean only | 22,688 | 11 |
+| Both searches: no model / 0.8B only / 9B only / both | 12,420 / 1,961 / 831 / 4,096 | 45 / 44 / 43 / 794 |
+| Dense only: no model / 0.8B only / 9B only / both | 938,452 / 22,037 / 9,035 / 11,168 | 37 / 12 / 24 / 223 |
+
+**Table tab:subtask1** (abstract level; R@100 / R@1k / R@5k / R@50k / MAP): BM25 (title) 23.0 / 42.5 / 58.0 / 75.4 /
+6.2; BM25 (HyDE) 33.2 / 59.5 / 75.7 / 84.1 / 17.8; MedCPT (HyDE) 39.0 / 66.7 / 84.5 / 93.2 / 17.5; MedCPT (title, the
+dense search) 27.1 / 56.8 / 76.1 / 93.6 / 9.4; PicoJev-0.8B 59.0 / 80.7 / 89.4 / 93.6 / 43.1; PicoJev-9B 62.4 / 84.9 /
+91.3 / 93.6 / 51.7. Against MedCPT (title), Holm over 15: BM25 (title) lower at R@50k (-18.2, p 0.001), R@5k (p 0.03)
+and MAP (p 0.02); BM25 (HyDE) lower at R@50k (-9.5, p 0.002), higher in MAP (+8.4, p 0.03); MedCPT (HyDE) higher at
+R@100 (+11.9) and MAP (+8.1), not significant (p 0.07), equal at R@50k. PicoJev minus the dense order: R@100 +31.9
+[23.6, 40.5] and +35.3 [25.2, 45.0]; all 8 tests p < 0.001.
+
+**Equal reading budget** (abstract level; Boolean 64.1 / 69.0 / 70.0 and 65.0 / 69.3 / 70.0 at 25 / 50 / 100%):
+0.8B dense 71.3 / 77.7 / 82.7, union 71.0 / 77.6 / 82.8; 9B dense 74.6 / 80.4 / 84.2, union 74.7 / 80.5 / 84.5. At
+100%: 0.8B +12.8 [5.6, 19.8], Holm p 0.0499; 9B +14.2 [6.7, 21.5], p 0.037 (HyDE: p 0.07 and 0.02). Without the training
+records +11.5 (p 0.10) and +12.6 (p 0.09). Content level 92.4 and 94.5 against 82.5 (p 0.32, 0.055). 9B at 100%:
+better in 13 reviews, equal in 2, worse in 5. Pools hold 937 / 1,222 / 1,233 of the 1,315 includes.
+
+**Training records among the candidates.** 15,101 of the 980,692 candidates outside the Boolean searches (1.5%; HyDE
+pool 5.2%: the hypothetical study pulls trial reports, which the Cochrane training data are made of); 8,641 with a
+positive training label. Of the 296 includes outside the Boolean search, 56 are training records (44 positives, 12
+negatives). Without them: table values change by -0.1 to +0.9, selections hold +10.0% and +10.9% includes; 0.8B
+selects 76% of the 44 and 80% of the other 240, 9B 84% and 84%.
+
+**Why the Boolean searches missed the 296 includes** (query replay as entry 73, rerun on the title pool): 215 rejected
+by the query's wording (condition or population 75, intervention 49, study design filter 74, several blocks 16, NOT
+filter 1), 48 indexed for MEDLINE after the search date (median 5.5 months in PubMed before it), 33 retrieved by the
+replayed query. HyDE pool: 212 / 49 / 33 of 294. Replay validation unchanged (98.7% of the Boolean sets).
+
+**Number of candidates (val, Subtask 1 training labels).** Title: 82.7 / 87.4 / 89.0 / 90.1% of the abstract-level
+includes at 20k / 50k / 100k / 1M (HyDE: 86.6 / 87.7 / 88.8 / 90.1); Boolean-search includes 92.9 / 98.1 / 98.7 / 99.5
+(HyDE 97.7 / 98.7 / 98.8 / 99.5). The title curve is not flat from 30k on; K = 50,000 was fixed with the HyDE curve.
+
+**Meaning and limits.**
+- The pipeline needs no LLM, and each model has one threshold in the whole paper.
+- The cost is at the threshold: the 0.8B selection is only 7% smaller than the Boolean searches (before 24%), the
+  9B's 40% (46%); the selected includes go from +16% to +15%.
+- **Not pre-declared.** The HyDE search was frozen on 2026-11-28. The title query (entry 84) and the threshold rule
+  were both chosen on 2026-12-16 with the test results on the table; test has now been evaluated under four
+  pool-and-rule combinations, all reported above. On val the title pool is not better (98.1 against 98.7 of the
+  Boolean includes at 50k). The paper states the val numbers of both queries in app:dense-k and keeps the HyDE rows
+  in the table; it has no footnote on the change (user).
+  **Later the same day (user: "entirely remove hyde from the paper"):** the HyDE rows, the comparison query, the
+  prompt figure and the sentence on how K was fixed are out of the paper; BM25 (title) against the dense search with
+  Holm over its own 5 tests: R@50k p < 0.001, MAP 0.005, R@5k 0.006, R@1k 0.016, R@100 0.30. The paper no longer
+  shows that a second query was tried; this entry and paper/NOTES.md are the record.
+- Expert assessment: at first kept on the HyDE pool (lists of 2026-12-14, entry 74); switched the same day (user) to
+  the lists of the one-sentence query (entry 86): 54 records, 38 of them among the 50 the experts have, 16 additional
+  (`scripts/register_title_to_assess.py` -> `runs/register_picojev/title/expert{1,2}_additional.csv`; expert 1 gets
+  the 13 he did not judge in the pilot), 12 of the 50 in neither new list. The first expert judged 19 of the 54 in
+  the pilot (8 include, 4 exclude, 7 undecided).
+

@@ -15,13 +15,14 @@ Each missed record gets one failure mode:
   "condition/population", "intervention", "study design", or "several blocks" when it fails more than one.
 Outputs: results/boolean_replay/failure_modes.csv (per record) and failure_modes_table.csv (counts per list).
 """
+import os
 import re
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "results/boolean_replay"
+OUT = ROOT / "results/boolean_replay" / ("title" if os.environ.get("DENSE_POOL") == "title" else "")  # as boolean_replay.py
 TOPICS = ROOT / "data/raw/tar2019/test/topics"
 
 # block line -> concept, read off each query (line numbers count non-empty query lines)

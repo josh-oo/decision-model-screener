@@ -1,0 +1,31 @@
+rank,pmid,p,title_dense_rank,hyde_dense_rank,rank_in_hyde_list,title
+1,22080492,0.9741,13581,565,1,"Mobile Assessment and Treatment for Schizophrenia (MATS): a pilot trial of an interactive text-messaging intervention for medication adherence, socialization, and auditory hallucinations."
+2,31244692,0.9699,2382,33020,2,"Evaluation of the Combined Treatment Approach ""Robin"" (Standardized Manual and Smartphone App) for Adolescents at Clinical High Risk for Psychosis."
+3,37633159,0.968,15173,30144,3,A pilot study to investigate the efficacy and tolerability of lesion network guided transcranial electrical stimulation in outpatients with psychosis spectrum illness.
+4,34128812,0.9668,2516,57085,,Preliminary Outcomes of an Ecological Momentary Intervention for Social Functioning in Schizophrenia: Pre-Post Study of the Motivation and Skills Support App.
+5,8824104,0.9666,19746,75834,,Computerized medication instruction for psychiatric inpatients admitted for acute care.
+6,37389933,0.9656,20829,25919,4,"m-RESIST, a Mobile Therapeutic Intervention for Treatment-Resistant Schizophrenia: Feasibility, Acceptability, and Usability Study."
+7,37742702,0.9645,1312,9374,5,"Automated virtual reality cognitive therapy versus virtual reality mental relaxation therapy for the treatment of persistent persecutory delusions in patients with psychosis (THRIVE): a parallel-group, single-blind, randomised controlled trial in England with mediation analyses."
+8,32613525,0.9636,7782,25156,6,Development and Initial Testing of an mHealth Transitions of Care Intervention for Adults with Schizophrenia-Spectrum Disorders Immediately Following a Psychiatric Hospitalization.
+9,19996727,0.9636,3659,77,7,A preliminary controlled trial of cognitive behavioral therapy in clozapine-resistant schizophrenia.
+10,38054696,0.9635,14862,666755,,"Safety, tolerability, and pharmacokinetics of JX11502MA in Chinese healthy subjects: a first-in-human, randomized, double-blind, placebo-controlled study following single-dose administration."
+11,22346070,0.9635,1975,5494,8,Barriers to yoga therapy as an add-on treatment for schizophrenia in India.
+12,38215157,0.9631,3466,46335,9,A Phone Pal to overcome social isolation in patients with psychosis-Findings from a feasibility trial.
+13,23445268,0.9626,2995,32807,10,Social cognition training as an intervention for improving functional outcome in first-episode psychosis: a feasibility study.
+14,33258792,0.9624,7599,1550,11,Mobile-Assisted Cognitive Behavioral Therapy for Negative Symptoms: Open Single-Arm Trial With Schizophrenia Patients.
+15,24609454,0.9618,7251,6010,12,"Feasibility, acceptability, and preliminary efficacy of a smartphone intervention for schizophrenia."
+16,29131826,0.9615,32418,129003,,"An interactive sports video game as an intervention for rehabilitation of community-living patients with schizophrenia: A controlled, single-blind, crossover study."
+17,34785541,0.9613,13409,44122,13,'Care co-ordinator in my pocket': a feasibility study of mobile assessment and therapy for psychosis (TechCare).
+18,15180778,0.9611,4595,2723,14,Delivering cognitive therapy to people with psychosis in a community mental health setting: an effectiveness study.
+19,21268414,0.9601,1113,8528,15,[A trial to measure the effectiveness of an intervention in the assessment and rehabilitation of cognitive functions in psychotic individuals].
+20,25802533,0.9597,12274,4813,16,The effectiveness of computerized cognitive rehabilitation training program in improving cognitive abilities of schizophrenia clients.
+21,36279833,0.9591,2395,31603,17,Motivational interviewing for loved ones: Randomized controlled trial of brief training for first episode psychosis caregivers.
+22,34030579,0.9585,10011,19485,18,Effects of Pilates-Based Exercises on Functional Capacity and Mental Health in Individuals with Schizophrenia: A Pilot Study.
+23,32264985,0.9575,1734,343,19,iMAgery focused psychological therapy for persecutory delusions in PSychosis (iMAPS): a multiple baseline experimental case series.
+24,36032242,0.9573,1691,5903,20,Predicting symptom response and engagement in a digital intervention among individuals with schizophrenia and related psychoses.
+25,25267937,0.9565,26414,93691,,"A novel, online social cognitive training program for young adults with schizophrenia: A pilot study."
+26,23471087,0.9564,43855,726539,,An open-label pilot trial of alpha-lipoic acid for weight loss in patients with schizophrenia without diabetes.
+27,35634965,0.9554,5931,141762,,Relapse prevention through health technology program reduces hospitalization in schizophrenia.
+28,31681100,0.9552,36202,18966,21,Effectiveness of Electroacupuncture and Electroconvulsive Therapy as Additional Treatment in Hospitalized Patients With Schizophrenia: A Retrospective Controlled Study.
+29,34916970,0.9549,1260,47325,22,Volunteering via Smart-Phone for People With Psychosis-Protocol of a Feasibility Trial.
+30,27570900,0.9547,3341,5667,23,Practical Implications of Metacognitively Oriented Psychotherapy in Psychosis: Findings From a Pilot Study.
