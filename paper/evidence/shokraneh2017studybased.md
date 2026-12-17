@@ -7,9 +7,8 @@ Highlights". Retrieved 2026-12-14.
 
 ## Supports (our text)
 
-- sections/search.tex (Expert assessment): "Such a register keeps one record per study and links all reports of the
-  study to it; filling it is the same task as in a review, screening the records of a search for eligible studies
-  \citep{shokraneh2017studybased}."
+- sections/search.tex (Expert assessment): "Updating the register requires title and abstract screening comparable to
+  screening for a review~\citep{shokraneh2017studybased}."
 
 ## Excerpts (verbatim)
 
