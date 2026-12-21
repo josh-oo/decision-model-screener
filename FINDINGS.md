@@ -388,6 +388,11 @@ Main points:
     instead of 54, 18 new; of the first expert's pilot decisions 13 remain (5 include, 3 exclude, 5 undecided; with
     the filter 19: 8 / 4 / 7). The pilot never judged a record without trial words, so it cannot say what the filter
     removed.
+79. **SYNERGY+ test against each ASReview configuration instead of the per-review best of three (entry 89, nothing
+    re-scored):** the best of three is our oracle, not reported by the SYNERGY+ authors, and leaves the paper (user,
+    2026-12-21). Holm over 18: MAP 9B and 4B significantly above TF-IDF, mxbai and e5 (+11.6 to +15.7), 0.8B on par;
+    WSS@95 9B significantly above TF-IDF and e5 (+13.1 each), +6.3 over mxbai not significant (.33), 4B and 0.8B
+    significant against none.
 
 ## Common setup
 
@@ -5088,3 +5093,35 @@ decisions (`results/register_picojev/pilot30_decisions.csv`: 14 include, 5 exclu
   (`runs/register_picojev/email_to_experts.txt`) names the new files and counts.
 - Paper: `search.tex` "Expert assessment" no longer has the filter sentence; 5,779 / 6,384 unmatched candidates, 7
   shared, 53 records.
+
+## 89. SYNERGY+ test: PicoJev against each ASReview configuration instead of the per-review best of three (2026-12-21)
+
+**What was run.** No scoring. The user dropped "ASReview best of three" from Table tab:synergy: the per-review best of
+the three ASReview configurations (entries 58, 78) is our construction, an oracle that van der Kuil et al. 2026 do not
+report (their Table 5 gives each configuration separately). PicoJev is now tested against each of the three, ELAS-u4
+(TF-IDF), ELAS-h3 (mxbai) and ELAS-l2 (e5). One factor changed: the comparison. Values, records (23 test reviews,
+33,001 records, content-level labels) and test procedure as in entries 78 and 80: paired bootstrap 95% CI over
+reviews, randomization p, Holm over the 18 tests of each variant (3 sizes x 3 configurations x 2 metrics).
+[scripts/synergyplus_vs_each_asreview.py](scripts/synergyplus_vs_each_asreview.py) reads
+`results/leakage_search_synergy/title/synergy_per_review.csv` and writes `results/synergy_test/asreview_each_tests.csv`.
+(A first version the same day tested only against mxbai, the strongest on both means; the user asked for all three.)
+
+**Result (PicoJev − ASReview, mean over the 23 reviews; Holm-corrected p over 18).**
+
+| Metric | Size | vs TF-IDF | vs mxbai | vs e5 |
+|---|---|---|---|---|
+| MAP | 0.8B | +1.2 (1.0) | −1.8 (1.0) | +1.7 (1.0) |
+| MAP | 4B | +14.6 (.008) | +11.6 (.0495) | +15.1 (.01) |
+| MAP | 9B | +15.2 (.002) | +12.2 (.02) | +15.7 (.005) |
+| WSS@95 | 0.8B | −0.9 (1.0) | −7.7 (.48) | −1.0 (1.0) |
+| WSS@95 | 4B | +8.0 (.48) | +1.2 (1.0) | +7.9 (.33) |
+| WSS@95 | 9B | +13.1 (.01) | +6.3 (.33) | +13.1 (<.001) |
+
+Without the training records of the final models (entry 80) the same tests are significant (4B vs mxbai MAP .044).
+The same day the user dropped the OneJev rows from the table; the largest change of a remaining value without the
+training records is PicoJev-4B MAP +0.34 (was 0.6, OneJev-9B).
+
+**Meaning.** In MAP, PicoJev-4B and 9B rank above every published ASReview configuration, 4B only just against mxbai
+after Holm; 0.8B is on par. In WSS@95 only 9B is significantly ahead, of TF-IDF and e5; against the best of three the
+0.8B gap was significant (Holm .043 over 6), against each single configuration it is not. Paper: Appendix
+app:synergy, table row and caption clause removed, text reports the tests against each configuration.
