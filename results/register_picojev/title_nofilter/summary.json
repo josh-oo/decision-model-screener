@@ -1,0 +1,97 @@
+{
+  "PicoJev-0.8B": {
+    "kept_p>=0.5": 12267,
+    "kept_linked": 6488,
+    "kept_not_linked": 5779,
+    "list_p_min": 0.9611,
+    "list_with_trial_words": 18,
+    "same_as_filtered_list": 18,
+    "left": [
+      "21268414",
+      "25802533",
+      "36279833",
+      "34030579",
+      "32264985",
+      "36032242",
+      "25267937",
+      "23471087",
+      "35634965",
+      "31681100",
+      "34916970",
+      "27570900"
+    ],
+    "entered": [
+      "25540798",
+      "36428074",
+      "28740808",
+      "35858205",
+      "25558250",
+      "33155986",
+      "26987871",
+      "21111297",
+      "25799999",
+      "36064231",
+      "31879442",
+      "39281321"
+    ],
+    "pilot_decisions_in_list": {
+      "dubbio": 5,
+      "exclude": 3,
+      "include": 2
+    }
+  },
+  "PicoJev-9B": {
+    "kept_p>=0.5": 13219,
+    "kept_linked": 6835,
+    "kept_not_linked": 6384,
+    "list_p_min": 0.978,
+    "list_with_trial_words": 23,
+    "same_as_filtered_list": 23,
+    "left": [
+      "17711366",
+      "38680994",
+      "5654138",
+      "7803318",
+      "29387022",
+      "22345836",
+      "33587401"
+    ],
+    "entered": [
+      "15701103",
+      "26987871",
+      "31382937",
+      "15627854",
+      "24236272",
+      "24600481",
+      "20022120"
+    ],
+    "pilot_decisions_in_list": {
+      "dubbio": 4,
+      "include": 4
+    }
+  },
+  "expert2_assessment": {
+    "records": 53,
+    "rows_of_the_PicoJev-0.8B_list": 30,
+    "without_abstract": 3
+  },
+  "expert1_assessment": {
+    "records": 40,
+    "rows_of_the_PicoJev-0.8B_list": 20,
+    "without_abstract": 2
+  },
+  "union": {
+    "records": 53,
+    "shared": 7,
+    "with_trial_words": 35,
+    "in_filtered_lists": 35,
+    "new": 18,
+    "filtered_records_no_longer_listed": 19,
+    "judged_in_pilot": 13,
+    "pilot_decisions": {
+      "dubbio": 5,
+      "exclude": 3,
+      "include": 5
+    }
+  }
+}

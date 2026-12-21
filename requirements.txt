@@ -8,4 +8,5 @@ matplotlib
 ipykernel
 synergy-dataset==2.2  # the SYNERGY+ train/test split ships with the package
 gepa==0.1.4
+openpyxl               # Excel files for the experts, scripts/register_nofilter_to_assess.py
 splink==5.0.0          # probabilistic record linkage (Fellegi-Sunter), scripts/splink_register_check.py

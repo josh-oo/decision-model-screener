@@ -382,6 +382,12 @@ Main points:
     includes (+14.5% and +15.7% over 937). Equal budget at 100%: +12.8 (Holm p 0.050) and +14.2 (p 0.04); without the
     training records neither is significant. The title query and the rule were both chosen after test results were
     known; the expert lists move to the one-sentence query (entry 86), 16 more records to judge.
+78. **Expert lists without the trial-word filter (entry 88, register, no labels):** the pilot's keyword filter is
+    dropped (user, 2026-12-17); the lists are each model's top 30 of the unmatched candidates. 12 (0.8B) and 7 (9B) of
+    the 30 change, all records without trial wording (mostly pilot, feasibility and pre-post studies). 53 records
+    instead of 54, 18 new; of the first expert's pilot decisions 13 remain (5 include, 3 exclude, 5 undecided; with
+    the filter 19: 8 / 4 / 7). The pilot never judged a record without trial words, so it cannot say what the filter
+    removed.
 
 ## Common setup
 
@@ -5031,3 +5037,54 @@ includes at 20k / 50k / 100k / 1M (HyDE: 86.6 / 87.7 / 88.8 / 90.1); Boolean-sea
   the 13 he did not judge in the pilot), 12 of the 50 in neither new list. The first expert judged 19 of the 54 in
   the pilot (8 include, 4 exclude, 7 undecided).
 
+
+## 88. Expert lists without the trial-word filter (2026-12-17)
+
+**What was run.** The selection of the 30 records per model for the expert assessment (entry 86: top 50,000 of the
+one-sentence query, P ≥ 0.5, not linked to a register report, highest P first) without the last step of the pilot,
+the keyword filter (title or abstract matches `random|controlled trial|placebo|double.blind|single.blind|\btrial\b`,
+`register_picojev.TRIAL`). The filter came from the pilot's report code (`scripts/gepa_pubmed_search.py`, list
+"possible misses") and was carried over "as the pilot"; no reason for it is recorded. Dropped at the user's request
+(2026-12-17): it is a hand-written rule on top of the model, and the criteria already ask for randomised trials. No
+new scoring; one factor changed. `scripts/register_nofilter_to_assess.py` -> `results/register_picojev/title_nofilter/`
+(`top30_PicoJev-{0.8B,9B}.csv`, `lists_for_experts.csv`, `summary.json`). No labels beyond the first expert's 30 pilot
+decisions (`results/register_picojev/pilot30_decisions.csv`: 14 include, 5 exclude, 11 undecided).
+
+**Result.**
+
+| | PicoJev-0.8B | PicoJev-9B | Both lists |
+|---|---|---|---|
+| Candidates with P ≥ 0.5, not linked to the register | 5,779 | 6,384 | |
+| of them with trial words (the filtered pool, entry 86) | 2,553 (44%) | 2,530 (40%) | |
+| Top 30 without the filter: with trial words (stay) | 18 | 23 | 35 |
+| enter (no trial words) / leave | 12 / 12 | 7 / 7 | 18 / 19 |
+| P of the 30th record (with the filter) | 0.961 (0.955) | 0.978 (0.976) | |
+| Rank of the filtered list's 30th record without the filter | 55 | 37 | |
+| Records (shared) | 30 | 30 | 53 (7); filtered 54 (6) |
+| Pilot decisions in the list, include / exclude / undecided | 2 / 3 / 5 | 4 / 0 / 4 | 5 / 3 / 5 (13 judged) |
+| the same with the filter | 4 / 4 / 6 | 5 / 0 / 5 | 8 / 4 / 7 (19 judged) |
+
+- The entering records are mostly intervention studies in schizophrenia without a control group named in the record:
+  pilot, feasibility and pre-post studies (e.g. "Exercise as an intervention for first-episode psychosis: a feasibility
+  study", in both lists). A few may be controlled studies that the pattern misses ("Animal-assisted therapy
+  ameliorates anhedonia in schizophrenia patients. A controlled pilot study", 9B rank 25).
+- Six judged records leave, all from the bottom of the filtered lists: 0.8B PMID 36279833 (include, rank 21 → 34),
+  32264985 (include, 23 → 42), 34916970 (undecided, 29 → 54), 27570900 (exclude, 30 → 55); 9B 38680994 (include,
+  25 → 32), 7803318 (undecided, 27 → 34).
+- None of the 18 entering records was judged: the pilot list was built with the same filter, so the pilot holds no
+  record without trial words and cannot say whether the filter removed eligible studies.
+
+**Meaning.**
+
+- The lists are now the pipeline's own output (dense search, model, record linkage), with no keyword rule.
+- The models put records without trial wording among their top 30 unmatched candidates (12 of 30 for 0.8B, 7 for 9B):
+  topic and intervention weigh more than the study design. The experts' yield will show how many of these are
+  eligible; a lower yield than the filtered lists would have had is possible.
+- Files for the experts (not committed): `runs/register_picojev/title_nofilter/expert2_assessment.{csv,xlsx}` (53
+  records, rows 1 to 30 the PicoJev-0.8B list, 3 without abstract) and `expert1_assessment.{csv,xlsx}` (the 40 records
+  not judged in the pilot, rows 1 to 20 the PicoJev-0.8B list); columns as before without `decision_after_full_text`
+  (user, same day). They replace `runs/register_picojev/expert{1,2}_assessment.csv`
+  (50 / 34 records, HyDE pool) and `title/expert{1,2}_additional.csv`; none of those was sent. The email draft
+  (`runs/register_picojev/email_to_experts.txt`) names the new files and counts.
+- Paper: `search.tex` "Expert assessment" no longer has the filter sentence; 5,779 / 6,384 unmatched candidates, 7
+  shared, 53 records.
