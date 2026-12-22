@@ -1,0 +1,54 @@
+{
+ "all_53": {
+  "n": 53,
+  "expert1_abstract_include": 40,
+  "expert2_abstract_include": 35,
+  "both_include": 34,
+  "both_exclude": 12,
+  "only_expert1": 6,
+  "only_expert2": 1,
+  "agreement": 0.868,
+  "cohen_kappa": 0.684,
+  "cohen_kappa_ci95": [
+   0.447,
+   0.877
+  ]
+ },
+ "PicoJev-0.8B": {
+  "n": 30,
+  "expert1_abstract_include": 20,
+  "expert2_abstract_include": 16,
+  "both_include": 15,
+  "both_exclude": 9,
+  "only_expert1": 5,
+  "only_expert2": 1,
+  "agreement": 0.8,
+  "cohen_kappa": 0.591,
+  "cohen_kappa_ci95": [
+   0.286,
+   0.862
+  ]
+ },
+ "PicoJev-9B": {
+  "n": 30,
+  "expert1_abstract_include": 27,
+  "expert2_abstract_include": 24,
+  "both_include": 24,
+  "both_exclude": 3,
+  "only_expert1": 3,
+  "only_expert2": 0,
+  "agreement": 0.9,
+  "cohen_kappa": 0.615,
+  "cohen_kappa_ci95": [
+   0.0,
+   1.0
+  ]
+ },
+ "expert1_decisions": {
+  "include": 33,
+  "maybe": 2,
+  "dubbio": 5,
+  "exclude": 13
+ },
+ "expert1_includes_with_check_full_text": 21
+}

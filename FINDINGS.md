@@ -393,6 +393,14 @@ Main points:
     2026-12-21). Holm over 18: MAP 9B and 4B significantly above TF-IDF, mxbai and e5 (+11.6 to +15.7), 0.8B on par;
     WSS@95 9B significantly above TF-IDF and e5 (+13.1 each), +6.3 over mxbai not significant (.33), 4B and 0.8B
     significant against none.
+80. **Zero-shot Qwen3-Reranker-8B on all 31 test reviews (entry 90):** the 11 non-intervention test reviews scored
+    (2026-12-22, same revision and settings), so the empty row of tab:reranker is filled: abstract / content MAP
+    43.3 / 38.2, WSS@95% 69.9 / 78.5, TNR@95% 78.3 / 85.7, 41 rec/s; below its fine-tuned version and PicoJev-9B on
+    every metric, MAP slightly below the zero-shot 4B (43.5). Markers (PicoJev vs fine-tuned reranker) unchanged.
+81. **Expert assessment, both experts (entry 91, register, 53 records):** agreement on the abstract-level decision 46
+    of 53 (kappa 0.68, 95% CI [0.45, 0.88]). Both exclude 12 (0.8B list 9 of 30, 9B list 3 of 30), all not randomised, 10 single-group.
+    Of the 11 clear includes that expert 2 did not find in the register (0.8B 4, 9B 8, 1 shared), expert 1 keeps 10
+    at abstract level. Only expert 2 checked the register.
 
 ## Common setup
 
@@ -4293,8 +4301,8 @@ seeds), Holm over the 18 comparisons → `results/reranker_ablation/markers_test
 a column `rec/s test` in `summary.csv` (mean over the 31 test reviews of the per-review speed, seed 1). The val files
 (`markers_val.csv`, `rows.tex`), `paired.csv` and `per_review.csv` are byte-identical to before. Scores: the cached
 vLLM test scores of entries 46 and 51 (each frozen model scored once on test). Fine-tuned Reranker-0.6B and
-PicoJev-0.8B: 3 seeds; 4B, 8B, 9B: one run. Zero-shot Reranker-8B has no score on the 11 non-intervention test reviews
-(scoring stopped 2026-12-03), so its test row is empty.
+PicoJev-0.8B: 3 seeds; 4B, 8B, 9B: one run. Zero-shot Reranker-8B had no score on the 11 non-intervention test reviews
+(scoring stopped 2026-12-03), so its test row was empty; filled 2026-12-22 (entry 90).
 
 **Result** (PicoJev − fine-tuned reranker, 31 test reviews, content level 28; reviews where PicoJev is better; Holm p):
 
@@ -5125,3 +5133,62 @@ training records is PicoJev-4B MAP +0.34 (was 0.6, OneJev-9B).
 after Holm; 0.8B is on par. In WSS@95 only 9B is significantly ahead, of TF-IDF and e5; against the best of three the
 0.8B gap was significant (Holm .043 over 6), against each single configuration it is not. Paper: Appendix
 app:synergy, table row and caption clause removed, text reports the tests against each configuration.
+
+## 90. Zero-shot Qwen3-Reranker-8B on the 11 non-intervention test reviews (2026-12-22)
+
+**What was run** (user, 2026-12-22: fill the empty Reranker-8B row of tab:reranker). The zero-shot reranker had val
+and the 20 intervention test reviews (2026-12-01, `runs/baseline-reranker8b.sh`); its scoring of `test_other` was
+stopped then because the table was val-only. [runs/baseline-reranker8b-test-other.sh](runs/baseline-reranker8b-test-other.sh)
+scored the other 11 test reviews on GPU 1 (15:58 to 16:14 UTC): Qwen/Qwen3-Reranker-8B revision
+`77d193c791ed757ca307ee72715aa132723da912`, same prompt and settings as before. 40,425 records in 11 reviews (as the
+fine-tuned reranker's file), no failed call, 0 truncated. Numbers: [scripts/reranker_ablation.py](scripts/reranker_ablation.py)
+(cached scores) -> `results/reranker_ablation/rows_test.tex`, `summary.csv`, `paired.csv`. Labels: CLEF TAR abstract
+and content level; 31 test reviews (content 28). The zero-shot reranker is not chosen or tuned on anything; this is
+the same model on more reviews, not a second evaluation of a configuration.
+
+**Result (31 test reviews, abstract / content).** MAP 43.3 / 38.2, WSS@95% 69.9 / 78.5, TNR@95% 78.3 / 85.7, 41
+rec/s (mean of the per-review speed). Fine-tuned Reranker-8B 57.6 / 56.4, 75.7 / 84.3, 84.7 / 91.7; PicoJev-9B 60.7 /
+59.4, 76.6 / 84.6, 85.5 / 92.0. Zero-shot Reranker-4B: MAP 43.5 / 39.3. `markers_test.csv`, `markers_val.csv`,
+`rows.tex` are byte-identical to before; `paired.csv` only gains the zero-shot 8B rows (vs untrained OneJev-9B, not
+in the paper).
+
+**Meaning.** The 8B reranker zero-shot ranks no better than the 4B on test (on val it was below the 4B in MAP too:
+45.7 vs 52.9); fine-tuning with our recipe adds 14.3 / 18.2 MAP. Paper: row of tab:reranker filled, TODO removed;
+bold values unchanged.
+
+## 91. Expert assessment: second expert returned, agreement (2026-12-22)
+
+**What was run.** No model run. The register lists of entry 88 (53 records: top 30 of PicoJev-0.8B seed 1 and of
+PicoJev-9B among the candidates not linked to the register, 7 shared) judged by title and abstract by two experts who
+work with the register. Expert 2 (returned 2026-12-17, NOTES 2026-12-17): 12 include, 23 full text needed, 18
+exclude; for includes the register check (11 checked and not in the register). Expert 1 (the pilot expert, returned
+2026-12-22): 40 records on the sheet, the other 13 from the pilot (entry 88). Coding (NOTES 2026-12-17): a record is an
+abstract-level include when the expert includes it or cannot exclude it from title and abstract (expert 2 "full text
+needed", expert 1 "maybe" and pilot "dubbio"). Expert 1's sheet has no full-text category (21 of the expert's 33 includes say
+"Check full text") and an empty register column, so only the abstract-level label is compared and the register check
+is expert 2's alone. [scripts/register_expert1_decisions.py](scripts/register_expert1_decisions.py) ->
+`results/register_picojev/title_nofilter/expert1_decisions.csv`, `agreement.json`.
+
+**Result.**
+
+| | 53 records | 0.8B list (30) | 9B list (30) |
+|---|---|---|---|
+| Abstract-level include, expert 1 / expert 2 | 40 / 35 | 20 / 16 | 27 / 24 |
+| Excluded by both | 12 | 9 | 3 |
+| Agreement (kappa, 95% CI) | 46 (0.68 [0.45, 0.88]) | 24 (0.59 [0.29, 0.86]) | 27 (0.62 [0.00, 1.00]) |
+| Expert 2 include, not in register | 11 | 4 | 8 |
+| of these, expert 1 abstract-level include | 10 | 3 | 8 |
+
+CIs: percentile bootstrap over records, 100,000 resamples, seed 0 (`agreement.json`, `cohen_kappa_ci95`); the
+per-list intervals are too wide to use (3 joint excludes on the 9B list). None of the 12 joint excludes is on both lists; by expert 2's notes all 12 are not randomised, 10 single-group, 2 with
+groups not randomly allocated (different regions, different populations). Disagreements: 6 times expert 1 keeps a
+record (include or dubbio) that expert 2 excludes with a design reason from the abstract (patients chose treatment,
+allocation by therapist availability, different regions, no control group, single-group feasibility, cross-over in one
+group); once the reverse (pilot exclude, expert 2 include, PMID 38054696, also one of the 11 missing from the register).
+
+**Meaning.** The experts disagree mostly on how strictly the abstract must show randomisation; the joint excludes
+are model errors on study design, 3 times as many for the 0.8B list as for the 9B list. The 11 records missing from
+the register hold up with the second expert (10 of 11). Open, as before: absence from the register is not shown to be
+a miss of the register's Boolean search, and the full-text-needed records have no register check. Paper:
+`search.tex` result paragraph with both experts, out of `\wip`; register check in the passive ("For each included record, it is checked ..."; user,
+2026-12-22), the 11 as "included records missing from the register", the twelfth record not mentioned.
