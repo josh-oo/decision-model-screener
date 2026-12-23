@@ -401,6 +401,10 @@ Main points:
     of 53 (kappa 0.68, 95% CI [0.45, 0.88]). Both exclude 12 (0.8B list 9 of 30, 9B list 3 of 30), all not randomised, 10 single-group.
     Of the 11 clear includes that expert 2 did not find in the register (0.8B 4, 9B 8, 1 shared), expert 1 keeps 10
     at abstract level. Only expert 2 checked the register.
+82. **Why MAP is low on the qualitative reviews (entry 92, cached scores, post hoc, nothing re-scored):** one of the two,
+    CD011558, has 2 abstract-level includes among 2,168 records, and no system exceeds MAP 7 on it. 51 more records
+    are on its Cochrane "awaiting assessment" list but labelled 0; 7 of them are in the 9B's top 10. On the other
+    review (CD011787, 111 includes) MAP is 47 to 54 for PicoJev, 57 for Jev, 53 for LGAR.
 
 ## Common setup
 
@@ -5192,3 +5196,38 @@ the register hold up with the second expert (10 of 11). Open, as before: absence
 a miss of the register's Boolean search, and the full-text-needed records have no register check. Paper:
 `search.tex` result paragraph with both experts, out of `\wip`; register check in the passive ("For each included record, it is checked ..."; user,
 2026-12-22), the 11 as "included records missing from the register", the twelfth record not mentioned.
+
+## 92. Why MAP is low on the qualitative test reviews (2026-12-23)
+
+**What.** A post-hoc reading of cached test scores for the paper (user question: why do qualitative and prognosis
+reviews work less well?). Nothing is re-scored and nothing is chosen from it; the reported scores and labels are
+unchanged. Script: [scripts/qualitative_cd011558.py](scripts/qualitative_cd011558.py) on `results/error_analysis/records.csv`
+(entry 55) -> `results/error_analysis/cd011558.csv`. Per-review scores: `results/test_all/per_review.csv`.
+
+**Result.** Abstract-level MAP per review:
+
+| Review | Type | Includes | 0.8B / 4B / 9B | Jev | LGAR |
+|---|---|---|---|---|---|
+| CD011787 | qualitative | 111 | 46.7 / 51.5 / 54.4 | 56.8 | 53.1 |
+| CD011558 | qualitative | 2 | 2.8 / 6.8 / 4.3 | 2.6 | 3.3 |
+| CD012661 | prognosis | 192 | 57.3 / 60.7 / 63.2 | 60.1 | 67.9 |
+
+CD011558 (2,168 records): both includes are on the Cochrane *excluded* list (excluded after full text), so the review
+has no content-level include. 51 other records are on the Cochrane *awaiting assessment* list and labelled 0 in CLEF.
+
+| | 0.8B (seed-mean score) | 4B | 9B | Jev |
+|---|---|---|---|---|
+| Ranks of the 2 includes | 20, 285 | 8, 175 | 13, 226 | 26, 214 |
+| Awaiting records in the top 10 / 50 / 100 | 8 / 23 / 33 | 5 / 22 / 34 | 7 / 20 / 33 | 6 / 21 / 32 |
+| AP with the CLEF labels | 2.9 | 6.8 | 4.3 | 2.4 |
+| AP if the 51 counted as includes | 44.8 | 42.9 | 44.5 | 40.6 |
+
+AP here can differ slightly from the main table: 0.8B is one ranking by the mean score of 3 seeds, not the mean AP of
+the seeds, and Jev has tied scores.
+
+**Meaning.** The low qualitative MAP (24.8 to 29.3 for PicoJev) comes largely from the labels of one review, for every
+system; it is no evidence that PicoJev fails on qualitative reviews (WSS@95% of the 4B and 9B there: 84.2, the best of
+the column). Awaiting assessment means undecided, so the relabelled AP only shows how sensitive the score is; it is
+not a corrected result and is not in the paper. Prognosis is one review: LGAR is ahead, but this is no evidence about
+the type. That few prognosis (14) and qualitative (1) reviews are in the training data was not tested as a cause.
+Paper: two sentences at the end of "Comparison with baselines" (`results.tex`).
