@@ -121,4 +121,7 @@ tex.append("\\end{groupplot}")
 tex.append("\\end{tikzpicture}")
 tex.append("")
 for d_ in ("paper/figures", "paper/latex/figures"):
-    (ROOT / d_ / "class_hist_test.tex").write_text("\n".join(tex))
+    txt = "\n".join(tex)
+    if "latex" in d_:   # the paper copy has no comments (user 2026-12-23)
+        txt = "\n".join(l for l in txt.split("\n") if not l.lstrip().startswith("%"))
+    (ROOT / d_ / "class_hist_test.tex").write_text(txt)

@@ -92,7 +92,8 @@ tex = (rf"""% Dense search recall vs number of candidates K, 17 CLEF TAR 2019 va
 \end{{tikzpicture}}
 """)
 for t in TEXS if QUERY == "title" else []:
-    t.write_text(tex)
+    # the paper copy (paper/latex) has no comments (user 2026-12-23)
+    t.write_text("\n".join(l for l in tex.split("\n") if not l.lstrip().startswith("%")) if "latex" in t.parts else tex)
 for k, a, c, ab, cb in rows:
     if k in (1000, 5000, 10000, 20000, 30000, 40000, 50000, 70000, 100000, 200000, 1000000):
         print(f"K={k:>9,}  Subtask 1: abs {100 * a:5.1f}  content {100 * c:5.1f}   Boolean includes: abs {100 * ab:5.1f}  "

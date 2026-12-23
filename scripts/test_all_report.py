@@ -268,7 +268,10 @@ tex += ["\\end{groupplot}",
         "\\tikz\\draw[ctext, fill=white, line width=0.9pt] (0,0) circle (1.8pt);\\hspace{4pt}OneJev (base)};",
         "\\end{tikzpicture}", ""]
 for d_ in ("paper/figures", "paper/latex/figures"):   # paper/figures = source copy; paper/latex = the paper (submodule)
-    (ROOT / d_ / "pareto_test.tex").write_text("\n".join(tex))
+    txt = "\n".join(tex)
+    if "latex" in d_:   # the paper copy has no comments (user 2026-12-23)
+        txt = "\n".join(l for l in txt.split("\n") if not l.lstrip().startswith("%"))
+    (ROOT / d_ / "pareto_test.tex").write_text(txt)
 (OUT / "report.md").write_text("\n".join(md))
 print("\n".join(md))
 print({k: round(v) for k, v in pspeed.items()}, "pyramid", CHOSEN, pm.loc[CHOSEN].round(1).to_dict())
