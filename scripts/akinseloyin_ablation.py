@@ -14,7 +14,7 @@ vs untrained OneJev of the same size, both with their questions, paired randomiz
 3 sizes x 2 levels x 3 metrics (markers.csv). Their questions vs the same model's single question is kept in
 markers_single.csv (Holm over 7 models x 2 levels x 3 metrics), not shown in the table.
 rec/s: single question from speed.jsonl (paper protocol: each review alone, prefix cache reset); their questions from
-the per-review times in runs/critq/eval_akin_<run>_<split>.log (one vLLM instance, chunks of 4,096 pairs, the record as
+the per-review times in runs/critq/logs/eval_akin_<run>_<split>.log (one vLLM instance, chunks of 4,096 pairs, the record as
 the cached prefix; whole seconds). Same GPU and vLLM settings, not the same timing protocol. Mean over the 31
 reviews of the per-review speed, as Table tab:main.
 Their full system (Appendix C of their supplement, abstract level) vs our fine-tuned models: vs_published.csv.
@@ -87,7 +87,7 @@ n_rec = labels.groupby("review_id").size()
 def speed_questions(run):
     rps = {}
     for sp in SPLITS:
-        for rid, _, t in re.findall(r"(CD\d+): (\d+) pairs in (\d+)s", (ROOT / f"runs/critq/eval_akin_{run}_{sp}.log").read_text()):
+        for rid, _, t in re.findall(r"(CD\d+): (\d+) pairs in (\d+)s", (ROOT / f"runs/critq/logs/eval_akin_{run}_{sp}.log").read_text()):
             rps[rid] = n_rec[rid] / max(int(t), 1)
     assert len(rps) == 31, run
     return sum(rps.values()) / len(rps)

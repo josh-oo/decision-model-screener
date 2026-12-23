@@ -31,7 +31,8 @@ def capped_post(*args, **kwargs):
     return r
 
 pubmed.requests.post = capped_post
-reviews, records = data.clef2019("test_other")
+records = [r for r in data.clef2019("test")[1] if r["review_id"] not in data.TEST["Intervention"]]
+reviews = {r["review_id"] for r in records}
 text = pubmed.fetch(sorted({r["pmid"] for r in records}))   # clef2019 already fetched; this only counts
 pmids = {r["pmid"] for r in records}
 empty = sum(1 for p in pmids if not text[p]["title"])

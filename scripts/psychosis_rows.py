@@ -9,7 +9,7 @@ title only). Four splits of 50,000 records (psychosis_0..3), the size the scorer
 
 Meta: label_abstract = label_final = 1 if the PMID is linked to a register study (data/processed/gepa_pubmed/
 registry.jsonl), else -1 (not judged); in_register; cochrane_train = the PMID is a Cochrane stage-1 training record
-(1 = positive, 0 = negative, -1 = not a training record; release/labels/cochrane_records.tsv); dense_rank.
+(1 = positive, 0 = negative, -1 = not a training record; release/labels/stage1_records.tsv); dense_rank.
 
   .venv/bin/python scripts/psychosis_rows.py      -> data/psychosis/rows/benchmark/psychosis_<i>.jsonl (+ .meta.jsonl)
 """
@@ -30,7 +30,7 @@ CHUNK = 50_000
 reg = set()
 for line in open(PROC / "registry.jsonl"):
     reg.update(map(str, json.loads(line)["pmids"]))
-tr = pd.read_csv(ROOT / "release/labels/cochrane_records.tsv", sep="\t", dtype={"pmid": str})
+tr = pd.read_csv(ROOT / "release/labels/stage1_records.tsv", sep="\t", dtype={"pmid": str})
 train = tr.groupby("pmid").label.max().to_dict()   # positive in any training review wins
 
 cands = [json.loads(line) for line in open(PROC / "query__top200000.jsonl")]

@@ -7,7 +7,7 @@
 #    Configs and tokenizers were fetched by day (small files).
 # 2. pilot per model: 2,000 val records (runs/baselines/<name>/vllm_pilot), must give finite and varied scores.
 # 3. full scoring, one model per GPU at a time (clean timings): GPU 0: 9B, 0.8B; GPU 1: 4B, Reranker-4B, Reranker-0.6B.
-#   setsid nohup bash runs/baselines-qwen.sh > runs/baselines/qwen.log 2>&1 &
+#   setsid nohup bash runs/baselines-qwen.sh > runs/baselines/logs/qwen.log 2>&1 &
 # By day, only with the user's OK and capped (AGENTS.md): NOW=1 RATE=2M MODELS="Qwen3-Reranker-0.6B Qwen3.5-0.8B"
 #   (user, 2026-11-29: the two small models, about 3 GB, by day). Finished files (sha256 ok) are not downloaded again.
 set -uo pipefail
@@ -86,7 +86,7 @@ EOF
 
 mkdir -p runs/baselines
 pick() { for m in "$@"; do case " $MODELS " in *" $m "*) echo -n "$m ";; esac; done; }
-score 0 $(pick Qwen3.5-9B Qwen3.5-0.8B) >> runs/baselines/gpu0.log 2>&1 &
-score 1 $(pick Qwen3.5-4B Qwen3-Reranker-4B Qwen3-Reranker-0.6B) >> runs/baselines/gpu1.log 2>&1 &
+score 0 $(pick Qwen3.5-9B Qwen3.5-0.8B) >> runs/baselines/logs/gpu0.log 2>&1 &
+score 1 $(pick Qwen3.5-4B Qwen3-Reranker-4B Qwen3-Reranker-0.6B) >> runs/baselines/logs/gpu1.log 2>&1 &
 wait
 log "all done"

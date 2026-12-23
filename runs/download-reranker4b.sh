@@ -2,7 +2,7 @@
 # Qwen3-Reranker-4B weights by day (user, 2026-11-29: "limited to 5 MB/s"), download only: pinned revision
 # (data/models/_meta/Qwen3-Reranker-4B.json), resumable, LFS sha256 checked. runs/baselines-qwen.sh skips the files
 # once they pass the checksum and scores the model tonight.
-#   setsid nohup bash runs/download-reranker4b.sh > runs/baselines/download-reranker4b.log 2>&1 &
+#   setsid nohup bash runs/download-reranker4b.sh > runs/baselines/logs/download-reranker4b.log 2>&1 &
 set -uo pipefail
 cd "$(dirname "$0")/.."
 n=Qwen3-Reranker-4B RATE=${RATE:-5M}

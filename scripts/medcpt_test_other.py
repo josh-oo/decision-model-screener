@@ -2,7 +2,7 @@
 reviews (DTA 8, qualitative 2, prognosis 1; release split test_other), as scripts/medcpt_rerank.py does for val and the
 Intervention test reviews (same models, pinned revisions, same scoring functions).
 
-- Records and labels: release/screener/data.clef2019("test_other") (every pair of the official qrels, PubMed text from
+- Records and labels: release/screener/data.clef2019("test") without Intervention (every pair of the official qrels, PubMed text from
   the cache; missing abstract: scored on the title). The same 40,425 pairs as benchmark/test_other.
 - Query: the review title from the official CLEF TAR 2019 topic file (Task2/Testing/<type>/topics/<id>, "Title:");
   LGAR's info.json titles are used for the Intervention test reviews, but LGAR has no files for these 11.
@@ -25,7 +25,7 @@ from screener import data  # noqa: E402
 S = M.S
 TOPICS = ROOT / "data/raw/clef_tar_repo/2019-TAR/Task2/Testing"
 
-reviews, recs = data.clef2019("test_other")
+recs = [r for r in data.clef2019("test")[1] if r["review_id"] not in data.TEST["Intervention"]]
 records = pd.DataFrame(recs).rename(columns={"review_id": "review", "label_abstract": "label_abs",
                                              "label_final": "label_content"})
 records["title"], records["abstract"] = records.title.fillna(""), records.abstract.fillna("")

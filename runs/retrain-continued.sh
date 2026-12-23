@@ -3,10 +3,10 @@
 # The 0.8B (3 seeds) is done (runs/stage2-continued.sh). Here: GPU 0: 9B seed 1; GPU 1: 4B seed 1, then the stage-2
 # lr ablation (0.8B, lr 5e-5, seeds 1-3). Val only (PyTorch at the end of training, then merged + vLLM val).
 # Test, dense PubMed scoring and the reranker follow separately.
-#   setsid nohup bash runs/retrain-continued.sh > runs/final/retrain-continued.nohup 2>&1 &   log: runs/final/retrain-continued.log
+#   setsid nohup bash runs/retrain-continued.sh > runs/final/logs/retrain-continued.nohup 2>&1 &   log: runs/final/logs/retrain-continued.log
 set -uo pipefail
 cd "$(dirname "$0")/.."
-ROOT=$PWD; LOG=runs/final/retrain-continued.log
+ROOT=$PWD; LOG=runs/final/logs/retrain-continued.log
 log() { echo "$(date '+%F %T') $1" >> $LOG; }
 export SCREENER_DATA=$ROOT/data/release SCREENER_RUNS=$ROOT/runs/final ONEJEV=$ROOT/external/OneJev HF_HUB_OFFLINE=1
 export CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -17,10 +17,10 @@ cont() { local gpu=$1 size=$2 s=$3 lr2=${4:-1e-4} tag run
   run=${size}_cochrane_lr0.0001_dta${tag}_cont_seed$s
   free_gpu $gpu
   log "GPU $gpu train $run"
-  CUDA_VISIBLE_DEVICES=$gpu .venv/bin/python scripts/stage2_continued.py --size $size --seed $s --lr2 $lr2 > runs/final/retrain-continued.$run.log 2>&1 \
+  CUDA_VISIBLE_DEVICES=$gpu .venv/bin/python scripts/stage2_continued.py --size $size --seed $s --lr2 $lr2 > runs/final/logs/retrain-continued.$run.log 2>&1 \
     || { log "$run FAILED"; return 1; }
   log "GPU $gpu vLLM val $run"
-  CUDA_VISIBLE_DEVICES=$gpu ~/.venvs/vllm/bin/python scripts/score_vllm.py $run --splits val >> runs/final/retrain-continued.$run.log 2>&1 \
+  CUDA_VISIBLE_DEVICES=$gpu ~/.venvs/vllm/bin/python scripts/score_vllm.py $run --splits val >> runs/final/logs/retrain-continued.$run.log 2>&1 \
     && log "$run done" || log "$run vLLM val FAILED"
 }
 (cont 0 9B 1) & P0=$!

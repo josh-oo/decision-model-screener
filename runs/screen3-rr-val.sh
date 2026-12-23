@@ -1,9 +1,9 @@
 #!/bin/bash
 # Three-option task for the rerankers, val only (user 2026-12-04; design paper/NOTES.md 2026-12-04,
 # scripts/screen3_score_reranker.py). Two queues, one per GPU; each waits while its GPU is busy.
-# Pilot: CD010355, Reranker-0.6B zero-shot (runs/screen3/pilot_rr.log, tag _pilot, not used).
-#   setsid nohup bash runs/screen3-rr-val.sh 0 > runs/screen3/rr_val_gpu0.nohup 2>&1 &
-#   setsid nohup bash runs/screen3-rr-val.sh 1 > runs/screen3/rr_val_gpu1.nohup 2>&1 &
+# Pilot: CD010355, Reranker-0.6B zero-shot (runs/screen3/logs/pilot_rr.log, tag _pilot, not used).
+#   setsid nohup bash runs/screen3-rr-val.sh 0 > runs/screen3/logs/rr_val_gpu0.nohup 2>&1 &
+#   setsid nohup bash runs/screen3-rr-val.sh 1 > runs/screen3/logs/rr_val_gpu1.nohup 2>&1 &
 cd "$(dirname "$0")/.."
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=$1 HF_HUB_OFFLINE=1
 FT=runs/reranker_ft; M=data/models
@@ -19,6 +19,6 @@ for pair in $LIST; do
   m=${pair%%:*}; n=${pair##*:}
   while [ "$(nvidia-smi -i $1 --query-compute-apps=pid --format=csv,noheader | wc -l)" -gt 0 ]; do sleep 60; done
   echo "$(date -u '+%F %T') UTC start $n"
-  ~/.venvs/vllm/bin/python scripts/screen3_score_reranker.py $m $n > runs/screen3/val_rr_$n.log 2>&1 || echo "FAILED $n"
+  ~/.venvs/vllm/bin/python scripts/screen3_score_reranker.py $m $n > runs/screen3/logs/val_rr_$n.log 2>&1 || echo "FAILED $n"
 done
 echo "$(date -u '+%F %T') UTC all done"

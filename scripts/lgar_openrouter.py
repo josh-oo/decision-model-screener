@@ -63,7 +63,7 @@ def load(split="test"):
         return records, json.loads(INFO.read_text())
     sys.path.insert(0, str(ROOT / "release"))
     from screener import data
-    _, recs = data.clef2019("test_other")
+    recs = [r for r in data.clef2019("test")[1] if r["review_id"] not in data.TEST["Intervention"]]
     records = pd.DataFrame(recs).rename(columns={"review_id": "review", "label_abstract": "label_abs",
                                                  "label_final": "label_content"})
     records["title"], records["abstract"] = records.title.fillna(""), records.abstract.fillna("")

@@ -3,7 +3,7 @@
 # 1. pins the revision: data/models/_meta/<name>.json (model info) and <name>.tree.json (file list with LFS sha256),
 #    unless they exist; 2. small files (configs, tokenizer) at that revision; 3. weights (*.safetensors) with curl,
 #    capped at RATE, resumable, sha256 checked. Files that pass the checksum are skipped.
-#   setsid nohup bash runs/download-model.sh Qwen/Qwen3-Reranker-8B 6M > runs/baselines/download-Qwen3-Reranker-8B.log 2>&1 &
+#   setsid nohup bash runs/download-model.sh Qwen/Qwen3-Reranker-8B 6M > runs/baselines/logs/download-Qwen3-Reranker-8B.log 2>&1 &
 # (2026-11-29, user: Qwen3-Reranker-8B by day at 6 MB/s)
 set -uo pipefail
 cd "$(dirname "$0")/.."

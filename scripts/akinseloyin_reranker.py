@@ -78,7 +78,7 @@ def single_scores(run):
 def speed_questions(stem):  # mean over the 31 reviews of records / s (per-review times of the scoring run)
     rps = {}
     for sp in SPLITS:
-        f = ROOT / f"runs/critq/{stem}_{sp}.log"
+        f = ROOT / f"runs/critq/logs/{stem}_{sp}.log"
         if f.exists():
             for rid, _, t in re.findall(r"(CD\d+): (\d+) pairs in (\d+)s", f.read_text()):
                 rps[rid] = n_rec[rid] / max(int(t), 1)

@@ -2,7 +2,7 @@
 # Zero-shot Qwen3-Reranker-8B (user, 2026-12-01), same procedure as Reranker-4B in runs/baselines-qwen.sh:
 # pilot on 2,000 val records (must give varied scores), then val + test + test_other once. Weights downloaded
 # 2026-11-29 (runs/download-model.sh, sha256 checked, pinned revision in data/models/_meta/Qwen3-Reranker-8B.json).
-#   setsid nohup bash runs/baseline-reranker8b.sh >> runs/baselines/reranker8b.log 2>&1 &
+#   setsid nohup bash runs/baseline-reranker8b.sh >> runs/baselines/logs/reranker8b.log 2>&1 &
 set -uo pipefail
 cd "$(dirname "$0")/.."
 PY=~/.venvs/vllm/bin/python GPU=${GPU:-0} n=Qwen3-Reranker-8B name=qwen3-reranker-8b

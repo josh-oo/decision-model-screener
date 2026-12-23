@@ -6,10 +6,10 @@
 # Test only after a val sanity gate (vLLM val MAP abs >= 45; all of these models are at 56-66).
 #   GPU 0: 9B val -> reranker seed 3 (train + val) -> test: 9B, reranker seed 3
 #   GPU 1: 4B val -> reranker seeds 1, 2 stage 2 (+ val) -> test: 0.8B seeds 1-3, 4B, reranker seeds 1, 2
-#   setsid nohup bash runs/retrain-test.sh > runs/final/retrain-test.nohup 2>&1 &     log: runs/final/retrain-test.log
+#   setsid nohup bash runs/retrain-test.sh > runs/final/logs/retrain-test.nohup 2>&1 &     log: runs/final/logs/retrain-test.log
 set -uo pipefail
 cd "$(dirname "$0")/.."
-ROOT=$PWD; LOG=runs/final/retrain-test.log
+ROOT=$PWD; LOG=runs/final/logs/retrain-test.log
 log() { echo "$(date '+%F %T') $1" >> $LOG; }
 export SCREENER_DATA=$ROOT/data/release SCREENER_RUNS=$ROOT/runs/final ONEJEV=$ROOT/external/OneJev HF_HUB_OFFLINE=1
 export CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -30,29 +30,29 @@ print(f'val MAP abs {m:.1f}'); sys.exit(0 if m >= 45 else 1)" >> $LOG 2>&1
 ours_val() { local gpu=$1 run=$2
   [ -f runs/final/$run/merged/adapter/config.json ] || { log "$run not trained/merged: FAILED"; return 1; }
   free_gpu $gpu; log "GPU $gpu vLLM val $run"
-  CUDA_VISIBLE_DEVICES=$gpu $VLLM scripts/score_vllm.py $run --splits val >> runs/final/retrain-test.$run.log 2>&1 \
+  CUDA_VISIBLE_DEVICES=$gpu $VLLM scripts/score_vllm.py $run --splits val >> runs/final/logs/retrain-test.$run.log 2>&1 \
     && log "$run val done" || log "$run val FAILED"
 }
 ours_test() { local gpu=$1 run=$2
   val_ok runs/final/$run/vllm/val_scores.jsonl || { log "$run val gate FAILED, test not scored"; return 1; }
   free_gpu $gpu; log "GPU $gpu test $run"
-  CUDA_VISIBLE_DEVICES=$gpu $VLLM scripts/score_vllm.py $run --splits test test_other >> runs/final/retrain-test.$run.log 2>&1 \
+  CUDA_VISIBLE_DEVICES=$gpu $VLLM scripts/score_vllm.py $run --splits test test_other >> runs/final/logs/retrain-test.$run.log 2>&1 \
     && log "$run test done" || log "$run test FAILED"
 }
 rr_train() { local gpu=$1 s=$2
   free_gpu $gpu; log "GPU $gpu reranker 0.6B seed $s train"
-  CUDA_VISIBLE_DEVICES=$gpu .venv/bin/python scripts/train_reranker.py --size 0.6B --seed $s > runs/reranker_ft/train_cont_seed$s.log 2>&1 \
+  CUDA_VISIBLE_DEVICES=$gpu .venv/bin/python scripts/train_reranker.py --size 0.6B --seed $s > runs/reranker_ft/logs/train_cont_seed$s.log 2>&1 \
     || { log "reranker seed $s train FAILED"; return 1; }
   log "GPU $gpu reranker 0.6B seed $s val"
   CUDA_VISIBLE_DEVICES=$gpu $VLLM scripts/score_baseline_vllm.py reranker runs/reranker_ft/qwen3-reranker-0.6b-ft_seed$s/stage2cont/merged \
-    qwen3-reranker-0.6b-ft-cont_seed$s --splits val > runs/reranker_ft/score_cont_seed$s.val.log 2>&1 \
+    qwen3-reranker-0.6b-ft-cont_seed$s --splits val > runs/reranker_ft/logs/score_cont_seed$s.val.log 2>&1 \
     && log "reranker seed $s val done" || log "reranker seed $s val FAILED"
 }
 rr_test() { local gpu=$1 s=$2 name=qwen3-reranker-0.6b-ft-cont_seed$2
   val_ok runs/baselines/$name/vllm/val_scores.jsonl || { log "$name val gate FAILED, test not scored"; return 1; }
   free_gpu $gpu; log "GPU $gpu test $name"
   CUDA_VISIBLE_DEVICES=$gpu $VLLM scripts/score_baseline_vllm.py reranker runs/reranker_ft/qwen3-reranker-0.6b-ft_seed$s/stage2cont/merged \
-    $name --splits test test_other > runs/reranker_ft/score_cont_seed$s.test.log 2>&1 && log "$name test done" || log "$name test FAILED"
+    $name --splits test test_other > runs/reranker_ft/logs/score_cont_seed$s.test.log 2>&1 && log "$name test done" || log "$name test FAILED"
 }
 
 lane0() {

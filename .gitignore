@@ -13,6 +13,7 @@ synergy_cache.sqlite
 # training runs: checkpoints, adapters, validation scores
 runs/*
 !runs/*.sh
+!runs/README.md
 
 # compiled kernels written by Unsloth when the training notebook runs
 unsloth_compiled_cache/

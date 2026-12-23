@@ -26,5 +26,5 @@ lane() { local gpu=$1 wait_log=$2
   log "lane GPU $gpu done"
 }
 log "queued (${#SPLITS[@]} test reviews)"
-lane 1 runs/dense-cont.log & lane 0 runs/reranker_ft/large.log & wait
+lane 1 runs/dense-cont.log & lane 0 runs/reranker_ft/logs/large.log & wait
 log "all done"
