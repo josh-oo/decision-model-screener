@@ -20,6 +20,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from multiprocessing import Pool
+from multiprocessing.pool import ThreadPool
 
 import numpy as np
 import pandas as pd
@@ -46,8 +47,31 @@ def load_encoder(repo, revision, **kwargs):
 
 # ---------------------------------------------------------------- download
 
-def download(max_mb_per_s: float = None):
-    """The PubMed baseline files that are missing in BASELINE, checked against NCBI's MD5 sums."""
+def fetch_file(name: str, url: str, max_mb_per_s: float = None):
+    for attempt in range(5):
+        try:
+            md5 = requests.get(url + name + ".md5", timeout=120)
+            md5.raise_for_status()
+            tmp, digest, size, start = BASELINE / (name + ".tmp"), hashlib.md5(), 0, time.monotonic()
+            with requests.get(url + name, stream=True, timeout=120) as r, open(tmp, "wb") as f:
+                r.raise_for_status()
+                for chunk in r.iter_content(1 << 18):
+                    f.write(chunk)
+                    digest.update(chunk)
+                    size += len(chunk)
+                    if max_mb_per_s:
+                        time.sleep(max(0, size / (max_mb_per_s * 1e6) - (time.monotonic() - start)))
+            if digest.hexdigest() in md5.text:
+                return os.replace(tmp, BASELINE / name)
+        except requests.RequestException:
+            pass
+        time.sleep(30 * (attempt + 1))
+    raise RuntimeError(f"{name}: download failed five times, run the download again")
+
+
+def download(max_mb_per_s: float = None, connections: int = 8):
+    """The PubMed baseline files that are missing in BASELINE, checked against NCBI's MD5 sums. NCBI serves about 0.4 MB/s
+    per connection, so several files are fetched at a time; max_mb_per_s limits all connections together."""
     url = "https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/"
     page = requests.get(url, timeout=120)
     page.raise_for_status()
@@ -57,22 +81,9 @@ def download(max_mb_per_s: float = None):
     have = {f.name for f in BASELINE.glob("pubmed*n*.xml.gz")}
     if have and {n[:8] for n in have} != {n[:8] for n in names}:   # pubmed26: never mix the baselines of two years
         return print(f"NCBI now serves {names[0][:8]}; using the {len(have):,} files of {min(have)[:8]} in {BASELINE}")
-    for name in names:
-        if name in have:
-            continue
-        md5 = requests.get(url + name + ".md5", timeout=120)
-        md5.raise_for_status()
-        tmp, digest, size, start = BASELINE / (name + ".tmp"), hashlib.md5(), 0, time.monotonic()
-        with requests.get(url + name, stream=True, timeout=120) as r, open(tmp, "wb") as f:
-            r.raise_for_status()
-            for chunk in r.iter_content(1 << 20):
-                f.write(chunk)
-                digest.update(chunk)
-                size += len(chunk)
-                if max_mb_per_s:
-                    time.sleep(max(0, size / (max_mb_per_s * 1e6) - (time.monotonic() - start)))
-        assert digest.hexdigest() in md5.text, f"{name}: wrong MD5 sum, run the download again"
-        os.replace(tmp, BASELINE / name)
+    with ThreadPool(connections) as pool:
+        pool.map(lambda n: fetch_file(n, url, max_mb_per_s and max_mb_per_s / connections),
+                 [n for n in names if n not in have], chunksize=1)
 
 
 # ---------------------------------------------------------------- embed

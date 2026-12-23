@@ -23,11 +23,11 @@ results/          per-review values of every system and baseline the paper tests
 weights/          the five trained adapters of the paper (only in the archive that includes them)
 notebooks/
   1_data.ipynb      benchmark, stage-1 and stage-2 rows
-  2_train.ipynb     stage 1 -> stage 2 for one model size and seed
-  3_evaluate.ipynb  scores the 31 test reviews with vLLM and computes the metrics
-  4_significance.ipynb  reruns every significance test of the paper from results/
-  5_search.ipynb    search over all of PubMed without a Boolean query
-reproduce.sh      PicoJev and the training-data ablation, in order
+  2_train.ipynb     every model of the paper: stage 1 -> stage 2, and the ablation
+  3_evaluate.ipynb  scores the test reviews and the ablation with vLLM and computes the metrics
+  4_search.ipynb    search over all of PubMed without a Boolean query
+  5_significance.ipynb  every significance test of the paper, on your values where you computed them
+reproduce.sh      runs the five notebooks in order
 boolean_replay.py why the Boolean searches missed records (appendix)
 ```
 
@@ -42,7 +42,7 @@ pip install --no-build-isolation causal-conv1d==1.7.0
 git clone https://github.com/OmniJev/OneJev external/OneJev && git -C external/OneJev checkout 9bacd38
 ```
 
-Notebooks 3 and 5 need their own environment with vLLM (the `external/OneJev` checkout is shared):
+Notebooks 3 to 5 run in their own environment with vLLM (the `external/OneJev` checkout is shared):
 
 ```bash
 python3.12 -m venv .venv-vllm
@@ -98,17 +98,33 @@ any training set.
 
 ## Running
 
-**With the paper's adapters.** Run `3_evaluate.ipynb`: no training and no Cochrane download needed. It builds the
-benchmark rows if they are missing and takes each adapter from `weights/<run>/` (LoRA adapters as trained; the base
-models are downloaded). The outputs go to `runs/<run>_paper/`. If you have trained a run yourself, `runs/<run>/adapter`
-is used instead. If your copy has no `weights/`, train the models first.
+Run the five notebooks in order, or `GPU=0 bash reproduce.sh`, which does the same. Notebooks 1 and 2 use the first
+environment, 3 to 5 the one with vLLM.
 
-To train from scratch: `GPU=0 bash reproduce.sh`, or `2_train.ipynb` for a single model. PicoJev-0.8B is the mean of
-seeds 1 to 3; 4B and 9B are seed 1. Repeated vLLM runs can shift the metrics of single reviews slightly.
+| Notebook | Computes | Needs |
+|---|---|---|
+| `1_data` | training and benchmark rows | internet; a few hours for the Cochrane pages, some of which may have to be saved by hand (see above) |
+| `2_train` | PicoJev-0.8B (seeds 1 to 3), 4B and 9B (seed 1), and the ablation of the training stages | GPU |
+| `3_evaluate` | main results, ROC-AUC, ablation | GPU |
+| `4_search` | search over PubMed, score threshold, equal reading budget | GPU, 54 GB download, about 60 GB for the embeddings |
+| `5_significance` | every significance test | nothing else |
+
+Finished training runs, downloads, embeddings and search scores are kept, so notebooks 1, 2 and 4 can be restarted.
+`3_evaluate` always scores again. Repeated vLLM runs can shift the metrics of single reviews slightly.
+
+**What the notebooks do not run.** These values are read from `results/per_review.tsv`: the baselines (Jev, LGAR,
+monoT5-3B, MedCPT on the benchmark, BM25), the fine-tuned rerankers, the per-criterion questions, the criteria swap and
+SYNERGY+. `5_significance` lists for every system whether its values are yours or the paper's.
+
+**With the paper's adapters.** Skip notebooks 1 and 2: `3_evaluate` and `4_search` build the benchmark rows if they are
+missing and take each adapter from `weights/<run>/` (LoRA adapters as trained; the base models are downloaded). The outputs
+go to `runs/<run>_paper/`. A run you trained yourself (`runs/<run>/adapter`) is used instead. The ablation has no weights
+here and is left out. If your copy has no `weights/`, train the models first.
 
 ## Significance tests
 
-`4_significance.ipynb` reruns every significance test of the paper from `results/per_review.tsv` (table, system, level,
+`5_significance.ipynb` runs every significance test of the paper. Values from your own runs of notebooks 3 and 4
+(`runs/results/`) are used first, all others come from `results/per_review.tsv` (table, system, level,
 metric, review, value in percent; PicoJev-0.8B is the mean of three seeds). It needs neither the models nor a GPU. Each test
 is an exact two-sided paired randomization test over the reviews, given with the 95% bootstrap confidence interval. The
 tests and their Holm families are listed in `screener/significance.py`. The file also holds the values of the baselines,
@@ -118,19 +134,20 @@ SYNERGY+ (https://doi.org/10.17605/OSF.IO/F7EMH).
 
 ## Search over all of PubMed
 
-`screener/search.py` and `5_search.ipynb` replace the Boolean query by a dense search: the review title, embedded with the
+`screener/search.py` and `4_search.ipynb` replace the Boolean query by a dense search: the review title, embedded with the
 MedCPT query encoder, against every record of the PubMed baseline, embedded with the MedCPT article encoder. The search is
 exact and limited to the date range of the review's own search. PicoJev then ranks the first 50,000 records of each of the
 20 intervention test reviews. The notebook computes the MedCPT and PicoJev rows of the search table, the records above the
 score threshold and the comparison at an equal reading budget.
 
-1. Download the baseline files `pubmed*n*.xml.gz` (54 GB) from https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/ into
-   `data/raw/pubmed_baseline/`. We used the 2026 baseline (1,334 files, 39,994,988 records). NCBI replaces the baseline
-   every year; with a later one the candidates can differ slightly.
-2. `python -m screener.search embed` embeds all records (about 60 GB in `data/pubmed_medcpt/`, several hours; finished
-   files are skipped). For two GPUs, run it once per GPU with `--shards 2` and `--shard 0` or `--shard 1`.
-3. Run `5_search.ipynb` in the vLLM environment. It needs a GPU with about 10 GB for the search and then scores one million
-   candidates per run.
+The first run downloads the baseline files (54 GB; `max_mb_per_s` limits the rate) from
+https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/ into `data/raw/pubmed_baseline/` and embeds all records (about 60 GB in
+`data/pubmed_medcpt/`, several hours; finished files are skipped). With two GPUs, embed before you run the notebook:
+`python -m screener.search download`, then `python -m screener.search embed` once per GPU with `--shards 2` and `--shard 0`
+or `--shard 1`. The search needs a GPU with about 10 GB; then one million candidates per run are scored.
+
+We used the 2026 baseline (1,334 files, 39,994,988 records). NCBI replaces the baseline every year; with a later one the
+candidates can differ slightly.
 
 The BM25 search over PubMed is not included; its per-review values are in `results/per_review.tsv`.
 
