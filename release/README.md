@@ -103,18 +103,19 @@ Scoring val takes 8 min (0.8B) to 47 min (9B).
 ## Why the Boolean searches missed records
 
 `boolean_replay.py` replays the Boolean queries of the 20 CLEF TAR 2019 intervention test reviews (Ovid MEDLINE
-syntax, from the CLEF TAR topic files) on PubMed and explains, per record, why a query did not retrieve it: rejected by
+syntax, from the CLEF TAR topic files) and explains, per record, why a query did not retrieve it: rejected by
 the query's wording (with the rejecting query lines), indexed for MEDLINE only after the search date, or retrieved by
-the replay. The records are those of `labels/subtask1_unretrieved_candidates.tsv`: abstract-level includes of the
-CLEF TAR 2019 Subtask 1 test labels that are among the top 50,000 candidates of our dense search but not in the
-review's Boolean set (review ID, PMID, label level: `content` for content-level includes, else `abstract`).
+the replay. By default it explains all 378 abstract-level includes of the CLEF TAR 2019 Subtask 1 test labels that are
+not in the review's Boolean set, taken directly from the CLEF TAR download. Words, phrases and proximity (`adjN`) are
+matched on the PubMed record text by the rules of the Ovid MEDLINE guide; MeSH headings, publication types and dates are
+searched on PubMed.
 
 ```bash
-NCBI_API_KEY=... python boolean_replay.py              # about 3,000 E-utilities requests, cached in data/raw/boolean_replay/
+NCBI_API_KEY=... python boolean_replay.py              # downloads about 41,600 records once, cached in data/raw/boolean_replay/
 python boolean_replay.py --records my_records.tsv      # any TSV with columns review, pmid
 ```
 
-It first reports how much of each CLEF Boolean set the replayed query retrieves (98.7% over the 20 reviews), then
+It first reports how much of each CLEF Boolean set the replayed query retrieves (99.7% over the 20 reviews), then
 writes `runs/boolean_replay/records.csv` and `validation.csv`. Results depend on PubMed's indexing at the time of the
 run.
 

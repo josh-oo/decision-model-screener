@@ -1,0 +1,379 @@
+review,pmid,level,end,completed,mode_published,retrieved_old,lines_old,retrieved_mesh_fix,lines_mesh_fix,retrieved_pubmed_fields,lines_pubmed_fields,retrieved_ovid,lines_ovid,mode_old,mode_mesh_fix,mode_pubmed_fields,mode_ovid
+CD000996,10489855,abstract,2017/06/30,1999/10/21,wording,False,3;15,False,3;15,False,3;15,False,3;15,wording,wording,wording,wording
+CD001261,11584728,abstract,2018/02/14,2001/10/25,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,14130313,abstract,2018/02/14,1996/12/01,retrieved by the replay,True,,True,,True,,False,10,retrieved by the replay,retrieved by the replay,retrieved by the replay,wording
+CD001261,14290076,abstract,2018/02/14,1996/12/01,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,14523155,content,2018/02/14,2003/10/20,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,2664693,content,2018/02/14,1989/08/17,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,28802757,abstract,2018/02/14,2018/03/12,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD001261,28965718,abstract,2018/02/14,2018/09/24,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD001261,29075261,abstract,2018/02/14,,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,29351594,abstract,2018/02/14,2019/10/25,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD001261,3064323,content,2018/02/14,1989/03/09,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,3079554,content,2018/02/14,1988/03/09,retrieved by the replay,True,,True,,True,,False,10,retrieved by the replay,retrieved by the replay,retrieved by the replay,wording
+CD001261,4973021,abstract,2018/02/14,1969/02/04,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD001261,8821644,abstract,2018/02/14,1996/11/26,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD004414,10703628,abstract,2018/01/17,2000/03/31,wording,False,12,False,12,False,12,False,12,wording,wording,wording,wording
+CD004414,11553137,content,2018/01/17,2001/09/27,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD004414,12151613,abstract,2018/01/17,2002/09/23,wording,False,12,False,12,False,12,False,12,wording,wording,wording,wording
+CD004414,12683506,abstract,2018/01/17,2003/06/18,wording,False,12,False,12,False,12,False,12,wording,wording,wording,wording
+CD004414,12719982,abstract,2018/01/17,2004/01/09,wording,False,20,False,20,False,20,False,20,wording,wording,wording,wording
+CD004414,15693688,abstract,2018/01/17,2005/03/22,wording,False,20,False,20,False,20,False,20,wording,wording,wording,wording
+CD004414,16109821,content,2018/01/17,2005/09/27,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD004414,16128755,abstract,2018/01/17,2006/01/10,wording,False,20,False,20,False,20,False,20,wording,wording,wording,wording
+CD004414,16180017,content,2018/01/17,2006/08/31,wording,False,12,False,12,False,12,False,12,wording,wording,wording,wording
+CD004414,16842553,content,2018/01/17,2007/01/18,wording,False,20,False,20,False,20,False,20,wording,wording,wording,wording
+CD004414,17177704,abstract,2018/01/17,2007/03/20,wording,False,12,False,12,False,12,False,12,wording,wording,wording,wording
+CD004414,22267449,abstract,2018/01/17,2012/05/29,wording,False,20,False,20,False,20,False,20,wording,wording,wording,wording
+CD004414,509932,abstract,2018/01/17,1980/02/15,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD004414,7821012,content,2018/01/17,1995/02/16,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD004414,8112068,content,2018/01/17,1994/03/25,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD004414,890369,abstract,2018/01/17,1977/10/31,wording,False,12;20,False,12;20,False,12;20,False,12;20,wording,wording,wording,wording
+CD006468,10477777,abstract,2018/05/14,1999/09/14,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,10715297,abstract,2018/05/14,2000/04/12,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,10957661,abstract,2018/05/14,2000/10/02,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,12422101,abstract,2018/05/14,2002/12/04,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,12706638,content,2018/05/14,2004/01/05,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,1324534,abstract,2018/05/14,1992/09/22,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,1390306,abstract,2018/05/14,1992/11/04,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,14585939,abstract,2018/05/14,2003/11/05,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,14617015,abstract,2018/05/14,2003/12/04,wording,False,13;16,False,13;16,False,13;16,False,13;16,wording,wording,wording,wording
+CD006468,15289368,abstract,2018/05/14,2005/02/22,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,15351864,abstract,2018/05/14,2004/12/16,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,1557840,abstract,2018/05/14,1992/05/06,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,15767646,abstract,2018/05/14,2005/08/04,wording,False,13,False,13,False,13,False,13,wording,wording,wording,wording
+CD006468,1586733,abstract,2018/05/14,1992/06/25,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,16175516,abstract,2018/05/14,2005/10/24,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,16409442,abstract,2018/05/14,2006/02/21,wording,False,13,False,13,False,13,False,13,wording,wording,wording,wording
+CD006468,16439370,abstract,2018/05/14,2006/02/16,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,17615800,abstract,2018/05/14,2007/08/10,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,19118499,abstract,2018/05/14,2009/03/24,wording,False,13,False,13,False,13,False,13,wording,wording,wording,wording
+CD006468,21505722,abstract,2018/05/14,2011/10/27,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,2178534,content,2018/05/14,1990/04/09,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,24374549,abstract,2018/05/14,2014/06/27,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,25216684,abstract,2018/05/14,2015/10/15,wording,False,13,False,13,False,13,False,13,wording,wording,wording,wording
+CD006468,25523669,abstract,2018/05/14,2015/04/02,wording,False,13;16,False,13;16,False,13;16,False,13;16,wording,wording,wording,wording
+CD006468,26065658,abstract,2018/05/14,2015/10/13,wording,False,13;16;17,False,13;16;17,False,13;16;17,False,13;16;17,wording,wording,wording,wording
+CD006468,26699594,abstract,2018/05/14,2016/04/26,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,27545448,abstract,2018/05/14,2018/08/07,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD006468,30360351,content,2018/05/14,2019/05/17,wording,False,13;16;21,False,13;16;21,False,13;16;21,False,13;16;21,wording,wording,wording,wording
+CD006468,30983001,abstract,2018/05/14,2020/01/20,wording,False,13;16;21,False,13;16;21,False,13;16;21,False,13;16;21,wording,wording,wording,wording
+CD006468,31000143,abstract,2018/05/14,2020/03/02,wording,False,16;21,False,16;21,False,16;21,False,16;21,wording,wording,wording,wording
+CD006468,31043158,abstract,2018/05/14,2019/06/17,wording,False,16;21,False,16;21,False,16;21,False,16;21,wording,wording,wording,wording
+CD006468,31049556,abstract,2018/05/14,2020/05/15,wording,False,13;16;17;21,False,13;16;17;21,False,13;16;17;21,False,13;16;17;21,wording,wording,wording,wording
+CD006468,5274612,abstract,2018/05/14,1971/02/03,wording,False,13;16;17,False,13;16;17,False,13;16;17,False,13;16;17,wording,wording,wording,wording
+CD006468,7539233,abstract,2018/05/14,1995/06/29,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,8093915,abstract,2018/05/14,1993/03/03,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,8503986,abstract,2018/05/14,1993/07/07,wording,False,13;16;17,False,13;16;17,False,13;16;17,False,13;16;17,wording,wording,wording,wording
+CD006468,8738587,abstract,2018/05/14,1996/12/04,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,8815566,abstract,2018/05/14,1996/10/10,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD006468,9654538,abstract,2018/05/14,1998/07/15,wording,False,16,False,16,False,16,False,16,wording,wording,wording,wording
+CD007867,15998652,abstract,2017/06/20,2006/01/24,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,16034820,abstract,2017/06/20,2005/09/13,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,16276174,content,2017/06/20,2005/12/06,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,17958913,abstract,2017/06/20,2008/05/29,wording,False,21,False,21,False,21,False,21,wording,wording,wording,wording
+CD007867,18210092,abstract,2017/06/20,2009/01/08,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,19572118,abstract,2017/06/20,2010/02/02,wording,False,21,False,21,False,21,False,21,wording,wording,wording,wording
+CD007867,19894034,abstract,2017/06/20,2010/06/10,wording,False,21,False,21,False,21,False,21,wording,wording,wording,wording
+CD007867,22307571,content,2017/06/20,2012/02/24,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,24467878,abstract,2017/06/20,2015/08/14,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,24501485,content,2017/06/20,2014/02/06,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,27481744,content,2017/06/20,2017/09/13,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD007867,27589411,content,2017/06/20,2017/07/19,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD007867,8748363,abstract,2017/06/20,1996/09/20,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD007867,9280171,content,2017/06/20,1997/09/17,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD009069,18164106,abstract,2017/06/15,2008/04/11,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009069,18653222,abstract,2017/06/15,2008/09/16,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,20501891,abstract,2017/06/15,2010/10/08,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,21190190,abstract,2017/06/15,2013/01/24,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009069,21353902,abstract,2017/06/15,2011/04/04,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,21478564,abstract,2017/06/15,2011/08/11,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,21549785,abstract,2017/06/15,2011/10/17,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,21815703,abstract,2017/06/15,2011/12/07,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,22106613,abstract,2017/06/15,2011/12/26,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,23623831,abstract,2017/06/15,2013/09/13,wording,False,22,False,22,False,22,False,22,wording,wording,wording,wording
+CD009069,23831322,abstract,2017/06/15,2014/04/21,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009069,27544584,abstract,2017/06/15,2017/11/16,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009069,27566633,abstract,2017/06/15,2017/12/19,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009069,27841725,abstract,2017/06/15,2017/10/04,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009069,27998015,content,2017/06/15,2017/11/09,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009069,28455170,abstract,2017/06/15,2018/02/05,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009642,10320260,content,2017/01/25,1999/05/25,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,12401580,content,2017/01/25,2002/11/19,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,13521304,abstract,2017/01/25,2000/07/01,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD009642,14448503,abstract,2017/01/25,1998/11/01,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD009642,19231397,content,2017/01/25,2009/03/20,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,19444560,content,2017/01/25,2009/12/07,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,20650919,abstract,2017/01/25,2010/10/14,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,21171635,content,2017/01/25,2011/05/17,wording,False,1;2;3,False,1;2;3,False,1;2;3,False,1;2;3,wording,wording,wording,wording
+CD009642,21343159,content,2017/01/25,2011/05/16,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,22907609,content,2017/01/25,2013/03/08,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,25190945,content,2017/01/25,2014/09/05,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD009642,25670347,content,2017/01/25,2016/02/18,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009642,25740274,content,2017/01/25,2015/03/05,retrieved by the replay,True,,True,,True,,False,2,retrieved by the replay,retrieved by the replay,retrieved by the replay,wording
+CD009642,26397235,content,2017/01/25,2017/09/13,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009642,27379388,content,2017/01/25,2017/10/20,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009642,27507582,content,2017/01/25,2017/03/09,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009642,27611054,content,2017/01/25,,wording,False,1;2;3,False,1;2;3,False,1;2;3,False,1;2;3,wording,wording,wording,wording
+CD009642,27871598,content,2017/01/25,2017/08/11,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009642,27896411,content,2017/01/25,2017/06/09,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD009642,27980437,content,2017/01/25,,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009642,30721376,content,2017/01/25,2019/09/09,wording,False,5,False,5,False,5,False,5,wording,wording,wording,wording
+CD009642,31031505,content,2017/01/25,,wording,False,1;2;3;5,False,1;2;3;5,False,1;2;3;5,False,1;2;3;5,wording,wording,wording,wording
+CD009642,31049469,content,2017/01/25,,wording,False,2;3;5,False,2;3;5,False,2;3;5,False,2;3;5,wording,wording,wording,wording
+CD009642,3516016,content,2017/01/25,1986/05/15,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD009642,7189333,abstract,2017/01/25,1980/06/25,wording,False,2;3,False,2;3,False,2;3,False,2;3,wording,wording,wording,wording
+CD009642,8160943,abstract,2017/01/25,1994/05/19,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009642,9459225,content,2017/01/25,1998/02/19,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD009642,9773138,abstract,2017/01/25,1998/12/28,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD010038,23690755,abstract,2017/07/03,2013/10/21,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010038,24049219,abstract,2017/07/03,,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD010038,24986289,abstract,2017/07/03,2015/04/13,retrieved by the replay,True,,True,,True,,False,50,retrieved by the replay,retrieved by the replay,retrieved by the replay,wording
+CD010038,24986290,abstract,2017/07/03,2015/04/13,retrieved by the replay,True,,True,,True,,False,50,retrieved by the replay,retrieved by the replay,retrieved by the replay,wording
+CD010038,24986291,abstract,2017/07/03,2015/04/13,retrieved by the replay,True,,True,,True,,False,50,retrieved by the replay,retrieved by the replay,retrieved by the replay,wording
+CD010038,25185270,abstract,2017/07/03,2015/05/21,wording,False,50,False,50,False,50,False,50,wording,wording,wording,wording
+CD010038,27082036,abstract,2017/07/03,2017/10/19,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010038,27710817,abstract,2017/07/03,2017/05/03,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010038,28193399,abstract,2017/07/03,2017/12/26,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010038,28222999,content,2017/07/03,2017/12/13,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010038,28319453,content,2017/07/03,2018/03/13,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010038,28495264,abstract,2017/07/03,2018/02/15,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010038,28853971,content,2017/07/03,2018/07/31,wording,False,52,False,52,False,52,False,52,wording,wording,wording,wording
+CD010239,12824660,abstract,2017/10/13,2003/08/19,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010239,12897277,abstract,2017/10/13,2003/10/03,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010239,15927951,abstract,2017/10/13,2005/10/05,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010239,18703572,abstract,2017/10/13,2009/03/20,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD010239,19177196,abstract,2017/10/13,2009/07/09,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD010239,24991584,content,2017/10/13,2014/07/03,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD010239,25586843,content,2017/10/13,2015/09/22,wording,False,1;2;6;8,False,1;2;6;8,False,1;2;6;8,False,1;2;6;8,wording,wording,wording,wording
+CD010239,30683057,abstract,2017/10/13,2019/06/12,wording,False,6;9,False,6;9,False,6;9,False,6;9,wording,wording,wording,wording
+CD010239,7583611,abstract,2017/10/13,1995/12/21,wording,False,2,False,2,False,2,False,2,wording,wording,wording,wording
+CD010239,8108199,abstract,2017/10/13,1994/03/18,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010239,9651453,abstract,2017/10/13,1998/08/10,wording,False,6,False,6,False,6,False,6,wording,wording,wording,wording
+CD010558,11059998,abstract,2017/05/16,2000/12/08,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,15842029,abstract,2017/05/16,2005/05/17,retrieved by the replay,True,,True,,False,7,False,7,retrieved by the replay,retrieved by the replay,wording,wording
+CD010558,17475733,abstract,2017/05/16,2007/06/18,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD010558,17600779,abstract,2017/05/16,2007/12/12,wording,False,7;15,False,7;15,False,7;15,False,7;15,wording,wording,wording,wording
+CD010558,19067264,abstract,2017/05/16,2009/02/09,wording,False,7;15,False,7;15,False,7;15,False,7;15,wording,wording,wording,wording
+CD010558,19943833,abstract,2017/05/16,2010/03/03,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,20186975,abstract,2017/05/16,2010/09/01,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,20467003,abstract,2017/05/16,2010/08/17,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,20957693,abstract,2017/05/16,2011/04/15,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,21191470,abstract,2017/05/16,,wording,False,15,False,15,False,15,False,15,wording,wording,wording,wording
+CD010558,21401534,abstract,2017/05/16,2012/01/26,retrieved by the replay,True,,True,,False,7,False,7,retrieved by the replay,retrieved by the replay,wording,wording
+CD010558,22661794,abstract,2017/05/16,,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD010558,23138961,abstract,2017/05/16,2013/02/19,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,23588772,content,2017/05/16,2013/05/31,wording,False,15,False,15,False,15,False,15,wording,wording,wording,wording
+CD010558,23706799,content,2017/05/16,2013/06/07,wording,False,15,False,15,False,15,False,15,wording,wording,wording,wording
+CD010558,23962173,abstract,2017/05/16,2014/07/30,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,23984005,abstract,2017/05/16,2013/08/28,wording,False,15,False,15,False,15,False,15,wording,wording,wording,wording
+CD010558,23992628,abstract,2017/05/16,2014/07/03,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,25082112,abstract,2017/05/16,2015/05/19,wording,False,15,False,15,False,15,False,15,wording,wording,wording,wording
+CD010558,26302249,abstract,2017/05/16,2016/07/20,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,26371618,abstract,2017/05/16,2016/05/23,retrieved by the replay,True,,True,,False,7,False,7,retrieved by the replay,retrieved by the replay,wording,wording
+CD010558,26578205,abstract,2017/05/16,2016/06/27,retrieved by the replay,True,,True,,False,7,False,7,retrieved by the replay,retrieved by the replay,wording,wording
+CD010558,26777773,content,2017/05/16,2017/11/01,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,27097060,abstract,2017/05/16,,wording,False,7,False,7,False,7,False,7,wording,wording,wording,wording
+CD010558,27100125,content,2017/05/16,2017/09/22,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,27128357,abstract,2017/05/16,2017/11/20,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,27451354,abstract,2017/05/16,2017/12/19,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,27744451,abstract,2017/05/16,2017/03/30,wording,False,32,False,32,False,32,False,32,wording,wording,wording,wording
+CD010558,28252882,content,2017/05/16,2017/11/20,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,28266318,content,2017/05/16,2017/11/27,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,28326653,abstract,2017/05/16,2018/06/14,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD010558,28585509,abstract,2017/05/16,2017/08/28,wording,False,15;33,False,15;33,False,15;33,False,15;33,wording,wording,wording,wording
+CD010558,28598705,abstract,2017/05/16,2018/03/19,wording,False,33,False,33,False,33,False,33,wording,wording,wording,wording
+CD010558,30088834,abstract,2017/05/16,2019/02/07,wording,False,33,False,33,False,33,False,33,wording,wording,wording,wording
+CD010558,31050253,abstract,2017/05/16,2019/05/31,wording,False,7;15;33,False,7;15;33,False,7;15;33,False,7;15;33,wording,wording,wording,wording
+CD010558,3602328,abstract,2017/05/16,1987/07/28,wording,False,7;15,False,7;15,False,7;15,False,7;15,wording,wording,wording,wording
+CD010558,3943330,abstract,2017/05/16,1986/03/14,wording,False,7;15,False,7;15,False,7;15,False,7;15,wording,wording,wording,wording
+CD010558,4614276,abstract,2017/05/16,1975/04/08,wording,False,15,False,15,False,15,False,15,wording,wording,wording,wording
+CD010753,12404623,abstract,2018/12/01,,retrieved by the replay,True,,True,,True,,True,,retrieved by the replay,retrieved by the replay,retrieved by the replay,retrieved by the replay
+CD010753,22858235,abstract,2018/12/01,2013/04/15,wording,False,9,False,9,False,9,False,9,wording,wording,wording,wording
+CD010753,22991449,abstract,2018/12/01,2013/05/03,wording,False,9,False,9,False,9,False,9,wording,wording,wording,wording
+CD010753,2692763,abstract,2018/12/01,1990/03/08,wording,False,9,False,9,False,9,False,9,wording,wording,wording,wording
+CD010753,30932946,abstract,2018/12/01,2019/08/09,wording,False,9;30,False,9;30,False,9;30,False,9;30,wording,wording,wording,wording
+CD010753,721790,content,2018/12/01,1979/02/21,wording,False,9,False,9,False,9,False,9,wording,wording,wording,wording
+CD011571,16172045,abstract,2019/01/23,2006/01/18,wording,False,18,False,18,False,18,False,18,wording,wording,wording,wording
+CD011571,18182134,abstract,2019/01/23,2015/11/05,wording,False,18,False,18,False,18,False,18,wording,wording,wording,wording
+CD011571,18384550,abstract,2019/01/23,2009/04/14,wording,False,18,False,18,False,18,False,18,wording,wording,wording,wording
+CD011571,18674472,abstract,2019/01/23,2008/09/04,wording,False,1,False,1,False,1,False,1,wording,wording,wording,wording
+CD011571,20653488,abstract,2019/01/23,2011/07/27,wording,False,18,False,18,False,18,False,18,wording,wording,wording,wording
+CD011571,8618008,abstract,2019/01/23,1996/06/13,wording,False,10,False,10,False,10,False,10,wording,wording,wording,wording
+CD011768,11694610,abstract,2017/11/06,2001/12/11,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,12503230,abstract,2017/11/06,2003/05/09,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,12503232,abstract,2017/11/06,2003/05/09,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,12749132,content,2017/11/06,2004/01/06,wording,False,11;12;13,False,11;12;13,False,11;12;13,False,11;12;13,wording,wording,wording,wording
+CD011768,14722364,abstract,2017/11/06,2004/02/06,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,14747672,abstract,2017/11/06,2004/02/27,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,15137930,abstract,2017/11/06,2004/06/21,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,16042906,content,2017/11/06,2007/09/07,wording,False,11;12;13,False,11;12;13,False,11;12;13,False,11;12;13,wording,wording,wording,wording
+CD011768,19017424,abstract,2017/11/06,2009/09/03,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,20385630,abstract,2017/11/06,2010/05/18,retrieved by the replay,True,,True,,False,11,False,11,retrieved by the replay,retrieved by the replay,wording,wording
+CD011768,20844187,content,2017/11/06,2010/11/09,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,21502222,content,2017/11/06,2011/07/11,retrieved by the replay,True,,True,,False,11,False,11,retrieved by the replay,retrieved by the replay,wording,wording
+CD011768,25904734,abstract,2017/11/06,2015/08/13,retrieved by the replay,True,,True,,False,11,False,11,retrieved by the replay,retrieved by the replay,wording,wording
+CD011768,26224299,abstract,2017/11/06,2015/12/03,retrieved by the replay,True,,True,,False,11,False,11,retrieved by the replay,retrieved by the replay,wording,wording
+CD011768,26474809,abstract,2017/11/06,2016/03/07,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,27255923,abstract,2017/11/06,2017/08/16,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,27342433,abstract,2017/11/06,2018/01/23,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,27549570,content,2017/11/06,2017/12/01,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD011768,27755586,abstract,2017/11/06,2017/05/31,wording,False,13,False,13,False,13,False,13,wording,wording,wording,wording
+CD011768,27799239,abstract,2017/11/06,2018/01/18,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD011768,27910260,abstract,2017/11/06,2018/04/24,wording,False,12,False,12,False,12,False,12,wording,wording,wording,wording
+CD011768,27917749,abstract,2017/11/06,2018/02/26,wording,False,13,False,13,False,13,False,13,wording,wording,wording,wording
+CD011768,28235405,abstract,2017/11/06,,wording,False,13,False,13,False,11;13,False,11;13,wording,wording,wording,wording
+CD011768,28426678,abstract,2017/11/06,2017/09/07,wording,False,11,False,11,False,11,False,11,wording,wording,wording,wording
+CD011768,28678940,content,2017/11/06,2017/07/26,retrieved by the replay,True,,True,,False,11,False,11,retrieved by the replay,retrieved by the replay,wording,wording
+CD011768,28911749,abstract,2017/11/06,2018/02/16,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD011768,9002334,abstract,2017/11/06,1997/02/20,retrieved by the replay,True,,True,,False,11,False,11,retrieved by the replay,retrieved by the replay,wording,wording
+CD011977,14522768,abstract,2017/10/25,2003/10/30,wording,False,49,False,49,False,49,False,49,wording,wording,wording,wording
+CD011977,15676945,content,2017/10/25,2005/04/04,wording,False,8;41;49,False,8;41;49,False,8;41;49,False,8;41;49,wording,wording,wording,wording
+CD011977,16246777,abstract,2017/10/25,2005/12/12,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,16412920,abstract,2017/10/25,2006/03/21,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,16485227,abstract,2017/10/25,2006/03/31,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,17144514,abstract,2017/10/25,2007/01/16,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,17586380,abstract,2017/10/25,2007/08/27,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,18415103,abstract,2017/10/25,2009/03/30,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,18561609,abstract,2017/10/25,2008/06/26,wording,False,41;49,False,41;49,False,41;49,False,41;49,wording,wording,wording,wording
+CD011977,18856237,abstract,2017/10/25,2008/10/30,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,20642386,abstract,2017/10/25,2011/01/06,wording,False,8;41;49,False,8;41;49,False,8;41;49,False,8;41;49,wording,wording,wording,wording
+CD011977,21191442,abstract,2017/10/25,2011/07/14,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,22994108,abstract,2017/10/25,2012/11/13,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,24204120,abstract,2017/10/25,2013/11/08,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,28795358,abstract,2017/10/25,,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD011977,29721927,abstract,2017/10/25,2019/05/06,wording,False,8;52,False,8;52,False,8;52,False,8;52,wording,wording,wording,wording
+CD012069,10429138,abstract,2016/01/10,1999/08/13,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,10442797,abstract,2016/01/10,1999/11/04,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,10521009,abstract,2016/01/10,1999/11/04,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,10637677,content,2016/01/10,2000/02/15,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,10742336,content,2016/01/10,2000/05/12,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,10912707,content,2016/01/10,2000/11/13,wording,False,15;53;96;102,False,15;53;96;102,False,15;53;96;102,False,15;53;96;102,wording,wording,wording,wording
+CD012069,11104314,content,2016/01/10,2001/05/31,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,11104315,content,2016/01/10,2001/05/31,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,11211364,content,2016/01/10,2001/03/08,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,11211365,content,2016/01/10,2001/03/08,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,11294069,content,2016/01/10,2001/08/09,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,11294070,content,2016/01/10,2001/08/09,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,11876664,content,2016/01/10,2002/03/27,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,12172219,abstract,2016/01/10,2003/02/20,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,12212026,content,2016/01/10,2002/12/10,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,12404569,abstract,2016/01/10,,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,12505823,content,2016/01/10,2003/01/30,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,12795577,content,2016/01/10,2003/07/08,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,14580601,content,2016/01/10,2004/01/05,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,14998110,content,2016/01/10,2004/03/31,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,15018628,content,2016/01/10,2004/07/06,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,15060225,content,2016/01/10,2004/05/13,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,15286248,content,2016/01/10,2004/12/27,wording,False,53;102,False,53;102,False,53;102,False,53;102,wording,wording,wording,wording
+CD012069,15308878,content,2016/01/10,2004/12/16,wording,False,15;53;96;102,False,15;53;96;102,False,15;53;96;102,False,15;53;96;102,wording,wording,wording,wording
+CD012069,15955659,abstract,2016/01/10,2006/07/06,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,15967390,content,2016/01/10,2005/10/20,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,16927572,abstract,2016/01/10,2007/01/12,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,17296053,abstract,2016/01/10,2007/03/23,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,17314714,content,2016/01/10,2007/03/29,wording,False,15;96,False,15;96,False,15;96,False,15;96,wording,wording,wording,wording
+CD012069,17476552,abstract,2016/01/10,2007/11/30,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,17548486,content,2016/01/10,2007/08/03,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,17667478,content,2016/01/10,2007/09/25,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,17667479,content,2016/01/10,2007/09/25,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,17667480,content,2016/01/10,2007/09/25,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,17667481,content,2016/01/10,2007/09/25,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,17852127,abstract,2016/01/10,2008/08/21,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,18042808,content,2016/01/10,2008/01/25,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,18573923,content,2016/01/10,2008/10/21,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,18573924,content,2016/01/10,2008/10/21,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,18769587,content,2016/01/10,2010/06/29,wording,False,102,False,102,False,102,False,102,wording,wording,wording,wording
+CD012069,19030519,content,2016/01/10,2011/07/14,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,19318991,content,2016/01/10,2009/07/15,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,19564285,abstract,2016/01/10,2009/09/22,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,19647070,abstract,2016/01/10,2010/02/17,wording,False,15;53;96;102,False,15;53;96;102,False,15;53;96;102,False,15;53;96;102,wording,wording,wording,wording
+CD012069,1982036,abstract,2016/01/10,1991/05/07,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,19877987,content,2016/01/10,2010/01/25,wording,False,102,False,102,False,102,False,102,wording,wording,wording,wording
+CD012069,20124145,abstract,2016/01/10,2010/03/10,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,20503165,content,2016/01/10,2010/06/22,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,20625364,content,2016/01/10,2016/04/23,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,20886549,content,2016/01/10,2011/05/16,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,20944782,content,2016/01/10,2012/08/23,wording,False,15;102,False,15;102,False,15;102,False,15;102,wording,wording,wording,wording
+CD012069,21286368,content,2016/01/10,2011/07/14,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,21455975,content,2016/01/10,2012/03/30,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,21576035,content,2016/01/10,2011/10/13,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,21826757,abstract,2016/01/10,2012/11/19,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,21859915,content,2016/01/10,2012/04/23,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,21890793,content,2016/01/10,2012/04/03,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,21901412,content,2016/01/10,2012/01/31,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,21901413,content,2016/01/10,2012/01/31,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,22043968,abstract,2016/01/10,2011/12/07,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,22153731,abstract,2016/01/10,2012/04/25,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,22299015,content,2016/01/10,2012/08/23,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,22467793,content,2016/01/10,2012/08/01,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,22809800,abstract,2016/01/10,2012/09/26,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,23083021,content,2016/01/10,2013/04/08,retrieved by the replay,True,,True,,False,53,False,53,retrieved by the replay,retrieved by the replay,wording,wording
+CD012069,23245636,abstract,2016/01/10,2014/04/01,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,23452682,content,2016/01/10,2014/04/29,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,23460687,content,2016/01/10,2013/05/20,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,23680296,content,2016/01/10,2014/03/10,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,23979091,content,2016/01/10,2013/10/30,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,24124351,content,2016/01/10,2013/10/14,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,24476627,abstract,2016/01/10,2014/01/30,wording,False,53;96,False,53;96,False,53;96,False,53;96,wording,wording,wording,wording
+CD012069,24703228,content,2016/01/10,2016/05/20,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,24705867,content,2016/01/10,2015/08/11,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,25180281,content,2016/01/10,2015/02/20,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,25346231,content,2016/01/10,2016/02/22,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,2564113,content,2016/01/10,1989/04/19,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,25838111,content,2016/01/10,2016/08/31,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,25877989,content,2016/01/10,2016/06/13,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26218871,content,2016/01/10,2016/05/19,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26222447,content,2016/01/10,2016/06/14,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26235791,content,2016/01/10,2016/02/12,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26256981,content,2016/01/10,2016/01/29,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26267421,content,2016/01/10,2016/06/01,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26293742,content,2016/01/10,2016/08/15,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26363968,content,2016/01/10,2016/07/06,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26436866,content,2016/01/10,2016/08/30,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,26444312,content,2016/01/10,2016/10/25,wording,False,15;96;102,False,15;96;102,False,15;96;102,False,15;96;102,wording,wording,wording,wording
+CD012069,26608976,content,2016/01/10,2016/12/13,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012069,27255276,content,2016/01/10,2017/02/24,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,27453079,content,2016/01/10,2017/12/19,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,27453081,content,2016/01/10,2017/12/19,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,28752150,content,2016/01/10,,wording,False,102;181,False,102;181,False,15;102;181,False,15;102;181,wording,wording,wording,wording
+CD012069,28835009,content,2016/01/10,,wording,False,53;96;102;181,False,53;96;102;181,False,53;96;102;181,False,53;96;102;181,wording,wording,wording,wording
+CD012069,28871191,content,2016/01/10,2019/06/04,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,29480512,content,2016/01/10,2018/12/28,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,29971860,content,2016/01/10,2019/02/06,wording,False,53;96;102;181,False,53;96;102;181,False,15;53;96;102;181,False,15;53;96;102;181,wording,wording,wording,wording
+CD012069,30122296,abstract,2016/01/10,2019/06/10,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,30880992,content,2016/01/10,,wording,False,181,False,181,False,181,False,181,wording,wording,wording,wording
+CD012069,31049275,content,2016/01/10,,wording,False,96;102;181,False,96;102;181,False,96;102;181,False,96;102;181,wording,wording,wording,wording
+CD012069,3805493,abstract,2016/01/10,1987/03/06,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,7079034,abstract,2016/01/10,1982/07/22,wording,False,53,False,53,False,53,False,53,wording,wording,wording,wording
+CD012069,7665456,content,2016/01/10,1995/10/12,wording,False,96,False,96,False,96,False,96,wording,wording,wording,wording
+CD012069,9310539,content,2016/01/10,1998/09/10,wording,False,15;96,False,15;96,False,15;96,False,15;96,wording,wording,wording,wording
+CD012069,9818038,content,2016/01/10,1998/12/04,wording,False,15;96,False,15;96,False,15;96,False,15;96,wording,wording,wording,wording
+CD012164,12958670,abstract,2018/03/04,2004/02/18,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD012164,19189173,abstract,2018/03/04,2009/06/25,wording,False,23,False,23,False,23,False,23,wording,wording,wording,wording
+CD012164,20262228,abstract,2018/03/04,2010/03/18,wording,False,3;14;23;27,False,3;14;23;27,False,3;14;23;27,False,3;14;23;27,wording,wording,wording,wording
+CD012342,15154309,abstract,2017/10/12,2004/10/27,wording,False,70,False,70,False,70,False,70,wording,wording,wording,wording
+CD012342,22767572,abstract,2017/10/12,2012/09/18,wording,False,18;24;70,False,18;24;70,False,18;24;70,False,18;24;70,wording,wording,wording,wording
+CD012342,7770901,abstract,2017/10/12,1995/07/05,wording,False,70,False,70,False,70,False,70,wording,wording,wording,wording
+CD012455,16865386,abstract,2017/09/26,2006/10/25,wording,False,1;2;3,False,1;2;3,False,1;2;3,False,1;2;3,wording,wording,wording,wording
+CD012455,20070489,abstract,2017/09/26,2010/07/26,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD012455,24556537,abstract,2017/09/26,2015/05/21,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD012455,26505226,abstract,2017/09/26,2016/08/26,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD012455,27571258,abstract,2017/09/26,2017/12/22,wording,False,3,False,3,False,3,False,3,wording,wording,wording,wording
+CD012551,11801269,abstract,2017/08/11,2002/03/25,wording,False,4;8;32,False,4;8;32,False,4;8;32,False,4;8;32,wording,wording,wording,wording
+CD012551,13449996,abstract,2017/08/11,2002/05/01,wording,False,4;8;32,False,4;8;32,False,4;8;32,False,4;8;32,wording,wording,wording,wording
+CD012551,16259921,content,2017/08/11,2010/01/05,wording,False,4;8;34,False,4;8;34,False,4;8;34,False,4;8;34,wording,wording,wording,wording
+CD012551,16428098,content,2017/08/11,2006/04/11,wording,False,4;8;32,False,4;8;32,False,4;8;32,False,4;8;32,wording,wording,wording,wording
+CD012551,17034282,abstract,2017/08/11,2007/01/31,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD012551,18584854,abstract,2017/08/11,2008/11/14,wording,False,8;32,False,8;32,False,8;32,False,8;32,wording,wording,wording,wording
+CD012551,26382783,content,2017/08/11,2015/12/03,wording,False,4;32,False,4;32,False,4;32,False,4;32,wording,wording,wording,wording
+CD012551,26915515,abstract,2017/08/11,2023/08/09,wording,False,32,False,32,False,32,False,32,wording,wording,wording,wording
+CD012551,27759111,abstract,2017/08/11,2018/04/30,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012551,28049463,abstract,2017/08/11,2017/01/20,wording,False,4;8;32,False,4;8;32,False,4;8;32,False,4;8;32,wording,wording,wording,wording
+CD012551,28247635,content,2017/08/11,2017/10/24,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012551,28254462,abstract,2017/08/11,2018/06/06,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012551,28770549,content,2017/08/11,2018/06/11,indexed after the search,True,,True,,True,,True,,indexed after the search,indexed after the search,indexed after the search,indexed after the search
+CD012551,31004340,abstract,2017/08/11,2021/01/11,wording,False,36,False,36,False,36,False,36,wording,wording,wording,wording
+CD012551,31037757,abstract,2017/08/11,2020/05/01,wording,False,36,False,36,False,36,False,36,wording,wording,wording,wording
+CD012551,6796360,abstract,2017/08/11,1982/02/25,wording,False,4;8;32,False,4;8;32,False,4;8;32,False,4;8;32,wording,wording,wording,wording
+CD012551,7032641,abstract,2017/08/11,1982/03/22,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording
+CD012551,813297,abstract,2017/08/11,1976/03/18,wording,False,8,False,8,False,8,False,8,wording,wording,wording,wording

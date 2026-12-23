@@ -1,0 +1,379 @@
+review,pmid,level,retrieved,lines,end,status,indexing,completed,entrez,has_abstract,n_mesh,pubtypes,mode
+CD000996,10489855,abstract,False,3;15,2017/06/30,MEDLINE,Manual,1999/10/21,1999/09/18,True,21,"Clinical Trial; Comparative Study; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD001261,11584728,abstract,False,10,2018/02/14,MEDLINE,Manual,2001/10/25,2001/10/05,True,10,Comparative Study; Journal Article,wording
+CD001261,14130313,abstract,False,10,2018/02/14,MEDLINE,Automated,1996/12/01,1964/03/01,False,15,Journal Article,wording
+CD001261,14290076,abstract,False,10,2018/02/14,MEDLINE,Automated,1996/12/01,1965/01/01,True,7,Journal Article,wording
+CD001261,14523155,content,False,10,2018/02/14,MEDLINE,Manual,2003/10/20,2003/10/03,False,10,Letter,wording
+CD001261,2664693,content,False,10,2018/02/14,MEDLINE,Manual,1989/08/17,1989/06/01,False,2,Journal Article; Review,wording
+CD001261,28802757,abstract,True,,2018/02/14,MEDLINE,Manual,2018/03/12,2017/08/14,True,6,"Journal Article; Research Support, Non-U.S. Gov't",indexed after the search
+CD001261,28965718,abstract,True,,2018/02/14,MEDLINE,Manual,2018/09/24,2017/10/03,True,9,"Clinical Trial, Phase II; Journal Article; Randomized Controlled Trial",indexed after the search
+CD001261,29075261,abstract,False,10,2018/02/14,PubMed-not-MEDLINE,,,2017/10/28,True,0,Journal Article,wording
+CD001261,29351594,abstract,True,,2018/02/14,MEDLINE,Manual,2019/10/25,2018/01/20,True,19,"Clinical Trial, Phase III; Journal Article; Randomized Controlled Trial",indexed after the search
+CD001261,3064323,content,False,10,2018/02/14,MEDLINE,Manual,1989/03/09,1988/09/01,True,11,Clinical Trial; Journal Article,wording
+CD001261,3079554,content,False,10,2018/02/14,MEDLINE,Manual,1988/03/09,1986/01/01,False,11,Clinical Trial; Journal Article,wording
+CD001261,4973021,abstract,False,10,2018/02/14,MEDLINE,Manual,1969/02/04,1968/01/01,True,10,Journal Article,wording
+CD001261,8821644,abstract,False,10,2018/02/14,MEDLINE,Manual,1996/11/26,1996/01/01,True,20,"Journal Article; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD004414,10703628,abstract,False,12,2018/01/17,MEDLINE,Manual,2000/03/31,2000/03/07,True,20,"Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD004414,11553137,content,True,,2018/01/17,MEDLINE,Manual,2001/09/27,2001/09/13,True,10,Clinical Trial; Journal Article; Randomized Controlled Trial,retrieved by the replay
+CD004414,12151613,abstract,False,12,2018/01/17,MEDLINE,Manual,2002/09/23,2002/08/02,True,14,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD004414,12683506,abstract,False,12,2018/01/17,MEDLINE,Manual,2003/06/18,2003/04/10,True,12,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD004414,12719982,abstract,False,20,2018/01/17,MEDLINE,Manual,2004/01/09,2003/04/30,True,15,Evaluation Study; Journal Article,wording
+CD004414,15693688,abstract,False,20,2018/01/17,MEDLINE,Manual,2005/03/22,2005/02/08,True,14,"Clinical Trial; Comparative Study; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD004414,16109821,content,True,,2018/01/17,MEDLINE,Manual,2005/09/27,2005/08/20,True,19,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",retrieved by the replay
+CD004414,16128755,abstract,False,20,2018/01/17,MEDLINE,Manual,2006/01/10,2005/09/01,True,15,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD004414,16180017,content,False,12,2018/01/17,MEDLINE,Manual,2006/08/31,2005/09/24,True,11,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD004414,16842553,content,False,20,2018/01/17,MEDLINE,Manual,2007/01/18,2006/07/18,True,9,Journal Article,wording
+CD004414,17177704,abstract,False,12,2018/01/17,MEDLINE,Manual,2007/03/20,2006/12/21,True,9,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD004414,22267449,abstract,False,20,2018/01/17,MEDLINE,Manual,2012/05/29,2012/01/24,True,18,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD004414,509932,abstract,True,,2018/01/17,MEDLINE,Manual,1980/02/15,1979/09/01,True,6,Clinical Trial; Journal Article; Randomized Controlled Trial,retrieved by the replay
+CD004414,7821012,content,True,,2018/01/17,MEDLINE,Manual,1995/02/16,1994/09/01,True,14,Clinical Trial; Journal Article; Randomized Controlled Trial,retrieved by the replay
+CD004414,8112068,content,True,,2018/01/17,MEDLINE,Manual,1994/03/25,1993/11/01,True,19,"Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",retrieved by the replay
+CD004414,890369,abstract,False,12;20,2018/01/17,MEDLINE,Manual,1977/10/31,1977/08/20,False,6,Case Reports; Journal Article,wording
+CD006468,10477777,abstract,False,16,2018/05/14,MEDLINE,Manual,1999/09/14,1999/09/09,True,15,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,10715297,abstract,False,16,2018/05/14,MEDLINE,Manual,2000/04/12,2000/03/15,True,18,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,10957661,abstract,False,16,2018/05/14,MEDLINE,Manual,2000/10/02,2000/08/25,True,13,Clinical Trial; Controlled Clinical Trial; Journal Article,wording
+CD006468,12422101,abstract,False,16,2018/05/14,MEDLINE,Manual,2002/12/04,2002/11/08,True,13,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD006468,12706638,content,False,16,2018/05/14,MEDLINE,Manual,2004/01/05,2003/04/23,True,13,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,1324534,abstract,False,16,2018/05/14,MEDLINE,Manual,1992/09/22,1992/06/01,True,15,Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial,wording
+CD006468,1390306,abstract,False,16,2018/05/14,MEDLINE,Manual,1992/11/04,1992/04/01,True,11,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD006468,14585939,abstract,False,16,2018/05/14,MEDLINE,Manual,2003/11/05,2003/10/31,True,21,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,14617015,abstract,False,13;16,2018/05/14,MEDLINE,Manual,2003/12/04,2003/11/18,True,12,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD006468,15289368,abstract,False,16,2018/05/14,MEDLINE,Manual,2005/02/22,2004/08/04,True,22,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,15351864,abstract,False,16,2018/05/14,MEDLINE,Manual,2004/12/16,2004/09/08,True,15,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD006468,1557840,abstract,False,16,2018/05/14,MEDLINE,Manual,1992/05/06,1992/04/01,True,14,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD006468,15767646,abstract,False,13,2018/05/14,MEDLINE,Manual,2005/08/04,2005/03/16,False,8,Comment; Editorial,wording
+CD006468,1586733,abstract,False,16,2018/05/14,MEDLINE,Manual,1992/06/25,1992/06/01,True,13,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD006468,16175516,abstract,False,16,2018/05/14,MEDLINE,Manual,2005/10/24,2005/09/22,True,18,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,16409442,abstract,False,13,2018/05/14,MEDLINE,Manual,2006/02/21,2006/01/18,False,9,Journal Article,wording
+CD006468,16439370,abstract,False,16,2018/05/14,MEDLINE,Manual,2006/02/16,2006/01/28,True,19,"Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,17615800,abstract,False,16,2018/05/14,MEDLINE,Manual,2007/08/10,2007/07/10,True,18,"Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,19118499,abstract,False,13,2018/05/14,MEDLINE,Manual,2009/03/24,2009/01/03,True,14,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD006468,21505722,abstract,False,16,2018/05/14,MEDLINE,Manual,2011/10/27,2011/04/21,True,14,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",wording
+CD006468,2178534,content,False,16,2018/05/14,MEDLINE,Manual,1990/04/09,1990/03/15,True,19,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,24374549,abstract,False,16,2018/05/14,MEDLINE,Manual,2014/06/27,2013/12/31,True,23,"Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,25216684,abstract,False,13,2018/05/14,MEDLINE,Manual,2015/10/15,2014/09/14,False,18,Letter,wording
+CD006468,25523669,abstract,False,13;16,2018/05/14,MEDLINE,Automated,2015/04/02,2014/12/20,False,8,Editorial; Comment,wording
+CD006468,26065658,abstract,False,13;16;17,2018/05/14,MEDLINE,Manual,2015/10/13,2015/06/13,False,2,Editorial,wording
+CD006468,26699594,abstract,False,16,2018/05/14,MEDLINE,Manual,2016/04/26,2015/12/25,True,17,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,27545448,abstract,True,,2018/05/14,MEDLINE,Curated,2018/08/07,2016/08/23,True,10,Journal Article; Randomized Controlled Trial,indexed after the search
+CD006468,30360351,content,False,13;16;21,2018/05/14,MEDLINE,Automated,2019/05/17,2018/10/27,False,6,Journal Article; Comment,wording
+CD006468,30983001,abstract,False,13;16;21,2018/05/14,MEDLINE,Manual,2020/01/20,2019/04/16,True,17,Comparative Study; Journal Article; Randomized Controlled Trial,wording
+CD006468,31000143,abstract,False,16;21,2018/05/14,MEDLINE,Automated,2020/03/02,2019/04/20,False,9,Letter; Comment,wording
+CD006468,31043158,abstract,False,16;21,2018/05/14,MEDLINE,Curated,2019/06/17,2019/05/03,True,13,Clinical Trial; Journal Article,wording
+CD006468,31049556,abstract,False,13;16;17;21,2018/05/14,MEDLINE,Automated,2020/05/15,2019/05/04,False,6,Journal Article; Comment,wording
+CD006468,5274612,abstract,False,13;16;17,2018/05/14,MEDLINE,Manual,1971/02/03,1970/07/01,False,4,Journal Article,wording
+CD006468,7539233,abstract,False,16,2018/05/14,MEDLINE,Manual,1995/06/29,1995/07/01,True,20,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,8093915,abstract,False,16,2018/05/14,MEDLINE,Manual,1993/03/03,1993/01/30,True,16,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,8503986,abstract,False,13;16;17,2018/05/14,MEDLINE,Manual,1993/07/07,1993/01/01,True,14,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD006468,8738587,abstract,False,16,2018/05/14,MEDLINE,Manual,1996/12/04,1996/05/01,True,14,Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial,wording
+CD006468,8815566,abstract,False,16,2018/05/14,MEDLINE,Manual,1996/10/10,1996/02/01,True,11,"Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD006468,9654538,abstract,False,16,2018/05/14,MEDLINE,Manual,1998/07/15,1998/07/09,True,17,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD007867,15998652,abstract,False,7,2017/06/20,MEDLINE,Manual,2006/01/24,2005/07/07,True,10,Comparative Study; Controlled Clinical Trial; Journal Article,wording
+CD007867,16034820,abstract,False,7,2017/06/20,MEDLINE,Manual,2005/09/13,2005/07/22,True,16,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD007867,16276174,content,False,7,2017/06/20,MEDLINE,Manual,2005/12/06,2005/11/09,True,14,Journal Article; Randomized Controlled Trial,wording
+CD007867,17958913,abstract,False,21,2017/06/20,MEDLINE,Manual,2008/05/29,2007/10/26,True,19,Journal Article,wording
+CD007867,18210092,abstract,False,7,2017/06/20,MEDLINE,Manual,2009/01/08,2008/01/23,True,17,Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial,wording
+CD007867,19572118,abstract,False,21,2017/06/20,MEDLINE,Manual,2010/02/02,2009/07/03,True,10,Journal Article; Multicenter Study,wording
+CD007867,19894034,abstract,False,21,2017/06/20,MEDLINE,Manual,2010/06/10,2009/11/07,False,12,Letter,wording
+CD007867,22307571,content,False,7,2017/06/20,MEDLINE,Manual,2012/02/24,2012/02/07,True,15,"Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD007867,24467878,abstract,False,7,2017/06/20,MEDLINE,Manual,2015/08/14,2014/01/29,True,15,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD007867,24501485,content,False,7,2017/06/20,PubMed-not-MEDLINE,,2014/02/06,2014/02/07,True,0,Journal Article,wording
+CD007867,27481744,content,True,,2017/06/20,MEDLINE,Curated,2017/09/13,2016/08/03,True,14,Journal Article; Randomized Controlled Trial,indexed after the search
+CD007867,27589411,content,True,,2017/06/20,MEDLINE,Manual,2017/07/19,2016/09/03,True,18,"Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",indexed after the search
+CD007867,8748363,abstract,False,7,2017/06/20,MEDLINE,Manual,1996/09/20,1995/11/01,True,18,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD007867,9280171,content,False,7,2017/06/20,MEDLINE,Manual,1997/09/17,1997/09/01,True,13,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD009069,18164106,abstract,True,,2017/06/15,MEDLINE,Manual,2008/04/11,2008/01/01,True,19,Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial,retrieved by the replay
+CD009069,18653222,abstract,False,22,2017/06/15,MEDLINE,Manual,2008/09/16,2008/07/26,True,13,Journal Article,wording
+CD009069,20501891,abstract,False,22,2017/06/15,MEDLINE,Manual,2010/10/08,2010/05/27,True,14,Journal Article; Review,wording
+CD009069,21190190,abstract,True,,2017/06/15,MEDLINE,Manual,2013/01/24,2010/12/31,True,16,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",retrieved by the replay
+CD009069,21353902,abstract,False,22,2017/06/15,MEDLINE,Manual,2011/04/04,2011/03/01,False,12,Comment; Letter,wording
+CD009069,21478564,abstract,False,22,2017/06/15,MEDLINE,Manual,2011/08/11,2011/04/12,False,7,Comment; Letter,wording
+CD009069,21549785,abstract,False,22,2017/06/15,MEDLINE,Manual,2011/10/17,2011/05/10,True,13,Journal Article,wording
+CD009069,21815703,abstract,False,22,2017/06/15,MEDLINE,Manual,2011/12/07,2011/08/06,True,12,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD009069,22106613,abstract,False,22,2017/06/15,MEDLINE,Manual,2011/12/26,2011/11/24,False,12,Editorial,wording
+CD009069,23623831,abstract,False,22,2017/06/15,MEDLINE,Manual,2013/09/13,2013/04/30,True,13,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD009069,23831322,abstract,True,,2017/06/15,MEDLINE,Manual,2014/04/21,2013/07/09,True,15,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",retrieved by the replay
+CD009069,27544584,abstract,True,,2017/06/15,MEDLINE,Manual,2017/11/16,2016/08/22,True,17,"Journal Article; Multicenter Study; Observational Study; Research Support, Non-U.S. Gov't",indexed after the search
+CD009069,27566633,abstract,True,,2017/06/15,MEDLINE,Manual,2017/12/19,2016/08/28,True,15,"Clinical Trial, Phase II; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD009069,27841725,abstract,True,,2017/06/15,MEDLINE,Manual,2017/10/04,2016/11/15,True,13,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD009069,27998015,content,True,,2017/06/15,MEDLINE,Manual,2017/11/09,2016/12/21,True,10,Journal Article; Multicenter Study; Randomized Controlled Trial,indexed after the search
+CD009069,28455170,abstract,True,,2017/06/15,MEDLINE,Manual,2018/02/05,2017/04/30,True,15,Journal Article; Meta-Analysis; Systematic Review,indexed after the search
+CD009642,10320260,content,False,2,2017/01/25,MEDLINE,Manual,1999/05/25,1999/05/13,True,14,"Clinical Trial; Controlled Clinical Trial; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD009642,12401580,content,False,2,2017/01/25,MEDLINE,Manual,2002/11/19,2002/10/29,True,16,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD009642,13521304,abstract,False,3,2017/01/25,MEDLINE,Automated,2000/07/01,1958/04/01,False,7,Journal Article,wording
+CD009642,14448503,abstract,False,3,2017/01/25,MEDLINE,Automated,1998/11/01,1961/05/01,False,4,Journal Article,wording
+CD009642,19231397,content,False,2,2017/01/25,MEDLINE,Manual,2009/03/20,2009/02/24,True,11,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD009642,19444560,content,False,2,2017/01/25,MEDLINE,Manual,2009/12/07,2009/05/16,True,20,Journal Article; Randomized Controlled Trial,wording
+CD009642,20650919,abstract,False,2,2017/01/25,MEDLINE,Manual,2010/10/14,2010/07/24,True,20,Journal Article; Randomized Controlled Trial,wording
+CD009642,21171635,content,False,1;2;3,2017/01/25,MEDLINE,Manual,2011/05/17,2010/12/22,True,4,"Journal Article; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD009642,21343159,content,False,2,2017/01/25,MEDLINE,Manual,2011/05/16,2011/02/24,True,15,Journal Article; Randomized Controlled Trial,wording
+CD009642,22907609,content,False,2,2017/01/25,MEDLINE,Manual,2013/03/08,2012/08/22,True,23,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD009642,25190945,content,False,3,2017/01/25,PubMed-not-MEDLINE,,2014/09/05,2014/09/06,True,0,Journal Article,wording
+CD009642,25670347,content,True,,2017/01/25,MEDLINE,Manual,2016/02/18,2015/02/12,False,16,Letter; Randomized Controlled Trial,retrieved by the replay
+CD009642,25740274,content,False,2,2017/01/25,PubMed-not-MEDLINE,,2015/03/05,2015/03/06,True,0,English Abstract; Journal Article,wording
+CD009642,26397235,content,True,,2017/01/25,MEDLINE,Manual,2017/09/13,2015/09/24,True,15,Journal Article; Randomized Controlled Trial,indexed after the search
+CD009642,27379388,content,True,,2017/01/25,MEDLINE,Curated,2017/10/20,2016/07/06,True,22,Journal Article; Randomized Controlled Trial,indexed after the search
+CD009642,27507582,content,True,,2017/01/25,MEDLINE,Manual,2017/03/09,2016/08/11,True,10,Journal Article; Randomized Controlled Trial,indexed after the search
+CD009642,27611054,content,False,1;2;3,2017/01/25,PubMed-not-MEDLINE,,,2016/09/10,False,0,Journal Article; Published Erratum,wording
+CD009642,27871598,content,True,,2017/01/25,MEDLINE,Manual,2017/08/11,2016/11/23,True,24,"Clinical Trial, Phase IV; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial",indexed after the search
+CD009642,27896411,content,True,,2017/01/25,MEDLINE,Curated,2017/06/09,2016/11/30,True,13,Journal Article; Randomized Controlled Trial,indexed after the search
+CD009642,27980437,content,True,,2017/01/25,PubMed-not-MEDLINE,,,2016/12/17,True,0,Journal Article,retrieved by the replay
+CD009642,30721376,content,False,5,2017/01/25,MEDLINE,Manual,2019/09/09,2019/02/06,True,19,Journal Article; Meta-Analysis; Systematic Review,wording
+CD009642,31031505,content,False,1;2;3;5,2017/01/25,PubMed-not-MEDLINE,,,2019/04/30,False,0,Journal Article,wording
+CD009642,31049469,content,False,2;3;5,2017/01/25,PubMed-not-MEDLINE,,,2019/05/04,True,0,Journal Article,wording
+CD009642,3516016,content,False,2,2017/01/25,MEDLINE,Manual,1986/05/15,1986/05/01,True,18,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD009642,7189333,abstract,False,2;3,2017/01/25,MEDLINE,Manual,1980/06/25,1980/02/01,False,13,Comparative Study; Journal Article,wording
+CD009642,8160943,abstract,True,,2017/01/25,MEDLINE,Manual,1994/05/19,1994/02/01,True,20,Clinical Trial; Journal Article; Randomized Controlled Trial,retrieved by the replay
+CD009642,9459225,content,True,,2017/01/25,MEDLINE,Manual,1998/02/19,1998/02/12,True,13,Clinical Trial; Journal Article; Randomized Controlled Trial,retrieved by the replay
+CD009642,9773138,abstract,False,2,2017/01/25,MEDLINE,Manual,1998/12/28,1998/10/17,True,17,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010038,23690755,abstract,False,6,2017/07/03,MEDLINE,Manual,2013/10/21,2013/05/22,True,23,"Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010038,24049219,abstract,True,,2017/07/03,PubMed-not-MEDLINE,,,2013/09/20,True,0,Journal Article,retrieved by the replay
+CD010038,24986289,abstract,False,50,2017/07/03,MEDLINE,Automated,2015/04/13,2014/07/03,False,9,Journal Article; Comment,wording
+CD010038,24986290,abstract,False,50,2017/07/03,MEDLINE,Automated,2015/04/13,2014/07/03,False,9,Journal Article; Comment,wording
+CD010038,24986291,abstract,False,50,2017/07/03,MEDLINE,Automated,2015/04/13,2014/07/03,False,9,Journal Article; Comment,wording
+CD010038,25185270,abstract,False,50,2017/07/03,MEDLINE,Automated,2015/05/21,2014/09/04,False,9,Journal Article; Comment,wording
+CD010038,27082036,abstract,True,,2017/07/03,MEDLINE,Manual,2017/10/19,2016/04/16,True,15,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010038,27710817,abstract,False,6,2017/07/03,MEDLINE,Manual,2017/05/03,2016/10/07,True,20,Journal Article; Randomized Controlled Trial,wording
+CD010038,28193399,abstract,True,,2017/07/03,MEDLINE,Manual,2017/12/26,2017/02/15,True,24,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD010038,28222999,content,True,,2017/07/03,MEDLINE,Manual,2017/12/13,2017/02/23,True,14,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010038,28319453,content,True,,2017/07/03,MEDLINE,Manual,2018/03/13,2017/03/21,True,13,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD010038,28495264,abstract,True,,2017/07/03,MEDLINE,Manual,2018/02/15,2017/05/13,True,15,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010038,28853971,content,False,52,2017/07/03,MEDLINE,Manual,2018/07/31,2017/08/31,True,12,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010239,12824660,abstract,False,6,2017/10/13,MEDLINE,Manual,2003/08/19,2003/06/26,True,6,"Clinical Trial; Comparative Study; Controlled Clinical Trial; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",wording
+CD010239,12897277,abstract,False,6,2017/10/13,MEDLINE,Manual,2003/10/03,2003/08/05,True,11,"Clinical Trial; Controlled Clinical Trial; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",wording
+CD010239,15927951,abstract,False,6,2017/10/13,MEDLINE,Manual,2005/10/05,2005/06/02,True,12,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD010239,18703572,abstract,False,8,2017/10/13,MEDLINE,Manual,2009/03/20,2008/08/16,True,18,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD010239,19177196,abstract,False,8,2017/10/13,PubMed-not-MEDLINE,,2009/07/09,2009/01/30,True,0,Journal Article,wording
+CD010239,24991584,content,False,8,2017/10/13,PubMed-not-MEDLINE,,2014/07/03,2014/07/04,True,0,Journal Article,wording
+CD010239,25586843,content,False,1;2;6;8,2017/10/13,MEDLINE,Manual,2015/09/22,2015/01/15,True,12,Historical Article; Journal Article,wording
+CD010239,30683057,abstract,False,6;9,2017/10/13,MEDLINE,Manual,2019/06/12,2019/01/27,True,14,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010239,7583611,abstract,False,2,2017/10/13,MEDLINE,Manual,1995/12/21,1995/09/01,True,11,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD010239,8108199,abstract,False,6,2017/10/13,MEDLINE,Manual,1994/03/18,1993/12/01,True,12,Clinical Trial; Comparative Study; Journal Article,wording
+CD010239,9651453,abstract,False,6,2017/10/13,MEDLINE,Manual,1998/08/10,1998/07/04,True,21,"Clinical Trial; Comparative Study; Controlled Clinical Trial; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",wording
+CD010558,11059998,abstract,False,7,2017/05/16,MEDLINE,Manual,2000/12/08,2000/11/04,True,14,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010558,15842029,abstract,False,7,2017/05/16,MEDLINE,Manual,2005/05/17,2005/04/22,True,12,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD010558,17475733,abstract,True,,2017/05/16,MEDLINE,Manual,2007/06/18,2007/05/04,True,20,"Case Reports; Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",retrieved by the replay
+CD010558,17600779,abstract,False,7;15,2017/05/16,MEDLINE,Manual,2007/12/12,2007/06/30,False,9,Comment; Letter,wording
+CD010558,19067264,abstract,False,7;15,2017/05/16,MEDLINE,Manual,2009/02/09,2008/12/11,False,12,Case Reports; Letter,wording
+CD010558,19943833,abstract,False,7,2017/05/16,MEDLINE,Manual,2010/03/03,2009/12/01,True,10,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD010558,20186975,abstract,False,7,2017/05/16,MEDLINE,Manual,2010/09/01,2010/02/27,True,16,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD010558,20467003,abstract,False,7,2017/05/16,MEDLINE,Manual,2010/08/17,2010/05/15,True,21,"Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD010558,20957693,abstract,False,7,2017/05/16,MEDLINE,Manual,2011/04/15,2010/10/20,True,14,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD010558,21191470,abstract,False,15,2017/05/16,PubMed-not-MEDLINE,,,2010/12/31,True,0,Journal Article,wording
+CD010558,21401534,abstract,False,7,2017/05/16,MEDLINE,Manual,2012/01/26,2011/03/16,True,12,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010558,22661794,abstract,True,,2017/05/16,PubMed-not-MEDLINE,,,2012/06/05,True,0,Journal Article,retrieved by the replay
+CD010558,23138961,abstract,False,7,2017/05/16,MEDLINE,Manual,2013/02/19,2012/11/10,True,25,"Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD010558,23588772,content,False,15,2017/05/16,PubMed-not-MEDLINE,,2013/05/31,2013/04/17,False,0,Comment; Journal Article,wording
+CD010558,23706799,content,False,15,2017/05/16,MEDLINE,Automated,2013/06/07,2013/05/28,False,7,Letter; Comment,wording
+CD010558,23962173,abstract,False,7,2017/05/16,MEDLINE,Manual,2014/07/30,2013/08/22,True,13,Journal Article; Randomized Controlled Trial,wording
+CD010558,23984005,abstract,False,15,2017/05/16,PubMed-not-MEDLINE,,2013/08/28,2013/08/29,True,0,Journal Article,wording
+CD010558,23992628,abstract,False,7,2017/05/16,MEDLINE,Automated,2014/07/03,2013/09/03,False,6,Letter; Comment,wording
+CD010558,25082112,abstract,False,15,2017/05/16,MEDLINE,Curated,2015/05/19,2014/08/02,True,13,"Journal Article; Research Support, N.I.H., Extramural",wording
+CD010558,26302249,abstract,False,7,2017/05/16,MEDLINE,Curated,2016/07/20,2015/08/25,True,12,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010558,26371618,abstract,False,7,2017/05/16,MEDLINE,Curated,2016/05/23,2015/09/16,True,16,"Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD010558,26578205,abstract,False,7,2017/05/16,MEDLINE,Curated,2016/06/27,2015/11/19,True,20,"Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010558,26777773,content,True,,2017/05/16,MEDLINE,Manual,2017/11/01,2016/01/19,True,16,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD010558,27097060,abstract,False,7,2017/05/16,PubMed-not-MEDLINE,,,2016/04/21,False,0,Journal Article; Retraction Notice,wording
+CD010558,27100125,content,True,,2017/05/16,MEDLINE,Curated,2017/09/22,2016/04/22,True,7,Journal Article,indexed after the search
+CD010558,27128357,abstract,True,,2017/05/16,MEDLINE,Curated,2017/11/20,2016/04/30,True,15,Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial,indexed after the search
+CD010558,27451354,abstract,True,,2017/05/16,MEDLINE,Manual,2017/12/19,2016/07/25,True,12,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010558,27744451,abstract,False,32,2017/05/16,MEDLINE,Manual,2017/03/30,2016/10/17,False,15,Letter; Randomized Controlled Trial,wording
+CD010558,28252882,content,True,,2017/05/16,MEDLINE,Manual,2017/11/20,2017/03/03,True,13,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010558,28266318,content,True,,2017/05/16,MEDLINE,Curated,2017/11/27,2017/03/08,True,13,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010558,28326653,abstract,True,,2017/05/16,MEDLINE,Manual,2018/06/14,2017/03/23,True,13,Journal Article; Randomized Controlled Trial,indexed after the search
+CD010558,28585509,abstract,False,15;33,2017/05/16,MEDLINE,Manual,2017/08/28,2017/06/07,False,18,Comparative Study; Journal Article,wording
+CD010558,28598705,abstract,False,33,2017/05/16,MEDLINE,Curated,2018/03/19,2017/06/10,True,18,Comparative Study; Journal Article; Randomized Controlled Trial,wording
+CD010558,30088834,abstract,False,33,2017/05/16,MEDLINE,Curated,2019/02/07,2018/08/09,True,12,"Journal Article; Pragmatic Clinical Trial; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010558,31050253,abstract,False,7;15;33,2017/05/16,MEDLINE,Manual,2019/05/31,2019/05/04,True,17,Journal Article,wording
+CD010558,3602328,abstract,False,7;15,2017/05/16,MEDLINE,Manual,1987/07/28,1987/01/01,False,8,"Journal Article; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD010558,3943330,abstract,False,7;15,2017/05/16,MEDLINE,Manual,1986/03/14,1986/02/01,True,8,Journal Article,wording
+CD010558,4614276,abstract,False,15,2017/05/16,MEDLINE,Manual,1975/04/08,1974/07/01,False,17,Clinical Trial; Journal Article,wording
+CD010753,12404623,abstract,True,,2018/12/01,Publisher,,,2002/10/31,True,0,Journal Article,retrieved by the replay
+CD010753,22858235,abstract,False,9,2018/12/01,MEDLINE,Manual,2013/04/15,2012/08/04,True,17,Journal Article; Multicenter Study; Randomized Controlled Trial,wording
+CD010753,22991449,abstract,False,9,2018/12/01,MEDLINE,Manual,2013/05/03,2012/09/20,True,16,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD010753,2692763,abstract,False,9,2018/12/01,MEDLINE,Manual,1990/03/08,1989/10/01,True,16,Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial,wording
+CD010753,30932946,abstract,False,9;30,2018/12/01,MEDLINE,Manual,2019/08/09,2019/04/02,True,10,Clinical Trial; Journal Article,wording
+CD010753,721790,content,False,9,2018/12/01,MEDLINE,Manual,1979/02/21,1978/12/01,True,17,Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial,wording
+CD011571,16172045,abstract,False,18,2019/01/23,MEDLINE,Manual,2006/01/18,2005/09/21,True,14,Journal Article,wording
+CD011571,18182134,abstract,False,18,2019/01/23,PubMed-not-MEDLINE,,2015/11/05,2008/01/10,True,0,Journal Article,wording
+CD011571,18384550,abstract,False,18,2019/01/23,MEDLINE,Manual,2009/04/14,2008/04/04,False,9,Letter,wording
+CD011571,18674472,abstract,False,1,2019/01/23,MEDLINE,Manual,2008/09/04,2008/08/05,True,10,Journal Article; Meta-Analysis,wording
+CD011571,20653488,abstract,False,18,2019/01/23,MEDLINE,Manual,2011/07/27,2010/07/27,True,13,Journal Article,wording
+CD011571,8618008,abstract,False,10,2019/01/23,MEDLINE,Manual,1996/06/13,1996/04/01,True,11,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,11694610,abstract,False,11,2017/11/06,MEDLINE,Manual,2001/12/11,2001/11/06,True,14,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,12503230,abstract,False,11,2017/11/06,MEDLINE,Manual,2003/05/09,2002/12/31,True,22,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD011768,12503232,abstract,False,11,2017/11/06,MEDLINE,Manual,2003/05/09,2002/12/31,True,19,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, Non-P.H.S.; Research Support, U.S. Gov't, P.H.S.",wording
+CD011768,12749132,content,False,11;12;13,2017/11/06,MEDLINE,Manual,2004/01/06,2003/05/17,True,9,English Abstract; Journal Article,wording
+CD011768,14722364,abstract,False,11,2017/11/06,MEDLINE,Manual,2004/02/06,2004/01/15,True,21,"Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,14747672,abstract,False,11,2017/11/06,MEDLINE,Manual,2004/02/27,2004/01/30,True,11,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,15137930,abstract,False,11,2017/11/06,MEDLINE,Manual,2004/06/21,2004/05/13,True,23,Clinical Trial; Journal Article; Randomized Controlled Trial,wording
+CD011768,16042906,content,False,11;12;13,2017/11/06,MEDLINE,Manual,2007/09/07,2005/07/27,False,6,Journal Article,wording
+CD011768,19017424,abstract,False,11,2017/11/06,MEDLINE,Manual,2009/09/03,2008/11/20,True,20,Comparative Study; Journal Article,wording
+CD011768,20385630,abstract,False,11,2017/11/06,MEDLINE,Manual,2010/05/18,2010/04/14,True,16,"Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD011768,20844187,content,False,11,2017/11/06,MEDLINE,Manual,2010/11/09,2010/09/17,True,19,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,21502222,content,False,11,2017/11/06,MEDLINE,Manual,2011/07/11,2011/04/20,True,20,"Comparative Study; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,25904734,abstract,False,11,2017/11/06,MEDLINE,Manual,2015/08/13,2015/04/24,True,17,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD011768,26224299,abstract,False,11,2017/11/06,MEDLINE,Manual,2015/12/03,2015/07/31,True,19,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,26474809,abstract,False,11,2017/11/06,MEDLINE,Manual,2016/03/07,2015/10/18,True,19,"Journal Article; Pragmatic Clinical Trial; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011768,27255923,abstract,False,11,2017/11/06,MEDLINE,Curated,2017/08/16,2016/06/04,True,19,Journal Article; Randomized Controlled Trial,wording
+CD011768,27342433,abstract,False,11,2017/11/06,MEDLINE,Manual,2018/01/23,2016/06/26,True,14,Journal Article; Randomized Controlled Trial,wording
+CD011768,27549570,content,True,,2017/11/06,MEDLINE,Manual,2017/12/01,2016/08/24,True,20,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD011768,27755586,abstract,False,13,2017/11/06,MEDLINE,Manual,2017/05/31,2016/10/19,True,20,Journal Article,wording
+CD011768,27799239,abstract,True,,2017/11/06,MEDLINE,Manual,2018/01/18,2016/11/02,True,19,"Controlled Clinical Trial; Journal Article; Research Support, Non-U.S. Gov't",indexed after the search
+CD011768,27910260,abstract,False,12,2017/11/06,MEDLINE,Manual,2018/04/24,2016/12/03,True,18,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD011768,27917749,abstract,False,13,2017/11/06,MEDLINE,Manual,2018/02/26,2016/12/06,True,17,Journal Article,wording
+CD011768,28235405,abstract,False,11;13,2017/11/06,PubMed-not-MEDLINE,,,2017/02/26,False,0,Journal Article; Published Erratum,wording
+CD011768,28426678,abstract,False,11,2017/11/06,MEDLINE,Manual,2017/09/07,2017/04/21,True,8,Journal Article; Randomized Controlled Trial,wording
+CD011768,28678940,content,False,11,2017/11/06,MEDLINE,Manual,2017/07/26,2017/07/06,True,15,Journal Article; Randomized Controlled Trial,wording
+CD011768,28911749,abstract,True,,2017/11/06,MEDLINE,Manual,2018/02/16,2017/09/16,True,14,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD011768,9002334,abstract,False,11,2017/11/06,MEDLINE,Manual,1997/02/20,1996/01/01,True,16,"Clinical Trial; Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",wording
+CD011977,14522768,abstract,False,49,2017/10/25,MEDLINE,Manual,2003/10/30,2003/10/03,True,21,Clinical Trial; Comparative Study; Journal Article; Randomized Controlled Trial,wording
+CD011977,15676945,content,False,8;41;49,2017/10/25,PubMed-not-MEDLINE,,2005/04/04,1994/02/01,True,0,Journal Article,wording
+CD011977,16246777,abstract,False,8,2017/10/25,MEDLINE,Manual,2005/12/12,2005/10/26,True,12,Comparative Study; Journal Article,wording
+CD011977,16412920,abstract,False,8,2017/10/25,MEDLINE,Manual,2006/03/21,2006/01/18,True,12,Journal Article,wording
+CD011977,16485227,abstract,False,8,2017/10/25,MEDLINE,Manual,2006/03/31,2006/02/18,True,14,Controlled Clinical Trial; English Abstract; Journal Article,wording
+CD011977,17144514,abstract,False,8,2017/10/25,MEDLINE,Manual,2007/01/16,2006/12/06,True,16,English Abstract; Journal Article,wording
+CD011977,17586380,abstract,False,8,2017/10/25,MEDLINE,Manual,2007/08/27,2007/06/26,True,17,Comparative Study; Journal Article,wording
+CD011977,18415103,abstract,False,8,2017/10/25,MEDLINE,Manual,2009/03/30,2008/04/17,True,13,Controlled Clinical Trial; English Abstract; Journal Article,wording
+CD011977,18561609,abstract,False,41;49,2017/10/25,MEDLINE,Manual,2008/06/26,2008/06/20,True,11,Comparative Study; English Abstract; Journal Article,wording
+CD011977,18856237,abstract,False,8,2017/10/25,MEDLINE,Manual,2008/10/30,2008/10/17,True,13,Comparative Study; Journal Article,wording
+CD011977,20642386,abstract,False,8;41;49,2017/10/25,MEDLINE,Manual,2011/01/06,2010/07/21,True,13,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD011977,21191442,abstract,False,8,2017/10/25,PubMed-not-MEDLINE,,2011/07/14,2010/12/31,True,0,Journal Article,wording
+CD011977,22994108,abstract,False,8,2017/10/25,MEDLINE,Manual,2012/11/13,2012/09/22,True,17,English Abstract; Journal Article,wording
+CD011977,24204120,abstract,False,8,2017/10/25,PubMed-not-MEDLINE,,2013/11/08,2013/11/09,True,0,Journal Article,wording
+CD011977,28795358,abstract,False,8,2017/10/25,PubMed-not-MEDLINE,,,2017/08/11,True,0,Journal Article,wording
+CD011977,29721927,abstract,False,8;52,2017/10/25,MEDLINE,Manual,2019/05/06,2018/05/04,True,19,Comparative Study; Evaluation Study; Journal Article,wording
+CD012069,10429138,abstract,False,96,2016/01/10,MEDLINE,Manual,1999/08/13,1999/08/03,True,12,"Comparative Study; Journal Article; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,10442797,abstract,False,96,2016/01/10,MEDLINE,Manual,1999/11/04,1999/08/12,True,13,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,10521009,abstract,False,96,2016/01/10,MEDLINE,Manual,1999/11/04,1999/10/16,True,13,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,10637677,content,False,96,2016/01/10,MEDLINE,Manual,2000/02/15,2000/01/19,True,9,"Journal Article; Research Support, U.S. Gov't, P.H.S.; Review",wording
+CD012069,10742336,content,False,53,2016/01/10,MEDLINE,Manual,2000/05/12,2000/04/01,False,5,Journal Article,wording
+CD012069,10912707,content,False,15;53;96;102,2016/01/10,MEDLINE,Manual,2000/11/13,2000/07/27,True,10,Journal Article,wording
+CD012069,11104314,content,False,96,2016/01/10,MEDLINE,Manual,2001/05/31,2000/12/05,True,12,"Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,11104315,content,False,96,2016/01/10,MEDLINE,Manual,2001/05/31,2000/12/05,True,19,"Clinical Trial; Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,11211364,content,False,96,2016/01/10,MEDLINE,Manual,2001/03/08,2001/02/24,True,11,"Journal Article; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,11211365,content,False,96,2016/01/10,MEDLINE,Manual,2001/03/08,2001/02/24,True,10,"Comparative Study; Journal Article; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,11294069,content,False,53,2016/01/10,MEDLINE,Manual,2001/08/09,2001/04/11,True,9,Journal Article; Review,wording
+CD012069,11294070,content,False,53,2016/01/10,MEDLINE,Manual,2001/08/09,2001/04/11,True,10,"Journal Article; Research Support, U.S. Gov't, P.H.S.; Comment",wording
+CD012069,11876664,content,False,96,2016/01/10,MEDLINE,Manual,2002/03/27,2002/03/07,True,19,"Journal Article; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,12172219,abstract,False,53,2016/01/10,MEDLINE,Manual,2003/02/20,2002/08/13,True,17,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,12212026,content,False,15;96;102,2016/01/10,MEDLINE,Manual,2002/12/10,2002/09/06,True,3,"English Abstract; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,12404569,abstract,False,53,2016/01/10,Publisher,,,2002/10/31,True,0,Journal Article,wording
+CD012069,12505823,content,False,15;96;102,2016/01/10,MEDLINE,Manual,2003/01/30,2002/12/31,False,12,Case Reports; Letter,wording
+CD012069,12795577,content,False,96,2016/01/10,MEDLINE,Manual,2003/07/08,2003/06/11,True,9,"Comparative Study; Journal Article; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,14580601,content,False,96,2016/01/10,MEDLINE,Manual,2004/01/05,2003/10/29,True,12,Journal Article,wording
+CD012069,14998110,content,False,96,2016/01/10,MEDLINE,Manual,2004/03/31,2004/03/05,True,11,"Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,15018628,content,False,15;96;102,2016/01/10,MEDLINE,Manual,2004/07/06,2004/03/17,True,15,"Case Reports; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,15060225,content,False,96,2016/01/10,MEDLINE,Manual,2004/05/13,2004/04/03,True,15,"Clinical Trial; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,15286248,content,False,53;102,2016/01/10,MEDLINE,Manual,2004/12/27,2004/08/03,False,9,Comment; Letter,wording
+CD012069,15308878,content,False,15;53;96;102,2016/01/10,MEDLINE,Manual,2004/12/16,2004/08/17,True,14,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,15955659,abstract,False,96,2016/01/10,MEDLINE,Manual,2006/07/06,2005/06/16,True,14,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,15967390,content,False,96,2016/01/10,MEDLINE,Manual,2005/10/20,2005/06/22,True,11,"Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,16927572,abstract,False,53;96,2016/01/10,MEDLINE,Manual,2007/01/12,2006/08/25,False,14,Journal Article,wording
+CD012069,17296053,abstract,False,96,2016/01/10,MEDLINE,Manual,2007/03/23,2007/02/14,True,10,Journal Article,wording
+CD012069,17314714,content,False,15;96,2016/01/10,MEDLINE,Manual,2007/03/29,2007/02/23,False,11,Case Reports; Letter,wording
+CD012069,17476552,abstract,False,53;96,2016/01/10,MEDLINE,Manual,2007/11/30,2007/05/04,True,11,Journal Article,wording
+CD012069,17548486,content,False,53,2016/01/10,MEDLINE,Manual,2007/08/03,2007/06/06,True,11,Journal Article,wording
+CD012069,17667478,content,False,96,2016/01/10,MEDLINE,Manual,2007/09/25,2007/08/02,True,13,"Clinical Trial; Journal Article; Research Support, N.I.H., Extramural; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD012069,17667479,content,False,96,2016/01/10,MEDLINE,Manual,2007/09/25,2007/08/02,True,12,"Journal Article; Research Support, N.I.H., Extramural; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD012069,17667480,content,False,96,2016/01/10,MEDLINE,Manual,2007/09/25,2007/08/02,True,11,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD012069,17667481,content,False,96,2016/01/10,MEDLINE,Manual,2007/09/25,2007/08/02,True,15,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD012069,17852127,abstract,False,96,2016/01/10,MEDLINE,Manual,2008/08/21,2007/09/14,True,19,"Controlled Clinical Trial; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,18042808,content,False,96,2016/01/10,MEDLINE,Manual,2008/01/25,2007/11/29,True,23,"Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,18573923,content,False,96,2016/01/10,MEDLINE,Manual,2008/10/21,2008/06/25,True,8,"Consensus Statement; Journal Article; Research Support, N.I.H., Extramural; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD012069,18573924,content,False,96,2016/01/10,MEDLINE,Manual,2008/10/21,2008/06/25,True,8,"Consensus Statement; Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD012069,18769587,content,False,102,2016/01/10,PubMed-not-MEDLINE,,2010/06/29,2008/09/05,False,0,Letter,wording
+CD012069,19030519,content,False,53;96,2016/01/10,PubMed-not-MEDLINE,,2011/07/14,2008/11/26,False,0,Journal Article,wording
+CD012069,19318991,content,False,96,2016/01/10,MEDLINE,Manual,2009/07/15,2009/03/26,True,19,"Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, U.S. Gov't, Non-P.H.S.",wording
+CD012069,19564285,abstract,False,96,2016/01/10,MEDLINE,Manual,2009/09/22,2009/07/01,True,11,"Journal Article; Research Support, N.I.H., Extramural",wording
+CD012069,19647070,abstract,False,15;53;96;102,2016/01/10,MEDLINE,Manual,2010/02/17,2009/08/04,True,18,Journal Article,wording
+CD012069,1982036,abstract,False,53,2016/01/10,MEDLINE,Manual,1991/05/07,1990/12/01,False,10,Journal Article,wording
+CD012069,19877987,content,False,102,2016/01/10,MEDLINE,Manual,2010/01/25,2009/11/03,False,7,Case Reports; Comment; Letter,wording
+CD012069,20124145,abstract,False,96,2016/01/10,MEDLINE,Manual,2010/03/10,2010/02/04,True,10,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,20503165,content,False,96,2016/01/10,MEDLINE,Manual,2010/06/22,2010/05/27,True,11,Journal Article,wording
+CD012069,20625364,content,True,,2016/01/10,MEDLINE,Automated,2016/04/23,2010/07/14,True,7,Journal Article; Randomized Controlled Trial,indexed after the search
+CD012069,20886549,content,False,15;96;102,2016/01/10,MEDLINE,Manual,2011/05/16,2010/10/02,True,12,Journal Article,wording
+CD012069,20944782,content,False,15;102,2016/01/10,PubMed-not-MEDLINE,,2012/08/23,2010/10/15,False,0,Journal Article,wording
+CD012069,21286368,content,False,53;96,2016/01/10,PubMed-not-MEDLINE,,2011/07/14,2011/02/03,True,0,Journal Article,wording
+CD012069,21455975,content,False,96,2016/01/10,MEDLINE,Manual,2012/03/30,2011/04/02,True,11,Comparative Study; Journal Article,wording
+CD012069,21576035,content,False,15;96;102,2016/01/10,MEDLINE,Manual,2011/10/13,2011/05/18,True,19,"Comparative Study; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",wording
+CD012069,21826757,abstract,False,96,2016/01/10,MEDLINE,Manual,2012/11/19,2011/08/10,True,11,Journal Article,wording
+CD012069,21859915,content,False,96,2016/01/10,MEDLINE,Manual,2012/04/23,2011/08/24,True,10,"Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD012069,21890793,content,False,96,2016/01/10,MEDLINE,Manual,2012/04/03,2011/09/06,True,18,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD012069,21901412,content,False,53,2016/01/10,MEDLINE,Manual,2012/01/31,2011/09/09,True,17,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,21901413,content,False,53,2016/01/10,MEDLINE,Manual,2012/01/31,2011/09/09,True,20,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,22043968,abstract,False,96,2016/01/10,MEDLINE,Manual,2011/12/07,2011/11/03,True,13,"Journal Article; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,22153731,abstract,False,53;96,2016/01/10,MEDLINE,Manual,2012/04/25,2011/12/14,True,13,"Journal Article; Research Support, Non-U.S. Gov't; Review",wording
+CD012069,22299015,content,False,96,2016/01/10,PubMed-not-MEDLINE,,2012/08/23,2012/02/03,True,0,Journal Article,wording
+CD012069,22467793,content,False,53;96,2016/01/10,MEDLINE,Automated,2012/08/01,2012/04/03,False,5,Letter; Comment,wording
+CD012069,22809800,abstract,False,96,2016/01/10,MEDLINE,Manual,2012/09/26,2012/07/20,True,14,"Journal Article; Research Support, N.I.H., Extramural; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,23083021,content,False,53,2016/01/10,MEDLINE,Manual,2013/04/08,2012/10/23,True,23,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,23245636,abstract,False,53;96,2016/01/10,MEDLINE,Curated,2014/04/01,2012/12/19,True,16,Journal Article,wording
+CD012069,23452682,content,False,96,2016/01/10,MEDLINE,Manual,2014/04/29,2013/03/05,True,16,"Comparative Study; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,23460687,content,False,96,2016/01/10,MEDLINE,Manual,2013/05/20,2013/03/06,True,14,"Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD012069,23680296,content,False,96,2016/01/10,MEDLINE,Manual,2014/03/10,2013/05/18,True,12,"Journal Article; Research Support, N.I.H., Extramural; Research Support, Non-U.S. Gov't",wording
+CD012069,23979091,content,False,96,2016/01/10,MEDLINE,Manual,2013/10/30,2013/08/28,True,18,"Journal Article; Research Support, N.I.H., Extramural",wording
+CD012069,24124351,content,False,96,2016/01/10,PubMed-not-MEDLINE,,2013/10/14,2013/10/15,True,0,Journal Article,wording
+CD012069,24476627,abstract,False,53;96,2016/01/10,PubMed-not-MEDLINE,,2014/01/30,2014/01/31,True,0,Journal Article,wording
+CD012069,24703228,content,True,,2016/01/10,MEDLINE,Manual,2016/05/20,2014/04/08,True,16,"Journal Article; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,24705867,content,False,96,2016/01/10,MEDLINE,Manual,2015/08/11,2014/04/08,True,15,"Journal Article; Observational Study; Research Support, Non-U.S. Gov't",wording
+CD012069,25180281,content,False,96,2016/01/10,MEDLINE,Manual,2015/02/20,2014/09/03,True,18,"Journal Article; Research Support, N.I.H., Extramural",wording
+CD012069,25346231,content,True,,2016/01/10,MEDLINE,Manual,2016/02/22,2014/10/28,True,12,Journal Article; Multicenter Study; Observational Study,indexed after the search
+CD012069,2564113,content,False,15;96;102,2016/01/10,MEDLINE,Manual,1989/04/19,1989/03/18,True,19,"Comparative Study; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,25838111,content,True,,2016/01/10,MEDLINE,Manual,2016/08/31,2015/04/04,True,11,Journal Article,indexed after the search
+CD012069,25877989,content,True,,2016/01/10,MEDLINE,Manual,2016/06/13,2015/04/17,True,14,"Clinical Trial, Phase III; Journal Article; Multicenter Study; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,26218871,content,True,,2016/01/10,MEDLINE,Manual,2016/05/19,2015/07/29,True,17,Comparative Study; Journal Article; Randomized Controlled Trial,indexed after the search
+CD012069,26222447,content,True,,2016/01/10,MEDLINE,Manual,2016/06/14,2015/07/30,True,12,"Journal Article; Randomized Controlled Trial; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,26235791,content,True,,2016/01/10,MEDLINE,Manual,2016/02/12,2015/08/04,True,16,Journal Article,indexed after the search
+CD012069,26256981,content,True,,2016/01/10,MEDLINE,Curated,2016/01/29,2015/08/11,True,15,"Journal Article; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,26267421,content,True,,2016/01/10,MEDLINE,Manual,2016/06/01,2015/08/13,True,18,"Clinical Trial; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,26293742,content,True,,2016/01/10,MEDLINE,Manual,2016/08/15,2015/08/22,True,17,"Clinical Trial, Phase IV; Comparative Study; Journal Article; Multicenter Study; Observational Study",indexed after the search
+CD012069,26363968,content,True,,2016/01/10,MEDLINE,Manual,2016/07/06,2015/09/14,True,17,"Journal Article; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,26436866,content,True,,2016/01/10,MEDLINE,Manual,2016/08/30,2015/10/06,False,7,Case Reports; Letter,indexed after the search
+CD012069,26444312,content,False,15;96;102,2016/01/10,MEDLINE,Manual,2016/10/25,2015/10/08,True,6,Journal Article,wording
+CD012069,26608976,content,True,,2016/01/10,MEDLINE,Manual,2016/12/13,2015/11/27,True,11,"Clinical Trial; Journal Article; Multicenter Study; Research Support, Non-U.S. Gov't",indexed after the search
+CD012069,27255276,content,False,181,2016/01/10,PubMed-not-MEDLINE,,2017/02/24,2016/06/04,False,0,Journal Article; Published Erratum,wording
+CD012069,27453079,content,False,181,2016/01/10,MEDLINE,Manual,2017/12/19,2016/07/26,True,13,Comparative Study; Journal Article; Randomized Controlled Trial,wording
+CD012069,27453081,content,False,181,2016/01/10,MEDLINE,Manual,2017/12/19,2016/07/26,True,14,"Journal Article; Randomized Controlled Trial; Research Support, N.I.H., Extramural",wording
+CD012069,28752150,content,False,15;102;181,2016/01/10,PubMed-not-MEDLINE,,,2017/07/29,True,0,Case Reports; Journal Article,wording
+CD012069,28835009,content,False,53;96;102;181,2016/01/10,PubMed-not-MEDLINE,,,2017/08/25,False,0,Published Erratum,wording
+CD012069,28871191,content,False,181,2016/01/10,MEDLINE,Manual,2019/06/04,2017/09/06,True,18,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,29480512,content,False,181,2016/01/10,MEDLINE,Manual,2018/12/28,2018/02/27,True,22,Journal Article; Review,wording
+CD012069,29971860,content,False,15;53;96;102;181,2016/01/10,MEDLINE,Curated,2019/02/06,2018/07/05,True,11,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012069,30122296,abstract,False,181,2016/01/10,MEDLINE,Manual,2019/06/10,2018/08/21,True,17,Journal Article,wording
+CD012069,30880992,content,False,181,2016/01/10,PubMed-not-MEDLINE,,,2019/03/19,True,0,Journal Article,wording
+CD012069,31049275,content,False,96;102;181,2016/01/10,PubMed-not-MEDLINE,,,2019/05/04,True,0,Case Reports; Journal Article,wording
+CD012069,3805493,abstract,False,53,2016/01/10,MEDLINE,Manual,1987/03/06,1986/11/01,False,9,Journal Article,wording
+CD012069,7079034,abstract,False,53,2016/01/10,MEDLINE,Manual,1982/07/22,1982/06/01,False,10,"Journal Article; Research Support, Non-U.S. Gov't; Research Support, U.S. Gov't, P.H.S.",wording
+CD012069,7665456,content,False,96,2016/01/10,MEDLINE,Manual,1995/10/12,1995/08/01,True,9,Journal Article; Review,wording
+CD012069,9310539,content,False,15;96,2016/01/10,MEDLINE,Manual,1998/09/10,1998/04/03,True,6,Case Reports; Journal Article,wording
+CD012069,9818038,content,False,15;96,2016/01/10,MEDLINE,Manual,1998/12/04,1998/11/18,True,12,"Journal Article; Research Support, U.S. Gov't, P.H.S.",wording
+CD012164,12958670,abstract,False,3,2018/03/04,MEDLINE,Manual,2004/02/18,2003/09/06,True,15,"Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012164,19189173,abstract,False,23,2018/03/04,MEDLINE,Manual,2009/06/25,2009/02/04,True,15,Comparative Study; Evaluation Study; Journal Article,wording
+CD012164,20262228,abstract,False,3;14;23;27,2018/03/04,MEDLINE,Automated,2010/03/18,2010/03/19,False,5,Journal Article,wording
+CD012342,15154309,abstract,False,70,2017/10/12,MEDLINE,Manual,2004/10/27,2004/05/25,False,11,Comparative Study; Journal Article; Review,wording
+CD012342,22767572,abstract,False,18;24;70,2017/10/12,MEDLINE,Automated,2012/09/18,2012/07/07,True,5,Journal Article; Comment,wording
+CD012342,7770901,abstract,False,70,2017/10/12,MEDLINE,Manual,1995/07/05,1995/06/01,True,10,Journal Article,wording
+CD012455,16865386,abstract,False,1;2;3,2017/09/26,MEDLINE,Manual,2006/10/25,2006/07/26,True,11,Evaluation Study; Journal Article,wording
+CD012455,20070489,abstract,False,3,2017/09/26,MEDLINE,Manual,2010/07/26,2010/01/15,True,13,Journal Article,wording
+CD012455,24556537,abstract,False,3,2017/09/26,MEDLINE,Automated,2015/05/21,2014/02/22,False,8,Journal Article; Comment,wording
+CD012455,26505226,abstract,False,3,2017/09/26,MEDLINE,Automated,2016/08/26,2015/10/28,False,4,Editorial; Comment,wording
+CD012455,27571258,abstract,False,3,2017/09/26,MEDLINE,Automated,2017/12/22,2016/08/30,False,3,Editorial; Comment,wording
+CD012551,11801269,abstract,False,4;8;32,2017/08/11,MEDLINE,Manual,2002/03/25,2002/01/22,True,16,Case Reports; Journal Article,wording
+CD012551,13449996,abstract,False,4;8;32,2017/08/11,MEDLINE,Automated,2002/05/01,1957/07/01,False,3,Journal Article,wording
+CD012551,16259921,content,False,4;8;34,2017/08/11,MEDLINE,Manual,2010/01/05,2005/11/02,True,11,"English Abstract; Journal Article; Research Support, Non-U.S. Gov't",wording
+CD012551,16428098,content,False,4;8;32,2017/08/11,MEDLINE,Manual,2006/04/11,2006/01/24,True,11,Comparative Study; Journal Article,wording
+CD012551,17034282,abstract,False,8,2017/08/11,MEDLINE,Manual,2007/01/31,2006/10/13,True,11,"Journal Article; Meta-Analysis; Research Support, Non-U.S. Gov't; Systematic Review",wording
+CD012551,18584854,abstract,False,8;32,2017/08/11,MEDLINE,Manual,2008/11/14,2008/07/01,False,6,Journal Article; Systematic Review,wording
+CD012551,26382783,content,False,4;32,2017/08/11,MEDLINE,Automated,2015/12/03,2015/09/19,False,7,Journal Article; Comment,wording
+CD012551,26915515,abstract,False,32,2017/08/11,MEDLINE,Curated,2023/08/09,2016/02/27,False,8,Editorial; Comment,wording
+CD012551,27759111,abstract,True,,2017/08/11,MEDLINE,Manual,2018/04/30,2016/10/21,True,14,Comparative Study; Journal Article; Network Meta-Analysis,indexed after the search
+CD012551,28049463,abstract,False,4;8;32,2017/08/11,MEDLINE,Manual,2017/01/20,2017/01/05,True,10,Evaluation Study; Journal Article,wording
+CD012551,28247635,content,True,,2017/08/11,MEDLINE,Manual,2017/10/24,2017/03/02,True,8,Journal Article; Randomized Controlled Trial,indexed after the search
+CD012551,28254462,abstract,True,,2017/08/11,MEDLINE,Manual,2018/06/06,2017/03/04,True,15,Journal Article; Randomized Controlled Trial,indexed after the search
+CD012551,28770549,content,True,,2017/08/11,MEDLINE,Manual,2018/06/11,2017/08/04,True,13,Journal Article; Randomized Controlled Trial,indexed after the search
+CD012551,31004340,abstract,False,36,2017/08/11,MEDLINE,Manual,2021/01/11,2019/04/21,True,16,Journal Article; Randomized Controlled Trial,wording
+CD012551,31037757,abstract,False,36,2017/08/11,MEDLINE,Curated,2020/05/01,2019/05/01,True,8,"Journal Article; Meta-Analysis; Research Support, Non-U.S. Gov't; Systematic Review",wording
+CD012551,6796360,abstract,False,4;8;32,2017/08/11,MEDLINE,Manual,1982/02/25,1981/01/01,False,6,Journal Article,wording
+CD012551,7032641,abstract,False,8,2017/08/11,MEDLINE,Manual,1982/03/22,1981/12/01,True,11,Clinical Trial; Journal Article,wording
+CD012551,813297,abstract,False,8,2017/08/11,MEDLINE,Manual,1976/03/18,1975/01/01,True,20,Clinical Trial; Controlled Clinical Trial; Journal Article,wording

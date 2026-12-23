@@ -1,25 +1,30 @@
 """Why did a review's Boolean search miss a record? Replays the CLEF TAR 2019 Boolean queries (Ovid MEDLINE syntax)
 on PubMed and explains, per record, why the query did not retrieve it (paper, appendix "Dense search", paragraph
-"Why the Boolean search did not retrieve them").
+"Includes outside the Boolean search").
 
-  python boolean_replay.py                      # the 296 records of labels/subtask1_unretrieved_candidates.tsv
+  python boolean_replay.py                      # all 378 Subtask 1 includes outside the Boolean searches
   python boolean_replay.py --records my.tsv     # any TSV with columns review, pmid
 
 Needs the CLEF TAR repository in data/raw/clef_tar (see README, "CLEF TAR") and internet access to NCBI E-utilities
-and the NLM MeSH SPARQL endpoint. Set NCBI_API_KEY for 10 instead of 3 requests per second. Every raw response is
-cached in data/raw/boolean_replay/, so a second run makes no requests. A full run makes about 3,000 requests.
+and the NLM MeSH SPARQL endpoint. Set NCBI_API_KEY for 10 instead of 3 requests per second. Everything downloaded is
+cached in data/raw/boolean_replay/, so a second run makes no requests. The first run downloads the text of about 41,600
+records and makes about 1,000 small requests.
 
-Method. Each query is parsed into a tree. Every leaf (a MeSH heading, a field-tagged word or phrase, a proximity pair,
-the entry-date limit) is translated to PubMed syntax and run on a universe posted to the history server: the review's
-CLEF Boolean set (the topic's Pids) plus the records to explain. AND / OR / NOT are evaluated locally on the returned
-sets, so no full PubMed search is needed.
+Method. Each query is parsed into a tree. AND / OR / NOT are evaluated locally on the review's universe: its CLEF Boolean
+set (the topic's Pids) plus the records to explain. The leaves of the tree are of two kinds:
 
-Translation (Ovid -> PubMed): exp X/ -> "X"[mh] OR "D"[pa] for every pharmacological action D in X's subtree; X/ ->
-"X"[mh:noexp]; X/ae,po -> "X/adverse effects"[mh:noexp] ...; headings renamed since the search via PubMed's entry-term
-mapping; publication types written as headings -> [pt]; .ti -> [ti]; .ab, .tw, .ti,ab -> [tiab]; .kf, .kw -> [ot];
-.mp -> [tw]; .hw -> [mh]; .pt -> [pt]; .sh -> [mh:noexp]; .fs, .xs -> [sh]; a adjN b -> "a b"[tiab:~N-1]; a adj b ->
-phrase; $ and : -> *; ? and # -> spelled-out variants. Approximations: proximity with a wildcard -> a AND b (PubMed
-takes no wildcards in proximity searches); truncations of fewer than 4 letters -> spelled-out forms.
+- Free text (words, phrases, adjN) is matched here on the PubMed record text, by the rules of the Ovid MEDLINE database
+  guide (https://ospguides.ovid.com/medline.htm, read 2026-12-23). PubMed has no ? and # wildcards and no wildcards in
+  proximity searches, so these parts cannot be translated exactly. $ * : any number of characters; ? none or one; # exactly
+  one; "a adj b" next to each other in this order; "a adjN b" at most N-1 words in between, in any order; the guide's
+  stop words match any word at their position. Fields: ab = abstract (with section labels) and other abstract; tw = ti
+  and ab; kf = words of a keyword; kw = the whole keyword; hw = words of MeSH headings and publication types; mp = all of
+  these, original title, substance names and supplementary concepts. Our
+  assumptions: a hyphen separates two words, and ":" truncates like $.
+- MeSH headings, .pt, .sh, .fs, .xs and the entry-date limit are run on PubMed, on the universe posted to the history
+  server: exp X/ -> "X"[mh] OR "D"[pa] for every pharmacological action D in X's subtree; X/ -> "X"[mh:noexp];
+  X/ae,po -> "X/adverse effects"[mh:noexp] ...; publication types written as headings -> [pt]; .pt -> [pt]; .sh -> [mh:noexp]; .fs, .xs -> [sh]. Current
+  names of headings and subheading codes, and which headings are publication types, are looked up in MeSH and PubMed.
 
 Failure mode per record:
 - "wording": the replayed query rejects the record; `lines` names the query lines (concept blocks) that reject it;
@@ -27,52 +32,44 @@ Failure mode per record:
   query's entry-date (ed) limit, so it was not in the database when the review was searched (the CLEF Boolean sets
   hold no record completed after that date);
 - "retrieved by the replay": retrieved today and indexed before the search; not explained by the query (changes to
-  MeSH or PubMed since the search, or the approximations above).
+  MeSH or PubMed since the search).
 
 Outputs (runs/boolean_replay/): validation.csv (share of each CLEF Boolean set the replay retrieves), records.csv.
 """
-import hashlib, json, os, re, time
+import hashlib, json, os, re, time, unicodedata
 import xml.etree.ElementTree as ET
+from collections import defaultdict
 from pathlib import Path
 
 import pandas as pd
 import requests
 
+from screener import data
+
 HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("SCREENER_DATA", HERE / "data"))
 RUNS = Path(os.environ.get("SCREENER_RUNS", HERE / "runs"))
-TOPICS = DATA / "raw/clef_tar/2019-TAR/Task2/Testing/Intervention/topics"
+TAR = DATA / "raw/clef_tar/2019-TAR"
+TOPICS = TAR / "Task2/Testing/Intervention/topics"
 CACHE = DATA / "raw/boolean_replay"
 OUT = RUNS / "boolean_replay"
 EU = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 KEY = os.environ.get("NCBI_API_KEY")
 
-FIELDS = {"ti": "ti", "ab": "tiab", "tw": "tiab", "kf": "ot", "kw": "ot", "mp": "tw", "hw": "mh", "pt": "pt",
-          "sh": "mh:noexp", "fs": "sh", "xs": "sh"}
-SUBS = {"ae": "adverse effects", "po": "poisoning", "to": "toxicity", "al": "analogs and derivatives",
-        "de": "drug effects", "dt": "drug therapy", "pa": "pathology", "su": "surgery", "co": "complications",
-        "tu": "therapeutic use", "th": "therapy"}
-VARIANTS = {  # Ovid ? (0 or 1 character) and # (exactly 1) spelled out
-    "aleuk?emic": ["aleukemic", "aleukaemic"], "an?emia": ["anemia", "anaemia"],
-    "capsulor?hexis": ["capsulorhexis", "capsulorrhexis"], "compl#mentary": ["complementary", "complimentary"],
-    "fe?d*": ["fed*", "feed*"], "group?": ["group", "groups"], "h?pocalor*": ["hypocalor*", "hipocalor*"],
-    "humo?r*": ["humor*", "humour*"], "leuk?emi*": ["leukemi*", "leukaemi*"],
-    "non-leuk?emic": ["non-leukemic", "non-leukaemic"], "nonleuk?emic": ["nonleukemic", "nonleukaemic"],
-    "pha?oemulsif*": ["phacoemulsif*", "phakoemulsif*"], "randomi#ed": ["randomized", "randomised"],
-    "randomi?ed": ["randomized", "randomised"], "thrombocytop?eni*": ["thrombocytopeni*", "thrombocytopaeni*"],
-    "thrombop?en*": ["thrombopen*", "thrombopaen*"], "utili?ation": ["utilization", "utilisation"]}
-SHORT = {  # truncation of < 4 letters (PubMed drops the wildcard)
-    "boy*": ["boy", "boys"], "iol*": ["iol", "iols"], "ill*": ["ill", "illness", "illnesses"], "cpp*": ["cpp", "cpps"],
-    "tca*": ["tca", "tcas"], "hpv*": ["hpv"], "pen*": ["pen", "pens"], "aid*": ["aid", "aids"], "r*": []}
-STATS = {"prox_and": 0, "short": 0}
+PUBMED = {"pt": "pt", "sh": "mh:noexp", "fs": "sh", "xs": "sh"}  # Ovid fields run on PubMed
+TEXT = {"ti": ["ti"], "ab": ["ab", "oab"], "tw": ["ti", "ab", "oab"], "kf": ["kw"], "kw": ["kw_phrase"],
+        "hw": ["mesh", "pt"], "mp": ["ti", "ab", "oab", "kw", "mesh", "pt", "other"]}  # Ovid field -> record fields
+# Ovid MEDLINE database guide, "Stopwords": "the search engine on the fly ignores the stopwords: and, as, for, from, is, of,
+# that, the, this, to, was, were. [...] The distance of one word in between is kept"
+STOP = set("and, as, for, from, is, of, that, the, this, to, was, were".split(", "))
 
 
 # ---------------------------------------------------------------- E-utilities with a disk cache
-def _get(endpoint, params, post=False):
+def _get(endpoint, params, post=False, cache=True):
     params = {**params, "db": "pubmed"}
     k = hashlib.sha1(json.dumps([endpoint, sorted(params.items())]).encode()).hexdigest()
     f = CACHE / f"{k}.txt"
-    if f.exists() and endpoint != "epost":
+    if f.exists() and cache and endpoint != "epost":
         return f.read_text()
     for attempt in range(6):
         time.sleep(0.11 if KEY else 0.35)
@@ -81,7 +78,7 @@ def _get(endpoint, params, post=False):
             r = requests.post(EU + endpoint + ".fcgi", data=p, timeout=120) if post else \
                 requests.get(EU + endpoint + ".fcgi", params=p, timeout=120)
             if r.status_code == 200 and "API rate limit" not in r.text:
-                if endpoint != "epost":
+                if cache and endpoint != "epost":
                     f.write_text(r.text)
                 return r.text
         except requests.RequestException:
@@ -96,7 +93,7 @@ class Universe:
     def __init__(self, pmids):
         self.pmids = sorted(pmids)
         self.warnings = []
-        self.post()
+        self.webenv = None  # posted when the first answer is not cached
 
     def post(self):
         x = ET.fromstring(_get("epost", {"id": ",".join(self.pmids)}, post=True))
@@ -109,6 +106,8 @@ class Universe:
         if f.exists():
             r = json.loads(f.read_text())
         else:
+            if self.webenv is None:
+                self.post()
             for attempt in range(6):
                 time.sleep(0.11 if KEY else 0.35)
                 try:
@@ -137,70 +136,110 @@ class Universe:
         return set(r.get("idlist", []))
 
 
-# ---------------------------------------------------------------- MeSH name resolution (Ovid names without commas)
-MESH = {}
+# ---------------------------------------------------------------- MeSH (NLM's data, nothing listed by hand)
+def translation(term):
+    """How PubMed reads a search term"""
+    r = json.loads(_get("esearch", {"term": term, "retmax": 0, "retmode": "json"}))["esearchresult"]
+    return r.get("querytranslation", "")
 
 
-PUBTYPES = {"randomized controlled trial", "letter", "editorial", "news", "historical article", "comment",
-            "case report", "case reports", "clinical trial", "meta-analysis", "observational study",
-            "controlled clinical trial"}
-RENAMED = {"human": "Humans", "intensive care": "Critical Care",
-           "randomized controlled trials": "Randomized Controlled Trials as Topic"}
+def subheading(code):
+    """Two-letter subheading code -> name, e.g. ae -> adverse effects"""
+    m = re.fullmatch(r'"([^"]+)"\[MeSH Subheading\]', translation(f"{code}[sh]"))
+    assert m, f"unknown subheading {code}"
+    return m[1]
 
 
-def mesh_name(name):
-    name = name.strip().strip('"')
-    if name.lower() in RENAMED:
-        return RENAMED[name.lower()]
-    if name.lower() in MESH:
-        return MESH[name.lower()]
-    txt = _get("esearch", {"term": f'"{name}"[mh:noexp]', "retmax": 0, "retmode": "json"})
-    r = json.loads(txt)["esearchresult"]
-    res = name
-    if (r.get("warninglist") or {}).get("quotedphrasesnotfound"):
-        # renamed since the search: PubMed maps the old name (an entry term) when unquoted
-        t2 = json.loads(_get("esearch", {"term": f"{name}[mh:noexp]", "retmax": 0, "retmode": "json"}))["esearchresult"]
-        m = re.fullmatch(r'"([^"]+)"\[MeSH Terms:noexp\]', t2.get("querytranslation", ""))
-        if m and int(t2.get("count", 0)) > 0:
-            MESH[name.lower()] = m[1]
-            return m[1]
+def current_heading(name):
+    """Current heading for a name that is no MeSH term (any more); None if there is none"""
+    m = re.fullmatch(r'"([^"]+)"\[MeSH Terms:noexp\]', translation(f"{name}[mh:noexp]"))
+    if m:  # renamed since the search
+        return m[1]
+    f = CACHE / f"m_{hashlib.sha1(('meshsparql' + name).encode()).hexdigest()}.json"
+    if not f.exists():  # Ovid names without commas
         key = re.sub(r"[^a-z0-9]", "", name.lower())
-        k = hashlib.sha1(("meshsparql" + name).encode()).hexdigest()
-        f = CACHE / f"m_{k}.json"
-        if not f.exists():
-            q = f"""PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
+        r = requests.get("https://id.nlm.nih.gov/mesh/sparql", timeout=180, params={"format": "JSON", "query":
+            f"""PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT DISTINCT ?label FROM <http://id.nlm.nih.gov/mesh> WHERE {{
  ?d a meshv:TopicalDescriptor . ?d rdfs:label ?label .
- FILTER(replace(lcase(str(?label)), "[^a-z0-9]", "") = "{key}") }}"""
-            time.sleep(0.2)
-            r = requests.get("https://id.nlm.nih.gov/mesh/sparql", params={"query": q, "format": "JSON"}, timeout=180)
-            r.raise_for_status()
-            f.write_text(r.text)
-        hits = [b["label"]["value"] for b in json.loads(f.read_text())["results"]["bindings"]]
-        res = hits[0] if hits else None
-    MESH[name.lower()] = res
-    return res
-
-
-def pa_descendants(name):
-    """Descriptors in the subtree of `name` (itself included) that are used as pharmacological actions (current
-    MeSH, NLM SPARQL endpoint). PubMed's [mh] explosion leaves out records that carry such a descriptor only as a
-    pharmacological action (e.g. prednisolone -> Glucocorticoids under Adrenal Cortex Hormones); CLEF's sets contain them."""
-    k = hashlib.sha1(("pa" + name).encode()).hexdigest()
-    f = CACHE / f"pa_{k}.json"
-    if not f.exists():
-        q = f"""PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-SELECT DISTINCT ?label FROM <http://id.nlm.nih.gov/mesh> WHERE {{
- ?top rdfs:label "{name}"@en . ?top meshv:treeNumber ?tt . ?t meshv:parentTreeNumber* ?tt .
- ?d meshv:treeNumber ?t . ?d rdfs:label ?label . FILTER EXISTS {{ ?x meshv:pharmacologicalAction ?d }} }}"""
-        time.sleep(0.2)
-        r = requests.get("https://id.nlm.nih.gov/mesh/sparql", params={"query": q, "format": "JSON", "limit": 1000},
-                         timeout=120)
+ FILTER(replace(lcase(str(?label)), "[^a-z0-9]", "") = "{key}") }}"""})
         r.raise_for_status()
         f.write_text(r.text)
-    return sorted({b["label"]["value"] for b in json.loads(f.read_text())["results"]["bindings"]})
+    hits = [b["label"]["value"] for b in json.loads(f.read_text())["results"]["bindings"]]
+    return hits[0] if hits else None
+
+
+def sparql(name, body):
+    f = CACHE / f"mesh_{name}.json"
+    if not f.exists():
+        q = "PREFIX meshv: <http://id.nlm.nih.gov/mesh/vocab#>\nPREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n" + body
+        rows = []
+        while True:  # the endpoint returns at most 1,000 rows per request
+            r = requests.get("https://id.nlm.nih.gov/mesh/sparql", timeout=120,
+                                params={"query": q, "format": "JSON", "limit": 1000, "offset": len(rows)})
+            r.raise_for_status()
+            page = r.json()["results"]["bindings"]
+            rows += page
+            if len(page) < 1000:
+                break
+        f.write_text(json.dumps(rows))
+    return [(b["label"]["value"], b["t"]["value"].rsplit("/", 1)[1]) for b in json.loads(f.read_text())]
+
+
+def descriptors(names):
+    """MeSH heading or entry term, lower case -> (heading, tree numbers), from NCBI E-utilities (database mesh)"""
+    names = sorted(names)
+    f = CACHE / f"mesh_entries_{hashlib.sha1('|'.join(names).encode()).hexdigest()}.json"
+    if not f.exists():
+        post = lambda ep, **d: requests.post(EU + ep, data=dict(db="mesh", retmode="json", **d), timeout=60).json()
+        ids = post("esearch.fcgi", term=" OR ".join(f'"{n}"[MESH]' for n in names), retmax=1000)["esearchresult"]["idlist"]
+        f.write_text(json.dumps(post("esummary.fcgi", id=",".join(ids))["result"]))
+    res = json.loads(f.read_text())
+    ds = [res[u] for u in res["uids"] if res[u]["ds_recordtype"] == "descriptor"]
+    entry = lambda d: (d["ds_meshterms"][0], [x["treenum"] for x in d["ds_idxlinks"]])
+    out = {t.lower(): entry(d) for d in ds for t in d["ds_meshterms"]}
+    return {**out, **{d["ds_meshterms"][0].lower(): entry(d) for d in ds}}  # a heading wins over an entry term
+
+
+HEADING = {}  # name in the queries, lower case -> (heading, is publication type, pharmacological actions in its subtree)
+
+
+def load_headings(trees):
+    """Resolves every heading of the queries. Publication types are the headings of MeSH branch V. Pharmacological actions:
+    the descriptors in the heading's subtree (itself included) that are used as such. PubMed's [mh] explosion leaves out
+    records that carry such a descriptor only as a pharmacological action (e.g. prednisolone -> Glucocorticoids under
+    Adrenal Cortex Hormones); CLEF's sets contain them."""
+    names = {clean(x) for t in trees for x in mesh_leaves(t)}
+    found = descriptors(names)
+    current = {n: current_heading(n) for n in sorted(names - set(found))}
+    unknown = sorted(n for n, c in current.items() if not c)
+    if unknown:
+        print("not in MeSH, retrieves nothing:", unknown)
+        HEADING.update({n: None for n in unknown})
+        current = {n: c for n, c in current.items() if c}
+    if current:
+        again = descriptors({c.lower() for c in current.values()})
+        found.update({n: again[c.lower()] for n, c in current.items()})
+        print("resolved to the current heading:", {n: found[n][0] for n in current})
+    actions = sparql("pa_actions", """SELECT DISTINCT ?label ?t FROM <http://id.nlm.nih.gov/mesh> WHERE {
+ ?x meshv:pharmacologicalAction ?d . ?d rdfs:label ?label . ?d meshv:treeNumber ?t } ORDER BY ?label ?t""")
+    for n in names - set(unknown):
+        heading, numbers = found[n]
+        below = sorted({l for l, t in actions if any(t == r or t.startswith(r + ".") for r in numbers)})
+        HEADING[n] = heading, all(r.startswith("V") for r in numbers), below
+
+
+def clean(x):
+    return x[1].strip().strip('"').lower()
+
+
+def mesh_leaves(x):
+    if x[0] == "mesh":
+        return [x]
+    if x[0] in ("or", "and"):
+        return [z for y in x[1] for z in mesh_leaves(y)]
+    return mesh_leaves(x[1]) + mesh_leaves(x[2]) if x[0] == "not" else []
 
 
 # ---------------------------------------------------------------- Ovid parser
@@ -345,112 +384,142 @@ def parse_query(text):
     return tree, len(lines)
 
 
-# ---------------------------------------------------------------- PubMed rendering of leaves
-def words_of(text):
-    """Ovid term -> list of PubMed strings (spelled-out variants)."""
-    t = text.replace("$", "*").replace(":", "*").lower()
-    if " " in t:  # phrase: spell out word by word
-        out = [""]
-        for w in t.split():
-            out = [(o + " " + v).strip() for o in out for v in words_of(w)]
-        return out
-    if t in VARIANTS:
-        return VARIANTS[t]
-    if t in SHORT:
-        STATS["short"] += 1
-        return SHORT[t]
-    if re.search(r"[?#]", t):
-        raise ValueError(f"no variants for {text}")
-    return [t]
+# ---------------------------------------------------------------- record text
+def parse(article):
+    txt = lambda path: ["".join(e.itertext()) for e in article.findall(path)]
+    labelled = lambda path: [" ".join(f"{e.get('Label') or ''} {''.join(e.itertext())}" for e in article.findall(path))]
+    c = "MedlineCitation/"
+    return dict(pmid=article.findtext(c + "PMID"), ti=txt(c + "Article/ArticleTitle"),
+                ab=labelled(c + "Article/Abstract/AbstractText"), oab=labelled(c + "OtherAbstract/AbstractText"),
+                kw=txt(c + "KeywordList/Keyword"),
+                pt=txt(c + "Article/PublicationTypeList/PublicationType"),
+                mesh=txt(c + "MeshHeadingList/MeshHeading/DescriptorName")
+                + txt(c + "MeshHeadingList/MeshHeading/QualifierName"),
+                other=txt(c + "Article/VernacularTitle") + txt(c + "ChemicalList/Chemical/NameOfSubstance")
+                + txt(c + "SupplMeshList/SupplMeshName"))
 
 
-def has_wild(s):
-    return "*" in s
+def texts(pmids):
+    """Searchable text of the records, by field; downloaded once into records.jsonl."""
+    f = CACHE / "records.jsonl"
+    have = {r["pmid"]: r for r in map(json.loads, f.open())} if f.exists() else {}
+    todo = sorted(set(pmids) - set(have))
+    if todo:
+        print(f"downloading {len(todo):,} records from PubMed", flush=True)
+    with f.open("a") as out:
+        for i in range(0, len(todo), 200):
+            xml = _get("efetch", {"id": ",".join(todo[i:i + 200]), "retmode": "xml"}, post=True, cache=False)
+            for r in map(parse, ET.fromstring(xml).findall("PubmedArticle")):
+                have[r["pmid"]] = r
+                out.write(json.dumps(r) + "\n")
+    return have
 
 
-def term_q(text, fields):
-    fields = fields or ("mp",)
-    out = []
-    for w in words_of(text):
-        for f in fields:
-            ww = SUBS.get(w, w) if f in ("fs", "xs") else w
-            out.append(f'"{ww}"[{FIELDS[f]}]')
-    return " OR ".join(out) if out else None
+# ---------------------------------------------------------------- word matching
+def words(s, wild=""):
+    s = "".join(c for c in unicodedata.normalize("NFKD", s.lower()) if not unicodedata.combining(c))
+    return re.findall(rf"(?:[^\W_]|[{re.escape(wild)}])+" if wild else r"[^\W_]+", s)
 
 
-def side(x):
-    """Operand of a proximity operator -> list of (phrase, fields); nested 'adj' (no N) builds phrases."""
+class Index:
+    """word -> {(pmid, field, segment): positions}"""
+
+    def __init__(self, records):
+        self.post, self.memo, self.end = defaultdict(lambda: defaultdict(list)), {}, {}
+        for r in records:
+            for field in ("ti", "ab", "oab", "kw", "mesh", "other", "pt"):
+                for s, seg in enumerate(r[field]):
+                    self.end[r["pmid"], field, s] = len(words(seg)) - 1
+                    for i, w in enumerate(words(seg)):
+                        self.post[w][r["pmid"], field, s].append(i)
+
+    def word(self, pattern):
+        if pattern not in self.memo:
+            rx = re.compile("".join({"*": r"\w*", "?": r"\w?", "#": r"\w"}.get(c, re.escape(c)) for c in pattern))
+            out = self.memo[pattern] = defaultdict(set)
+            for w in ([pattern] if pattern.isalnum() else [w for w in self.post if rx.fullmatch(w)]):
+                for k, pos in self.post.get(w, {}).items():
+                    out[k] |= {(i, i) for i in pos}
+        return self.memo[pattern]
+
+    def spans(self, x):
+        """{(pmid, field, segment): {(first word, last word)}} of a term / or / adj subtree"""
+        if x[0] == "term":
+            fields = {f for t in (x[2] or ("mp",)) for f in TEXT[t]}
+            ws = words(x[1].replace("$", "*").replace(":", "*"), wild="*?#")
+            keep = [i for i, w in enumerate(ws) if w not in STOP]  # a stop word matches any word at its position
+            assert keep and keep[0] == 0 and keep[-1] == len(ws) - 1, f"stop word at the edge of {x[1]}"
+            out = self.word(ws[0])
+            for a, b in zip(keep, keep[1:]):
+                out = join(out, self.word(ws[b]), 0, b - a)
+            full = {k: {s for s in v if s == (0, self.end[k])} for k, v in out.items()
+                    if k[1] == "kw" and "kw_phrase" in fields}  # .kw: the whole keyword
+            return {**{k: v for k, v in out.items() if k[1] in fields}, **{k: v for k, v in full.items() if v}}
+        if x[0] == "or":
+            out = defaultdict(set)
+            for y in x[1]:
+                for k, v in self.spans(y).items():
+                    out[k] |= v
+            return out
+        if x[0] == "adj":
+            return join(self.spans(x[2]), self.spans(x[3]), x[1])
+        raise ValueError(x)
+
+
+def join(a, b, n, gap=1):
+    """n = 0: b starts `gap` words after a ends; n > 0: Ovid adjN, any order"""
+    out = {}
+    for k in a.keys() & b.keys():
+        if n == 0:
+            s = {(p[0], q[1]) for p in a[k] for q in b[k] if q[0] - p[1] == gap}
+        else:
+            s = {(p[0], q[1]) for p in a[k] for q in b[k] if 1 <= q[0] - p[1] <= n} | \
+                {(q[0], p[1]) for p in a[k] for q in b[k] if 1 <= p[0] - q[1] <= n}
+        if s:
+            out[k] = s
+    return out
+
+
+def is_text(x):
     if x[0] == "term":
-        return [(w, x[2]) for w in words_of(x[1])]
-    if x[0] == "or":
-        return [s for y in x[1] for s in side(y)]
-    if x[0] == "adj" and x[1] == 0:
-        return [(a + " " + b, fa) for a, fa in side(x[2]) for b, _ in side(x[3])]
-    if x[0] == "adj":
-        return [("\x00" + leaf_q(x), x[2][2] if x[2][0] == "term" else None)]  # pre-rendered sub-query
-    raise ValueError(f"unsupported proximity operand {x}")
+        return set(x[2] or ("mp",)) <= set(TEXT)
+    return x[0] == "adj"
 
 
+# ---------------------------------------------------------------- PubMed queries of the other leaves
 def leaf_q(x):
-    """PubMed query of a leaf subtree (term, mesh, adj)."""
+    if x[0] == "date":
+        return f'"{x[1]}"[edat] : "{x[2]}"[edat]'
     if x[0] == "term":
-        return term_q(x[1], x[2])
-    if x[0] == "mesh":
-        if x[1].strip('"').lower() in PUBTYPES and not x[3]:
-            return f'"{x[1].strip(chr(34)).lower()}"[pt]'
-        name = mesh_name(x[1])
-        if name is None:
-            return None
-        tag = "mh" if x[2] else "mh:noexp"
-        if x[2] and not x[3]:  # explode: also the pharmacological actions in the heading's subtree
-            return " OR ".join([f'"{name}"[mh]'] + [f'"{d}"[pa]' for d in pa_descendants(name)])
-        if x[3]:
-            return " OR ".join(f'"{name}/{SUBS[s]}"[{tag}]' for s in x[3])
-        return f'"{name}"[{tag}]'
-    if x[0] == "adj":
-        n, a, b = x[1], side(x[2]), side(x[3])
-        parts = []
-        for pa, fa in a:
-            for pb, fb in b:
-                fields = fa or fb or ("mp",)
-                if pa.startswith("\x00") or pb.startswith("\x00"):
-                    qa = pa[1:] if pa.startswith("\x00") else " OR ".join(f'"{pa}"[{FIELDS[f]}]' for f in fields)
-                    qb = pb[1:] if pb.startswith("\x00") else " OR ".join(f'"{pb}"[{FIELDS[f]}]' for f in fields)
-                    parts.append(f"(({qa}) AND ({qb}))")
-                    STATS["prox_and"] += 1
-                elif n == 0:
-                    parts.append(" OR ".join(f'"{pa} {pb}"[{FIELDS[f]}]' for f in fields))
-                elif has_wild(pa) or has_wild(pb) or len(pa.split()) > 1 or len(pb.split()) > 1:
-                    # PubMed proximity takes no wildcards (and we keep it to single words): superset by AND
-                    parts.append("(" + " OR ".join(f'("{pa}"[{FIELDS[f]}] AND "{pb}"[{FIELDS[f]}])'
-                                                   for f in fields) + ")")
-                    STATS["prox_and"] += 1
-                else:
-                    tags = sorted({"tiab" if FIELDS[f] in ("tiab", "tw") else FIELDS[f] for f in fields})
-                    parts.append(" OR ".join(f'"{pa} {pb}"[{t}:~{max(n - 1, 0)}]' for t in tags))
-        return " OR ".join(f"({p})" for p in parts)
-    raise ValueError(x)
+        assert set(x[2]) <= set(PUBMED), f"text and PubMed fields mixed: {x}"
+        w = x[1].replace("$", "*").replace(":", "*").lower()
+        return " OR ".join(f'"{subheading(w) if f in ("fs", "xs") and len(w) == 2 else w}"[{PUBMED[f]}]' for f in x[2])
+    if HEADING[clean(x)] is None:
+        return None
+    heading, is_pubtype, actions = HEADING[clean(x)]
+    if is_pubtype:
+        return f'"{heading}"[pt]'
+    tag = "mh" if x[2] else "mh:noexp"
+    if x[3]:
+        return " OR ".join(f'"{heading}/{subheading(s)}"[{tag}]' for s in x[3])
+    if x[2]:  # explode
+        return " OR ".join([f'"{heading}"[mh]'] + [f'"{d}"[pa]' for d in actions])
+    return f'"{heading}"[{tag}]'
 
 
 # ---------------------------------------------------------------- local evaluation
 class Evaluator:
-    def __init__(self, tree, U):
-        self.tree, self.U, self.memo, self.textonly = tree, U, {}, False
+    def __init__(self, tree, U, index):
+        self.tree, self.U, self.index, self.memo = tree, U, index, {}
 
     def leafset(self, x):
-        if x[0] == "date":
-            q = f'"{x[1]}"[edat] : "{x[2]}"[edat]'
-        else:
-            if self.textonly and (x[0] == "mesh" or (x[0] == "term" and set(x[2] or ()) & {"pt", "sh", "fs", "xs", "hw"})):
-                return set()
-            q = leaf_q(x)
-            if q is None:
-                return set()
-            if self.textonly and x[0] == "term" and "mp" in (x[2] or ()):
-                q = q.replace("[tw]", "[tiab]")
-        key = (self.textonly, q)
+        key = repr(x)
         if key not in self.memo:
-            self.memo[key] = self.U.search(q)
+            if is_text(x):
+                self.memo[key] = {k[0] for k in self.index.spans(x)}
+            else:
+                q = leaf_q(x)
+                self.memo[key] = self.U.search(q) if q else set()
         return self.memo[key]
 
     def ev(self, x):
@@ -521,21 +590,33 @@ def end_date(query):
     return f"{m[1][:4]}/{m[1][4:6]}/{m[1][6:]}" if m else None
 
 
+def missed_includes():
+    """Abstract-level includes of the Subtask 1 test labels that are not in the review's Boolean set (Subtask 2)."""
+    subtask1 = lambda level: {k for k, v in data.qrels(
+        TAR / f"Task1/Testing/Intervention/qrels/task1.test.{level}.intervention.2019.qrels").items() if v}
+    boolean = set(data.qrels(TAR / "Task2/Testing/Intervention/qrels/full.test.intervention.abs.2019.qrels"))
+    content = subtask1("content")
+    return pd.DataFrame([dict(review=r, pmid=p, level="content" if (r, p) in content else "abstract")
+                         for r, p in sorted(subtask1("abs") - boolean)])
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--records", default=str(HERE / "labels/subtask1_unretrieved_candidates.tsv"))
+    ap.add_argument("--records", help="TSV with columns review, pmid (default: the missed Subtask 1 includes)")
     args = ap.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    recs = pd.read_csv(args.records, sep="\t", dtype={"pmid": str})
+    recs = pd.read_csv(args.records, sep="\t", dtype={"pmid": str}) if args.records else missed_includes()
+    topics = {rid: topic(rid) for rid in sorted(p.name for p in TOPICS.iterdir() if p.name.startswith("CD"))}
+    T = texts({p for _, pids in topics.values() for p in pids} | set(recs[recs.review.isin(topics)].pmid))
+    load_headings([t for q, _ in topics.values() for t in parse_query(q)[0].values()])
     val, rows = [], []
-    for rid in sorted(p.name for p in TOPICS.iterdir() if p.name.startswith("CD")):  # validate on every topic
-        q, pids = topic(rid)
+    for rid, (q, pids) in topics.items():  # validate on every topic
         tree, last = parse_query(q)
         miss = sorted(set(recs[recs.review == rid].pmid) - set(pids))
         U = Universe(set(pids) | set(miss))
-        ev = Evaluator(tree, U)
+        ev = Evaluator(tree, U, Index([T[p] for p in U.pmids if p in T]))
         final = ev.ev(("ref", last))
         val.append(dict(review=rid, clef=len(pids), retrieved=len(final & set(pids)),
                         recall=round(len(final & set(pids)) / len(pids), 4)))

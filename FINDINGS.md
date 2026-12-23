@@ -405,6 +405,10 @@ Main points:
     CD011558, has 2 abstract-level includes among 2,168 records, and no system exceeds MAP 7 on it. 51 more records
     are on its Cochrane "awaiting assessment" list but labelled 0; 7 of them are in the 9B's top 10. On the other
     review (CD011787, 111 includes) MAP is 47 to 54 for PicoJev, 57 for Jev, 53 for LGAR.
+83. **Why the Boolean searches missed all 378 Subtask 1 includes outside them (entries 93 and 94, query replay):** 313
+    (83%) are rejected by the query's wording, 49 were indexed for MEDLINE only after the search date, 16 are unexplained.
+    Of the 82 that the dense search does not find either, 81 are rejected by the wording. Entry 94 matches the free-text
+    parts by Ovid's documented rules (replay retrieves 99.7% of the Boolean sets); entry 93 had 296 / 49 / 33 (98.7%).
 
 ## Common setup
 
@@ -3371,6 +3375,8 @@ candidates (entry 50, `results/dense_search/unjudged_cochrane.csv`). No model, n
 
 **Validation.** Replay retrieves 41,459 of the 41,996 CLEF Boolean-set records (98.7%; macro 99.0%; 19 of 20 reviews
 >= 97.9%; CD010753 84.4%, its antidepressant block misses 397, probably pharmacological-action assignments as of 2018).
+**Corrected 2026-12-23 (entry 94):** the cause was an error in the script, a case-sensitive MeSH lookup; fixed, CD010753
+is at 99.9%.
 
 **Result** (`results/boolean_replay/failure_modes_table.csv`; included / excluded / other lists / total):
 condition or population block 18 / 58 / 0 / 76; intervention 30 / 17 / 2 / 49; study design filter 11 / 56 / 1 / 68;
@@ -5231,3 +5237,75 @@ the column). Awaiting assessment means undecided, so the relabelled AP only show
 not a corrected result and is not in the paper. Prognosis is one review: LGAR is ahead, but this is no evidence about
 the type. That few prognosis (14) and qualitative (1) reviews are in the training data was not tested as a cause.
 Paper: two sentences at the end of "Comparison with baselines" (`results.tex`).
+
+## 93. Why the Boolean searches missed all 378 Subtask 1 includes outside them (2026-12-23)
+
+**Superseded by entry 94** (same records, stricter replay: 313 / 49 / 16).
+
+**Why.** Entry 73 and its title-pool rerun (entry 87) explained only the includes among our dense candidates, so the
+analysis depended on our own search. This one covers every Subtask 1 include outside the Boolean sets.
+
+**Run.** `release/boolean_replay.py` (method unchanged). It now computes the records from CLEF TAR: abstract-level
+includes of the Subtask 1 test labels minus the Subtask 2 Boolean sets, 20 intervention test reviews. No model is
+involved. Outputs: `results/boolean_replay/subtask1_all/{records,validation}.csv`.
+`release/labels/subtask1_unretrieved_candidates.tsv` is no longer needed and was deleted.
+
+**Result.** The replay retrieves 98.7% of the Boolean sets (41,459 of 41,996), as before.
+
+| Reason | Found by the dense search | Found by neither search | All |
+|---|---|---|---|
+| Rejected by the query's wording | 215 (72.6%) | 81 (98.8%) | **296 (78.3%)** |
+| Indexed for MEDLINE after the search | 48 (16.2%) | 1 (1.2%) | **49 (13.0%)** |
+| Retrieved by the replay, unexplained | 33 (11.1%) | 0 | **33 (8.7%)** |
+| Total | 296 | 82 | **378** |
+
+By label level (wording / indexed later / unexplained): 230 abstract-only 191 / 18 / 21, 148 content-level 105 / 31 / 12.
+
+**Meaning.** Same message as before, wording is the main reason, with a larger share. 43 of the 82 come from two reviews
+(CD012069, CD006468), so little can be said about that group. The number 296 occurs twice by coincidence: includes found
+only by the dense search, and includes rejected by wording. Paper: appendix paragraph "Includes outside the Boolean
+search".
+
+## 94. Boolean replay by Ovid's own rules instead of a translation to PubMed (2026-12-23)
+
+**Why.** The replay of entries 54, 73, 87 and 93 translated every query part to PubMed syntax. PubMed has no `?` and `#`
+wildcards, ignores truncation after fewer than 4 letters and takes no wildcards in proximity searches, so the script used
+hand-written word lists and replaced such `adjN` by AND. PubMed's [tiab] also searches author keywords, Ovid's .ab and .tw
+do not.
+
+**Run.** `release/boolean_replay.py` (rewritten). Words, phrases and `adjN` are matched on the record text by the rules of the
+Ovid MEDLINE database guide (https://ospguides.ovid.com/medline.htm, read 2026-12-23): fields, wildcards, `adjN`, stop
+words. MeSH headings, publication types, subheadings and dates are still searched on PubMed. The rules come from the guide;
+the recall on the CLEF Boolean sets is a check, not the criterion. Same 378 records (Subtask 1 test labels), no model
+involved. Record text: local PubMed baseline 2026. `scripts/boolean_replay_regex.py` compares the steps with the former
+script (frozen as `scripts/boolean_replay_pubmed.py`). Outputs: `results/boolean_replay/release/` (release script),
+`results/boolean_replay/regex/` (steps; same category and query lines for all 378 records).
+
+**Result.** One change per row:
+
+| Version | CLEF Boolean sets retrieved (micro / macro) | Wording | Indexed later | Unexplained |
+|---|---|---|---|---|
+| Former script (entry 93) | 98.72 / 98.97 | 296 | 49 | 33 |
+| + MeSH lookup fixed | 99.66 / 99.75 | 296 | 49 | 33 |
+| + free text matched locally, PubMed's fields | 99.67 / 99.78 | 307 | 49 | 22 |
+| + Ovid's fields | 99.67 / 99.78 | **313 (82.8%)** | **49 (13.0%)** | **16 (4.2%)** |
+
+- **Error in the former script:** the lookup of pharmacological actions was case-sensitive, so `exp ANTIDEPRESSIVE AGENTS/`
+  found none. CD010753 goes from 84.4% to 99.9%. This, not MeSH changes since 2018, explains the gap in entry 54.
+- 17 records move from unexplained to wording, none the other way: 11 matched only because `adjN` was replaced by AND, 6
+  only in author keywords.
+- Includes found by the dense search (296): 232 / 48 / 16; found by neither search (82): 81 / 1 / 0. Abstract-only (230):
+  203 / 18 / 9; content-level (148): 110 / 31 / 7.
+- Lowest reviews: CD006468 98.0%, CD011977 99.5%, CD012342 99.5%; all others at least 99.6%.
+
+**No hand-written lists.** Subheading codes, publication types (MeSH branch V) and renamed headings are looked up in PubMed
+and MeSH instead of listed in the script. For the 148 headings of the queries the lookup agrees with the former lists (four
+differ in hyphens only; `case report/` is no MeSH heading and retrieves nothing, as before). The one list left is Ovid's
+stop words, quoted from the guide; without it the totals are the same.
+
+**Limits.** That CLEF ran the queries in Ovid is stated in the 2017 overview; not confirmed for 2019. A hyphen separates two
+words, and `:` truncates like `$` (one query, CD006468): our assumptions, not in the guide. Entries 54, 73 and 87 were not rerun, so their counts by query block still come
+from the former method.
+
+**Meaning.** The message of entry 93 holds and gets stronger: wording is the main reason. Paper: appendix paragraph
+"Includes outside the Boolean search" (313 / 49 / 16, 99.7%).
