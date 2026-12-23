@@ -219,12 +219,10 @@ def norm_title(t):
 
 
 def paper_keys(rec: dict) -> set:
-    """PMID, DOI and title (30 characters or more) of a record, to find the same paper in another data set."""
+    """PMID and title (30 characters or more) of a record, to find the same paper in another data set."""
     keys = set()
     if rec.get("pmid"):
         keys.add("pmid:" + rec["pmid"])
-    if rec.get("doi"):
-        keys.add("doi:" + re.sub(r"^https?://(dx\.)?doi\.org/", "", rec["doi"].strip().lower()))
     if len(norm_title(rec.get("title"))) >= 30:
         keys.add("title:" + norm_title(rec["title"]))
     return keys

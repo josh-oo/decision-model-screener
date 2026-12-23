@@ -19,10 +19,12 @@ part of the question, so the review prefix is computed once per review when serv
 ```
 screener/         prompt, data, Cochrane download, training/scoring (OneJev), metrics
 labels/           Cochrane review DOIs, record PMIDs and labels (no text)
+results/          per-review values of every system and baseline the paper tests
 notebooks/
   1_data.ipynb      benchmark, stage-1 and stage-2 rows
   2_train.ipynb     stage 1 -> stage 2 for one model size and seed
   3_evaluate.ipynb  scores the 31 test reviews with vLLM and compares the results with the paper
+  4_significance.ipynb  reruns every significance test of the paper from results/
 reproduce.sh      PicoJev and the training-data ablation, in order
 boolean_replay.py why the Boolean searches missed records (appendix)
 ```
@@ -100,6 +102,15 @@ To check the paper's results with trained adapters, run the first two code cells
 To train from scratch: `GPU=0 bash reproduce.sh`, or `2_train.ipynb` for a single model. PicoJev-0.8B is the mean of
 seeds 1 to 3; 4B and 9B are seed 1. Repeated vLLM runs can shift the metrics of single reviews slightly.
 
+## Significance tests
+
+`4_significance.ipynb` reruns every significance test of the paper from `results/per_review.tsv` (table, system, level,
+metric, review, value in percent; PicoJev-0.8B is the mean of three seeds). It needs neither the models nor a GPU. The
+tests and their Holm families are listed in `screener/significance.py`. The file also holds the values of the baselines,
+which this repository does not run. Two of them come from other authors: the results of Akinseloyin et al. (2024) are
+copied from the supplement of their paper, and the ASReview values are computed from the screening orders published with
+SYNERGY+ (https://doi.org/10.17605/OSF.IO/F7EMH).
+
 ## Why the Boolean searches missed records
 
 `boolean_replay.py` replays the Boolean queries of the 20 CLEF TAR 2019 intervention test reviews (Ovid MEDLINE
@@ -118,8 +129,3 @@ python boolean_replay.py --records my_records.tsv      # any TSV with columns re
 It first reports how much of each CLEF Boolean set the replayed query retrieves (99.7% over the 20 reviews), then
 writes `runs/boolean_replay/records.csv` and `validation.csv`. Results depend on PubMed's indexing at the time of the
 run.
-
-## Status (internal, remove before release)
-
-- Missing: adapters on the Hub (`josh-oo/screener-*` holds seed 1 only; 4B and 9B are private).
-- Not shipped: how the review list and negatives were selected (described in the paper's appendix).

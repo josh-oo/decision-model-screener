@@ -1,0 +1,4 @@
+train 152383 held 111531 pmid overlap 0
+train in baseline 152335 with doi 130170
+held in baseline 111522 with doi 89740
+train records sharing a DOI with a held-out record: 0

@@ -5309,3 +5309,23 @@ from the former method.
 
 **Meaning.** The message of entry 93 holds and gets stronger: wording is the main reason. Paper: appendix paragraph
 "Includes outside the Boolean search" (313 / 49 / 16, 99.7%).
+
+## 95. Checks after a review: DOI overlap, reranker scores per statement, all significance tests from one file (2026-12-23)
+
+No model run, nothing re-scored.
+
+**DOI overlap.** The paper said the leakage filter matches by PMID, DOI and title, but the release parser never stored
+DOIs. `scripts/leakage_doi_check.py` (DOIs from the local PubMed baseline 2026, `results/leakage_doi/report.txt`): 152,383
+training PMIDs (both stages, 130,170 with a DOI) against 111,531 PMIDs of the Boolean sets of all val and test reviews
+(89,740 with a DOI): 0 shared PMIDs, 0 shared DOIs. Records without a DOI are covered by PMID and title only.
+
+**Reranker, three statements** (val, `runs/screen3/rr_*`): Spearman correlation of the *include* and *exclude* scores within
+a review, mean over the 17 reviews: fine-tuned 0.999 at every size (each 0.6B seed too; lowest review 0.997), zero-shot
+0.995 / 0.989 / 0.993 (0.6B / 4B / 8B; lowest 0.969). The scores are close, not identical.
+
+**Significance tests.** `scripts/release_per_review.py` collects the per-review values of all tests in the paper into
+`release/results/per_review.tsv` and reruns them with `release/screener/significance.py`: 14 families, 613 tests, the
+same significant results as the cached test files. Only difference in method: tab:subtask1 is one family of 13 tests, as
+the paper states, instead of 5 + 8.
+
+**Meaning.** The findings were about wording and the release; no result of the paper changes.
