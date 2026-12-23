@@ -24,7 +24,7 @@ weights/          the five trained adapters of the paper (only in the archive th
 notebooks/
   1_data.ipynb      benchmark, stage-1 and stage-2 rows
   2_train.ipynb     stage 1 -> stage 2 for one model size and seed
-  3_evaluate.ipynb  scores the 31 test reviews with vLLM and compares the results with the paper
+  3_evaluate.ipynb  scores the 31 test reviews with vLLM and computes the metrics
   4_significance.ipynb  reruns every significance test of the paper from results/
   5_search.ipynb    search over all of PubMed without a Boolean query
 reproduce.sh      PicoJev and the training-data ablation, in order

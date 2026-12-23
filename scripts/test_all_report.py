@@ -5,11 +5,8 @@ the pyramid run (each test configuration scored once).
 
 Sources (per review):
 - fine-tuned and untrained OneJev: results/base/per_review.csv (splits test + test_other; 0.8B = mean of 3 seeds)
-- Jev, LGAR: results/jev_release/per_review_all_systems_by_type.csv (also the review types)
-- MedCPT bi-encoder, BM25: results/medcpt/per_review.csv (test) + per_review_test_other.csv (fractions -> percent)
-- monoT5-3B (query = review title; LGAR's re-ranker scored alone, FINDINGS 28, 42):
-  results/lgar/llama-3.3-70b__coreweave-fp16__scale0-19__rq/per_review{,_test_other}.csv (ties by BM25 there; by
-  record id the per-review MAP is identical, checked 2026-12-01)
+- Jev, LGAR, monoT5-3B, MedCPT, BM25: results/test_all/baselines_per_review.csv (scripts/baseline_per_review.py, same tie
+  rule as our models); review types: results/jev_release/per_review_all_systems_by_type.csv
 - pyramid designs: results/pyramid/per_review_{test,test_other}.csv, GPU seconds from results/pyramid/summary.csv
 Speed of a single model: mean over the 31 reviews of its per-review records/s (= review-weighted mean of the split
 means in results/base/speed.json and results/pyramid/speed_*.json). Pyramid: all 82,421 records / its GPU seconds.
@@ -44,24 +41,10 @@ METRICS = ("MAP", "TNR@95%", "WSS@95%", "R@10%")
 base = pd.read_csv(ROOT / "results/base/per_review.csv")
 base = base[base.split.isin(SPLITS)]
 base["system"] = base.system.str.replace("base ", "untrained ")
-jl = pd.read_csv(ROOT / "results/jev_release/per_review_all_systems_by_type.csv")
-types = jl.drop_duplicates("review_id").set_index("review_id")["type"]
-jl = jl[jl.system.isin(["Jev", "LGAR"])].assign(system=lambda d: d.system + " (API)")
-med = pd.concat([pd.read_csv(ROOT / "results/medcpt/per_review.csv").query("split == 'test'"),
-                 pd.read_csv(ROOT / "results/medcpt/per_review_test_other.csv")])
-med = med[med.system.isin(["MedCPT bi-encoder (title)", "BM25 (title)"])]
-med = med.melt(id_vars=["split", "system", "review", "level"], value_vars=list(METRICS), var_name="metric")
-med = med.rename(columns={"review": "review_id"}).assign(value=lambda d: d.value * 100,
-                                                          level=lambda d: d.level.str.replace("abs", "abstract"))
-med["system"] = med.system.map({"MedCPT bi-encoder (title)": "MedCPT bi-encoder", "BM25 (title)": "BM25"})
-LGAR_RUN = ROOT / "results/lgar/llama-3.3-70b__coreweave-fp16__scale0-19__rq"
-t5 = pd.concat([pd.read_csv(LGAR_RUN / f"per_review{sfx}.csv") for sfx in ("", "_test_other")])
-t5 = t5[t5.system == "monoT5-3B alone (title)"].assign(system="monoT5-3B")
-t5 = t5.melt(id_vars=["system", "review", "level"], value_vars=list(METRICS), var_name="metric")
-t5 = t5.rename(columns={"review": "review_id"}).assign(value=lambda d: d.value * 100,
-                                                        level=lambda d: d.level.str.replace("abs", "abstract"))
+types = pd.read_csv(ROOT / "results/jev_release/per_review_all_systems_by_type.csv")
+types = types.drop_duplicates("review_id").set_index("review_id")["type"]
 COLS = ["system", "level", "review_id", "metric", "value"]
-per = pd.concat([base[COLS], jl[COLS], med[COLS], t5[COLS]])
+per = pd.concat([base[COLS], pd.read_csv(OUT / "baselines_per_review.csv")[COLS]])   # scripts/baseline_per_review.py
 per["level"] = per.level.replace({"final": "content"})
 per = per[per.metric.isin(METRICS)].dropna(subset=["value"])
 per["type"] = per.review_id.map(types)

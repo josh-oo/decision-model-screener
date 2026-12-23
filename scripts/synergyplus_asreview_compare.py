@@ -40,7 +40,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
 from paired_bootstrap import paired  # noqa: E402
-from screener.metrics import randomization_p, ranked_metrics  # noqa: E402
+from screener.metrics import randomization_p, ranked, ranked_metrics  # noqa: E402
 import synergy_dataset.base as B  # noqa: E402
 
 SYN = ROOT / "data/raw/synergy/synergy-dataset-plus"
@@ -130,7 +130,7 @@ for rid in sorted(meta.review_id.unique()):
             s = pd.read_json(RUNS / run / "vllm_synergy/synergy_test_scores.jsonl", lines=True)
             s = s[(s.review_id == rid) & s.record_id.isin(keep)]
             assert len(s) == n and s.label_final.sum() == r, (rid, run)
-            m = ranked_metrics(s.sort_values(["p", "record_id"], ascending=[False, True]).label_final.astype(int))
+            m = ranked_metrics(ranked(s).label_final.astype(int))
             vals.append(m["WSS@95%"])
             aps.append(m["MAP"])
         rows.append({"review_id": rid, "system": name, "definition": "standard", "value": 100 * np.mean(vals)})

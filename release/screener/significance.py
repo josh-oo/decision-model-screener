@@ -54,9 +54,11 @@ def families() -> dict:
     return out
 
 
-def run(names=None) -> pd.DataFrame:
-    """One row per test; `names`: only these families."""
-    values = pd.read_csv(PER_REVIEW, sep="\t").set_index(["table", "system", "level", "metric", "review_id"]).value
+def run(names=None, values=None) -> pd.DataFrame:
+    """One row per test; `names`: only these families; `values`: per-review values (default: the paper's)."""
+    if values is None:
+        values = pd.read_csv(PER_REVIEW, sep="\t")
+    values = values.set_index(["table", "system", "level", "metric", "review_id"]).value
     values = {k: v.droplevel([0, 1, 2, 3]) for k, v in values.groupby(level=[0, 1, 2, 3], sort=False)}
     out = []
     for name, (table, reviews, tests) in families().items():

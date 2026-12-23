@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "release")]
 import dense_search as ds  # noqa: E402
 import expansion_dense as xd  # noqa: E402
-from screener.metrics import holm, randomization_p  # noqa: E402
+from screener.metrics import holm, randomization_p, ranked as by_score  # noqa: E402
+from screener.search import nearest  # noqa: E402
 from threshold_rule import macro_threshold  # noqa: E402
 
 R = ROOT / "runs" / "final"
@@ -65,9 +66,17 @@ for pool, (query, _) in POOLS.items():
         per = [[p if x in top[rid] else -np.inf for x, p in zip(g.record_id, g.p)] for rid, g in inc.groupby("review_id")]
         thr[name, pool] = macro_threshold(per)
 
+def dense_order(d, query, rid):
+    """The candidates d in the order of the dense search, ties by lower PMID."""
+    z = np.load(ROOT / f"runs/expansion_dense/{query}__{rid}.npz")
+    pmids = nearest(z["pmid"], z["score"], z["score"][len(d) - 1])[0].astype(str)
+    assert set(pmids) == set(d.pmid), (query, rid)
+    return d.set_index("pmid", drop=False).loc[pmids]
+
+
 rows, missing, first = [], [], []
 for name, run in RUNS.items():
-    for pool, (_, sub) in POOLS.items():
+    for pool, (query, sub) in POOLS.items():
         files = sorted((R / run / sub).glob("dense_test_*_scores.jsonl"))
         if len(files) < 20:
             missing.append(f"{name} {pool}: {len(files)} of 20 reviews scored")
@@ -77,13 +86,13 @@ for name, run in RUNS.items():
             assert len(d) == K and d.p.notna().all(), f
             rid = d.review_id.iloc[0]
             d["pmid"] = d.record_id.str.removeprefix("pmid:")
-            ranked = d.sort_values("p", ascending=False, kind="stable").pmid.tolist()
+            ranked = by_score(d).pmid.tolist()
             kept = set(d[d.p >= thr[name, pool]].pmid)
             if name == "0.8B s1":   # the order of the dense search itself, the reference of each pool
                 for lab in ("abs", "content"):
                     if rid in rel[lab]:
                         first.append(dict(m="MedCPT", pool=pool, labels=lab, review=rid,
-                                          **metrics(d.sort_values("dense_rank").pmid.tolist(), rel[lab][rid])))
+                                          **metrics(dense_order(d, query, rid).pmid.tolist(), rel[lab][rid])))
             for lab in ("abs", "content"):
                 if rid not in rel[lab]:
                     continue

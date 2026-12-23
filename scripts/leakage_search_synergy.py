@@ -29,7 +29,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import holm, randomization_p, ranked_metrics  # noqa: E402
+from screener.metrics import holm, randomization_p, ranked, ranked_metrics  # noqa: E402
+from screener.search import nearest  # noqa: E402
 
 R = ROOT / "runs" / "final"
 # DENSE_POOL=title (2026-12-16; FINDINGS 87): Section 6 as the paper has it since then, candidates = top 50,000 of MedCPT
@@ -42,6 +43,14 @@ OUT.mkdir(parents=True, exist_ok=True)
 RUNS = {f"0.8B s{s}": f"0.8B_cochrane_lr0.0001_dta_cont_seed{s}" for s in (1, 2, 3)}
 RUNS["9B"] = "9B_cochrane_lr0.0001_dta_cont_seed1"
 L = ["# Leakage check: dense search (Section 6) and SYNERGY+ (Appendix app:synergy)", ""]
+
+
+def dense_order(d, query, rid):
+    """The candidates d in the order of the dense search, ties by lower PMID."""
+    z = np.load(ROOT / f"runs/expansion_dense/{query}__{rid}.npz")
+    pmids = nearest(z["pmid"], z["score"], z["score"][len(d) - 1])[0].astype(str)
+    assert set(pmids) == set(d.pmid), (query, rid)
+    return d.set_index("pmid", drop=False).loc[pmids]
 
 
 def say(*lines):
@@ -129,9 +138,9 @@ for rid in revs:
     for name in RUNS:
         x = dense[name][rid].assign(pmid=lambda x: x.record_id.str.removeprefix("pmid:"))
         assert set(x.pmid) == cand
-        orders = {name: x.sort_values("p", ascending=False, kind="stable")}
+        orders = {name: ranked(x)}
         if name == "0.8B s1":
-            orders["MedCPT"] = x.sort_values("dense_rank")
+            orders["MedCPT"] = dense_order(x, "title" if TITLE else "hyde-llama", rid)
         for rk, o in orders.items():
             for n in ("abs", "content"):
                 rel = s1[n].get(rid)
@@ -270,7 +279,7 @@ for rid in sorted(meta.review_id.unique()):
         res = {"all": [], "clean": []}
         for run in runs:
             s = scores[run]
-            s = s[(s.review_id == rid) & s.record_id.isin(set(fr.record_id))].sort_values(["p", "record_id"], ascending=[False, True])
+            s = ranked(s[(s.review_id == rid) & s.record_id.isin(set(fr.record_id))])
             assert len(s) == len(fr)
             res["all"].append(both(s.label_final.astype(int)))
             res["clean"].append(both(s[~s.record_id.isin(lk)].label_final.astype(int)))

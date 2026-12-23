@@ -35,9 +35,9 @@ group,model,level,metric,n,questions-single,questions>single,p,p Holm
 9B,fine-tuned,final,MAP,28,-13.8,6/28,0.0002,0.0049
 9B,fine-tuned,final,TNR@95%,28,-5.6,6/28,0.0068,0.1361
 9B,fine-tuned,final,WSS@95%,28,-5.4,6/28,0.0052,0.1152
-Jev,Jev,abstract,MAP,31,-8.3,7/31,0.0001,0.0044
-Jev,Jev,abstract,TNR@95%,31,-3.9,12/31,0.3131,1.0
-Jev,Jev,abstract,WSS@95%,31,-3.7,12/31,0.3104,1.0
-Jev,Jev,final,MAP,28,-11.5,8/28,0.0044,0.1095
-Jev,Jev,final,TNR@95%,28,-3.1,9/28,0.2589,1.0
-Jev,Jev,final,WSS@95%,28,-3.1,9/28,0.257,1.0
+Jev,Jev,abstract,MAP,31,-8.2,8/31,0.0001,0.0046
+Jev,Jev,abstract,TNR@95%,31,-3.3,15/31,0.4054,1.0
+Jev,Jev,abstract,WSS@95%,31,-3.1,15/31,0.4062,1.0
+Jev,Jev,final,MAP,28,-11.4,9/28,0.0045,0.1095
+Jev,Jev,final,TNR@95%,28,-3.1,9/28,0.2689,1.0
+Jev,Jev,final,WSS@95%,28,-3.0,9/28,0.2663,1.0

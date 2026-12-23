@@ -22,12 +22,18 @@ def ranked_metrics(y) -> dict | None:
             "R@10%": hits[math.ceil(n * 0.1) - 1] / pos}
 
 
+def ranked(scores: pd.DataFrame) -> pd.DataFrame:
+    """Records by p, best first. Records with the same p: lower PMID (the number in record_id) first."""
+    number = scores.record_id.str.extract(r"(\d+)$")[0].astype(int)
+    return scores.iloc[np.lexsort((number, -scores.p))]
+
+
 def per_review(scores: pd.DataFrame) -> pd.DataFrame:
-    """scores: review_id, record_id, p, label_abstract, label_final. Ranking by p, ties by record_id. Percent."""
+    """scores: review_id, record_id, p, label_abstract, label_final. Percent."""
     out = []
     for level in LEVELS:
         for rid, g in scores.groupby("review_id"):
-            m = ranked_metrics(g.sort_values(["p", "record_id"], ascending=[False, True])[f"label_{level}"].astype(int))
+            m = ranked_metrics(ranked(g)[f"label_{level}"].astype(int))
             if m:
                 out += [{"level": level, "review_id": rid, "metric": k, "value": v * 100} for k, v in m.items()]
     return pd.DataFrame(out)

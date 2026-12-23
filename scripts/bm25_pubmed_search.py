@@ -181,6 +181,13 @@ def metrics(ranked, rel):
     return m
 
 
+def dense_order(path):
+    """First K PMIDs of a stored dense ranking, ties by lower PMID."""
+    from screener.search import nearest
+    z = np.load(path)
+    return [str(p) for p in nearest(z["pmid"], z["score"], z["score"][K - 1])[0]]
+
+
 def cmd_report(args):
     import pandas as pd
     from screener.metrics import holm, randomization_p
@@ -193,12 +200,12 @@ def cmd_report(args):
         for rid in rv:
             if rid not in rel:
                 continue
-            dense = [str(p) for p in np.load(xd.RUNOUT / f"{ds.QUERY}__{rid}.npz")["pmid"][:K]]
+            dense = dense_order(xd.RUNOUT / f"{ds.QUERY}__{rid}.npz")
             orders = {"Dense search (MedCPT, HyDE)": dense}
             for qn in QUERIES:
                 orders[f"BM25 ({qn})"] = [str(p) for p in np.load(RUN / f"bm25-{qn}__{rid}.npz")["pmid"]]
             if (xd.RUNOUT / f"title__{rid}.npz").exists():  # scripts/dense_search.py search --query title
-                orders["MedCPT (title)"] = [str(p) for p in np.load(xd.RUNOUT / f"title__{rid}.npz")["pmid"][:K]]
+                orders["MedCPT (title)"] = dense_order(xd.RUNOUT / f"title__{rid}.npz")
             for system, ranked in orders.items():
                 r = dict(labels=f"CLEF {name}", system=system, review=rid, n_list=len(ranked),
                          **metrics(ranked, rel[rid]))

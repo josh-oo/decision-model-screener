@@ -29,7 +29,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import holm, randomization_p  # noqa: E402
+from screener.metrics import holm, randomization_p, ranked as by_score  # noqa: E402
 
 R = ROOT / "runs" / "final"
 # DENSE_POOL=title (2026-12-16): dense pool = top 50,000 of MedCPT with the review title (the paper's pipeline since then,
@@ -70,7 +70,7 @@ for stage in ("cochrane", "dta"):
 
 
 def ranked(df):
-    return df.sort_values(["p", "pmid"], ascending=[False, True], kind="stable").pmid.tolist()
+    return by_score(df.assign(record_id=df.pmid)).pmid.tolist()
 
 
 rows, agree, sizes = [], [], []

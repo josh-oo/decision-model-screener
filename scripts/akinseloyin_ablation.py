@@ -94,8 +94,7 @@ def speed_questions(run):
 
 
 per, spd = [], {}
-jev = pd.read_csv(ROOT / "results/jev_release/per_review_all_systems_by_type.csv").query("system == 'Jev'")
-jev = jev.assign(level=jev.level.replace({"content": "final"}))
+jev = pd.read_csv(ROOT / "results/test_all/baselines_per_review.csv").query("system == 'Jev (API)'")
 for g, name, runs in MODELS:
     key = (g, name)
     if g == "Jev":

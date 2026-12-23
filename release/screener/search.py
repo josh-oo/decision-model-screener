@@ -1,27 +1,32 @@
 """Search over all of PubMed without a Boolean query (paper, "Screening beyond the Boolean query"): the 20 CLEF TAR 2019
 intervention test reviews, in the setting of Subtask 1.
 
+  python -m screener.search download                       PubMed baseline files (54 GB)
   python -m screener.search embed [--shard 0 --shards 2]   PubMed baseline -> MedCPT article embeddings
   python -m screener.search search                         review title -> the 50,000 nearest records per review
   python -m screener.search rows                           their texts -> rows for screener.score_vllm
 
 The query is the review title (MedCPT query encoder). The search is exact (dot product with every record), and only records
-that entered PubMed within the date range of the review's own search are eligible. notebooks/5_search.ipynb runs the last
-two steps, scores the candidates and computes the paper's numbers with the functions at the end of this file.
+that entered PubMed within the date range of the review's own search are eligible. notebooks/4_search.ipynb runs all
+steps, scores the candidates and computes the paper's numbers with the functions at the end of this file.
 
 Input: the files pubmed*n*.xml.gz of the PubMed baseline in DATA/raw/pubmed_baseline (README, "Search over all of PubMed").
 """
 import argparse
 import gzip
+import hashlib
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 from multiprocessing import Pool
 
 import numpy as np
 import pandas as pd
+import requests
 
 from . import DATA, RUNS, data, pubmed
+from .metrics import ranked
 from .prompt import row
 
 BASELINE = DATA / "raw" / "pubmed_baseline"
@@ -37,6 +42,37 @@ def load_encoder(repo, revision, **kwargs):
     from transformers import AutoModel, AutoTokenizer
     return (AutoTokenizer.from_pretrained(repo, revision=revision),
             AutoModel.from_pretrained(repo, revision=revision, **kwargs).cuda().eval())
+
+
+# ---------------------------------------------------------------- download
+
+def download(max_mb_per_s: float = None):
+    """The PubMed baseline files that are missing in BASELINE, checked against NCBI's MD5 sums."""
+    url = "https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/"
+    page = requests.get(url, timeout=120)
+    page.raise_for_status()
+    names = sorted(set(re.findall(r"pubmed\d+n\d+\.xml\.gz(?!\.md5)", page.text)))
+    assert names, f"no baseline files listed at {url}"
+    BASELINE.mkdir(parents=True, exist_ok=True)
+    have = {f.name for f in BASELINE.glob("pubmed*n*.xml.gz")}
+    if have and {n[:8] for n in have} != {n[:8] for n in names}:   # pubmed26: never mix the baselines of two years
+        return print(f"NCBI now serves {names[0][:8]}; using the {len(have):,} files of {min(have)[:8]} in {BASELINE}")
+    for name in names:
+        if name in have:
+            continue
+        md5 = requests.get(url + name + ".md5", timeout=120)
+        md5.raise_for_status()
+        tmp, digest, size, start = BASELINE / (name + ".tmp"), hashlib.md5(), 0, time.monotonic()
+        with requests.get(url + name, stream=True, timeout=120) as r, open(tmp, "wb") as f:
+            r.raise_for_status()
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
+                if max_mb_per_s:
+                    time.sleep(max(0, size / (max_mb_per_s * 1e6) - (time.monotonic() - start)))
+        assert digest.hexdigest() in md5.text, f"{name}: wrong MD5 sum, run the download again"
+        os.replace(tmp, BASELINE / name)
 
 
 # ---------------------------------------------------------------- embed
@@ -206,11 +242,6 @@ def scores(run: str, name: str) -> pd.DataFrame:
     return s.assign(pmid=s.record_id.str.removeprefix("pmid:"))
 
 
-def ranked(s: pd.DataFrame) -> pd.DataFrame:
-    """Records by P(include), best first, ties as in the dense search: lower PMID first."""
-    return s.iloc[np.lexsort((s.pmid.astype(int), -s.p))]
-
-
 def ranking(pmids, relevant: set) -> dict:
     """Recall in the first k candidates and average precision; every include counts, found by the search or not."""
     rank = np.flatnonzero([p in relevant for p in pmids]) + 1
@@ -263,11 +294,11 @@ def evaluate(systems: dict):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["embed", "search", "rows"])
+    ap.add_argument("step", choices=["download", "embed", "search", "rows"])
     ap.add_argument("--shard", type=int, default=0, help="embed: this process's share of the files, for several GPUs")
     ap.add_argument("--shards", type=int, default=1)
     args = ap.parse_args()
     if args.step == "embed":
         embed(args.shard, args.shards)
     else:
-        {"search": search, "rows": rows}[args.step]()
+        {"download": download, "search": search, "rows": rows}[args.step]()

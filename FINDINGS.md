@@ -412,6 +412,8 @@ Main points:
 84. **Exact randomization test for every comparison (entry 97, nothing re-scored):** three of the 613 decisions change, all
     from Holm p just below to just above .05: 0.8B dense and union vs the Boolean search at equal budget (.0516), 4B vs
     ASReview mxbai in MAP (.0543). No marker of a table changes.
+85. **One tie rule for every ranking (entry 98, nothing scored):** lower PMID first, also for the baselines. Jev, with 91.5% tied
+    scores, moves from 50.1 / 65.5 / 73.9 to 50.0 / 64.9 / 73.3 (abstract level); no claim or marker changes.
 
 ## Common setup
 
@@ -5374,17 +5376,37 @@ changed).
   same differences are significant" and now names this one. The search table and the equal budget (.10 / .09) are as before.
 - `scripts/synergyplus_vs_each_asreview.py` no longer rounds p before the Holm correction.
 
-**Ties.** One rule in `release/screener/search.py`, for the MedCPT search, its cutoff at 50,000 and PicoJev's order of the
-candidates: lower PMID first (before: the order `torch.topk` returned; PicoJev ties by dense rank or PMID as text). MedCPT scores
-are fp16 products with about 340 distinct values per 50,000 candidates, so 99% are repeats. Checked on the stored scores: the
-50,000 candidates of all 20 reviews are the same sets, 26 to 105 positions per review differ, and no value of the search table
-or the equal budget changes by more than 0.0002 points. Nothing had to be scored.
-
-The main metric (`metrics.per_review`) keeps its rule, ties by `record_id` as text. Numeric order there was tried and reverted:
-PicoJev, OneJev, LGAR, monoT5 and MedCPT do not change, but 91.5% of Jev's scores are ties (two decimals), and its abstract-level row
-would go from 50.1 / 65.5 / 73.9 to 50.0 / 64.9 / 73.3; "CLEF, 13 epochs" (val) from 33.0 / 26.8 to 33.6 / 24.8 MAP. The test
-results are known, so the rule is not changed. MedCPT, monoT5 and BM25 in tab:main break ties by BM25, then PMID; by PMID alone
-no cell for all reviews changes.
+**Ties.** See entry 98.
 
 **Meaning.** The main results hold. For PicoJev-0.8B the gain at an equal reading budget is not significant after correction
 (9B: p = .04).
+
+## 98. One tie rule for every ranking: lower record identifier first (2026-12-23)
+
+**Why.** The paper says ties are broken by record identifier; the code had four versions: `record_id` as text (our models, Jev),
+BM25 score then PMID (MedCPT, monoT5, BM25: left over from the first Jev experiments, `src/screening.py`), the order of
+`torch.topk` (dense search) and dense rank (PicoJev in the search table). User: "always use the same rule".
+
+**Rule.** Records with the same score: lower PMID first, as a number (`metrics.ranked`, `search.nearest`). It is the only one of
+the four that applies everywhere without scoring new records: it leaves the 50,000 dense candidates of all 20 reviews as they
+are, while text order would swap 3,855 of them. LGAR keeps monoT5 within an LLM grade, which is its method. Nothing was scored.
+`scripts/baseline_per_review.py` (new) ranks all five baselines of tab:main from their stored scores.
+
+**Result.** PicoJev, OneJev, LGAR, monoT5, MedCPT, SYNERGY+ and the equal budget: no cell of the paper changes. What changes:
+
+| | Before | Now |
+|---|---|---|
+| Jev, all reviews, abstract MAP / WSS / TNR (91.5% of its scores are ties: two decimals) | 50.1 / 65.5 / 73.9 | 50.0 / 64.9 / 73.3 |
+| Jev by review type, both levels | | at most 0.9 points |
+| Jev, per-criterion questions, content MAP | 42.7 | 42.8 |
+| BM25, Intervention, abstract WSS / TNR | 33.3 / 39.5 | 33.4 / 39.6 |
+| CLEF, 13 epochs (val), abstract / content MAP | 33.0 / 26.8 | 33.6 / 24.8 |
+
+Three of the 613 decisions become significant, all against Jev at the abstract level: 0.8B TNR@95% (all reviews, p = .037), 4B
+TNR@95% (.044) and 9B WSS@95% (.046) on Intervention. No marker of a table changes. 0.8B minus Jev: MAP +3.6 [-0.8, 8.4],
+WSS@95% +8.3 [3.8, 13.0].
+
+**Caveat.** The rule was unified after the test results were known, and the change favours PicoJev over Jev. The reason is
+consistency, and no claim in the paper depends on it. The BM25 rule remains only in scripts whose outputs the paper no longer uses.
+
+**Meaning.** All claims hold; in the abstract, Jev spares 70% of the records at 95% recall instead of 71%.
