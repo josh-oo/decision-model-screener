@@ -8,7 +8,7 @@ LGAR, BM25.
 - Curves: per review the ROC curve (ties as a diagonal segment, consistent with the AUC), TPR read at a fixed FPR
   grid and averaged over reviews (vertical averaging); 0.8B: also averaged over seeds.
 - Paired: fine-tuned minus each baseline of the table (Jev, LGAR, BM25) per review, 95% bootstrap CI over reviews
-  (metrics.paired); significance by the paired randomization test of test_all_report.py, Holm over all tests of the
+  (paired_bootstrap.paired); significance by the paired randomization test of test_all_report.py, Holm over all tests of the
   table (3 sizes x 3 baselines x 2 levels = 18; until 2026-12-14 without BM25, 12).
 - Sanity check: MAP of every system recomputed from the same score frames matches results/test_all/per_review.csv.
 
@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from screener.metrics import holm, paired, per_review, randomization_p  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import holm, per_review, randomization_p  # noqa: E402
 
 OUT = ROOT / "results/roc"
 OUT.mkdir(parents=True, exist_ok=True)

@@ -15,7 +15,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import holm, paired, per_review, randomization_p  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import holm, per_review, randomization_p  # noqa: E402
 
 OUT = ROOT / "results/continued"
 ROWS = {"ours": ("Cochrane $\\rightarrow$ CLEF TAR (ours)", "0.8B_cochrane_lr0.0001_dta_cont_seed{s}"),

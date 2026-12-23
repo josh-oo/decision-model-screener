@@ -177,7 +177,7 @@ vp.to_csv(OUT / "vs_published.csv", index=False)
 
 # The models of Table tab:main (all criteria in one question) vs their published per-review results (2026-12-11, user:
 # argue the missing rerun with the published per-review results). Same test and Holm family (3 sizes x 2 metrics); 95%
-# bootstrap CI over the reviews as in screener.metrics.paired. Same caveat: their record sets differ slightly.
+# bootstrap CI over the reviews as in paired_bootstrap.paired. Same caveat: their record sets differ slightly.
 vs = []
 for g, name, _ in MODELS:
     if name != "fine-tuned":

@@ -1,12 +1,13 @@
 """Rescore saved slot-model runs on the val reviews with the fp32 readout (FINDINGS entry 30).
 
-For each run: load its start model + final adapter (unmerged, as at training time) (release/screener/model.load_run), score the 27,870 val records and
+For each run: load its start model + final adapter (unmerged, as at training time), score the 27,870 val records and
 write runs/<run>/val_scores_fp32/step-<last step>.jsonl next to the original bf16 val_scores/ (never overwritten).
 --check-bf16 first rescores with the old bf16 readout and reports whether it reproduces the saved file (same inputs).
 
     .venv/bin/python scripts/rescore_fp32.py --gpu 0 --runs RUN [RUN ...] [--check-bf16]
 """
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -33,6 +34,13 @@ from screener.data import read  # noqa: E402
 rows = read(DATA / "rows" / "benchmark" / "val.jsonl")
 meta = pd.DataFrame(read(DATA / "rows" / "benchmark" / "val.meta.jsonl")).drop(columns="label_source")
 
+
+def load_run(run):
+    """A trained run: its start model (from OneJev's args.json) plus its final adapter, unmerged as at training time."""
+    start = Path(json.loads((RUNS / run / "args.json").read_text())["model"])
+    return model.load(start if start.is_absolute() else RUNS.parent / start, RUNS / run / "adapter", merge=False)
+
+
 for run in a.runs:
     saved = sorted((RUNS / run / "val_scores").glob("step-*.jsonl"))[-1]
     out = RUNS / run / "val_scores_fp32" / saved.name
@@ -46,7 +54,7 @@ for run in a.runs:
     idx = [pos[k] for k in zip(old.review_id, old.record_id)]
     sub_rows, sub_meta = [rows[i] for i in idx], meta.iloc[idx].reset_index(drop=True)
     try:
-        bundle = model.load_run(run, merge=False)  # adapter unmerged, as at training time
+        bundle = load_run(run)
     except OSError as e:  # start model gone (e.g. a merged stage-1 model that was deleted): report, go on
         print(f"{run}: SKIPPED, start model not loadable: {str(e)[:200]}", flush=True)
         continue

@@ -1,11 +1,12 @@
 """Every significance test of the paper, from the per-review values in results/per_review.tsv.
 
-A test compares two systems on the same reviews: two-sided paired randomization test over the per-review differences
-(metrics.randomization_p). The Holm correction covers all tests of one family; `families()` lists them."""
+A test compares two systems on the same reviews: exact two-sided paired randomization test over the per-review
+differences (metrics.randomization_p), with the 95% bootstrap confidence interval of the mean difference
+(metrics.bootstrap_ci). The Holm correction covers all tests of one family; `families()` lists them."""
 import pandas as pd
 
 from . import HOME, data
-from .metrics import holm, randomization_p
+from .metrics import bootstrap_ci, holm, randomization_p
 
 PER_REVIEW = HOME / "results" / "per_review.tsv"
 OURS = ["PicoJev-0.8B", "PicoJev-4B", "PicoJev-9B"]
@@ -65,11 +66,13 @@ def run(names=None) -> pd.DataFrame:
         for a, b, level, metric in tests:
             va, vb = values[table, a, level, metric], values[table, b, level, metric]
             assert set(va.index) == set(vb.index), (name, a, b, level, metric)
-            d = va - vb.reindex(va.index)   # file order of A: the sign flips are drawn by position, so p stays the same
+            d = va - vb.reindex(va.index)   # file order of A: the bootstrap draws by position, so the CI stays the same
             if reviews is not None:
                 d = d[d.index.isin(reviews)]
+            low, high = bootstrap_ci(d.values)
             rows.append({"family": name, "A": a, "B": b, "level": level, "metric": metric, "reviews": len(d),
-                         "A-B": d.mean(), "A>B": f"{(d > 0).sum()}/{len(d)}", "p": randomization_p(d.values)})
+                         "A-B": d.mean(), "CI low": low, "CI high": high,
+                         "A>B": f"{(d > 0).sum()}/{len(d)}", "p": randomization_p(d.values)})
         rows = pd.DataFrame(rows)
         rows["p Holm"] = holm(rows.p)
         out.append(rows)

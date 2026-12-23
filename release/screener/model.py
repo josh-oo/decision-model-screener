@@ -1,14 +1,13 @@
 """Training (OneJev's train.sft, unchanged), scoring and merging of slot-readout decision models."""
 import json
 import shutil
-import time
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from . import DATA, RUNS
+from . import DATA, RUNS, WEIGHTS
 from .data import read
 from .metrics import summary
 
@@ -80,41 +79,15 @@ def score(bundle, rows: list, device: str = "cuda:0", batch_tokens: int = 32768,
     return lp if logp else np.exp(lp[:, 0])
 
 
-def load_run(run: str, device: str = "cuda:0", merge: bool = True):
-    """A trained run: its start model (from OneJev's args.json) plus its final adapter."""
-    start = Path(json.loads((RUNS / run / "args.json").read_text())["model"])
-    return load(start if start.is_absolute() else RUNS.parent / start, RUNS / run / "adapter", device, merge)
-
-
-def score_split(bundle, data: str, split: str, out: Path, device: str = "cuda:0") -> pd.DataFrame:
-    """Score every record of a benchmark split and write review_id, record_id, p and both labels."""
-    assert not out.exists(), f"{out} exists"
-    rows = read(DATA / "rows" / data / f"{split}.jsonl")
-    meta = pd.DataFrame(read(DATA / "rows" / data / f"{split}.meta.jsonl"))
-    t0 = time.time()
-    meta.insert(2, "p", score(bundle, rows, device))
-    print(f"{split}: {len(rows):,} records in {time.time() - t0:.0f} s")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    meta.drop(columns="label_source").to_json(out, orient="records", lines=True)
-    return meta
-
-
-def score_cached(bundle, rows: list, out: Path, chunk: int = 10_000, device: str = "cuda:0") -> dict:
-    """{row id: P(include)} for many rows, each chunk cached on disk so an interrupted run resumes."""
-    parts = out.with_suffix(".parts")
-    parts.mkdir(parents=True, exist_ok=True)
-    for c0 in range(0, len(rows), chunk):
-        part = parts / f"{c0:07d}.jsonl"
-        if not part.exists():
-            p = score(bundle, rows[c0:c0 + chunk], device)
-            part.with_suffix(".tmp").write_text("".join(json.dumps({"id": r["id"], "p": float(q)}) + "\n"
-                                                        for r, q in zip(rows[c0:c0 + chunk], p)))
-            part.with_suffix(".tmp").rename(part)
-            print(f"rows {c0:,}-{c0 + len(p):,} scored", flush=True)
-    scores = {r["id"]: r["p"] for part in sorted(parts.glob("*.jsonl")) for r in read(part)}
-    assert len(scores) == len(rows)
-    out.write_text("".join(json.dumps({"id": k, "p": v}) + "\n" for k, v in scores.items()))
-    return scores
+def trained(run: str) -> str:
+    """The run folder to evaluate: runs/<run> if you trained it, else a copy of the paper's adapter weights/<run> in
+    runs/<run>_paper, so that the two never mix."""
+    if (RUNS / run / "adapter").exists():
+        return run
+    assert (WEIGHTS / run).exists(), f"{run}: no trained adapter in {RUNS / run} or {WEIGHTS / run}"
+    if not (RUNS / f"{run}_paper" / "adapter").exists():
+        shutil.copytree(WEIGHTS / run, RUNS / f"{run}_paper" / "adapter")
+    return f"{run}_paper"
 
 
 def merge(run: str, model: str, adapter: str | None = "adapter") -> Path:
@@ -194,7 +167,9 @@ def train(name: str, model: str, data: str, *, lr: float, warmup_frac: float, se
     if adapter:
         peft.get_peft_model = lambda m, cfg, *a, **kw: peft.PeftModel.from_pretrained(m, str(adapter), is_trainable=True)
     try:
-        assert sft.main(argv) == 0
+        code = sft.main(argv)
+        if code != 0:
+            raise RuntimeError(f"{name}: OneJev training stopped with exit code {code}")
     finally:
         peft.get_peft_model = new_adapter
     return result

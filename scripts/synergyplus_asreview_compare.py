@@ -20,7 +20,7 @@ positive prior, so recall can exceed 1, and reads screened = n_training_records 
 their Table 5 (printed below) but is not used for the comparison.
 Ours: the vLLM scores of runs/synergy-test.sh restricted to the same records, ranked by p (ties by record_id),
 standard WSS@95. Zero-shot: no label of the review is used; theirs uses 2 labels plus every label it screens.
-Paired: ours - theirs per review, 95% bootstrap CI (metrics.paired) and randomization p (metrics.randomization_p).
+Paired: ours - theirs per review, 95% bootstrap CI (paired_bootstrap.paired) and randomization p (metrics.randomization_p).
 
 MAP (user, 2026-12-14: MAP column in Table tab:synergy; conventions fixed before the values were computed): average
 precision of the reading order, metrics.ranked_metrics for every system. Theirs: the same order as for the standard
@@ -39,7 +39,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import paired, randomization_p, ranked_metrics  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import randomization_p, ranked_metrics  # noqa: E402
 import synergy_dataset.base as B  # noqa: E402
 
 SYN = ROOT / "data/raw/synergy/synergy-dataset-plus"

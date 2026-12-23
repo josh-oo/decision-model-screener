@@ -409,6 +409,9 @@ Main points:
     (83%) are rejected by the query's wording, 49 were indexed for MEDLINE only after the search date, 16 are unexplained.
     Of the 82 that the dense search does not find either, 81 are rejected by the wording. Entry 94 matches the free-text
     parts by Ovid's documented rules (replay retrieves 99.7% of the Boolean sets); entry 93 had 296 / 49 / 33 (98.7%).
+84. **Exact randomization test for every comparison (entry 97, nothing re-scored):** three of the 613 decisions change, all
+    from Holm p just below to just above .05: 0.8B dense and union vs the Boolean search at equal budget (.0516), 4B vs
+    ASReview mxbai in MAP (.0543). No marker of a table changes.
 
 ## Common setup
 
@@ -5022,7 +5025,7 @@ R@100 (+11.9) and MAP (+8.1), not significant (p 0.07), equal at R@50k. PicoJev 
 
 **Equal reading budget** (abstract level; Boolean 64.1 / 69.0 / 70.0 and 65.0 / 69.3 / 70.0 at 25 / 50 / 100%):
 0.8B dense 71.3 / 77.7 / 82.7, union 71.0 / 77.6 / 82.8; 9B dense 74.6 / 80.4 / 84.2, union 74.7 / 80.5 / 84.5. At
-100%: 0.8B +12.8 [5.6, 19.8], Holm p 0.0499; 9B +14.2 [6.7, 21.5], p 0.037 (HyDE: p 0.07 and 0.02). Without the training
+100%: 0.8B +12.8 [5.6, 19.8], Holm p 0.0499 (exact test: 0.0516, entry 97); 9B +14.2 [6.7, 21.5], p 0.037 (HyDE: p 0.07 and 0.02). Without the training
 records +11.5 (p 0.10) and +12.6 (p 0.09). Content level 92.4 and 94.5 against 82.5 (p 0.32, 0.055). 9B at 100%:
 better in 13 reviews, equal in 2, worse in 5. Pools hold 937 / 1,222 / 1,233 of the 1,315 includes.
 
@@ -5136,6 +5139,7 @@ reviews, randomization p, Holm over the 18 tests of each variant (3 sizes x 3 co
 | WSS@95 | 9B | +13.1 (.01) | +6.3 (.33) | +13.1 (<.001) |
 
 Without the training records of the final models (entry 80) the same tests are significant (4B vs mxbai MAP .044).
+**Exact test (entry 97):** 4B vs mxbai MAP .0543 on all records, no longer significant; .0482 without the training records.
 The same day the user dropped the OneJev rows from the table; the largest change of a remaining value without the
 training records is PicoJev-4B MAP +0.34 (was 0.6, OneJev-9B).
 
@@ -5329,3 +5333,58 @@ same significant results as the cached test files. Only difference in method: ta
 the paper states, instead of 5 + 8.
 
 **Meaning.** The findings were about wording and the release; no result of the paper changes.
+
+## 96. Release: search over PubMed, trained adapters, unused functions removed (2026-12-23)
+
+**What.** `release/screener/search.py` and `release/notebooks/5_search.ipynb` hold the dense search of Section 6 (title
+query, K = 50,000) in one file, without the HyDE and other variants of `scripts/dense_search.py`. BM25 over PubMed is
+not in the release. `scripts/build_release_zip.py` builds `screener-release-code.zip` and `screener-release.zip` (with
+the five adapters in `weights/`).
+
+**Checks against the paper's files; no test record was scored again.**
+- Embedding: first and last baseline file (34,989 records) identical to the stored embeddings.
+- Search over all 39,994,988 records: the 50,000 candidates of all 20 reviews identical, in the same order.
+- Rows: 17,822 candidates (from 24 baseline files) identical in review and question.
+- Results from the cached score files: all 300 ranking and 360 reading-budget values equal `per_review.tsv`; 39,262 /
+  25,130 selected records with 1,073 / 1,084 includes, as in entry 87.
+
+**Meaning.** No result of the paper changes.
+
+## 97. Exact paired randomization test instead of 100,000 random sign flips (2026-12-23)
+
+**Why.** A review of the paper: three Holm-corrected p-values lay at .0498 to .0499, closer to .05 than the Monte Carlo error.
+
+**Run.** `randomization_p` in `release/screener/metrics.py` now counts all 2^n sign flips (meet in the middle: the sums of one
+half of the reviews against the sorted sums of the other). Equal to full enumeration for n = 1 to 15, 18 and 20, also with ties
+and zeros. Families, Holm correction, bootstrap intervals and per-review values unchanged; nothing was scored. Rerun: the 613
+tests of `release/screener/significance.py` and the report scripts behind the paper's cached tests (`results/`: only p-values
+changed).
+
+**Result.** Largest change of an uncorrected p: .0043. Three decisions change:
+
+| Comparison | Before | Exact |
+|---|---|---|
+| 0.8B, dense vs Boolean, equal budget (100%) | .04992 | .05164 |
+| 0.8B, union vs Boolean, equal budget (100%) | .04992 | .05164 |
+| 4B vs ASReview mxbai, MAP | .04983 | .05426 |
+
+- Every marker of tab:main, tab:main-content, tab:auc and tab:reranker stays. Reranker vs PicoJev, abstract MAP: .047 (0.6B/0.8B) and .045
+  (4B), before .046 each. 9B vs mxbai, WSS@95%: .34 (before .33).
+- Without the training records, 4B vs mxbai in MAP is significant (.0482), on all records it is not. The appendix said "the
+  same differences are significant" and now names this one. The search table and the equal budget (.10 / .09) are as before.
+- `scripts/synergyplus_vs_each_asreview.py` no longer rounds p before the Holm correction.
+
+**Ties.** One rule in `release/screener/search.py`, for the MedCPT search, its cutoff at 50,000 and PicoJev's order of the
+candidates: lower PMID first (before: the order `torch.topk` returned; PicoJev ties by dense rank or PMID as text). MedCPT scores
+are fp16 products with about 340 distinct values per 50,000 candidates, so 99% are repeats. Checked on the stored scores: the
+50,000 candidates of all 20 reviews are the same sets, 26 to 105 positions per review differ, and no value of the search table
+or the equal budget changes by more than 0.0002 points. Nothing had to be scored.
+
+The main metric (`metrics.per_review`) keeps its rule, ties by `record_id` as text. Numeric order there was tried and reverted:
+PicoJev, OneJev, LGAR, monoT5 and MedCPT do not change, but 91.5% of Jev's scores are ties (two decimals), and its abstract-level row
+would go from 50.1 / 65.5 / 73.9 to 50.0 / 64.9 / 73.3; "CLEF, 13 epochs" (val) from 33.0 / 26.8 to 33.6 / 24.8 MAP. The test
+results are known, so the rule is not changed. MedCPT, monoT5 and BM25 in tab:main break ties by BM25, then PMID; by PMID alone
+no cell for all reviews changes.
+
+**Meaning.** The main results hold. For PicoJev-0.8B the gain at an equal reading budget is not significant after correction
+(9B: p = .04).

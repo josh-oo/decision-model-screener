@@ -3,7 +3,7 @@
 Labels: final = post-full-text (all 23 reviews); abstract = title/abstract (only the 12 reviews that have them).
 Fine-tuned 0.8B: mean over seeds 1-3 of the per-review values. Two record sets: all records, and without the 751
 records that are training papers of the final models (meta "leak" >= 0; scripts/synergy_test_rows.py).
-Paired: fine-tuned minus untrained, same size, 95% bootstrap CI over reviews (release/screener/metrics.paired).
+Paired: fine-tuned minus untrained, same size, 95% bootstrap CI over reviews (paired_bootstrap.paired).
 
   .venv/bin/python scripts/synergy_test_report.py   -> results/synergy_test/{per_review.csv,summary.csv,paired.csv,report.md}
 """
@@ -14,7 +14,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import METRICS, paired, per_review  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import METRICS, per_review  # noqa: E402
 
 RUNS, OUT = ROOT / "runs/final", ROOT / "results/synergy_test"
 SYSTEMS = {"base 0.8B": ["base_0.8B_seed0"], "fine-tuned 0.8B": [f"0.8B_cochrane_lr0.0001_dta_cont_seed{s}" for s in (1, 2, 3)],

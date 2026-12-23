@@ -4,7 +4,7 @@ Table tab:main, all sizes in the appendix). Same recipe, seeds and records; only
 vllm_notitle / vllm_titleonly (title models served with criteria only / title only; val), runs/final/<run>/vllm (paper
 models) and vllm_titletext (paper 0.8B served with the title as a text line before the criteria; val, runs/abbrev-diag.sh).
 0.8B = per-review mean over seeds 1-3 (title only: seed 1); 4B, 9B seed 1. Paired: title minus criteria only, 95%
-bootstrap CI over reviews (metrics.paired, as base_report.py). Val chooses; test (31 reviews) is reported once.
+bootstrap CI over reviews (paired_bootstrap.paired, as base_report.py). Val chooses; test (31 reviews) is reported once.
 
   .venv/bin/python scripts/title_ablation_report.py   -> results/title_ablation/{summary.csv,paired.csv,report.md}
 """
@@ -15,7 +15,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import paired, per_review  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import per_review  # noqa: E402
 
 OUT = ROOT / "results/title_ablation"
 OUT.mkdir(parents=True, exist_ok=True)

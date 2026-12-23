@@ -24,7 +24,11 @@ external/
 # raw vLLM benchmark logs (results are kept in bench/*.txt)
 bench/*.log
 
-# code release: its own data, runs and OneJev checkout
+# code release: its own runs, OneJev checkout and trained adapters; archives built by scripts/build_release_zip.py
+release/runs/
+release/external/
+release/weights/
+screener-release*.zip
 
 # error analysis: record text (titles, abstracts) stays local; ids and scores are committed
 results/error_analysis/text/

@@ -3,7 +3,7 @@ with the same vLLM scorer: val (17), test (20 Intervention) and test_other (11).
 scored once. Fine-tuned 0.8B: mean over seeds 1-3 of the per-review values; 4B and 9B: seed 1.
 Metrics: release/screener/metrics.py (ties by record_id), abstract and content level, macro over reviews.
 Speed: mean over reviews of the per-review records per second (runs/final/<run>/vllm/speed_reviews.jsonl).
-Paired: fine-tuned minus base per review, 95% bootstrap CI over reviews (metrics.paired).
+Paired: fine-tuned minus base per review, 95% bootstrap CI over reviews (paired_bootstrap.paired).
 
   .venv/bin/python scripts/base_report.py   -> results/base/{summary.csv,paired.csv,per_review.csv,speed.json,report.md}
 """
@@ -14,7 +14,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import paired, per_review  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import per_review  # noqa: E402
 
 RUNS = ROOT / "runs/final"
 OUT = ROOT / "results/base"

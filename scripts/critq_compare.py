@@ -4,7 +4,7 @@
 
 Sets = results/critq/questions_<name>.json. Rule B: prod(P include) * prod(1 - P exclude), ranking ties by record_id.
 Only reviews where every set has all answers are used (partial runs: the count is printed). Paired differences against
---vs (default: the first set), 95% bootstrap CI over reviews (release/screener/metrics.paired).
+--vs (default: the first set), 95% bootstrap CI over reviews (paired_bootstrap.paired).
 Writes results/critq/compare_<run>.csv (per review).
 """
 import argparse, json, sys
@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
 from screener import metrics  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -60,7 +61,7 @@ print(t.pivot_table(index="rule", columns=["level", "metric"], values="value").r
     t[t.level == "abstract"].pivot_table(index="rule", columns=["half", "metric"], values="value").round(1)).to_string())
 ref = args.vs or args.sets[0]
 for a in [s for s in sorted(pr.rule.unique()) if s != ref]:
-    d = metrics.paired(pr[pr.rule == a], pr[pr.rule == ref])
+    d = paired(pr[pr.rule == a], pr[pr.rule == ref])
     for lv in ("abstract", "final"):
         m, w = d.loc[(lv, "MAP")], d.loc[(lv, "WSS@95%")]
         print(f"{a} - {ref}  {lv:8s} MAP {m['A-B']:+5.1f} [{m['CI low']:+.1f}, {m['CI high']:+.1f}] {m['A>B']:>5s}   "

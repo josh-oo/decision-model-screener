@@ -29,18 +29,18 @@ Changed criteria minus own criteria, per review (95% bootstrap CI, two-sided ran
 
 | level    | system   | variant   | metric   |   n |   diff |   ci_low |   ci_high |   worse |      p |   p_holm |
 |:---------|:---------|:----------|:---------|----:|-------:|---------:|----------:|--------:|-------:|---------:|
-| abstract | 0.8B     | swap      | MAP      |  17 |  -54.8 |    -64.6 |     -44   |      17 | 0      |   0.0004 |
-| abstract | 0.8B     | swap      | WSS@95%  |  17 |  -70   |    -78.6 |     -59.7 |      17 | 0      |   0.0004 |
-| abstract | 0.8B     | nocrit    | MAP      |  17 |  -51.1 |    -60   |     -41.5 |      17 | 0      |   0.0004 |
-| abstract | 0.8B     | nocrit    | WSS@95%  |  17 |  -53.3 |    -62   |     -44.5 |      17 | 0      |   0.0004 |
-| abstract | 4B       | swap      | MAP      |  17 |  -60.2 |    -68.3 |     -51.1 |      17 | 0      |   0.0004 |
-| abstract | 4B       | swap      | WSS@95%  |  17 |  -73.1 |    -82.7 |     -61.3 |      17 | 0      |   0.0004 |
-| abstract | 4B       | nocrit    | MAP      |  17 |  -54.1 |    -63.2 |     -43.9 |      16 | 0.0001 |   0.0004 |
-| abstract | 4B       | nocrit    | WSS@95%  |  17 |  -55.5 |    -64.7 |     -46.6 |      17 | 0      |   0.0004 |
-| abstract | 9B       | swap      | MAP      |  17 |  -64.3 |    -71.8 |     -56.1 |      17 | 0      |   0.0004 |
-| abstract | 9B       | swap      | WSS@95%  |  17 |  -77.2 |    -84.9 |     -66.8 |      17 | 0      |   0.0004 |
-| abstract | 9B       | nocrit    | MAP      |  17 |  -58.1 |    -65   |     -50.9 |      17 | 0      |   0.0004 |
-| abstract | 9B       | nocrit    | WSS@95%  |  17 |  -47.8 |    -58.1 |     -37.9 |      17 | 0      |   0.0004 |
+| abstract | 0.8B     | swap      | MAP      |  17 |  -54.8 |    -64.6 |     -44   |      17 | 0      |   0.0002 |
+| abstract | 0.8B     | swap      | WSS@95%  |  17 |  -70   |    -78.6 |     -59.7 |      17 | 0      |   0.0002 |
+| abstract | 0.8B     | nocrit    | MAP      |  17 |  -51.1 |    -60   |     -41.5 |      17 | 0      |   0.0002 |
+| abstract | 0.8B     | nocrit    | WSS@95%  |  17 |  -53.3 |    -62   |     -44.5 |      17 | 0      |   0.0002 |
+| abstract | 4B       | swap      | MAP      |  17 |  -60.2 |    -68.3 |     -51.1 |      17 | 0      |   0.0002 |
+| abstract | 4B       | swap      | WSS@95%  |  17 |  -73.1 |    -82.7 |     -61.3 |      17 | 0      |   0.0002 |
+| abstract | 4B       | nocrit    | MAP      |  17 |  -54.1 |    -63.2 |     -43.9 |      16 | 0      |   0.0002 |
+| abstract | 4B       | nocrit    | WSS@95%  |  17 |  -55.5 |    -64.7 |     -46.6 |      17 | 0      |   0.0002 |
+| abstract | 9B       | swap      | MAP      |  17 |  -64.3 |    -71.8 |     -56.1 |      17 | 0      |   0.0002 |
+| abstract | 9B       | swap      | WSS@95%  |  17 |  -77.2 |    -84.9 |     -66.8 |      17 | 0      |   0.0002 |
+| abstract | 9B       | nocrit    | MAP      |  17 |  -58.1 |    -65   |     -50.9 |      17 | 0      |   0.0002 |
+| abstract | 9B       | nocrit    | WSS@95%  |  17 |  -47.8 |    -58.1 |     -37.9 |      17 | 0      |   0.0002 |
 | final    | 0.8B     | swap      | MAP      |  16 |  -52.9 |    -64.6 |     -40.4 |      16 | 0      |   0.0004 |
 | final    | 0.8B     | swap      | WSS@95%  |  16 |  -74.4 |    -82.2 |     -65.3 |      16 | 0      |   0.0004 |
 | final    | 0.8B     | nocrit    | MAP      |  16 |  -49.2 |    -61   |     -36.7 |      16 | 0      |   0.0004 |

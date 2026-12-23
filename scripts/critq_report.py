@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
 from screener import metrics  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -57,5 +58,5 @@ for half in ("all17", "diag9", "check8"):
     t = s[s.metric.isin(["MAP", "WSS@95%"])].pivot_table(index="rule", columns=["level", "metric"], values="value").round(1)
     print(f"\n== {half} ({s.review_id.nunique()} reviews)\n{t.to_string()}")
 for k in "ABCD":
-    d = metrics.paired(pr[pr.rule == k], pr[pr.rule == "single"]).loc[("abstract", "MAP")]
+    d = paired(pr[pr.rule == k], pr[pr.rule == "single"]).loc[("abstract", "MAP")]
     print(f"rule {k} - single, MAP abs all17: {d['A-B']} [{d['CI low']}, {d['CI high']}], better {d['A>B']}")

@@ -30,7 +30,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import holm, paired, randomization_p  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import holm, randomization_p  # noqa: E402
 
 OUT = ROOT / "results/test_all"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -106,7 +107,7 @@ TABLE_METRICS = ["MAP", "WSS@95%", "TNR@95%"]
 # "trained": fine-tuned vs untrained, 3 sizes x 3 metrics x 2 levels = 18 tests (Results, "Effect of fine-tuning");
 # "API": every fine-tuned size vs Jev and vs LGAR, 3 x 3 x 2 x 2 = 36 tests (the paper takes only the intervals from
 # it; the markers of Table tab:main come from markers.csv below, all five baselines).
-# p = the paper's test, the paired randomization test (since 2026-12-14; before: the bootstrap p of metrics.paired, so
+# p = the paper's test, the paired randomization test (since 2026-12-14; before: the bootstrap p of paired_bootstrap.paired, so
 # the "trained" claim of the paper rested on a second test; every Holm p of that family was .0036, now .0002).
 # Added 2026-12-11, a third family of its own, so the two above are unchanged: "size": fine-tuned 4B and 9B vs
 # fine-tuned 0.8B, 2 x 3 x 2 = 12 tests. The paper quotes only the interval of 9B - 0.8B (Results, "Speed and cost").

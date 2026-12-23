@@ -43,28 +43,28 @@ Macro values: BM25 (title) 23.0 / 42.5 / 58.0 / 75.4 / 6.2; BM25 (hyde) 33.2 / 5
 
 | family                                             | a                           | metric   |   n |     diff |   ci_low |   ci_high |   better |   worse |      p |   p_holm |
 |:---------------------------------------------------|:----------------------------|:---------|----:|---------:|---------:|----------:|---------:|--------:|-------:|---------:|
-| BM25 (title) - dense search (title)                | BM25 (title)                | R@100    |  20 |  -4.0475 | -11.0559 |    3.3093 |        4 |      12 | 0.3006 |   0.3006 |
-| BM25 (title) - dense search (title)                | BM25 (title)                | R@1000   |  20 | -14.3605 | -23.6513 |   -5.0233 |        3 |      16 | 0.008  |   0.016  |
-| BM25 (title) - dense search (title)                | BM25 (title)                | R@5000   |  20 | -18.0869 | -27.9352 |   -8.6616 |        4 |      13 | 0.0021 |   0.0063 |
-| BM25 (title) - dense search (title)                | BM25 (title)                | R@50000  |  20 | -18.1977 | -27.6131 |   -9.8093 |        0 |      15 | 0      |   0.0002 |
-| BM25 (title) - dense search (title)                | BM25 (title)                | AP       |  20 |  -3.2421 |  -5.2717 |   -1.4918 |        5 |      15 | 0.0013 |   0.0054 |
-| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@100    |  20 |   6.1548 |  -2.7809 |   15.3543 |       11 |       6 | 0.2023 |   0.6068 |
-| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@1000   |  20 |   2.6605 |  -7.1455 |   13.4602 |       10 |       8 | 0.6303 |   1      |
-| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@5000   |  20 |  -0.4756 |  -8.3107 |    7.526  |        8 |       9 | 0.9103 |   1      |
-| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@50000  |  20 |  -9.4974 | -15.0727 |   -4.8986 |        1 |      15 | 0.0001 |   0.0006 |
-| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | AP       |  20 |   8.3954 |   3.673  |   13.5406 |       15 |       5 | 0.0027 |   0.011  |
-| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@100    |  20 |  11.9129 |   4.3552 |   19.7924 |       14 |       4 | 0.0067 |   0.0333 |
-| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@1000   |  20 |   9.8793 |   1.0159 |   19.3726 |       12 |       6 | 0.0481 |   0.0962 |
-| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@5000   |  20 |   8.4169 |   2.4104 |   15.1735 |       11 |       4 | 0.0185 |   0.0556 |
-| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@50000  |  20 |  -0.3919 |  -1.6615 |    0.848  |        3 |       6 | 0.566  |   0.566  |
-| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | AP       |  20 |   8.121  |   2.8752 |   14.1834 |       16 |       4 | 0.0068 |   0.0333 |
-| PicoJev - dense search (title)                     | 0.8B                        | R@100    |  20 |  31.9286 |  23.6472 |   40.5036 |       19 |       0 | 0      |   0.0001 |
+| BM25 (title) - dense search (title)                | BM25 (title)                | R@100    |  20 |  -4.0475 | -11.0559 |    3.3093 |        4 |      12 | 0.3004 |   0.3004 |
+| BM25 (title) - dense search (title)                | BM25 (title)                | R@1000   |  20 | -14.3605 | -23.6513 |   -5.0233 |        3 |      16 | 0.0084 |   0.0169 |
+| BM25 (title) - dense search (title)                | BM25 (title)                | R@5000   |  20 | -18.0869 | -27.9352 |   -8.6616 |        4 |      13 | 0.0021 |   0.0064 |
+| BM25 (title) - dense search (title)                | BM25 (title)                | R@50000  |  20 | -18.1977 | -27.6131 |   -9.8093 |        0 |      15 | 0.0001 |   0.0003 |
+| BM25 (title) - dense search (title)                | BM25 (title)                | AP       |  20 |  -3.2421 |  -5.2717 |   -1.4918 |        5 |      15 | 0.0015 |   0.0058 |
+| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@100    |  20 |   6.1548 |  -2.7809 |   15.3543 |       11 |       6 | 0.2033 |   0.6098 |
+| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@1000   |  20 |   2.6605 |  -7.1455 |   13.4602 |       10 |       8 | 0.629  |   1      |
+| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@5000   |  20 |  -0.4756 |  -8.3107 |    7.526  |        8 |       9 | 0.9099 |   1      |
+| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | R@50000  |  20 |  -9.4974 | -15.0727 |   -4.8986 |        1 |      15 | 0.0002 |   0.0008 |
+| BM25 (hyde) - dense search (title)                 | BM25 (hyde)                 | AP       |  20 |   8.3954 |   3.673  |   13.5406 |       15 |       5 | 0.0027 |   0.0109 |
+| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@100    |  20 |  11.9129 |   4.3552 |   19.7924 |       14 |       4 | 0.0068 |   0.034  |
+| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@1000   |  20 |   9.8793 |   1.0159 |   19.3726 |       12 |       6 | 0.0485 |   0.0971 |
+| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@5000   |  20 |   8.4169 |   2.4104 |   15.1735 |       11 |       4 | 0.0186 |   0.0557 |
+| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | R@50000  |  20 |  -0.3919 |  -1.6615 |    0.848  |        3 |       6 | 0.5625 |   0.5625 |
+| Dense search (MedCPT, HyDE) - dense search (title) | Dense search (MedCPT, HyDE) | AP       |  20 |   8.121  |   2.8752 |   14.1834 |       16 |       4 | 0.0068 |   0.034  |
+| PicoJev - dense search (title)                     | 0.8B                        | R@100    |  20 |  31.9286 |  23.6472 |   40.5036 |       19 |       0 | 0      |   0      |
 | PicoJev - dense search (title)                     | 0.8B                        | R@1000   |  20 |  23.9033 |  15.5204 |   33.1584 |       17 |       0 | 0      |   0.0001 |
 | PicoJev - dense search (title)                     | 0.8B                        | R@5000   |  20 |  13.2404 |   8.3591 |   18.5331 |       16 |       0 | 0      |   0.0001 |
-| PicoJev - dense search (title)                     | 0.8B                        | AP       |  20 |  33.6935 |  26.9755 |   40.6805 |       20 |       0 | 0      |   0.0001 |
+| PicoJev - dense search (title)                     | 0.8B                        | AP       |  20 |  33.6935 |  26.9755 |   40.6805 |       20 |       0 | 0      |   0      |
 | PicoJev - dense search (title)                     | 9B                          | R@100    |  20 |  35.3234 |  25.2286 |   44.9532 |       18 |       1 | 0      |   0.0001 |
 | PicoJev - dense search (title)                     | 9B                          | R@1000   |  20 |  28.0634 |  18.9913 |   37.4814 |       17 |       0 | 0      |   0.0001 |
 | PicoJev - dense search (title)                     | 9B                          | R@5000   |  20 |  15.1633 |   9.6935 |   20.8709 |       16 |       0 | 0      |   0.0001 |
-| PicoJev - dense search (title)                     | 9B                          | AP       |  20 |  42.2582 |  35.6033 |   48.9891 |       20 |       0 | 0      |   0.0001 |
+| PicoJev - dense search (title)                     | 9B                          | AP       |  20 |  42.2582 |  35.6033 |   48.9891 |       20 |       0 | 0      |   0      |
 
 Example record PMID 22307571 (CD007867): rank 6029 of the dense search; 0.8B s1: rank 27, p 0.974; 0.8B s2: rank 27, p 0.958; 0.8B s3: rank 20, p 0.976; 9B: rank 11, p 0.993

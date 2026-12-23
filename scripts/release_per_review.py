@@ -137,7 +137,7 @@ m = pd.read_csv(R / "reranker_ablation/markers_test.csv")
 check("reranker", m, m.group.map({"0.6B/0.8B": "PicoJev-0.8B", "4B": "PicoJev-4B", "8B/9B": "PicoJev-9B"}),
       m.group.map({"0.6B/0.8B": "Reranker-0.6B, fine-tuned", "4B": "Reranker-4B, fine-tuned", "8B/9B": "Reranker-8B, fine-tuned"}))
 m = pd.read_csv(R / "synergy_test/asreview_each_tests.csv").query("variant == 'all'").assign(level="content")
-check("SYNERGY+", m, m.ours, m.theirs, p="p_holm", tol=1e-3)   # cached: Holm over p-values already rounded to 4 digits
+check("SYNERGY+", m, m.ours, m.theirs, p="p_holm")
 # cached: two families (BM25 5 tests, PicoJev 8); here the table's 13 tests together, the rule stated in the paper
 m = pd.read_csv(R / "dense_search/title_final_tests.csv")
 m = m[m.a.isin(["BM25 (title)", "0.8B", "9B"])]

@@ -12,7 +12,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "release"))
-from screener.metrics import paired, per_review  # noqa: E402
+from paired_bootstrap import paired  # noqa: E402
+from screener.metrics import per_review  # noqa: E402
 
 OUT = ROOT / "results/baselines_qwen"
 OUT.mkdir(parents=True, exist_ok=True)
