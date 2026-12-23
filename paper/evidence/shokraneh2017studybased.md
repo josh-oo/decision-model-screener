@@ -7,8 +7,9 @@ Highlights". Retrieved 2026-12-14.
 
 ## Supports (our text)
 
-- sections/search.tex (Expert assessment): "Updating the register requires title and abstract screening comparable to
-  screening for a review~\citep{shokraneh2017studybased}."
+- sections/search.tex (Expert assessment): "Updating the register requires title and abstract
+  screening~\citep{shokraneh2017studybased}, comparable to screening for a review with simple and broad inclusion
+  criteria." The citation covers the screening step only; the comparison is from one of the two experts (2026-12-23).
 
 ## Excerpts (verbatim)
 

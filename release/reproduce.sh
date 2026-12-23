@@ -1,21 +1,27 @@
 #!/bin/bash
-# Every run behind the paper's results, in order (one GPU: GPU=0 bash reproduce.sh). Executed notebooks go to
-# runs/notebooks/. Test scores come last, from 3_evaluate.ipynb with the frozen runs in `test_runs`.
+# Trains and evaluates PicoJev and the training-data ablation. TRAIN and VLLM are the two Python environments (README).
+#   GPU=0 TRAIN=.venv VLLM=.venv-vllm bash reproduce.sh
 set -euo pipefail
-cd "$(dirname "$0")/notebooks"
-GPU=${GPU:-0}
-mkdir -p ../runs/notebooks
-run() { local nb=$1 tag=$2; shift 2; papermill -k python3 "$nb" "../runs/notebooks/${nb%.ipynb}_$tag.ipynb" -p gpu "$GPU" "$@"; }
+cd "$(dirname "$0")"
+GPU=${GPU:-0} TRAIN=$(realpath "${TRAIN:-.venv}") VLLM=$(realpath "${VLLM:-.venv-vllm}")
+mkdir -p runs/notebooks && cd notebooks
+run() { local env=$1 nb=$2 tag=$3; shift 3; "$env/bin/papermill" "$nb.ipynb" "../runs/notebooks/${nb}_$tag.ipynb" -k python3 "$@"; }
 
-papermill -k python3 1_data.ipynb ../runs/notebooks/1_data.ipynb
+run "$TRAIN" 1_data all
+for s in 1 2 3; do run "$TRAIN" 2_train 0.8B_seed$s -p gpu "$GPU" -p size 0.8B -p seed $s; done
+for size in 4B 9B; do run "$TRAIN" 2_train $size -p gpu "$GPU" -p size $size; done
+run "$VLLM" 3_evaluate test -p gpu "$GPU"
 
-# the recipe: Cochrane pretraining -> CLEF TAR 2019 development set (DTA, 1:1)
-for s in 1 2 3; do run 2_train.ipynb 0.8B_seed$s -p size 0.8B -p seed $s; done
-run 2_train.ipynb 4B_seed1 -p size 4B -p seed 1
-run 2_train.ipynb 9B_seed1 -p size 9B -p seed 1 -p save_every 352
-
-# ablations (0.8B, 3 seeds; finished stage-1 runs are reused)
-for s in 1 2 3; do run 2_train.ipynb 0.8B_1to3_seed$s -p size 0.8B -p seed $s -p stage2 dta_1to3; done
-for s in 1 2 3; do run 2_train.ipynb 0.8B_nopretrain_seed$s -p size 0.8B -p seed $s -y "stage1: null" -p stage2 dta_1to3; done
-
-run 3_evaluate.ipynb val
+# ablation: one training stage only, validation reviews
+for s in 1 2 3; do
+  run "$TRAIN" 2_train clef_seed$s -p gpu "$GPU" -p seed $s -p pretrain False
+  run "$TRAIN" 2_train clef2600_seed$s -p gpu "$GPU" -p seed $s -p pretrain False -p max_steps 2600
+done
+run "$VLLM" 3_evaluate val -p gpu "$GPU" -y '
+split: val
+systems:
+  PicoJev-0.8B: [PicoJev-0.8B_seed1, PicoJev-0.8B_seed2, PicoJev-0.8B_seed3]
+  Cochrane-only-0.8B: [Cochrane-only-0.8B_seed1, Cochrane-only-0.8B_seed2, Cochrane-only-0.8B_seed3]
+  CLEF-only-0.8B: [CLEF-only-0.8B_seed1, CLEF-only-0.8B_seed2, CLEF-only-0.8B_seed3]
+  CLEF-only-2600steps-0.8B: [CLEF-only-0.8B_2600steps_seed1, CLEF-only-0.8B_2600steps_seed2, CLEF-only-0.8B_2600steps_seed3]
+'

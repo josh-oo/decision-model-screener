@@ -20,11 +20,10 @@ part of the question, so the review prefix is computed once per review when serv
 screener/         prompt, data, Cochrane download, training/scoring (OneJev), metrics
 labels/           Cochrane review DOIs, record PMIDs and labels (no text)
 notebooks/
-  1_data.ipynb        benchmark, stage-1 and stage-2 rows
-  2_train.ipynb       stage 1 -> stage 2 for one model size and seed (and the ablations), val scored after each stage
-  3_evaluate.ipynb    val comparisons over seeds; test scores of frozen models (20 intervention + 11 other reviews)
-  4_serve_vllm.ipynb  screening with vLLM: throughput and agreement with training-time scores
-reproduce.sh      every run behind the paper, in order
+  1_data.ipynb      benchmark, stage-1 and stage-2 rows
+  2_train.ipynb     stage 1 -> stage 2 for one model size and seed
+  3_evaluate.ipynb  scores the 31 test reviews with vLLM and compares the results with the paper
+reproduce.sh      PicoJev and the training-data ablation, in order
 boolean_replay.py why the Boolean searches missed records (appendix)
 ```
 
@@ -39,7 +38,13 @@ pip install --no-build-isolation causal-conv1d==1.7.0
 git clone https://github.com/OmniJev/OneJev external/OneJev && git -C external/OneJev checkout 9bacd38
 ```
 
-Notebook 4 needs vLLM 0.34.0 in its own environment (`pip install vllm==0.34.0 pandas scipy`) with a Jupyter kernel.
+Notebook 3 needs its own environment with vLLM (the `external/OneJev` checkout is shared):
+
+```bash
+python3.12 -m venv .venv-vllm
+.venv-vllm/bin/pip install vllm==0.34.0 peft==0.22.0 pandas ipykernel papermill==2.7.0
+```
+
 Base models are downloaded from the Hugging Face Hub at pinned revisions (`screener/model.py`).
 
 ## Data
@@ -50,8 +55,8 @@ once into `data/raw/` and builds the training and benchmark rows from it.
 | Data | What we ship | What you download | Licence of the source |
 |---|---|---|---|
 | CLEF TAR 2018 Task 2 (= the DTA part of the 2019 development set), 2019 Task 1/2 (topics, criteria, qrels) | nothing | [CLEF-TAR/tar](https://github.com/CLEF-TAR/tar) at commit `dbc13d0` | MIT |
-| Stage 1: 4,980 Cochrane reviews, 166,609 records | `labels/cochrane_reviews.tsv` (review ID, DOI), `labels/cochrane_records.tsv` (review ID, PMID, label) | criteria from the reviews' Cochrane Library pages | Cochrane Library / Wiley terms |
-| Stage 2: criteria of the 71 DTA development topics | `labels/dta_reviews.tsv` (review ID, DOI, source, PMC ID) | criteria from the Cochrane Library pages (5 from PubMed Central); labels from CLEF TAR | Cochrane Library / Wiley terms |
+| Stage 1: 4,980 Cochrane reviews, 166,609 records | `labels/stage1_reviews.tsv` (review ID, DOI), `labels/stage1_records.tsv` (review ID, PMID, label) | criteria from the reviews' Cochrane Library pages | Cochrane Library / Wiley terms |
+| Stage 2: criteria of the 71 DTA development topics | `labels/stage2_reviews.tsv` (review ID, DOI, source, PMC ID) | criteria from the Cochrane Library pages (5 from PubMed Central); labels from CLEF TAR | Cochrane Library / Wiley terms |
 | Titles and abstracts of all records | nothing | PubMed (NCBI E-utilities), by PMID | NLM terms |
 
 **CLEF TAR.** `1_data.ipynb` clones it (sparse checkout of `2018-TAR/Task2`, `2019-TAR/Task1`, `2019-TAR/Task2`) at the
@@ -68,7 +73,7 @@ review version (`https://www.cochranelibrary.com/cdsr/doi/<DOI>/full`, one reque
 pages, cached in `data/raw/cochrane_pages/`), extracts the section *Criteria for considering studies for this review*
 without its tables (the format of CLEF TAR's criteria files), and fetches the records' titles and abstracts from
 PubMed. For 5 stage-2 reviews the Cochrane page shows only the abstract; their criteria come from the PubMed Central
-copy of the same review version (`criteria_source` `pmc_full`, `pmcid` in `labels/dta_reviews.tsv`). PMC asks for a
+copy of the same review version (`criteria_source` `pmc_full`, `pmcid` in `labels/stage2_reviews.tsv`). PMC asks for a
 reCAPTCHA after a few scripted requests: if a page fails, open `https://pmc.ncbi.nlm.nih.gov/articles/<PMCID>/` in a
 browser and save it as `data/raw/cochrane_pages/<DOI with non-alphanumerics as _>_pmc.html`. Check the Cochrane Library terms of use before you run it. `build(limit=5)` is a quick test
 (written to `data/raw/cochrane_pilot/`). The Cochrane Library sometimes returns only the abstract of a free review;
@@ -78,27 +83,22 @@ non-alphanumeric character replaced by `_`, plus `.html`).
 
 The stage-1 criteria keep every section under its own heading, whatever the review type (intervention, diagnostic
 test accuracy, prognosis, ...). Each listed review carries the SHA-1 of the criteria text we trained on (`criteria_sha1`), so `build()` reports
-reviews whose page changed since we downloaded it (November 2026). Keep `labels/cochrane_records.tsv` in its order:
+reviews whose page changed since we downloaded it (November 2026). Keep `labels/stage1_records.tsv` in its order:
 it fixes the training order. Stage-1 labels: 1 = included study of the review, 0 = PubMed similar article of an
 included study that is in none of the review's reference lists (final decisions, not title/abstract decisions).
 
-Benchmark: CLEF TAR 2019 Task 2 Intervention. Val = the 20 training reviews minus the two that are also test reviews
-and CD008201 (no criteria): 17 reviews, 27,870 records. Test = 20 reviews, 41,996 records. Every record is kept;
-records without an abstract are scored on the title. Metrics (MAP, WSS@95%, TNR@95%, R@10%) are macro-averaged over
-reviews at CLEF TAR abstract level and content level. No paper or review of the benchmark, and none of the other 11 CLEF TAR 2019 Task 2 test reviews (DTA, qualitative, prognosis), is in any training set.
+Benchmark: CLEF TAR 2019 Task 2. Val = the 20 intervention training reviews minus the two that are also test reviews
+and CD008201 (no criteria file in the official CLEF TAR repository): 17 reviews, 27,870 records. Test = all 31 test reviews, 82,421 records. Every record is kept; records without an
+abstract are scored on the title. Metrics are macro-averaged over reviews. No paper or review of the benchmark is in
+any training set.
 
 ## Running
 
-```bash
-cd notebooks
-papermill 1_data.ipynb out/1_data.ipynb
-papermill 2_train.ipynb out/0.8B_seed1.ipynb -p size 0.8B -p seed 1
-papermill 2_train.ipynb out/0.8B_seed1_pilot.ipynb -p pilot True      # 5 steps per stage, for a quick check
-```
+To check the paper's results with trained adapters, run the first two code cells of `1_data.ipynb`, put each adapter in
+`runs/<run>/adapter` (run names: `systems` in `3_evaluate.ipynb`) and run `3_evaluate.ipynb`.
 
-Times on one 96 GB GPU (RTX PRO 6000 Blackwell), measured with the 3,436-review stage 1 (the current stage 1 has
-about 1.36× the rows): 0.8B stage 1 about 2.4 h, stage 2 about 20 min; 4B stage 1 about 10 h; 9B stage 1 about 13 h.
-Scoring val takes 8 min (0.8B) to 47 min (9B).
+To train from scratch: `GPU=0 bash reproduce.sh`, or `2_train.ipynb` for a single model. PicoJev-0.8B is the mean of
+seeds 1 to 3; 4B and 9B are seed 1. Repeated vLLM runs can shift the metrics of single reviews slightly.
 
 ## Why the Boolean searches missed records
 
@@ -121,18 +121,5 @@ run.
 
 ## Status (internal, remove before release)
 
-- 2026-11-26: distillation removed (not part of the paper); notebooks renumbered (3_evaluate, 4_serve_vllm).
-- Stage 2 (`data.dta_rows`, `labels/dta_reviews.tsv`, 71 topics, 1:1 and 1:3) verified 2026-11-26 offline from the
-  cached pages: rows byte-identical (content and order) to the development rows of FINDINGS entry 37
-  (`scripts/build_dta71.py`); criteria re-extracted by `cochrane.py` identical for all 71 topics.
-- Stage 1 (v2 rules, 2026-11-26): `labels/cochrane_*.tsv` written from `data/processed/cochrane_v2/train_neg1`
-  (`scripts/release_labels_v2.py`); `cochrane.build()` + `data.cochrane_rows` verified 2026-11-26 offline from the
-  cached pages: 5,051 criteria (4,980 stage 1 + 71 stage 2) with 0 hash differences, 166,609 stage-1 rows
-  byte-identical (content and order) to the v2 build; leakage check 0 papers, 0 reviews. `data/release/raw/` now
-  holds these outputs (the old links are kept as `*.v1-link`). Rows in `data/release/rows/` are still the old ones:
-  run `1_data` before the final retrain.
-- `4_serve_vllm` is not yet run (no vLLM environment on the new server).
-- Not shipped: how the review list and negatives were selected (`scripts/prepare_cochrane_data.py --v2`,
-  `cochrane_negatives.py`, `build_cochrane_train.py --release-guard`); described in the paper's appendix. Consider
-  shipping them.
-- Missing: adapters on the Hub.
+- Missing: adapters on the Hub (`josh-oo/screener-*` holds seed 1 only; 4B and 9B are private).
+- Not shipped: how the review list and negatives were selected (described in the paper's appendix).

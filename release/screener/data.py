@@ -1,7 +1,6 @@
 """Benchmark and training rows.
 
-  benchmark   CLEF TAR 2019 Task 2 Intervention: 17 val reviews (development) and 20 test reviews, every record kept
-  test_other  the other 11 CLEF TAR 2019 Task 2 test reviews (DTA 8, Qualitative 2, Prognosis 1), held out
+  benchmark   CLEF TAR 2019 Task 2: 17 val reviews (development) and all 31 test reviews, every record kept
   stage 1     Cochrane reviews: criteria, included studies (label 1) and PubMed similar articles (label 0)
   stage 2     the DTA part of the CLEF TAR 2019 development set (71 Cochrane DTA reviews), abstract-level labels
 """
@@ -23,24 +22,25 @@ CLEF_PATHS = ["2018-TAR/Task2", "2019-TAR/Task1", "2019-TAR/Task2"]
 
 VAL = ["CD005139", "CD005253", "CD006715", "CD007868", "CD008018", "CD008170", "CD008201", "CD010019", "CD010355",
        "CD010526", "CD010778", "CD011380", "CD011436", "CD012120", "CD012223", "CD012347", "CD012521", "CD012930"]
-TEST = ["CD000996", "CD001261", "CD004414", "CD006468", "CD007867", "CD009069", "CD009642", "CD010038", "CD010239",
-        "CD010558", "CD010753", "CD011140", "CD011571", "CD011768", "CD011977", "CD012069", "CD012164", "CD012342",
-        "CD012455", "CD012551"]
-TEST_OTHER = {"dta": ["CD008874", "CD009044", "CD011686", "CD012080", "CD012233", "CD012567", "CD012669", "CD012768"],
-              "qualitative": ["CD011558", "CD011787"], "prognosis": ["CD012661"]}
+NO_CRITERIA = {"CD008201"}  # no criteria file in CLEF TAR: not scored, but its papers are kept out of training
+TEST = {  # by CLEF TAR folder
+    "Intervention": ["CD000996", "CD001261", "CD004414", "CD006468", "CD007867", "CD009069", "CD009642", "CD010038",
+                     "CD010239", "CD010558", "CD010753", "CD011140", "CD011571", "CD011768", "CD011977", "CD012069",
+                     "CD012164", "CD012342", "CD012455", "CD012551"],
+    "DTA": ["CD008874", "CD009044", "CD011686", "CD012080", "CD012233", "CD012567", "CD012669", "CD012768"],
+    "Qualitative": ["CD011558", "CD011787"],
+    "Prognosis": ["CD012661"],
+}
 CLEF2019 = {  # split -> parts (reviews, qrels path with {} = abs/content, criteria folder)
     "val": [dict(reviews=VAL, qrels="2019-TAR/Task2/Training/Intervention/qrels/full.train.int.{}.2019.qrels",
                  criteria="2019-TAR/Task1/Training/Intervention/protocols/")],
-    "test": [dict(reviews=TEST, qrels="2019-TAR/Task2/Testing/Intervention/qrels/full.test.intervention.{}.2019.qrels",
-                  criteria="2019-TAR/Task1/Testing/Intervention/protocals/")],
-    "test_other": [dict(reviews=ids, qrels=f"2019-TAR/Task2/Testing/{d}/qrels/full.test.{t}.{{}}.2019.qrels",
-                        criteria=f"2019-TAR/Task1/Testing/{d}/protocals/")
-                   for t, ids in TEST_OTHER.items() for d in [t.upper() if t == "dta" else t.capitalize()]],
+    "test": [dict(reviews=ids, qrels=f"2019-TAR/Task2/Testing/{d}/qrels/full.test.{d.lower()}.{{}}.2019.qrels",
+                  criteria=f"2019-TAR/Task1/Testing/{d}/protocals/") for d, ids in TEST.items()],
 }
-HELD_OUT = ("val", "test", "test_other")   # every split whose papers are removed from training (leakage guard)
+HELD_OUT = ("val", "test")   # every split whose papers are removed from training (leakage guard)
 XML_SECTIONS = {"TypesofStudies": "studies", "TypesofParticipants": "participants",
                 "TypesofInterventions": "interventions", "TypesofOutcomeMeasures": "outcomes",
-                # other review types (test_other): rendered under their own heading
+                # other review types: rendered under their own heading
                 "IndexTests": "Index tests", "TargetConditions": "Target conditions",
                 "ReferenceStandards": "Reference standards"}
 
@@ -107,7 +107,7 @@ def clef2019(split: str):
 
 
 def benchmark_rows(split: str):
-    """Rows of every review with criteria (all val/test reviews but CD008201); no record is dropped."""
+    """Rows of every review with criteria (all val/test reviews but NO_CRITERIA); no record is dropped."""
     reviews, records = clef2019(split)
     rows, meta = [], []
     for r in records:
@@ -128,11 +128,11 @@ def held_out_records():
 def cochrane_rows(path):
     """Stage 1 from the Cochrane build (reviews.jsonl, records.jsonl): one row per included study or negative, in
     the order of the records.
-    labels/cochrane_records.tsv is already clean (no paper of a held-out review; 1_data.ipynb asserts it)."""
+    labels/stage1_records.tsv is already clean (no paper of a held-out review; 1_data.ipynb asserts it)."""
     reviews = {r["review_id"]: r for r in read(path / "reviews.jsonl")}
     records = read(path / "records.jsonl")
     rows, meta = [], []
-    for r in records:  # file order = training order (labels/cochrane_records.tsv, shuffled once when written)
+    for r in records:  # file order = training order (labels/stage1_records.tsv, shuffled once when written)
         rows.append(row(r["review_id"], r["record_id"], "cochrane", criteria_text(reviews[r["review_id"]]["criteria"]),
                         r, r["label_final"]))
         meta.append(dict(review_id=r["review_id"], record_id=r["record_id"], label_source="cochrane"))
@@ -156,13 +156,13 @@ def dta_criteria(markdown: str) -> str:
 
 
 def dta_rows(cochrane_criteria, held_out_keys: set, ratios=(1, 3), seed: int = 0) -> dict:
-    """Stage 2 (decision 2026-11-26): the DTA part of the official CLEF TAR 2019 development set, i.e. the 72 DTA
+    """Stage 2: the DTA part of the official CLEF TAR 2019 development set, i.e. the 72 DTA
     topics of the 2018 Task 2 Training and Testing topic files (their 2018 "full" abstract-level qrels are the 2019
     development qrels), minus the topic that is also a 2019 test review (CD011686): 71 topics.
     Per topic all includes and, per include, `ratio` excludes. The excludes come from one fixed random order per topic
     (seed 0); after the leakage guard (held-out papers by PMID before the text fetch, by title after it) and dropping
     records without abstract, ratio r takes the first r valid excludes per valid include, so the 1:1 rows are a subset
-    of the 1:3 rows. Returns {ratio: (rows, meta)}. Same as scripts/build_dta71.py (development rows of FINDINGS 37)."""
+    of the 1:3 rows. Returns {ratio: (rows, meta)}."""
     held_reviews = {rid for split in HELD_OUT for rid in clef2019_ids(split)}
     task2 = clef_repo() / "2018-TAR" / "Task2"
     topics = sorted(set(os.listdir(task2 / "Training" / "topics")) | set(os.listdir(task2 / "Testing" / "topics")))

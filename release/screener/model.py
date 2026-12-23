@@ -27,7 +27,7 @@ def base_model(size: str) -> str:
 
 def load(model: str, adapter: str | Path | None = None, device: str = "cuda:0", merge: bool = True):
     """merge=False keeps the LoRA adapter separate, as during training and its val scoring: merging it into bf16
-    weights rounds the LoRA update and changes P(include) by up to ~0.09 (FINDINGS entry 30)."""
+    weights rounds the LoRA update and changes P(include) by up to ~0.09."""
     from train import common
     bundle = common.load_bundle(str(model), device=device, dtype="bfloat16")
     if adapter:
@@ -44,7 +44,7 @@ def fp32_readout(model):
     """Compute the output layer (lm_head) in fp32 while scoring; the rest of the model stays in bf16.
 
     In bf16 the A/B logits (about 10-20) are rounded to steps of 0.0625-0.125, so P(include) takes only ~200 distinct
-    values on the 27,870 val records and ties of hundreds of records change MAP by up to 4 points (FINDINGS entry 30).
+    values on the 27,870 val records and ties of hundreds of records change MAP by up to 4 points.
     Training is unchanged: only the readout at scoring time is computed more precisely."""
     import torch
     head = model.get_output_embeddings()
@@ -66,7 +66,6 @@ def fp32_readout(model):
 def score(bundle, rows: list, device: str = "cuda:0", batch_tokens: int = 32768, fp32: bool = True,
           logp: bool = False) -> np.ndarray:
     """P(include) for every row: softmax over the A/B letter logits at the last token, as OneJev trains it.
-    fp32=False reproduces the bf16 readout used before 2026-11-24 (FINDINGS entries 21-29).
     logp=True returns the log-softmax over the slots instead, shape (rows, 2) as [yes, no]."""
     import torch
     from train import common
@@ -118,11 +117,11 @@ def score_cached(bundle, rows: list, out: Path, chunk: int = 10_000, device: str
     return scores
 
 
-def merge(run: str, model: str, adapter: str = "adapter") -> Path:
-    """Merge a LoRA adapter into its base model: the start of stage 2, and what vLLM serves."""
-    out = RUNS / run / "merged" / adapter
+def merge(run: str, model: str, adapter: str | None = "adapter") -> Path:
+    """Merge a run's LoRA adapter into its base model, which is what vLLM serves. adapter=None exports the base model."""
+    out = RUNS / run / "merged" / (adapter or "adapter")
     if not (out / "config.json").exists():
-        bundle = load(model, RUNS / run / adapter, device="cpu")
+        bundle = load(model, RUNS / run / adapter if adapter else None, device="cpu")
         bundle.model.save_pretrained(str(out), safe_serialization=True)
         bundle.tokenizer.save_pretrained(str(out))
         if (Path(model) / "chat_template.jinja").exists():
@@ -132,9 +131,10 @@ def merge(run: str, model: str, adapter: str = "adapter") -> Path:
 
 def train(name: str, model: str, data: str, *, lr: float, warmup_frac: float, seed: int,
           gradient_checkpointing: bool, save_every: int = 100_000, max_steps: int = 0, val_limit: int = 0,
-          eval_every: int = 100_000, device: str = "cuda:0", epochs: int = 1) -> dict:
+          eval_every: int = 100_000, device: str = "cuda:0", epochs: int = 1, adapter: Path | None = None) -> dict:
     """One epoch of LoRA training on rows/<data>/train.jsonl, then the val reviews are scored with the final weights
     (and every `eval_every` steps, for watching the run; the reported model is always the last step).
+    `adapter`: continue training this LoRA adapter (stage 2) instead of starting a new one.
     `epochs` > 1 only for the step-matched ablation (with `max_steps`, the cosine schedule ends at max_steps).
 
     Fixed for every stage and size: LoRA r16 / alpha 16 / dropout 0 on all linear projections, AdamW with weight
@@ -189,5 +189,12 @@ def train(name: str, model: str, data: str, *, lr: float, warmup_frac: float, se
         argv.append("--no-gradient-checkpointing")
     if max_steps:
         argv += ["--max-steps", str(max_steps)]
-    assert sft.main(argv) == 0
+    import peft
+    new_adapter = peft.get_peft_model
+    if adapter:
+        peft.get_peft_model = lambda m, cfg, *a, **kw: peft.PeftModel.from_pretrained(m, str(adapter), is_trainable=True)
+    try:
+        assert sft.main(argv) == 0
+    finally:
+        peft.get_peft_model = new_adapter
     return result

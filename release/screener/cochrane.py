@@ -2,9 +2,9 @@
 
 We ship no Cochrane text. `labels/` holds only identifiers and labels:
 
-  cochrane_reviews.tsv   stage-1 reviews: review_id, doi (the review version we used), criteria_sha1
-  cochrane_records.tsv   stage-1 rows in training order: review_id, pmid, label (1 included study, 0 similar article)
-  dta_reviews.tsv        stage-2 criteria: the 71 DTA topics of the CLEF TAR 2019 development set we train on:
+  stage1_reviews.tsv     stage-1 reviews: review_id, doi (the review version we used), criteria_sha1
+  stage1_records.tsv     stage-1 rows in training order: review_id, pmid, label (1 included study, 0 similar article)
+  stage2_reviews.tsv     stage-2 criteria: the 71 DTA topics of the CLEF TAR 2019 development set we train on:
                          review_id, doi, criteria_source, pmcid, criteria_sha1. criteria_source "full" = the review's
                          Cochrane Library /full page; "pmc_full" = the same review version on PubMed Central (the
                          Cochrane page shows only the abstract for these 5 reviews)
@@ -62,7 +62,7 @@ TABLE_ID = re.compile(r"-tblf?-\d+")   # table wrappers on Cochrane and PMC page
 
 class TextLines(HTMLParser):
     """HTML to text lines; headings are prefixed with '#' by level.
-    Tables are left out (CLEF TAR format, decision 2026-11-26): every element whose id contains "-tbl-" (Cochrane
+    Tables are left out (CLEF TAR format): every element whose id contains "-tbl-" (Cochrane
     `<div class="table" id="CD...-tbl-0001">`, PMC `<section id="CD...-tbl-0001">`) with its caption, cells, footnotes
     and viewer links; the text around it, including a sentence that points to the table, is kept."""
     def __init__(self):
@@ -138,7 +138,7 @@ def sections(criteria: str):
     """Every '#### heading' block of the criteria section, whatever the review type, as {key: text}; deeper headings
     become 'Heading: text'. The four standard intervention headings get short keys (prompt.SECTIONS renders them
     back); any other heading is its own key. Text before the first heading goes under "Criteria", a repeated heading
-    is appended. None if there is no text. (Same as scripts/prepare_cochrane_data.py generic_sections.)"""
+    is appended. None if there is no text."""
     blocks, cur = {}, None
     for line in criteria.split("\n"):
         if line.startswith("### "):
@@ -207,9 +207,9 @@ def build(limit: int = None):
     from .data import dta_criteria
 
     session = requests.Session()
-    reviews = tsv("cochrane_reviews.tsv")[:limit]
-    records = [r for r in tsv("cochrane_records.tsv") if not limit or r["review_id"] in {v["review_id"] for v in reviews}]
-    dta = tsv("dta_reviews.tsv")[:limit]
+    reviews = tsv("stage1_reviews.tsv")[:limit]
+    records = [r for r in tsv("stage1_records.tsv") if not limit or r["review_id"] in {v["review_id"] for v in reviews}]
+    dta = tsv("stage2_reviews.tsv")[:limit]
     out = DATA / "raw" / ("cochrane_pilot" if limit else "cochrane")
     out.mkdir(parents=True, exist_ok=True)
     missing, changed = [], []
