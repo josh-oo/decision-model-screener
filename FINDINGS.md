@@ -181,7 +181,8 @@ Main points:
     Specificity 79–83%, precision 21–26% (abstract level; base rate 5.6%). The pooled rule used before gave 92.7–93.2%
     abstract-level sensitivity. BM25 with a share of every review fixed on val the same way removes only 18% at about
     6% precision (entries 66, 67). The per-review score at 95% recall spans 0.05–0.98 on val (9B; 5/17 reviews below
-    the fixed threshold, 12/31 on test; entry 66).
+    the fixed threshold, 12/31 on test; entry 66). A fixed reading depth is worse at the same reading: the top 20% of every
+    review keeps 90.7% of the abstract-level includes (9B, worst review 37.8%; entry 99).
 41. **Stage 2 with the continued stage-1 adapter, now the recipe (entry 45):** continuing the stage-1 adapter
     instead is level at the abstract level (MAP 60.2 vs 60.2) and slightly worse at the content level (MAP −1.2,
     WSS@95% −0.5, CIs exclude 0, 2/16 reviews better); 0.8B, 3 seeds, val. Adopted anyway as cleaner (user).
@@ -5410,3 +5411,46 @@ WSS@95% +8.3 [3.8, 13.0].
 consistency, and no claim in the paper depends on it. The BM25 rule remains only in scripts whose outputs the paper no longer uses.
 
 **Meaning.** All claims hold; in the abstract, Jev spares 70% of the records at 95% recall instead of 71%.
+
+## 99. Fixed score threshold against a fixed reading depth (2026-12-23)
+
+**Why.** A review of the paper: WSS@95% uses a cutoff a reviewer cannot see, so results at a cutoff fixed in advance belong in
+the main text. User: turn it around, state the recall after reading a given part of the list.
+
+**Run.** `scripts/fixed_depth.py` -> `results/test_all/fixed_depth.csv`. PicoJev-9B, cached scores, 31 test reviews (28 at the
+content level), macro over reviews; nothing was re-scored. Threshold and depth are both set on the 17 val reviews (95% of the
+abstract-level includes kept on average). The other depths are exploratory; nothing was chosen from them.
+
+| Rule | Read (range) | Recall abs | Worst abs | Below 95% abs | Recall content | Missed content |
+|---|---|---|---|---|---|---|
+| Oracle, 95% abstract-level recall | 18.4% (0.6-59.0) | 97.4 | 95.0 | 0/31 | 99.4 | 13 |
+| **Threshold 0.2225 (val)** | 20.5% (1.5-86.3) | **94.9** | 77.9 | 12/31 | 99.1 | 17 |
+| Top 17% (val) | 17.1% | 88.9 | 33.3 | 13/31 | 95.0 | 100 |
+| Top 20% | 20.1% | 90.7 | 37.8 | 12/31 | 95.9 | 80 |
+| Top 30% | 30.1% | 94.6 | 48.9 | 6/31 | 97.7 | 45 |
+| Top 50% | 50.1% | 98.8 | 84.4 | 3/31 | 99.6 | 10 |
+
+**Meaning.** The threshold adapts the reading to the review and keeps more includes than a fixed depth at the same mean reading.
+It holds the 95% on average, not for a single review. Not in the main text of the
+paper; the abstract does not mention thresholds (user, 2026-12-23).
+
+## 100. Recall by reading depth: is WSS@95% a fair proxy? (2026-12-23)
+
+**Why.** A review of the paper: the cutoff of WSS@95% is not visible to a reviewer. User: no threshold is needed, the metric is
+a proxy for how much a reviewer has covered when they stop earlier. Checked against the baselines.
+
+**Run.** `scripts/recall_by_depth.py` -> `results/test_all/recall_by_depth.csv`. 31 test reviews, abstract-level labels, macro,
+cached scores (nothing re-scored), 0.8B: mean of 3 seeds. Last column: share read until 95% recall.
+
+| Recall after the top | 5% | 10% | 15% | 20% | 25% | 30% | 40% | 50% | Read for 95% |
+|---|---|---|---|---|---|---|---|---|---|
+| PicoJev-0.8B | 63.0 | 76.9 | 83.3 | 88.2 | 91.2 | 93.7 | 96.3 | 98.4 | 21.8 |
+| PicoJev-4B | 65.6 | 80.4 | 86.5 | 90.3 | 92.7 | 94.7 | 96.9 | 98.9 | 18.5 |
+| PicoJev-9B | 68.1 | 78.9 | 86.5 | 90.7 | 92.8 | 94.6 | 97.2 | 98.8 | 18.4 |
+| LGAR | 64.2 | 76.2 | 84.3 | 88.5 | 90.8 | 92.2 | 94.3 | 96.3 | 26.1 |
+| Jev | 59.1 | 74.7 | 80.0 | 84.8 | 88.6 | 91.1 | 95.7 | 97.7 | 30.1 |
+
+**Meaning.** The proxy holds for the 4B and 9B: more includes than LGAR and Jev at every depth, although not every single
+difference has a CI above 0 (9B - LGAR at 20%: +2.2 [0.2, 5.1]; at 15%: +2.1 [-0.4, 5.1]). The 0.8B is ahead of Jev at every
+depth but level with LGAR up to 25% (-1.2 to +0.7) and ahead from 30%. No significance tests; not in the paper (user, 2026-12-23).
+The abstract now states the share read until 95% recall (22 / 18% against 26 / 30%), the same numbers as before turned around.
